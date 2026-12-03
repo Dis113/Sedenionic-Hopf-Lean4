@@ -1,0 +1,143 @@
+# Sedenionic Hopf Geometry — formalization
+
+[![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
+
+**Revision 3 proof sources, first CI build pending.** The compiler smoke test is not a certificate of any manuscript theorem. A passing build and axiom audit must be inspected for the exact commit. The repository currently contains the Lean sources and CI, not the independent Python generation/check scripts referred to in the original revision notes below.
+
+# Sedenionic Hopf Geometry v1.8 — Lean 4 / Mathlib, revision 3
+
+**Status: proof-source draft, not kernel-checked.**
+
+Basis: `Sedenionic_Hopf_Geometry_v1_8.pdf`, version 1.8 (3 December 2026).
+This revision retains revision 2 and builds the actual 16×16 real witnesses,
+their complex positive-semidefinite representations, and full characteristic
+polynomials on two normal forms. It is pinned to Lean 4.19.0 and Mathlib v4.19.0.
+All statements below describe source code and intended proofs; they do not
+assert successful Lean elaboration. `verify.sh` was actually run and exited 127
+because Lake/Lean was unavailable. The release host could not be resolved in
+this environment. No `.olean` output, successful build, or axiom audit is claimed.
+
+## New modules
+
+| Module | Manuscript reference | Exact scope of draft statements |
+|---|---|---|
+| `MatrixWitness.lean` | (6.1), (6.3)–(6.4) | Explicit Γ, Brown rotation, K0/K1/K2 and W2/W3 matrices; Γ²=\|n\|²I, symmetry, trace, K involutions on unit sources; complex PSD via factorization of I−K; real quadratic evaluation. |
+| `MatrixBridge.lean` | (6.13) | Exact two- and three-block secant identities in terms of actual matrices, and real unit-source zero set. |
+| `MatrixSpectra.lean` | (7.7), (7.10) | General critical matrix entries for A=0; full determinants **on z=k e3**, with arbitrary d, ξ and including k=0. All blocks obtained by an explicit permutation of the 16 coordinates. |
+| `TripleNormalForm.lean` | (7.1)–(7.2) | Full determinant of W3/3 on s=(a+b e1,c e2), a²+b²+c²=1, including degenerate endpoints. Explicit permutation and determinant calculations. |
+| `CriticalGap.lean` | (7.6), (7.10)–(7.12) | Full factors of W2, W3; least positive characteristic root and endpoint rank-jump factors on z=k e3. `axis_least_positive_roots` connects those roots to the scalar gap limits of revision 2. |
+
+Coordinate order throughout is (alpha,beta,u1,...,u7,v1,...,v7). The change
+from the manuscript's octonion-pair order is just a fixed permutation. Matrices
+are built directly, not declared as axioms having the desired spectrum.
+The real characteristic determinant is `cdet M x = det(x I - M)`; real symmetric
+matrices have real spectrum. `LeastPositiveRoot` uses the full characteristic
+determinant, not a separately assumed eigenvalue expression. Multiplicities in
+this revision are represented by polynomial factors, not yet by a formal
+identification with Mathlib's eigenspace dimensions.
+
+### Critical slice
+
+For A=0, z=k e3, d²+ξ²+k²=1, let r²=d²+ξ², 0≤r≤1. For the half-pair
+H2=(K0+K1)/2 and the third-triple H3=(K0+K1+K2)/3 the characteristic determinants are
+
+    det(xI-H2) = (x²-1)^6 [x^4-(3r²+2)x²/4+(3r²-1)²/16]
+    det(xI-H3) = (x²-1)^6 x² (x²-r²).
+
+For r<1 the least positive roots of the W2 and W3 characteristic determinants
+are 2-(3r+sqrt(4-3r²))/2 and 3(1-r). On k=0 the characteristic factors are
+x^7(x-4)^7(x-1)(x-3) and x^7(x-6)^7(x-3)^2, with least positive roots 1 and 3.
+Do not confuse the one-sided limits of the closing eigenvalue with the positive
+gap at the endpoint. The earlier scalar limits are 3/4 after dividing the
+pair closing gap by k^4 and 3/2 after dividing the triple closing gap by k².
+
+### Canonical triple
+
+For s=(a+b e1,c e2) of unit norm, write A=a² and r²=(b²-c²)². With
+P=(x-2+A)(x²-(1+2A)x+2A²)-2Ar², the full factorization is
+
+    det(xI-W3/3) = x(x-1)(x-A)^4(x-2+A)^5((x-1)^2-r²) P.
+
+The coordinate reduction from an arbitrary s to this family, preserving the
+spectrum, is **not** proved in Lean here. Likewise the aligned critical
+slice is not yet a proof for all directions of z. Both limitations are
+explicit in the theorem statements. The general marked-pair formula (7.17)
+and sharp optimal bound (7.19)–(7.21) are not completed by these new modules.
+
+## Independent exact symbolic checks
+
+`check_r3.py` constructs the Cayley–Dickson signs independently by recursion,
+constructs the actual matrices, detects connected matrix blocks, calculates
+full characteristic determinants by block multiplication, and reduces polynomial
+residuals modulo the relevant normalization relation. Fourteen `PASS` lines
+were obtained, recorded in `SYMBOLIC_STATUS_R3.txt`. These cover Clifford
+symmetry and square, Brown orthogonality and order three, general critical
+triple entries, full critical determinants and W scaling, endpoint factors,
+quartic roots, full canonical triple determinant and quadratic evaluation.
+The eleven earlier exact checks also passed on rerun (`SYMBOLIC_STATUS_R2_RERUN.txt`).
+These are algebraic checks, not Lean proof certificates. `make_matrix_sources.py`
+generates the three matrix modules and their explicit polynomial residual
+certificates; reproducibility was checked by comparing SHA-256 hashes before
+and after regeneration. SymPy is a build-time aid for this generation and the
+checks; it is not an axiom or tactic imported into the Lean files.
+
+## Earlier work retained
+
+Revision 2 includes explicit seven-dimensional cross products; pair/triple
+fiber equivalence; algebraic regular and singular fiber descriptions; global
+Hölder bound and sharpness with rational curves; scalar critical gap limits;
+shifted pair polynomial coefficients; real secant identities. See `README_R2.md`
+for details and caveats. Some old limitations in that README are addressed by
+revision 3, but none of the modules have yet been compiled in this environment.
+
+## Outstanding
+
+* Successful elaboration of every module, including imported revision-2 code,
+  and inspection of all transitive axioms. Tactic/API corrections may be needed.
+* Full arbitrary-orientation spectral reduction, all regular marked-pair
+  spectra, and the sharp fixed-A bounds; differential ranks 15,10,9 and
+  identification of the characteristic multiplicities with actual eigenspaces.
+* Full complex density-operator face, distance-to-fiber inequalities, optimal
+  verification protocols, topology, K-theory, bundle connections and qutrit
+  reduction. The PSD statements do not by themselves prove these.
+
+## Verification
+
+Install Lean with Elan (https://lean-lang.org/install/), unpack the archive,
+enter its root and run (network needed for dependencies and cache):
+
+```sh
+lake update
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+Alternatively run `./verify.sh` on Linux/macOS. Inspect `build.log` and
+`axioms.log`; a successful build must report no `sorryAx` or project-specific
+postulated axioms in the audited declarations. Standard Lean foundations may
+appear. Save the exact toolchain, Mathlib revision and logs. A source scan for
+admissions is not a substitute for checking the elaborated declarations.
+
+To repeat the independent symbolic checks (Python with SymPy):
+
+```sh
+python check_r2.py
+python check_r3.py
+```
+
+Neither this source draft nor symbolic checks establish priority, peer review,
+or the physical vacuum hypothesis. Do not describe the manuscript as
+Lean-verified before successful kernel checking.
+
+## GitHub Actions (CI-ready packaging)
+
+The included `.github/workflows/lean.yml` installs the pinned Lean toolchain,
+fetches Mathlib, builds the project and runs the existing selected-theorem
+axiom audit. It uploads available diagnostic logs even on failure. Push the
+contents of this archive (including the hidden `.github` directory) into a
+private GitHub repository with Actions enabled. The workflow also has a
+manual `workflow_dispatch` trigger. The workflow has not yet been executed;
+CI packaging does not imply that Lean accepts the proofs. The existing
+`Audit.lean` checks selected main declarations, not every declaration in the
+project. Inspect unexpected axioms in the resulting logs separately.

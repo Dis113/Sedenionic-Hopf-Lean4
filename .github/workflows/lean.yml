@@ -1,0 +1,50 @@
+name: Lean 4 verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee toolchain.log
+      - name: Fetch dependencies and mathlib cache
+        run: |
+          set -euo pipefail
+          lake update 2>&1 | tee dependencies.log
+          lake exe cache get 2>&1 | tee cache.log
+          git -C .lake/packages/mathlib rev-parse HEAD | tee mathlib-revision.log
+      - name: Build all modules
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee build.log
+      - name: Audit main theorems
+        run: |
+          set -euo pipefail
+          lake env lean Audit.lean 2>&1 | tee axioms.log
+          if grep -E 'sorryAx|declaration uses .sorry.' build.log axioms.log; then
+            echo 'Unproved declaration detected.' >&2
+            exit 1
+          fi
+      - name: Preserve diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-verification-logs
+          path: |
+            *.log
+            lean-toolchain
+            lake-manifest.json
+          if-no-files-found: warn
