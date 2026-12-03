@@ -12,3 +12,5 @@ import SedenionicHopf.CriticalGap
 import SedenionicHopf.MatrixBridge
 
 import SedenionicHopf.ImageEquations
+
+import SedenionicHopf.DirectionalKernel

@@ -1,0 +1,13 @@
+import SedenionicHopf.DirectionalKernel
+
+#print axioms SedenionicHopf.DirectionalKernel.polar_identity
+#print axioms SedenionicHopf.DirectionalKernel.null_iff_triple
+#print axioms SedenionicHopf.DirectionalKernel.null_iff_pair01
+#print axioms SedenionicHopf.DirectionalKernel.null_iff_pair12
+#print axioms SedenionicHopf.DirectionalKernel.null_iff_pair20
+#print axioms SedenionicHopf.DirectionalKernel.null_tangent
+#print axioms SedenionicHopf.DirectionalKernel.regular_null
+#print axioms SedenionicHopf.DirectionalKernel.graph_data
+#print axioms SedenionicHopf.DirectionalKernel.critical_graph_null
+#print axioms SedenionicHopf.DirectionalKernel.critical_collinear_null
+#print axioms SedenionicHopf.DirectionalKernel.critical_endpoint_null

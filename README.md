@@ -145,3 +145,7 @@ project. Inspect unexpected axioms in the resulting logs separately.
 ## Revision 3.2 — exact image equations
 
 The new ImageEquations module formalizes the proposed proof of Proposition 4.2: both necessity and sufficiency, with explicit real source constructions in the regular and critical cases. It is included in a separate pre-full-build check. Its verification status is pending CI; it is not asserted to be certified before the build and axiom audit succeed.
+
+## Revision 3.3 — directional kernels
+
+Proposition 4.2 (ImageEquations) passed its independent Lean build and six-declaration axiom audit in run 47128556900. The new DirectionalKernel module gives the explicit first-order Fourier variation and proposes proofs of its zero-set classification for every real source stratum. It also proves exact polarization and equivalence of the marked pairs at the level of zero directions. Its build and audit are pending. Full differential identification and finrank statements still require separate proofs.
