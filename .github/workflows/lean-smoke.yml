@@ -1,0 +1,48 @@
+name: Lean compiler smoke test
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.19.0
+      - name: Compile a generic Mathlib example
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lean-smoke"
+          cd "$RUNNER_TEMP/lean-smoke"
+          printf '%s\n' leanprover/lean4:v4.19.0 > lean-toolchain
+          cat > lakefile.toml <<'EOF'
+          name = "lean_smoke"
+          version = "0.1.0"
+          defaultTargets = ["Smoke"]
+          [[require]]
+          name = "mathlib"
+          git = "https://github.com/leanprover-community/mathlib4.git"
+          rev = "v4.19.0"
+          [[lean_lib]]
+          name = "Smoke"
+          EOF
+          cat > Smoke.lean <<'EOF'
+          import Mathlib
+          theorem square_expansion (x y : ℝ) :
+              (x + y)^2 = x^2 + 2*x*y + y^2 := by ring
+          #print axioms square_expansion
+          EOF
+          lean --version
+          lake update
+          lake exe cache get
+          lake build
+          lake env lean Smoke.lean
