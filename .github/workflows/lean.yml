@@ -21,6 +21,7 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version | tee toolchain.log
       - name: Fetch dependencies and mathlib cache
+        id: dependencies
         run: |
           set -euo pipefail
           lake update 2>&1 | tee dependencies.log
@@ -38,13 +39,35 @@ jobs:
           lake build SedenionicHopf.ImageEquations 2>&1 | tee image-build.log
           lake env lean AuditImage.lean 2>&1 | tee image-axioms.log
           python3 scripts/check_axioms.py image-axioms.log
+      - name: Verify stability
+        run: |
+          set -euo pipefail
+          lake build SedenionicHopf.Sharpness SedenionicHopf.Gaps 2>&1 | tee stability-build.log
+          lake env lean AuditStability.lean 2>&1 | tee stability-axioms.log
+          python3 scripts/check_axioms.py stability-axioms.log
+      - name: Verify witness
+        if: always() && steps.dependencies.outcome == 'success'
+        run: |
+          set -euo pipefail
+          lake build SedenionicHopf.MatrixBridge 2>&1 | tee witness-build.log
+          lake env lean AuditWitness.lean 2>&1 | tee witness-axioms.log
+          python3 scripts/check_axioms.py witness-axioms.log
       - name: Verify directional kernel
+        if: always() && steps.dependencies.outcome == 'success'
         run: |
           set -euo pipefail
           lake build SedenionicHopf.DirectionalKernel 2>&1 | tee directional-build.log
           lake env lean AuditDirectional.lean 2>&1 | tee directional-axioms.log
           python3 scripts/check_axioms.py directional-axioms.log
+      - name: Verify spectral calculations
+        if: always() && steps.dependencies.outcome == 'success'
+        run: |
+          set -euo pipefail
+          lake build SedenionicHopf.CriticalGap SedenionicHopf.TripleNormalForm 2>&1 | tee spectral-build.log
+          lake env lean AuditSpectra.lean 2>&1 | tee spectral-axioms.log
+          python3 scripts/check_axioms.py spectral-axioms.log
       - name: Build all modules
+        if: always() && steps.dependencies.outcome == 'success'
         run: |
           set -euo pipefail
           lake build 2>&1 | tee build.log

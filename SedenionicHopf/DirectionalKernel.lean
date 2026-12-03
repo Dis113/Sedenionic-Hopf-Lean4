@@ -424,7 +424,7 @@ theorem critical_endpoint_null (s x : State) (hs : IsUnitSource s) (hA : A s=0)
     · simp [variation,zeroFourier,hu,hxu,Vec7.dot_zero_left,hv]
     · simp [variation,zeroFourier,hu,hxu,Vec7.dot_zero_left]
     · apply Vec7.ext <;> simp [variation,zeroFourier,hu,hxu,
-        Vec7.cross_zero_left,Vec7.add,Vec7.scale,Vec7.zero]
+        Vec7.cross_zero_left,Vec7.cross,Vec7.add,Vec7.scale,Vec7.zero]
     · apply Vec7.ext <;> simp [variation,zeroFourier,sa,sb,ha,hb,Vec7.scale,Vec7.add,Vec7.sub,Vec7.zero]
     · apply Vec7.ext <;> simp [variation,zeroFourier,sa,sb,ha,hb,Vec7.scale,Vec7.add,Vec7.zero]
 

@@ -149,3 +149,7 @@ The new ImageEquations module formalizes the proposed proof of Proposition 4.2: 
 ## Revision 3.3 — directional kernels
 
 Proposition 4.2 (ImageEquations) passed its independent Lean build and six-declaration axiom audit in run 47128556900. The new DirectionalKernel module gives the explicit first-order Fourier variation and proposes proofs of its zero-set classification for every real source stratum. It also proves exact polarization and equivalence of the marked pairs at the level of zero directions. Its build and audit are pending. Full differential identification and finrank statements still require separate proofs.
+
+## Revision 3.4 — compiler-driven repair
+
+The completed runs 47125012292 and 47130353247 confirmed the successful 15- and 6-declaration core/image audits. Run 47125012292 also compiled Gaps, Completion (global Hölder upper bounds), SpectralBlocks, Witness, MatrixWitness and MatrixBridge. It exposed elaboration errors in Sharpness and MatrixSpectra; run 47130353247 exposed one proof simplification error in the critical endpoint of DirectionalKernel. This revision repairs those reported errors and separates the stability, witness and spectral axiom checks so that a failure in one module does not prevent independent verification of other modules. New checks are not claimed to have passed until CI reports success.

@@ -198,7 +198,8 @@ theorem curve_bounds (b : ℝ) (hb : 0 < b) (hb1 : b ≤ 1) :
     have hh := mul_pos (sub_pos.mpr h) (show 0 < pairDist (curve1 b) (curve2 b)+5*b^2 by linarith [Real.sqrt_nonneg (pairSq (curve1 b) (curve2 b)),sq_pos_of_ne_zero (ne_of_gt hb)])
     nlinarith only [hh,hpair,pairDist_sq (curve1 b) (curve2 b)]
   · by_contra! h
-    have hh := mul_pos (sub_pos.mpr h) (show 0 < b/2+tripleDist (curve1 b) (curve2 b) by linarith [Real.sqrt_nonneg (tripleSq (curve1 b) (curve2 b))])
+    have hdist : 0 ≤ tripleDist (curve1 b) (curve2 b) := Real.sqrt_nonneg _
+    have hh := mul_pos (sub_pos.mpr h) (show 0 < b/2+tripleDist (curve1 b) (curve2 b) by linarith only [hb,hdist])
     nlinarith only [hh,htriple,tripleDist_sq (curve1 b) (curve2 b)]
 
 /-- No exponent > 1/2 has a finite uniform constant, even along regular
@@ -229,14 +230,19 @@ theorem sharp_regular_pairs (gamma C delta : ℝ) (hg : 1/2 < gamma) (hC : 0 ≤
   have hbpow : Real.rpow b e ≤ t0 := by
     have h := Real.rpow_le_rpow hb.le (min_le_right (delta/2) b0) he.le
     have hb0pow : Real.rpow b0 e = t0 := by
-      dsimp only [b0]
+      change (t0 ^ (1/e : ℝ)) ^ e = t0
       rw [← Real.rpow_mul ht0.le,show (1/e)*e=1 by field_simp [ne_of_gt he],Real.rpow_one]
     exact h.trans_eq hb0pow
   have h := curve_bounds b hb hb1
-  have hp := Real.rpow_le_rpow (Real.sqrt_nonneg (pairSq (curve1 b) (curve2 b))) h.1 (by linarith : 0 ≤ gamma)
-  have hpow : Real.rpow (5*b^2) gamma = Real.rpow 5 gamma * (Real.rpow b e * b) := by
-    rw [Real.mul_rpow (by norm_num : (0:ℝ) ≤ 5) (sq_nonneg b), ← Real.rpow_two b, ← Real.rpow_mul hb.le]
-    rw [show 2*gamma=e+1 by dsimp [e]; ring,Real.rpow_add hb,Real.rpow_one]
+  have hp : (pairDist (curve1 b) (curve2 b)) ^ gamma ≤ (5*b^2) ^ gamma :=
+    Real.rpow_le_rpow (Real.sqrt_nonneg _) h.1 (by linarith : 0 ≤ gamma)
+  have hpow : (5*b^2) ^ gamma = (5:ℝ) ^ gamma * (b ^ e * b) := by
+    rw [Real.mul_rpow (by norm_num : (0:ℝ) ≤ 5) (sq_nonneg b)]
+    congr 1
+    calc
+      (b^2 : ℝ)^gamma = (b^(2:ℝ))^gamma := by rw [Real.rpow_two]
+      _ = b^((2:ℝ)*gamma) := (Real.rpow_mul hb.le 2 gamma).symm
+      _ = b^e*b := by rw [show 2*gamma=e+1 by dsimp [e]; ring,Real.rpow_add hb,Real.rpow_one]
   rw [hpow] at hp
   have hcp := mul_le_mul_of_nonneg_left hp hC
   have hm : M*t0 < 1/2 := by

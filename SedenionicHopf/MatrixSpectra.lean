@@ -129,7 +129,7 @@ theorem critical_blockRot (s : State) (h : A s = 0) (r : ℝ) :
     blockRot r (fourier s) = ⟨-xi s/2+r*d s/2,z s,-d s/2-r*xi s/2⟩ := by
   obtain ⟨ha,hb⟩ := scalar_zero s h
   apply Block.ext <;> simp [blockRot,fourier,c,t,p,q,ha,hb,Vec7.add,Vec7.sub,Vec7.scale] <;>
-    try (apply Vec7.ext <;> simp)
+    try ring <;> try (apply Vec7.ext <;> simp)
 
 theorem critical_H2_of_state (s : State) (h : A s = 0) :
     halfPair s = criticalPairClosed (d s) (xi s) (z s) := by

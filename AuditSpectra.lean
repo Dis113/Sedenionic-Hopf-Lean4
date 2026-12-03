@@ -1,0 +1,16 @@
+import SedenionicHopf.CriticalGap
+import SedenionicHopf.TripleNormalForm
+
+#print axioms SedenionicHopf.SpectralBlocks.M1_det
+#print axioms SedenionicHopf.SpectralBlocks.M2_det
+#print axioms SedenionicHopf.SpectralBlocks.criticalH_det
+#print axioms SedenionicHopf.SpectralBlocks.criticalH_root_factor
+#print axioms SedenionicHopf.MatrixSpectra.critical_H3_of_state
+#print axioms SedenionicHopf.MatrixSpectra.actual_pair_axis_det
+#print axioms SedenionicHopf.MatrixSpectra.actual_triple_axis_det
+#print axioms SedenionicHopf.TripleNormalForm.canonical_full_triple_det
+#print axioms SedenionicHopf.CriticalGap.pair_min_root
+#print axioms SedenionicHopf.CriticalGap.triple_min_root
+#print axioms SedenionicHopf.CriticalGap.collinear_pair_gap
+#print axioms SedenionicHopf.CriticalGap.collinear_triple_gap
+#print axioms SedenionicHopf.CriticalGap.axis_least_positive_roots
