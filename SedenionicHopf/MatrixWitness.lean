@@ -98,7 +98,7 @@ theorem rot_coordinates (r : ℝ) (s : State) :
   funext i
   fin_cases i <;>
     simp [rotMat, coordinates, rotate, Vec7.scale, Vec7.add,
-      Matrix.mulVec, dotProduct, Fin.sum_univ_succ] <;> ring
+      Matrix.mulVec, dotProduct, Fin.sum_univ_succ] <;> ring_nf <;> simp
 
 theorem conjugate_symm (r : ℝ) (n : Block) :
     ((rotMat r)ᵀ * gamma n * rotMat r)ᵀ = (rotMat r)ᵀ * gamma n * rotMat r := by

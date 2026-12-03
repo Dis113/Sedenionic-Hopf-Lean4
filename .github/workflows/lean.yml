@@ -26,6 +26,12 @@ jobs:
           lake update 2>&1 | tee dependencies.log
           lake exe cache get 2>&1 | tee cache.log
           git -C .lake/packages/mathlib rev-parse HEAD | tee mathlib-revision.log
+      - name: Verify algebraic core independently
+        run: |
+          set -euo pipefail
+          lake build SedenionicHopf.Fibers SedenionicHopf.PairPolynomial 2>&1 | tee core-build.log
+          lake env lean CoreAudit.lean 2>&1 | tee core-axioms.log
+          python3 scripts/check_axioms.py core-axioms.log
       - name: Build all modules
         run: |
           set -euo pipefail
@@ -34,6 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean Audit.lean 2>&1 | tee axioms.log
+          python3 scripts/check_axioms.py axioms.log
           if grep -E 'sorryAx|declaration uses .sorry.' build.log axioms.log; then
             echo 'Unproved declaration detected.' >&2
             exit 1

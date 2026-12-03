@@ -33,8 +33,8 @@ theorem sq_sub (u v : Vec7) : Vec7.sq (u -ᵥ v) = Vec7.sq u + Vec7.sq v - 2*Vec
 theorem sq_scale (a : ℝ) (u : Vec7) : Vec7.sq (a •ᵥ u) = a^2*Vec7.sq u := by
   simp only [Vec7.sq, Vec7.scale] <;> ring
 
-theorem length_scale (a : ℝ) (u : Vec7) : length (a •ᵥ u) = |a|*length u := by
-  have h : length (a •ᵥ u)^2 = (|a|*length u)^2 := by
+theorem length_scale (a : ℝ) (u : Vec7) : length (a •ᵥ u) = |a| * length u := by
+  have h : length (a •ᵥ u)^2 = (|a| * length u)^2 := by
     rw [length_sq, sq_scale, mul_pow, sq_abs, length_sq]
   exact le_antisymm (le_of_sq (mul_nonneg (abs_nonneg _) (length_nonneg _)) h.le)
     (le_of_sq (length_nonneg _) h.ge)
@@ -223,8 +223,9 @@ theorem k_bound (s s' : State) : length (k s -ᵥ k s') ≤ 2*pairDist s s' := b
     linarith [Vec7.sq_nonneg (X1 +ᵥ X0)]
   apply le_of_sq (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (Real.sqrt_nonneg _))
   rw [length_sq,he,sq_scale,show (2*rho/3)^2 = 4/3 by linear_combination (4/9:ℝ)*rho_sq]
-  have hE := pairDist_sq s s'
-  nlinarith only [hE,hsum,hbd,pairSq_nonneg s s']
+  change (4/3 : ℝ) * Vec7.sq (X1 -ᵥ X0) ≤ (2 * pairDist s s')^2
+  rw [mul_pow, pairDist_sq]
+  linarith only [hsum,hbd,pairSq_nonneg s s']
 
 /-- Equation (2.10), and the useful weaker bound |p|² ≤ 4A. -/
 theorem pq_bound (s : State) (hs : IsUnitSource s) : Vec7.sq (p s) ≤ 4*A s := by
@@ -318,7 +319,7 @@ theorem p_bound_large (s s' : State) (hs' : IsUnitSource s')
     calc
       _ ≤ (|a-a'|/a')*(2*Real.sqrt a') := mul_le_mul_of_nonneg_left hp (div_nonneg (abs_nonneg _) hA'.le)
       _ = (2*|a-a'|)*(Real.sqrt a'/a') := by ring
-      _ = _ := by rw [hratio]; ring
+      _ = _ := by rw [hratio] <;> ring
   have hR : length R ≤ pairDist s s' + length dk / Real.sqrt a' := by
     dsimp only [R]
     calc
@@ -331,7 +332,7 @@ theorem p_bound_large (s s' : State) (hs' : IsUnitSource s')
         exact (length_cross _ _).trans (mul_le_mul_of_nonneg_left hp (length_nonneg _))
       _ = pairDist s s' + length dk*(Real.sqrt a'/a') := by
         field_simp [ha'] <;> ring
-      _ = _ := by rw [hratio]; ring
+      _ = _ := by rw [hratio] <;> ring
   change length D ≤ pairDist s s' + (2*|a-a'|+length dk)/Real.sqrt a'
   rw [add_div]
   linarith only [hD,hY,hR]

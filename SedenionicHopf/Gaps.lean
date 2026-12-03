@@ -105,7 +105,8 @@ theorem pair_gap_limit :
   have ht := hc.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
   have hp : ∀ᶠ ζ in 𝓝[Set.Ioi (0 : ℝ)] 0, 0 < ζ := self_mem_nhdsWithin
   have hl : ∀ᶠ ζ in 𝓝[Set.Ioi (0 : ℝ)] 0, ζ < 1 :=
-    (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1)).filter_mono nhdsWithin_le_nhds
+    Filter.Eventually.filter_mono nhdsWithin_le_nhds
+      (show ∀ᶠ ζ : ℝ in 𝓝 (0 : ℝ), ζ < 1 from Iio_mem_nhds (by norm_num))
   apply ht.congr'
   filter_upwards [hp, hl] with ζ hpos hlt
   have hζ : ζ^2 ≤ 1 := by
@@ -122,7 +123,8 @@ theorem triple_gap_limit :
   have ht := hc.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
   have hp : ∀ᶠ ζ in 𝓝[Set.Ioi (0 : ℝ)] 0, 0 < ζ := self_mem_nhdsWithin
   have hl : ∀ᶠ ζ in 𝓝[Set.Ioi (0 : ℝ)] 0, ζ < 1 :=
-    (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1)).filter_mono nhdsWithin_le_nhds
+    Filter.Eventually.filter_mono nhdsWithin_le_nhds
+      (show ∀ᶠ ζ : ℝ in 𝓝 (0 : ℝ), ζ < 1 from Iio_mem_nhds (by norm_num))
   apply ht.congr'
   filter_upwards [hp, hl] with ζ hpos hlt
   have hζ : ζ^2 ≤ 1 := by

@@ -2,7 +2,7 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-**Revision 3 proof sources, first CI build pending.** The compiler smoke test is not a certificate of any manuscript theorem. A passing build and axiom audit must be inspected for the exact commit. The repository currently contains the Lean sources and CI, not the independent Python generation/check scripts referred to in the original revision notes below.
+**Revision 3.1: first CI build exposed errors in Gaps, Completion and MatrixWitness; corrected sources are being tested.** The first build successfully compiled Octonion, Core, Fibers and PairPolynomial. Those modules cover the algebraic core, not the topological or differential claims. The independent CoreAudit step checks selected declarations before the full build. The compiler smoke test is not a certificate of any manuscript theorem. A passing build and axiom audit must be inspected for the exact commit. The repository currently contains the Lean sources and CI, not the independent Python generation/check scripts referred to in the original revision notes below.
 
 # Sedenionic Hopf Geometry v1.8 — Lean 4 / Mathlib, revision 3
 
