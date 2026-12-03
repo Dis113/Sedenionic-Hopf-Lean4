@@ -59,6 +59,13 @@ jobs:
           lake build SedenionicHopf.DirectionalKernel 2>&1 | tee directional-build.log
           lake env lean AuditDirectional.lean 2>&1 | tee directional-axioms.log
           python3 scripts/check_axioms.py directional-axioms.log
+      - name: Verify tangent rank
+        if: always() && steps.dependencies.outcome == 'success'
+        run: |
+          set -euo pipefail
+          lake build SedenionicHopf.JacobianRank 2>&1 | tee rank-build.log
+          lake env lean AuditRank.lean 2>&1 | tee rank-axioms.log
+          python3 scripts/check_axioms.py rank-axioms.log
       - name: Verify spectral calculations
         if: always() && steps.dependencies.outcome == 'success'
         run: |

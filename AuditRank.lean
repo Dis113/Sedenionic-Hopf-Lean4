@@ -1,0 +1,12 @@
+import SedenionicHopf.JacobianRank
+
+#print axioms SedenionicHopf.JacobianRank.jac_zero
+#print axioms SedenionicHopf.JacobianRank.constraint_surj
+#print axioms SedenionicHopf.JacobianRank.regular_kernel_dim
+#print axioms SedenionicHopf.JacobianRank.critical_noncollinear_kernel_dim
+#print axioms SedenionicHopf.JacobianRank.critical_collinear_kernel_dim
+#print axioms SedenionicHopf.JacobianRank.tangent_dim
+#print axioms SedenionicHopf.JacobianRank.tangent_kernel_dim
+#print axioms SedenionicHopf.JacobianRank.regular_rank
+#print axioms SedenionicHopf.JacobianRank.noncollinear_rank
+#print axioms SedenionicHopf.JacobianRank.collinear_rank

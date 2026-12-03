@@ -153,3 +153,7 @@ Proposition 4.2 (ImageEquations) passed its independent Lean build and six-decla
 ## Revision 3.4 — compiler-driven repair
 
 The completed runs 47125012292 and 47130353247 confirmed the successful 15- and 6-declaration core/image audits. Run 47125012292 also compiled Gaps, Completion (global Hölder upper bounds), SpectralBlocks, Witness, MatrixWitness and MatrixBridge. It exposed elaboration errors in Sharpness and MatrixSpectra; run 47130353247 exposed one proof simplification error in the critical endpoint of DirectionalKernel. This revision repairs those reported errors and separates the stability, witness and spectral axiom checks so that a failure in one module does not prevent independent verification of other modules. New checks are not claimed to have passed until CI reports success.
+
+## Revision 3.5 — tangent rank
+
+The new JacobianRank module bundles the explicit Fourier first variation as a real linear map. It constructs linear equivalences of its kernels to the zero subspace, a codimension-two subspace of the seven imaginary coordinates, or a codimension-one subspace, including the collinear endpoint. It proposes the resulting ranks 15, 10 and 9 on the tangent hyperplane. This code is pending CI. Analytic identification with the Fréchet derivative and passage to the original marked observation coordinates remain separate obligations; no rank claim is made solely from the kernel parametrization.

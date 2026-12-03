@@ -14,3 +14,5 @@ import SedenionicHopf.MatrixBridge
 import SedenionicHopf.ImageEquations
 
 import SedenionicHopf.DirectionalKernel
+
+import SedenionicHopf.JacobianRank
