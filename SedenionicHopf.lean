@@ -10,3 +10,5 @@ import SedenionicHopf.MatrixSpectra
 import SedenionicHopf.TripleNormalForm
 import SedenionicHopf.CriticalGap
 import SedenionicHopf.MatrixBridge
+
+import SedenionicHopf.ImageEquations

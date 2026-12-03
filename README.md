@@ -141,3 +141,7 @@ manual `workflow_dispatch` trigger. The workflow has not yet been executed;
 CI packaging does not imply that Lean accepts the proofs. The existing
 `Audit.lean` checks selected main declarations, not every declaration in the
 project. Inspect unexpected axioms in the resulting logs separately.
+
+## Revision 3.2 — exact image equations
+
+The new ImageEquations module formalizes the proposed proof of Proposition 4.2: both necessity and sufficiency, with explicit real source constructions in the regular and critical cases. It is included in a separate pre-full-build check. Its verification status is pending CI; it is not asserted to be certified before the build and axiom audit succeed.
