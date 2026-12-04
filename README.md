@@ -185,3 +185,7 @@ The 16-declaration analytic audit in run 47257399941 passed, bringing the select
 ## Revision 3.12 — finite measurements and Clifford compression
 
 FiniteMeasurements proposes the equivalence between the nine coordinate observables per selected block and the all-directions formulation of QuantumSupport, and the explicit compression identity (6.7) with the actual projector. The new module and the support repairs require CI verification; face dimensions and uniqueness remain separate obligations.
+
+## Revision 3.13 — real and complex witness kernels
+
+WitnessKernels proposes the proof that the real witness kernel unit spheres equal the already verified fibers, that the pair and triple kernels coincide, and that real and imaginary parts identify the complex kernel with two real copies of the real kernel. The submitted proof derives complex dimensions 1, 6, 7 rather than assuming them. All new declarations are pending CI; affine dimensions of density faces remain separate.

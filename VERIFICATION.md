@@ -34,6 +34,8 @@ Revision 3.10 adds the proposed complex-density support proof for arbitrary subs
 
 Revision 3.12 adds the finite-coordinate compatibility predicate and its equivalence to all real directions, plus the Clifford compression identity. These proof sources are pending CI.
 
+Revision 3.13 adds proposed witness kernel proofs (including complex dimensions 1, 6, 7 and pair 01/triple equality). These are pending CI.
+
 ## Remaining manuscript obligations
 
 Even a green build of the submitted modules is not a full verification of all manuscript results. Remaining work includes checking the critical spectral gap proofs, projective fiber quotients, arbitrary-orientation spectral reduction, the full sharp finite-distance stability bounds, mixed-state support and tomography, global quotient topology, characteristic classes, multiplication-Gram readout and qutrit reduction, and the many-body model. See the manuscript for the precise statements.

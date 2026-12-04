@@ -1,0 +1,19 @@
+import SedenionicHopf.WitnessKernels
+
+#print axioms SedenionicHopf.WitnessKernels.complex_mulVec_re
+#print axioms SedenionicHopf.WitnessKernels.complex_mulVec_im
+#print axioms SedenionicHopf.WitnessKernels.real_psd_of_complexify
+#print axioms SedenionicHopf.WitnessKernels.kernel_dim_coordinate
+#print axioms SedenionicHopf.WitnessKernels.submodule_eq_of_unit
+#print axioms SedenionicHopf.WitnessKernels.triple_unit_kernel
+#print axioms SedenionicHopf.WitnessKernels.pair_unit_kernel
+#print axioms SedenionicHopf.WitnessKernels.pair_triple_real_kernel
+#print axioms SedenionicHopf.WitnessKernels.triple_real_dim_regular
+#print axioms SedenionicHopf.WitnessKernels.triple_real_dim_noncollinear
+#print axioms SedenionicHopf.WitnessKernels.triple_real_dim_collinear
+#print axioms SedenionicHopf.WitnessKernels.complex_kernel_parts
+#print axioms SedenionicHopf.WitnessKernels.complex_kernel_dim
+#print axioms SedenionicHopf.WitnessKernels.pair_triple_complex_kernel
+#print axioms SedenionicHopf.WitnessKernels.triple_complex_dim_regular
+#print axioms SedenionicHopf.WitnessKernels.triple_complex_dim_noncollinear
+#print axioms SedenionicHopf.WitnessKernels.triple_complex_dim_collinear

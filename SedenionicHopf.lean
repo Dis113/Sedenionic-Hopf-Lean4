@@ -24,3 +24,5 @@ import SedenionicHopf.FiberPlanes
 import SedenionicHopf.QuantumSupport
 
 import SedenionicHopf.FiniteMeasurements
+
+import SedenionicHopf.WitnessKernels
