@@ -168,7 +168,7 @@ private theorem conjR_mul (r : ℝ) (hr : r^2=3) (A B : Mat16) :
   unfold conjR
   calc
     _ = (rotMat r)ᵀ*A*(rotMat r*(rotMat r)ᵀ)*B*rotMat r := by simp only [mul_assoc]
-    _ = _ := by rw [rot_right r hr,mul_one]
+    _ = _ := by rw [rot_right r hr,mul_one]; simp only [mul_assoc]
 
 private theorem conjR_add (r : ℝ) (A B : Mat16) :
     conjR r (A+B)=conjR r A+conjR r B := by
@@ -262,9 +262,10 @@ theorem expectation_of_fixed (R K C : CMat) (y : ℝ)
     have h := congrArg Matrix.conjTranspose hKR
     simpa only [Matrix.conjTranspose_mul,hR.eq,hK.eq] using h
   have h1 : expect R (K*C)=expect R C := by
-    rw [expect,← mul_assoc,hRK]
+    simp only [expect,← mul_assoc,hRK]
   have h2 : expect R (C*K)=expect R C := by
-    rw [expect,← mul_assoc,Matrix.trace_mul_comm (R*C) K,← mul_assoc,hKR]
+    unfold expect
+    rw [← mul_assoc,Matrix.trace_mul_comm (R*C) K,← mul_assoc,hKR]
   have h := congrArg (expect R) hanti
   rw [expect_add,h1,h2,expect_smul,expect_one R ht] at h
   linarith

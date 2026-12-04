@@ -2,7 +2,7 @@
 
 This ledger distinguishes a checked theorem from source code submitted for checking. A successful individual audit does not imply that the entire manuscript is certified.
 
-## Last completed verification with audited mathematical results
+## Verified mathematical results
 
 Commit `905a2983ff58fec744b9cdc33c0b657f5077ef5e`, [run 47241685223](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47241685223).
 
@@ -15,13 +15,16 @@ Commit `905a2983ff58fec744b9cdc33c0b657f5077ef5e`, [run 47241685223](https://git
 | AuditRank.lean | 10 | passed |
 | AuditFiberPlanes.lean | 9 | passed |
 | AuditStability.lean | 14 | passed |
-| **Total** | **76** | **passed** |
+| AuditAnalytic.lean | 16 | passed (run 47257399941, analytic job) |
+| **Total** | **92** | **passed** |
 
 The audited declarations reported only the standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`). In particular the algebraic fiber classification, all three pair-completeness statements, necessary and sufficient image equations, the positive witness constructions, classification of the directional kernels, and ranks of the bundled linear first variation on the tangent hyperplane are checked.
 
 Newly verified: the complete global square-root Hölder bound and optimality against every exponent greater than 1/2 for all three pairs; local sharpness at the collinear pole for the first pair; the exact equality of the critical fibers with entire unit spheres in real six- and seven-dimensional linear subspaces; the two scalar gap limits.
 
 The spectral job successfully compiled `SpectralBlocks`, `MatrixSpectra`, and `TripleNormalForm`, but failed with a stack overflow in `CriticalGap`. The analytic job failed at nested-product typeclass synthesis. The full integration job therefore failed.
+
+The analytic job in [run 47257399941](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47257399941/job/144788058868) successfully checked the actual Fréchet derivative, the norm-derivative tangent restriction, equality of all marked-pair ranks, and ranks 15, 10, 9. The quantum-support job failed at three associativity/definitional equality proof steps; revision 3.11 repairs those steps. The new repairs are not yet certified.
 
 ## Submitted repairs
 
@@ -31,7 +34,7 @@ Revision 3.10 adds the proposed complex-density support proof for arbitrary subs
 
 ## Remaining manuscript obligations
 
-Even a green build of the submitted modules is not a full verification of all manuscript results. Remaining work includes the analytic derivative audit, checking the critical spectral gap proofs, projective fiber quotients, arbitrary-orientation spectral reduction, the full sharp finite-distance stability bounds, mixed-state support and tomography, global quotient topology, characteristic classes, multiplication-Gram readout and qutrit reduction, and the many-body model. See the manuscript for the precise statements.
+Even a green build of the submitted modules is not a full verification of all manuscript results. Remaining work includes checking the critical spectral gap proofs, projective fiber quotients, arbitrary-orientation spectral reduction, the full sharp finite-distance stability bounds, mixed-state support and tomography, global quotient topology, characteristic classes, multiplication-Gram readout and qutrit reduction, and the many-body model. See the manuscript for the precise statements.
 
 ## Reproduce
 

@@ -177,3 +177,7 @@ Run [47241685223](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/4
 ## Revision 3.10 — complex density support
 
 The new QuantumSupport module proposes the exact compatibility/support proof for arbitrary complex positive trace-one matrices and any subset of the marked blocks. It proves the abstract trace-saturation lemma from PSD factorization, polarizes the actual Clifford square to obtain anticommutators, and uses these to characterize range inclusion in the witness kernel. Matching all real linear directions is the current formulation; equivalence to the finite coordinate list and complex/affine dimensions are still obligations. The new proof source is pending CI.
+
+## Revision 3.11 — analytic rank audit passed
+
+The 16-declaration analytic audit in run 47257399941 passed, bringing the selected audited set to 92 declarations. The rank statements are now proved for the Fréchet derivative of the original marked observation maps restricted to the norm-derivative tangent hyperplane, not just for a formal variation. QuantumSupport had three proof elaboration errors, now repaired subject to CI. See VERIFICATION.md for the exact coverage.
