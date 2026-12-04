@@ -181,3 +181,7 @@ The new QuantumSupport module proposes the exact compatibility/support proof for
 ## Revision 3.11 — analytic rank audit passed
 
 The 16-declaration analytic audit in run 47257399941 passed, bringing the selected audited set to 92 declarations. The rank statements are now proved for the Fréchet derivative of the original marked observation maps restricted to the norm-derivative tangent hyperplane, not just for a formal variation. QuantumSupport had three proof elaboration errors, now repaired subject to CI. See VERIFICATION.md for the exact coverage.
+
+## Revision 3.12 — finite measurements and Clifford compression
+
+FiniteMeasurements proposes the equivalence between the nine coordinate observables per selected block and the all-directions formulation of QuantumSupport, and the explicit compression identity (6.7) with the actual projector. The new module and the support repairs require CI verification; face dimensions and uniqueness remain separate obligations.

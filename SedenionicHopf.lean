@@ -22,3 +22,5 @@ import SedenionicHopf.AnalyticDerivative
 import SedenionicHopf.FiberPlanes
 
 import SedenionicHopf.QuantumSupport
+
+import SedenionicHopf.FiniteMeasurements

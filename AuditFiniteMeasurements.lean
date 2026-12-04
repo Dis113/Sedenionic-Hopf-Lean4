@@ -1,0 +1,9 @@
+import SedenionicHopf.FiniteMeasurements
+
+#print axioms SedenionicHopf.FiniteMeasurements.coord_matches_iff
+#print axioms SedenionicHopf.FiniteMeasurements.basis_target_coord
+#print axioms SedenionicHopf.FiniteMeasurements.literal_measurement_iff
+#print axioms SedenionicHopf.FiniteMeasurements.finite_exact_support
+#print axioms SedenionicHopf.FiniteMeasurements.involution_compression
+#print axioms SedenionicHopf.FiniteMeasurements.marked_compression
+#print axioms SedenionicHopf.FiniteMeasurements.plusProjection_idempotent

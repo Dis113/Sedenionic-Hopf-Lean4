@@ -32,6 +32,8 @@ Revision 3.9 replaces the concrete determinant-rescaling proofs with a theorem o
 
 Revision 3.10 adds the proposed complex-density support proof for arbitrary subsets of marked blocks. This new module is not yet certified. Its compatibility predicate uses all real linear directions; reduction to the finite coordinate list and face dimensions are not yet formalized.
 
+Revision 3.12 adds the finite-coordinate compatibility predicate and its equivalence to all real directions, plus the Clifford compression identity. These proof sources are pending CI.
+
 ## Remaining manuscript obligations
 
 Even a green build of the submitted modules is not a full verification of all manuscript results. Remaining work includes checking the critical spectral gap proofs, projective fiber quotients, arbitrary-orientation spectral reduction, the full sharp finite-distance stability bounds, mixed-state support and tomography, global quotient topology, characteristic classes, multiplication-Gram readout and qutrit reduction, and the many-body model. See the manuscript for the precise statements.
