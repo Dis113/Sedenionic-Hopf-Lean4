@@ -26,3 +26,5 @@ import SedenionicHopf.QuantumSupport
 import SedenionicHopf.FiniteMeasurements
 
 import SedenionicHopf.WitnessKernels
+
+import SedenionicHopf.MetricWitness

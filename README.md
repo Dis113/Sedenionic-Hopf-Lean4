@@ -189,3 +189,7 @@ FiniteMeasurements proposes the equivalence between the nine coordinate observab
 ## Revision 3.13 — real and complex witness kernels
 
 WitnessKernels proposes the proof that the real witness kernel unit spheres equal the already verified fibers, that the pair and triple kernels coincide, and that real and imaginary parts identify the complex kernel with two real copies of the real kernel. The submitted proof derives complex dimensions 1, 6, 7 rather than assuming them. All new declarations are pending CI; affine dimensions of density faces remain separate.
+
+## Revision 3.14 — metric–witness identity
+
+MetricWitness proposes a direct proof of Lemma 6.1 using the exact plus/minus quadratic Hopf norm identity. It identifies the coordinate squared pullback metric of the actual tangent Fréchet derivative with twice the matrix witness quadratic form for all three observations and each pair. The new proof source is pending CI.
