@@ -20,3 +20,5 @@ import SedenionicHopf.JacobianRank
 import SedenionicHopf.AnalyticDerivative
 
 import SedenionicHopf.FiberPlanes
+
+import SedenionicHopf.QuantumSupport

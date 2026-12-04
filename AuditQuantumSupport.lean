@@ -1,0 +1,14 @@
+import SedenionicHopf.QuantumSupport
+
+#print axioms SedenionicHopf.QuantumSupport.gram_trace_re
+#print axioms SedenionicHopf.QuantumSupport.gram_trace_zero_iff
+#print axioms SedenionicHopf.QuantumSupport.expect_nonneg
+#print axioms SedenionicHopf.QuantumSupport.expect_zero_iff
+#print axioms SedenionicHopf.QuantumSupport.range_in_kernel_iff
+#print axioms SedenionicHopf.QuantumSupport.gamma_anticomm
+#print axioms SedenionicHopf.QuantumSupport.obs_anticomm
+#print axioms SedenionicHopf.QuantumSupport.selectedWitness_psd
+#print axioms SedenionicHopf.QuantumSupport.expectation_of_fixed
+#print axioms SedenionicHopf.QuantumSupport.exact_support
+#print axioms SedenionicHopf.QuantumSupport.triple_support
+#print axioms SedenionicHopf.QuantumSupport.pair01_support

@@ -27,6 +27,8 @@ The spectral job successfully compiled `SpectralBlocks`, `MatrixSpectra`, and `T
 
 Revision 3.9 replaces the concrete determinant-rescaling proofs with a theorem on arbitrary finite index types, specialized using a separate coefficient identity. It increases the typeclass search budget in the analytic derivative module, without changing theorem statements or adding assumptions. These changes remain pending a new CI result.
 
+Revision 3.10 adds the proposed complex-density support proof for arbitrary subsets of marked blocks. This new module is not yet certified. Its compatibility predicate uses all real linear directions; reduction to the finite coordinate list and face dimensions are not yet formalized.
+
 ## Remaining manuscript obligations
 
 Even a green build of the submitted modules is not a full verification of all manuscript results. Remaining work includes the analytic derivative audit, checking the critical spectral gap proofs, projective fiber quotients, arbitrary-orientation spectral reduction, the full sharp finite-distance stability bounds, mixed-state support and tomography, global quotient topology, characteristic classes, multiplication-Gram readout and qutrit reduction, and the many-body model. See the manuscript for the precise statements.

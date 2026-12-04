@@ -173,3 +173,7 @@ FiberPlanes constructs explicit linear subspaces of the 16-dimensional real coor
 ## Revision 3.9 — stability and fiber-plane verification confirmed
 
 Run [47241685223](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47241685223) passed the complete stability audit (14 declarations) and fiber-plane audit (9), in addition to the prior 53 declarations. The total checked set is now 76. The analytic and spectral integration jobs still failed. This revision addresses the determinant-rescaling stack overflow by abstracting the matrix index type, and addresses the nested-product typeclass budget in AnalyticDerivative. The repairs require CI verification. See [VERIFICATION.md](VERIFICATION.md).
+
+## Revision 3.10 — complex density support
+
+The new QuantumSupport module proposes the exact compatibility/support proof for arbitrary complex positive trace-one matrices and any subset of the marked blocks. It proves the abstract trace-saturation lemma from PSD factorization, polarizes the actual Clifford square to obtain anticommutators, and uses these to characterize range inclusion in the witness kernel. Matching all real linear directions is the current formulation; equivalence to the finite coordinate list and complex/affine dimensions are still obligations. The new proof source is pending CI.
