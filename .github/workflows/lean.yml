@@ -47,12 +47,15 @@ jobs:
           - group: metric-witness
             targets: "SedenionicHopf.MetricWitness"
             audits: "AuditMetricWitness.lean"
+          - group: multiplication-gram
+            targets: "SedenionicHopf.MultiplicationGram"
+            audits: "AuditMultiplicationGram.lean"
           - group: spectra
             targets: "SedenionicHopf.CriticalGap SedenionicHopf.TripleNormalForm"
             audits: "AuditSpectra.lean"
           - group: full
             targets: "SedenionicHopf"
-            audits: "Audit.lean CoreAudit.lean AuditImage.lean AuditDirectional.lean AuditRank.lean AuditAnalytic.lean AuditFiberPlanes.lean AuditQuantumSupport.lean AuditFiniteMeasurements.lean AuditWitnessKernels.lean AuditMetricWitness.lean"
+            audits: "Audit.lean CoreAudit.lean AuditImage.lean AuditDirectional.lean AuditRank.lean AuditAnalytic.lean AuditFiberPlanes.lean AuditQuantumSupport.lean AuditFiniteMeasurements.lean AuditWitnessKernels.lean AuditMetricWitness.lean AuditMultiplicationGram.lean"
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean

@@ -193,3 +193,7 @@ WitnessKernels proposes the proof that the real witness kernel unit spheres equa
 ## Revision 3.14 — metric–witness identity
 
 MetricWitness proposes a direct proof of Lemma 6.1 using the exact plus/minus quadratic Hopf norm identity. It identifies the coordinate squared pullback metric of the actual tangent Fréchet derivative with twice the matrix witness quadratic form for all three observations and each pair. The new proof source is pending CI.
+
+## Revision 3.15 — multiplication Gram reconstruction
+
+MultiplicationGram proposes a concrete proof of the actual Cayley–Dickson left multiplication action, the complete Gram formula, associator transform, exceptional projection inversion, recovery of the oriented bivector and axis, and the exact Hilbert–Schmidt distance identity of Theorem 11.1. The generated coefficient table was additionally checked on all pairs of coordinate basis vectors (34816 exact integer Gram-entry comparisons); this is not a Lean certificate. The module is pending CI. Sharp norm constants and the refined topology are separate obligations.

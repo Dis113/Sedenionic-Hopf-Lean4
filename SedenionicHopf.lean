@@ -28,3 +28,5 @@ import SedenionicHopf.FiniteMeasurements
 import SedenionicHopf.WitnessKernels
 
 import SedenionicHopf.MetricWitness
+
+import SedenionicHopf.MultiplicationGram

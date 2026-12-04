@@ -16,7 +16,8 @@ Commit `905a2983ff58fec744b9cdc33c0b657f5077ef5e`, [run 47241685223](https://git
 | AuditFiberPlanes.lean | 9 | passed |
 | AuditStability.lean | 14 | passed |
 | AuditAnalytic.lean | 16 | passed (run 47257399941, analytic job) |
-| **Total** | **92** | **passed** |
+| AuditQuantumSupport.lean | 12 | passed (run 47261648433, quantum-support job) |
+| **Total** | **104** | **passed** |
 
 The audited declarations reported only the standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`). In particular the algebraic fiber classification, all three pair-completeness statements, necessary and sufficient image equations, the positive witness constructions, classification of the directional kernels, and ranks of the bundled linear first variation on the tangent hyperplane are checked.
 
@@ -37,6 +38,10 @@ Revision 3.12 adds the finite-coordinate compatibility predicate and its equival
 Revision 3.13 adds proposed witness kernel proofs (including complex dimensions 1, 6, 7 and pair 01/triple equality). These are pending CI.
 
 Revision 3.14 adds the proposed exact metric–witness identity (Lemma 6.1) for the actual Fréchet derivative of the triple and all three pairs. This is pending CI.
+
+The repaired support theorem passed its 12-declaration audit in [run 47261648433](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47261648433/job/144802279034). This verifies support for matching all real linear directions in arbitrary selected blocks of the original complex observables. The finite coordinate reduction is a separate submitted proof.
+
+Revision 3.15 adds the proposed actual Cayley–Dickson multiplication Gram identity, oriented bivector recovery and Hilbert–Schmidt secant identity (Theorem 11.1). Its Lean audit is pending.
 
 ## Remaining manuscript obligations
 

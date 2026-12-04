@@ -1,0 +1,20 @@
+import SedenionicHopf.MultiplicationGram
+
+#print axioms SedenionicHopf.MultiplicationGram.leftMul_action
+#print axioms SedenionicHopf.MultiplicationGram.JMat_action
+#print axioms SedenionicHopf.MultiplicationGram.JMat_skew
+#print axioms SedenionicHopf.MultiplicationGram.kappa_wedge
+#print axioms SedenionicHopf.MultiplicationGram.kappa_J
+#print axioms SedenionicHopf.MultiplicationGram.associator_action
+#print axioms SedenionicHopf.MultiplicationGram.gram_exact
+#print axioms SedenionicHopf.MultiplicationGram.gram_unit
+#print axioms SedenionicHopf.MultiplicationGram.gram_extract
+#print axioms SedenionicHopf.MultiplicationGram.P7_on_J
+#print axioms SedenionicHopf.MultiplicationGram.P7_idempotent
+#print axioms SedenionicHopf.MultiplicationGram.assoc_exceptional_split
+#print axioms SedenionicHopf.MultiplicationGram.assoc_inversion
+#print axioms SedenionicHopf.MultiplicationGram.recover_bivector
+#print axioms SedenionicHopf.MultiplicationGram.recover_axis
+#print axioms SedenionicHopf.MultiplicationGram.gram_same_iff_bivector
+#print axioms SedenionicHopf.MultiplicationGram.associator_distance
+#print axioms SedenionicHopf.MultiplicationGram.gram_distance
