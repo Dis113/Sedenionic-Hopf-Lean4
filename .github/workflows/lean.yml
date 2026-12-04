@@ -7,8 +7,34 @@ permissions:
   contents: read
 jobs:
   verify:
+    name: Verify ${{ matrix.group }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: core
+            targets: "SedenionicHopf.Fibers SedenionicHopf.PairPolynomial"
+            audits: "CoreAudit.lean"
+          - group: image
+            targets: "SedenionicHopf.ImageEquations"
+            audits: "AuditImage.lean"
+          - group: rank
+            targets: "SedenionicHopf.JacobianRank"
+            audits: "AuditDirectional.lean AuditRank.lean"
+          - group: stability
+            targets: "SedenionicHopf.Sharpness SedenionicHopf.Gaps"
+            audits: "AuditStability.lean"
+          - group: witness
+            targets: "SedenionicHopf.MatrixBridge"
+            audits: "AuditWitness.lean"
+          - group: spectra
+            targets: "SedenionicHopf.CriticalGap SedenionicHopf.TripleNormalForm"
+            audits: "AuditSpectra.lean"
+          - group: full
+            targets: "SedenionicHopf"
+            audits: "Audit.lean CoreAudit.lean AuditImage.lean AuditDirectional.lean AuditRank.lean"
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -21,77 +47,32 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version | tee toolchain.log
       - name: Fetch dependencies and mathlib cache
-        id: dependencies
         run: |
           set -euo pipefail
           lake update 2>&1 | tee dependencies.log
           lake exe cache get 2>&1 | tee cache.log
           git -C .lake/packages/mathlib rev-parse HEAD | tee mathlib-revision.log
-      - name: Verify algebraic core independently
+      - name: Build selected modules
+        env:
+          TARGETS: ${{ matrix.targets }}
         run: |
           set -euo pipefail
-          lake build SedenionicHopf.Fibers SedenionicHopf.PairPolynomial 2>&1 | tee core-build.log
-          lake env lean CoreAudit.lean 2>&1 | tee core-axioms.log
-          python3 scripts/check_axioms.py core-axioms.log
-      - name: Verify exact real image
+          lake build $TARGETS 2>&1 | tee build.log
+          if grep -E "sorryAx|declaration uses .sorry." build.log; then exit 1; fi
+      - name: Audit theorems
+        env:
+          AUDITS: ${{ matrix.audits }}
         run: |
           set -euo pipefail
-          lake build SedenionicHopf.ImageEquations 2>&1 | tee image-build.log
-          lake env lean AuditImage.lean 2>&1 | tee image-axioms.log
-          python3 scripts/check_axioms.py image-axioms.log
-      - name: Verify stability
-        run: |
-          set -euo pipefail
-          lake build SedenionicHopf.Sharpness SedenionicHopf.Gaps 2>&1 | tee stability-build.log
-          lake env lean AuditStability.lean 2>&1 | tee stability-axioms.log
-          python3 scripts/check_axioms.py stability-axioms.log
-      - name: Verify witness
-        if: always() && steps.dependencies.outcome == 'success'
-        run: |
-          set -euo pipefail
-          lake build SedenionicHopf.MatrixBridge 2>&1 | tee witness-build.log
-          lake env lean AuditWitness.lean 2>&1 | tee witness-axioms.log
-          python3 scripts/check_axioms.py witness-axioms.log
-      - name: Verify directional kernel
-        if: always() && steps.dependencies.outcome == 'success'
-        run: |
-          set -euo pipefail
-          lake build SedenionicHopf.DirectionalKernel 2>&1 | tee directional-build.log
-          lake env lean AuditDirectional.lean 2>&1 | tee directional-axioms.log
-          python3 scripts/check_axioms.py directional-axioms.log
-      - name: Verify tangent rank
-        if: always() && steps.dependencies.outcome == 'success'
-        run: |
-          set -euo pipefail
-          lake build SedenionicHopf.JacobianRank 2>&1 | tee rank-build.log
-          lake env lean AuditRank.lean 2>&1 | tee rank-axioms.log
-          python3 scripts/check_axioms.py rank-axioms.log
-      - name: Verify spectral calculations
-        if: always() && steps.dependencies.outcome == 'success'
-        run: |
-          set -euo pipefail
-          lake build SedenionicHopf.CriticalGap SedenionicHopf.TripleNormalForm 2>&1 | tee spectral-build.log
-          lake env lean AuditSpectra.lean 2>&1 | tee spectral-axioms.log
-          python3 scripts/check_axioms.py spectral-axioms.log
-      - name: Build all modules
-        if: always() && steps.dependencies.outcome == 'success'
-        run: |
-          set -euo pipefail
-          lake build 2>&1 | tee build.log
-      - name: Audit main theorems
-        run: |
-          set -euo pipefail
-          lake env lean Audit.lean 2>&1 | tee axioms.log
-          python3 scripts/check_axioms.py axioms.log
-          if grep -E 'sorryAx|declaration uses .sorry.' build.log axioms.log; then
-            echo 'Unproved declaration detected.' >&2
-            exit 1
-          fi
+          for audit in $AUDITS; do
+            lake env lean "$audit" 2>&1 | tee "$audit.log"
+            python3 scripts/check_axioms.py "$audit.log"
+          done
       - name: Preserve diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lean-verification-logs
+          name: lean-verification-${{ matrix.group }}
           path: |
             *.log
             lean-toolchain

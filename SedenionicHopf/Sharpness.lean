@@ -252,9 +252,13 @@ theorem sharp_regular_pairs (gamma C delta : ℝ) (hg : 1/2 < gamma) (hC : 0 ≤
   have hmp := mul_le_mul_of_nonneg_left hbpow hM
   have hmb := mul_lt_mul_of_pos_right (lt_of_le_of_lt hmp hm) hb
   have hlt : C * Real.rpow (pairDist (curve1 b) (curve2 b)) gamma < tripleDist (curve1 b) (curve2 b) := by
-    change C*Real.rpow (pairDist (curve1 b) (curve2 b)) gamma < tripleDist (curve1 b) (curve2 b)
-    change (C*Real.rpow 5 gamma)*Real.rpow b e*b < (1/2)*b at hmb
-    nlinarith only [hcp,hmb,h.2]
+    change C * (pairDist (curve1 b) (curve2 b)) ^ gamma < tripleDist (curve1 b) (curve2 b)
+    change C * (5:ℝ)^gamma * b^e * b < (1/2)*b at hmb
+    calc
+      _ ≤ C * ((5:ℝ)^gamma * (b^e * b)) := hcp
+      _ = C * (5:ℝ)^gamma * b^e * b := by ring
+      _ < (1/2)*b := hmb
+      _ ≤ tripleDist (curve1 b) (curve2 b) := by linarith only [h.2]
   obtain ⟨hr1,hr2⟩ := curves_regular b (ne_of_gt hb)
   exact ⟨b,hb,hbd,curve1_unit b,curve2_unit b,hr1,hr2,hlt⟩
 

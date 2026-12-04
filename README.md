@@ -157,3 +157,7 @@ The completed runs 47125012292 and 47130353247 confirmed the successful 15- and 
 ## Revision 3.5 — tangent rank
 
 The new JacobianRank module bundles the explicit Fourier first variation as a real linear map. It constructs linear equivalences of its kernels to the zero subspace, a codimension-two subspace of the seven imaginary coordinates, or a codimension-one subspace, including the collinear endpoint. It proposes the resulting ranks 15, 10 and 9 on the tangent hyperplane. This code is pending CI. Analytic identification with the Fréchet derivative and passage to the original marked observation coordinates remain separate obligations; no rank claim is made solely from the kernel parametrization.
+
+## Revision 3.6 — audited ranks and witness, final compiler repairs
+
+Completed run [47161076018](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47161076018) confirmed 53 audited declarations across the core (15), image equations (6), witness (11), directional kernel (11), and tangent Jacobian rank (10). Only standard Lean axioms were reported. It also compiled MatrixSpectra, TripleNormalForm, Gaps and Completion. It failed in Sharpness (one remaining real-power notation/coercion mismatch) and CriticalGap (two deep-recursion errors in determinant rescaling plus an endpoint simplification). This revision addresses these errors; the full build remains pending until CI confirms it. These ranks concern the bundled first variation on the tangent hyperplane; the analytic link to the original observations is still a separate task.

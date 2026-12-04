@@ -51,9 +51,17 @@ theorem W2_cdet (s : State) (x : ℝ) :
     rw [W2_as_half]
     ext i j
     simp [Matrix.smul_apply] <;> ring
-  unfold cdet
-  rw [h,Matrix.det_smul]
-  norm_num [Fintype.card_fin]
+  have hs : (-2 : ℝ) ^ Fintype.card (Fin 16) = (2:ℝ)^16 := by
+    rw [Fintype.card_fin]
+    norm_num
+  calc
+    cdet (W2 s) x = Matrix.det (x • (1 : Mat16) - W2 s) := rfl
+    _ = Matrix.det ((-2 : ℝ) • ((1-x/2) • (1 : Mat16) - halfPair s)) :=
+      congrArg Matrix.det h
+    _ = (-2 : ℝ)^Fintype.card (Fin 16) * cdet (halfPair s) (1-x/2) :=
+      Matrix.det_smul _ _
+    _ = (2:ℝ)^16 * cdet (halfPair s) (1-x/2) :=
+      congrArg (fun y : ℝ => y * cdet (halfPair s) (1-x/2)) hs
 
 theorem W3_cdet (s : State) (x : ℝ) :
     cdet (W3 s) x = 3^16 * cdet (thirdTriple s) (1-x/3) := by
@@ -62,9 +70,17 @@ theorem W3_cdet (s : State) (x : ℝ) :
     rw [W3_as_third]
     ext i j
     simp [Matrix.smul_apply] <;> ring
-  unfold cdet
-  rw [h,Matrix.det_smul]
-  norm_num [Fintype.card_fin]
+  have hs : (-3 : ℝ) ^ Fintype.card (Fin 16) = (3:ℝ)^16 := by
+    rw [Fintype.card_fin]
+    norm_num
+  calc
+    cdet (W3 s) x = Matrix.det (x • (1 : Mat16) - W3 s) := rfl
+    _ = Matrix.det ((-3 : ℝ) • ((1-x/3) • (1 : Mat16) - thirdTriple s)) :=
+      congrArg Matrix.det h
+    _ = (-3 : ℝ)^Fintype.card (Fin 16) * cdet (thirdTriple s) (1-x/3) :=
+      Matrix.det_smul _ _
+    _ = (3:ℝ)^16 * cdet (thirdTriple s) (1-x/3) :=
+      congrArg (fun y : ℝ => y * cdet (thirdTriple s) (1-x/3)) hs
 
 theorem pairQuartic_factor (d0 xi0 r x : ℝ) (hr : 0 ≤ r) (hr1 : r ≤ 1)
     (h : r^2=d0^2+xi0^2) :
@@ -174,7 +190,10 @@ theorem collinear_pair_factors (s : State) (hs : IsUnitSource s) (ha : A s = 0)
   have hn := aligned_norm s hs ha 0 hz
   have hr : (1:ℝ)^2=(d s)^2+(xi s)^2 := by nlinarith only [hn]
   rw [pair_full_factors s hs ha 0 1 x hz (by norm_num) (by norm_num) hr]
-  norm_num [aplus,aminus] <;> ring
+  have hp : aplus 1 = 1 := by norm_num [aplus]
+  have hm : aminus 1 = 1/2 := by norm_num [aminus]
+  rw [hp,hm]
+  ring
 
 theorem collinear_triple_factors (s : State) (hs : IsUnitSource s) (ha : A s = 0)
     (hz : z s = axis 0) (x : ℝ) :
