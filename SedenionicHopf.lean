@@ -18,3 +18,5 @@ import SedenionicHopf.DirectionalKernel
 import SedenionicHopf.JacobianRank
 
 import SedenionicHopf.AnalyticDerivative
+
+import SedenionicHopf.FiberPlanes

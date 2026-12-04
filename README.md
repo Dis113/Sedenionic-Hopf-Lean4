@@ -165,3 +165,7 @@ Completed run [47161076018](https://github.com/Dis113/Sedenionic-Hopf-Lean4/acti
 ## Revision 3.7 — analytic derivative and original marked coordinates
 
 AnalyticDerivative proposes the proof that the bundled first variation is the Fréchet derivative of the explicit quadratic Fourier observation map. It also constructs the three marked blocks and all pairs as linear readouts of Fourier coordinates and uses exact polarization to transfer their kernel and rank, while identifying the tangent hyperplane as the kernel of the actual source norm derivative. This module has its own CI audit. It is not marked verified until the corresponding job succeeds.
+
+## Revision 3.8 — entire singular unit-sphere fibers
+
+FiberPlanes constructs explicit linear subspaces of the 16-dimensional real coordinate space whose entire sum-of-squares unit spheres equal the marked fibers. The proposed proofs derive dimensions six and seven by rank-nullity and injective linear parameterization. The module is pending CI; projective quotients and global topology remain separate. See VERIFICATION.md for the precise distinction between checked results and submitted proof sources.

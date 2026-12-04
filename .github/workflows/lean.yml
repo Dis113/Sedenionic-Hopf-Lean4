@@ -23,6 +23,9 @@ jobs:
           - group: rank
             targets: "SedenionicHopf.JacobianRank"
             audits: "AuditDirectional.lean AuditRank.lean"
+          - group: fiber-planes
+            targets: "SedenionicHopf.FiberPlanes"
+            audits: "AuditFiberPlanes.lean"
           - group: analytic
             targets: "SedenionicHopf.AnalyticDerivative"
             audits: "AuditAnalytic.lean"
@@ -37,7 +40,7 @@ jobs:
             audits: "AuditSpectra.lean"
           - group: full
             targets: "SedenionicHopf"
-            audits: "Audit.lean CoreAudit.lean AuditImage.lean AuditDirectional.lean AuditRank.lean AuditAnalytic.lean"
+            audits: "Audit.lean CoreAudit.lean AuditImage.lean AuditDirectional.lean AuditRank.lean AuditAnalytic.lean AuditFiberPlanes.lean"
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean

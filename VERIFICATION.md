@@ -26,9 +26,11 @@ The same run successfully compiled `Gaps`, `Completion`, `SpectralBlocks`, `Matr
 
 These revisions are **not yet certified**. In particular do not equate the checked linearized Fourier ranks with a checked derivative of the original map until the analytic audit passes.
 
+The additional FiberPlanes proof source constructs the full unit-sphere fibers of six- and seven-dimensional real planes. Its separate audit has not run yet either.
+
 ## Remaining manuscript obligations
 
-Even a green build of the submitted modules is not a full verification of all manuscript results. Remaining work includes the actual fiber unit-sphere subspace identifications and projective quotients, arbitrary-orientation spectral reduction, the full sharp finite-distance stability bounds, mixed-state support and tomography, global quotient topology, characteristic classes, multiplication-Gram readout and qutrit reduction, and the many-body model. See the manuscript for the precise statements.
+Even a green build of the submitted modules is not a full verification of all manuscript results. Remaining work includes checking the new fiber unit-sphere subspace identifications and formalizing their projective quotients, arbitrary-orientation spectral reduction, the full sharp finite-distance stability bounds, mixed-state support and tomography, global quotient topology, characteristic classes, multiplication-Gram readout and qutrit reduction, and the many-body model. See the manuscript for the precise statements.
 
 ## Reproduce
 

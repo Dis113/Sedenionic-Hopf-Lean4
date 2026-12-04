@@ -118,16 +118,13 @@ def marked20 : Obs →ₗ[ℝ] PairCoords := mark2.prod mark0
 
 @[simp] theorem mark0_apply (s : State) : mark0 (packF (fourier s))=packB (h0 s) := by
   change packB (block0 (unpackF (packF (fourier s))))=_
-  rw [unpack_packF]
-  rfl
+  rw [unpack_packF] <;> rfl
 @[simp] theorem mark1_apply (s : State) : mark1 (packF (fourier s))=packB (h1 s) := by
   change packB (blockRot rho (unpackF (packF (fourier s))))=_
-  rw [unpack_packF]
-  rfl
+  rw [unpack_packF] <;> rfl
 @[simp] theorem mark2_apply (s : State) : mark2 (packF (fourier s))=packB (h2 s) := by
   change packB (blockRot (-rho) (unpackF (packF (fourier s))))=_
-  rw [unpack_packF]
-  rfl
+  rw [unpack_packF] <;> rfl
 
 theorem marked_eq (s : State) : marked (packF (fourier s)) =
     (packB (h0 s),packB (h1 s),packB (h2 s)) := by

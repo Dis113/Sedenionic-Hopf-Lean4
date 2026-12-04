@@ -1,0 +1,11 @@
+import SedenionicHopf.FiberPlanes
+
+#print axioms SedenionicHopf.FiberPlanes.mem_graphPlane
+#print axioms SedenionicHopf.FiberPlanes.mem_endpointPlane
+#print axioms SedenionicHopf.FiberPlanes.graphPlane_dim_noncollinear
+#print axioms SedenionicHopf.FiberPlanes.graphPlane_dim_collinear
+#print axioms SedenionicHopf.FiberPlanes.endpointPlane_dim
+#print axioms SedenionicHopf.FiberPlanes.graph_fiber_eq
+#print axioms SedenionicHopf.FiberPlanes.endpoint_fiber_eq
+#print axioms SedenionicHopf.FiberPlanes.noncollinear_unit_plane
+#print axioms SedenionicHopf.FiberPlanes.collinear_unit_plane
