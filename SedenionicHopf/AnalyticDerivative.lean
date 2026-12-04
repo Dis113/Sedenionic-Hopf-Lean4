@@ -18,6 +18,10 @@ open Module
 noncomputable section
 set_option maxHeartbeats 0
 set_option maxRecDepth 8192
+-- Nested products of 16 and 25 real coordinates require more than the
+-- default 128 instances when synthesizing modules of linear maps.
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 0
 
 def fourierMap (x : Ambient) : Obs := packF (fourier (unpack16 x))
 

@@ -169,3 +169,7 @@ AnalyticDerivative proposes the proof that the bundled first variation is the Fr
 ## Revision 3.8 — entire singular unit-sphere fibers
 
 FiberPlanes constructs explicit linear subspaces of the 16-dimensional real coordinate space whose entire sum-of-squares unit spheres equal the marked fibers. The proposed proofs derive dimensions six and seven by rank-nullity and injective linear parameterization. The module is pending CI; projective quotients and global topology remain separate. See VERIFICATION.md for the precise distinction between checked results and submitted proof sources.
+
+## Revision 3.9 — stability and fiber-plane verification confirmed
+
+Run [47241685223](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47241685223) passed the complete stability audit (14 declarations) and fiber-plane audit (9), in addition to the prior 53 declarations. The total checked set is now 76. The analytic and spectral integration jobs still failed. This revision addresses the determinant-rescaling stack overflow by abstracting the matrix index type, and addresses the nested-product typeclass budget in AnalyticDerivative. The repairs require CI verification. See [VERIFICATION.md](VERIFICATION.md).

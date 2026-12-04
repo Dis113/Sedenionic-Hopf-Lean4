@@ -4,7 +4,7 @@ This ledger distinguishes a checked theorem from source code submitted for check
 
 ## Last completed verification with audited mathematical results
 
-Commit `d3adae0bb1ac5ebf1ca14d404df4427d6d58ebc8`, [run 47161076018](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47161076018).
+Commit `905a2983ff58fec744b9cdc33c0b657f5077ef5e`, [run 47241685223](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47241685223).
 
 | Audit | Declarations | Result |
 | --- | ---: | --- |
@@ -13,24 +13,23 @@ Commit `d3adae0bb1ac5ebf1ca14d404df4427d6d58ebc8`, [run 47161076018](https://git
 | AuditWitness.lean | 11 | passed |
 | AuditDirectional.lean | 11 | passed |
 | AuditRank.lean | 10 | passed |
-| **Total** | **53** | **passed** |
+| AuditFiberPlanes.lean | 9 | passed |
+| AuditStability.lean | 14 | passed |
+| **Total** | **76** | **passed** |
 
 The audited declarations reported only the standard Lean foundations (`propext`, `Classical.choice`, `Quot.sound`). In particular the algebraic fiber classification, all three pair-completeness statements, necessary and sufficient image equations, the positive witness constructions, classification of the directional kernels, and ranks of the bundled linear first variation on the tangent hyperplane are checked.
 
-The same run successfully compiled `Gaps`, `Completion`, `SpectralBlocks`, `MatrixSpectra`, and `TripleNormalForm`, but the complete stability and spectral audits did not pass. The entire run failed in `Sharpness` and `CriticalGap`.
+Newly verified: the complete global square-root Hölder bound and optimality against every exponent greater than 1/2 for all three pairs; local sharpness at the collinear pole for the first pair; the exact equality of the critical fibers with entire unit spheres in real six- and seven-dimensional linear subspaces; the two scalar gap limits.
 
-## Submitted repairs and additions
+The spectral job successfully compiled `SpectralBlocks`, `MatrixSpectra`, and `TripleNormalForm`, but failed with a stack overflow in `CriticalGap`. The analytic job failed at nested-product typeclass synthesis. The full integration job therefore failed.
 
-- Commit `af291f0f1eb8f8280f6ef16cbc4202060bb4b296`: repair the remaining sharpness proof, determinant rescaling and collinear endpoint; separate CI jobs by topic.
-- Commit `98315df7f323471cf8552cb26d0eb72cd42753e6`: add an analytic Fréchet derivative and original marked-coordinate rank proof, with a separate axiom audit.
+## Submitted repairs
 
-These revisions are **not yet certified**. In particular do not equate the checked linearized Fourier ranks with a checked derivative of the original map until the analytic audit passes.
-
-The additional FiberPlanes proof source constructs the full unit-sphere fibers of six- and seven-dimensional real planes. Its separate audit has not run yet either.
+Revision 3.9 replaces the concrete determinant-rescaling proofs with a theorem on arbitrary finite index types, specialized using a separate coefficient identity. It increases the typeclass search budget in the analytic derivative module, without changing theorem statements or adding assumptions. These changes remain pending a new CI result.
 
 ## Remaining manuscript obligations
 
-Even a green build of the submitted modules is not a full verification of all manuscript results. Remaining work includes checking the new fiber unit-sphere subspace identifications and formalizing their projective quotients, arbitrary-orientation spectral reduction, the full sharp finite-distance stability bounds, mixed-state support and tomography, global quotient topology, characteristic classes, multiplication-Gram readout and qutrit reduction, and the many-body model. See the manuscript for the precise statements.
+Even a green build of the submitted modules is not a full verification of all manuscript results. Remaining work includes the analytic derivative audit, checking the critical spectral gap proofs, projective fiber quotients, arbitrary-orientation spectral reduction, the full sharp finite-distance stability bounds, mixed-state support and tomography, global quotient topology, characteristic classes, multiplication-Gram readout and qutrit reduction, and the many-body model. See the manuscript for the precise statements.
 
 ## Reproduce
 
