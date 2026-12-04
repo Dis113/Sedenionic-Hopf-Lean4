@@ -78,7 +78,9 @@ direction coordinates. -/
 def observationLin (j : Fin 3) : D9 →ₗ[ℝ] CMat where
   toFun x := obs j (ofDir x)
   map_add' x y := by rw [ofDir_add,obs_add]
-  map_smul' a x := by rw [ofDir_smul,obs_scale,real_smul_matrix]
+  map_smul' a x := by
+    rw [ofDir_smul,obs_scale,real_smul_matrix]
+    rfl
 
 def expectationLin (R : CMat) : CMat →ₗ[ℝ] ℝ where
   toFun M := expect R M
@@ -136,11 +138,12 @@ theorem involution_compression (K C : CMat) (y : ℂ)
   dsimp only
   have hKC : K*C*K=(2*y) • K-C := by
     have h := congrArg (fun M : CMat => M*K) hanti
+    dsimp only at h
     rw [add_mul,mul_assoc C K K,hK,mul_one,Matrix.smul_mul,one_mul] at h
     exact eq_sub_of_add_eq h
   calc
     _ = (1/4:ℂ) • ((1+K)*C*(1+K)) := by
-      rw [Matrix.smul_mul,Matrix.mul_smul,smul_smul]
+      simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul]
       norm_num
     _ = (1/4:ℂ) • (C+(K*C+C*K)+K*C*K) := by
       congr 1

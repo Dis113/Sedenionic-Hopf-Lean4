@@ -1,0 +1,7 @@
+'SedenionicHopf.FiniteMeasurements.coord_matches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiniteMeasurements.basis_target_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiniteMeasurements.literal_measurement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiniteMeasurements.finite_exact_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiniteMeasurements.involution_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiniteMeasurements.marked_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiniteMeasurements.plusProjection_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]

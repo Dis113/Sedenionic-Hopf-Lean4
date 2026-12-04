@@ -1,0 +1,959 @@
+{
+  "schema": "sedenionic-hopf-historical-provenance-v1",
+  "status": "pass",
+  "checked_at_utc": "2026-12-04T05:06:02.450042+00:00",
+  "repository": "/workspace/scratch/0ede8f19ddff/sedenionic-hopf",
+  "working_tree_head": "4057725afc1857f45037ac446f94cfe5e383b6c3",
+  "method": "Byte-for-byte comparison of each historical audit and the union of its current and historical recursive project import closures; SHA-256 recorded for reproducibility. No Lean compilation or axiom re-audit performed. Existing historical CI log validity is a separate premise.",
+  "summary": {
+    "audit_files": 10,
+    "selected_declaration_records": 117,
+    "distinct_selected_declarations": 117,
+    "unique_project_and_audit_files": 30,
+    "group_file_comparisons": 47,
+    "differences": [],
+    "source_changes_during_check": []
+  },
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.19.0",
+    "mathlib_manifest_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "mathlib_checkout_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "lake_manifest_sha256": "620ab3cfe1898012cfe2d678f315b376074768dbe6652eb7a9eb7a75f040af2f",
+    "historical_build_configuration_comparisons": [
+      {
+        "evidence_commit": "3460446ccf3d086925db8cf2db4a55c1a84ff69b",
+        "path": "lean-toolchain",
+        "current_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+        "historical_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+        "identical": true
+      },
+      {
+        "evidence_commit": "3460446ccf3d086925db8cf2db4a55c1a84ff69b",
+        "path": "lakefile.toml",
+        "current_sha256": "2dad0a10ce8ef9d2c8f60c9304f255b97b5b9e291708e8280c2671c64c3f12c2",
+        "historical_sha256": "2dad0a10ce8ef9d2c8f60c9304f255b97b5b9e291708e8280c2671c64c3f12c2",
+        "identical": true
+      },
+      {
+        "evidence_commit": "905a2983ff58fec744b9cdc33c0b657f5077ef5e",
+        "path": "lean-toolchain",
+        "current_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+        "historical_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+        "identical": true
+      },
+      {
+        "evidence_commit": "905a2983ff58fec744b9cdc33c0b657f5077ef5e",
+        "path": "lakefile.toml",
+        "current_sha256": "2dad0a10ce8ef9d2c8f60c9304f255b97b5b9e291708e8280c2671c64c3f12c2",
+        "historical_sha256": "2dad0a10ce8ef9d2c8f60c9304f255b97b5b9e291708e8280c2671c64c3f12c2",
+        "identical": true
+      },
+      {
+        "evidence_commit": "f01594f36266944259ed09cad6d0b8b6f766219f",
+        "path": "lean-toolchain",
+        "current_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+        "historical_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+        "identical": true
+      },
+      {
+        "evidence_commit": "f01594f36266944259ed09cad6d0b8b6f766219f",
+        "path": "lakefile.toml",
+        "current_sha256": "2dad0a10ce8ef9d2c8f60c9304f255b97b5b9e291708e8280c2671c64c3f12c2",
+        "historical_sha256": "2dad0a10ce8ef9d2c8f60c9304f255b97b5b9e291708e8280c2671c64c3f12c2",
+        "identical": true
+      }
+    ],
+    "external_mathlib_sources_compared": false
+  },
+  "groups": [
+    {
+      "group": "baseline",
+      "evidence_commit": "905a2983ff58fec744b9cdc33c0b657f5077ef5e",
+      "expected_distinct_selected_declarations": 76,
+      "actual_distinct_selected_declarations": 76,
+      "selected_count_matches_expected": true,
+      "audit_count": 7,
+      "unique_project_and_audit_files_compared": 21,
+      "all_files_byte_identical": true,
+      "audits": [
+        {
+          "audit_file": "CoreAudit.lean",
+          "selected_declaration_count": 15,
+          "selected_declarations": [
+            "SedenionicHopf.Vec7.cross_norm",
+            "SedenionicHopf.Vec7.cross_double",
+            "SedenionicHopf.h0_rotate",
+            "SedenionicHopf.psi_order_three",
+            "SedenionicHopf.hopf_unit",
+            "SedenionicHopf.pair01_complete",
+            "SedenionicHopf.pair12_complete",
+            "SedenionicHopf.pair20_complete",
+            "SedenionicHopf.single_block_not_complete",
+            "SedenionicHopf.regular_fiber",
+            "SedenionicHopf.critical_noncollinear",
+            "SedenionicHopf.critical_collinear",
+            "SedenionicHopf.critical_collinear_endpoint",
+            "SedenionicHopf.PairPolynomial.eq721",
+            "SedenionicHopf.PairPolynomial.shifted_nonnegative"
+          ],
+          "selected_declarations_identical": true,
+          "current_recursive_project_files": [
+            "CoreAudit.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/Octonion.lean",
+            "SedenionicHopf/PairPolynomial.lean"
+          ],
+          "historical_recursive_project_files": [
+            "CoreAudit.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/Octonion.lean",
+            "SedenionicHopf/PairPolynomial.lean"
+          ],
+          "project_import_closure_identical": true,
+          "current_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "historical_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "missing_current_files": [],
+          "missing_historical_files": []
+        },
+        {
+          "audit_file": "AuditImage.lean",
+          "selected_declaration_count": 6,
+          "selected_declarations": [
+            "SedenionicHopf.ImageEquations.necessary",
+            "SedenionicHopf.ImageEquations.scalar_lift",
+            "SedenionicHopf.ImageEquations.regular_sufficient",
+            "SedenionicHopf.ImageEquations.critical_lift",
+            "SedenionicHopf.ImageEquations.critical_sufficient",
+            "SedenionicHopf.ImageEquations.image_iff"
+          ],
+          "selected_declarations_identical": true,
+          "current_recursive_project_files": [
+            "AuditImage.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/ImageEquations.lean",
+            "SedenionicHopf/Octonion.lean"
+          ],
+          "historical_recursive_project_files": [
+            "AuditImage.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/ImageEquations.lean",
+            "SedenionicHopf/Octonion.lean"
+          ],
+          "project_import_closure_identical": true,
+          "current_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "historical_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "missing_current_files": [],
+          "missing_historical_files": []
+        },
+        {
+          "audit_file": "AuditWitness.lean",
+          "selected_declaration_count": 11,
+          "selected_declarations": [
+            "SedenionicHopf.Witness.pair_secant",
+            "SedenionicHopf.Witness.triple_secant",
+            "SedenionicHopf.Witness.regular_zero_set",
+            "SedenionicHopf.MatrixWitness.gamma_square",
+            "SedenionicHopf.MatrixWitness.K1_square",
+            "SedenionicHopf.MatrixWitness.K2_square",
+            "SedenionicHopf.MatrixWitness.W2_complex_psd",
+            "SedenionicHopf.MatrixWitness.W3_complex_psd",
+            "SedenionicHopf.MatrixBridge.pair_matrix_secant",
+            "SedenionicHopf.MatrixBridge.triple_matrix_secant",
+            "SedenionicHopf.MatrixBridge.matrix_zero_iff"
+          ],
+          "selected_declarations_identical": true,
+          "current_recursive_project_files": [
+            "AuditWitness.lean",
+            "SedenionicHopf/Completion.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/MatrixBridge.lean",
+            "SedenionicHopf/MatrixWitness.lean",
+            "SedenionicHopf/Octonion.lean",
+            "SedenionicHopf/Witness.lean"
+          ],
+          "historical_recursive_project_files": [
+            "AuditWitness.lean",
+            "SedenionicHopf/Completion.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/MatrixBridge.lean",
+            "SedenionicHopf/MatrixWitness.lean",
+            "SedenionicHopf/Octonion.lean",
+            "SedenionicHopf/Witness.lean"
+          ],
+          "project_import_closure_identical": true,
+          "current_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "historical_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "missing_current_files": [],
+          "missing_historical_files": []
+        },
+        {
+          "audit_file": "AuditDirectional.lean",
+          "selected_declaration_count": 11,
+          "selected_declarations": [
+            "SedenionicHopf.DirectionalKernel.polar_identity",
+            "SedenionicHopf.DirectionalKernel.null_iff_triple",
+            "SedenionicHopf.DirectionalKernel.null_iff_pair01",
+            "SedenionicHopf.DirectionalKernel.null_iff_pair12",
+            "SedenionicHopf.DirectionalKernel.null_iff_pair20",
+            "SedenionicHopf.DirectionalKernel.null_tangent",
+            "SedenionicHopf.DirectionalKernel.regular_null",
+            "SedenionicHopf.DirectionalKernel.graph_data",
+            "SedenionicHopf.DirectionalKernel.critical_graph_null",
+            "SedenionicHopf.DirectionalKernel.critical_collinear_null",
+            "SedenionicHopf.DirectionalKernel.critical_endpoint_null"
+          ],
+          "selected_declarations_identical": true,
+          "current_recursive_project_files": [
+            "AuditDirectional.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/DirectionalKernel.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/ImageEquations.lean",
+            "SedenionicHopf/Octonion.lean"
+          ],
+          "historical_recursive_project_files": [
+            "AuditDirectional.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/DirectionalKernel.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/ImageEquations.lean",
+            "SedenionicHopf/Octonion.lean"
+          ],
+          "project_import_closure_identical": true,
+          "current_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "historical_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "missing_current_files": [],
+          "missing_historical_files": []
+        },
+        {
+          "audit_file": "AuditRank.lean",
+          "selected_declaration_count": 10,
+          "selected_declarations": [
+            "SedenionicHopf.JacobianRank.jac_zero",
+            "SedenionicHopf.JacobianRank.constraint_surj",
+            "SedenionicHopf.JacobianRank.regular_kernel_dim",
+            "SedenionicHopf.JacobianRank.critical_noncollinear_kernel_dim",
+            "SedenionicHopf.JacobianRank.critical_collinear_kernel_dim",
+            "SedenionicHopf.JacobianRank.tangent_dim",
+            "SedenionicHopf.JacobianRank.tangent_kernel_dim",
+            "SedenionicHopf.JacobianRank.regular_rank",
+            "SedenionicHopf.JacobianRank.noncollinear_rank",
+            "SedenionicHopf.JacobianRank.collinear_rank"
+          ],
+          "selected_declarations_identical": true,
+          "current_recursive_project_files": [
+            "AuditRank.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/DirectionalKernel.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/ImageEquations.lean",
+            "SedenionicHopf/JacobianRank.lean",
+            "SedenionicHopf/Octonion.lean"
+          ],
+          "historical_recursive_project_files": [
+            "AuditRank.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/DirectionalKernel.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/ImageEquations.lean",
+            "SedenionicHopf/JacobianRank.lean",
+            "SedenionicHopf/Octonion.lean"
+          ],
+          "project_import_closure_identical": true,
+          "current_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "historical_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "missing_current_files": [],
+          "missing_historical_files": []
+        },
+        {
+          "audit_file": "AuditFiberPlanes.lean",
+          "selected_declaration_count": 9,
+          "selected_declarations": [
+            "SedenionicHopf.FiberPlanes.mem_graphPlane",
+            "SedenionicHopf.FiberPlanes.mem_endpointPlane",
+            "SedenionicHopf.FiberPlanes.graphPlane_dim_noncollinear",
+            "SedenionicHopf.FiberPlanes.graphPlane_dim_collinear",
+            "SedenionicHopf.FiberPlanes.endpointPlane_dim",
+            "SedenionicHopf.FiberPlanes.graph_fiber_eq",
+            "SedenionicHopf.FiberPlanes.endpoint_fiber_eq",
+            "SedenionicHopf.FiberPlanes.noncollinear_unit_plane",
+            "SedenionicHopf.FiberPlanes.collinear_unit_plane"
+          ],
+          "selected_declarations_identical": true,
+          "current_recursive_project_files": [
+            "AuditFiberPlanes.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/DirectionalKernel.lean",
+            "SedenionicHopf/FiberPlanes.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/ImageEquations.lean",
+            "SedenionicHopf/JacobianRank.lean",
+            "SedenionicHopf/Octonion.lean"
+          ],
+          "historical_recursive_project_files": [
+            "AuditFiberPlanes.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/DirectionalKernel.lean",
+            "SedenionicHopf/FiberPlanes.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/ImageEquations.lean",
+            "SedenionicHopf/JacobianRank.lean",
+            "SedenionicHopf/Octonion.lean"
+          ],
+          "project_import_closure_identical": true,
+          "current_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "historical_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "missing_current_files": [],
+          "missing_historical_files": []
+        },
+        {
+          "audit_file": "AuditStability.lean",
+          "selected_declaration_count": 14,
+          "selected_declarations": [
+            "SedenionicHopf.pair_gap_limit",
+            "SedenionicHopf.triple_gap_limit",
+            "SedenionicHopf.Completion.skew_diameter",
+            "SedenionicHopf.Completion.holder_pair01",
+            "SedenionicHopf.Completion.holder_pair12",
+            "SedenionicHopf.Completion.holder_pair20",
+            "SedenionicHopf.Completion.Sharpness.pair_curve_formula",
+            "SedenionicHopf.Completion.Sharpness.triple_curve_formula",
+            "SedenionicHopf.Completion.Sharpness.sharp_regular_pairs",
+            "SedenionicHopf.Completion.Sharpness.no_larger_holder_pair01",
+            "SedenionicHopf.Completion.Sharpness.no_larger_holder_pair12",
+            "SedenionicHopf.Completion.Sharpness.no_larger_holder_pair20",
+            "SedenionicHopf.Completion.Sharpness.pole_critical",
+            "SedenionicHopf.Completion.Sharpness.local_sharpness"
+          ],
+          "selected_declarations_identical": true,
+          "current_recursive_project_files": [
+            "AuditStability.lean",
+            "SedenionicHopf/Completion.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/Gaps.lean",
+            "SedenionicHopf/Octonion.lean",
+            "SedenionicHopf/Sharpness.lean"
+          ],
+          "historical_recursive_project_files": [
+            "AuditStability.lean",
+            "SedenionicHopf/Completion.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/Gaps.lean",
+            "SedenionicHopf/Octonion.lean",
+            "SedenionicHopf/Sharpness.lean"
+          ],
+          "project_import_closure_identical": true,
+          "current_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "historical_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "missing_current_files": [],
+          "missing_historical_files": []
+        }
+      ],
+      "file_comparisons": [
+        {
+          "path": "AuditDirectional.lean",
+          "current_sha256": "dada69b152718e1b98d99f48f83a353569ec3bc10497df6b05d9098218250b72",
+          "historical_sha256": "dada69b152718e1b98d99f48f83a353569ec3bc10497df6b05d9098218250b72",
+          "current_bytes": 741,
+          "historical_bytes": 741,
+          "identical": true
+        },
+        {
+          "path": "AuditFiberPlanes.lean",
+          "current_sha256": "34d56f6d56a84697da0f1c0b4a26e5b4fb5d7918a8b42225641afcc74688c0f3",
+          "historical_sha256": "34d56f6d56a84697da0f1c0b4a26e5b4fb5d7918a8b42225641afcc74688c0f3",
+          "current_bytes": 586,
+          "historical_bytes": 586,
+          "identical": true
+        },
+        {
+          "path": "AuditImage.lean",
+          "current_sha256": "8f40cd35a566cf21a1874696f3a7cb509332fcdb641fb8bff17c1cbba01f18c3",
+          "historical_sha256": "8f40cd35a566cf21a1874696f3a7cb509332fcdb641fb8bff17c1cbba01f18c3",
+          "current_bytes": 387,
+          "historical_bytes": 387,
+          "identical": true
+        },
+        {
+          "path": "AuditRank.lean",
+          "current_sha256": "2767fcb8d84b31a9d9706f15be642c840bb786bdefe41876feab4d1284708f77",
+          "historical_sha256": "2767fcb8d84b31a9d9706f15be642c840bb786bdefe41876feab4d1284708f77",
+          "current_bytes": 640,
+          "historical_bytes": 640,
+          "identical": true
+        },
+        {
+          "path": "AuditStability.lean",
+          "current_sha256": "e4534b5aa07d8ffb8e6e6ed012d9cae4104d77b0fe8ac8fcadaed9f86509af2b",
+          "historical_sha256": "e4534b5aa07d8ffb8e6e6ed012d9cae4104d77b0fe8ac8fcadaed9f86509af2b",
+          "current_bytes": 928,
+          "historical_bytes": 928,
+          "identical": true
+        },
+        {
+          "path": "AuditWitness.lean",
+          "current_sha256": "b28632170f517723cc0b2527d0c810ae85fb09fd9151089b29c3600b764785b7",
+          "historical_sha256": "b28632170f517723cc0b2527d0c810ae85fb09fd9151089b29c3600b764785b7",
+          "current_bytes": 650,
+          "historical_bytes": 650,
+          "identical": true
+        },
+        {
+          "path": "CoreAudit.lean",
+          "current_sha256": "dfe173c404826898dc35069d16452b5ce8e2e31b84123c89e60eeebfef4552bd",
+          "historical_sha256": "dfe173c404826898dc35069d16452b5ce8e2e31b84123c89e60eeebfef4552bd",
+          "current_bytes": 785,
+          "historical_bytes": 785,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Completion.lean",
+          "current_sha256": "a1c8fc70ca6239ec32e9339c67241a3819ede59af48fbcaf27c459e4f3cd7f98",
+          "historical_sha256": "a1c8fc70ca6239ec32e9339c67241a3819ede59af48fbcaf27c459e4f3cd7f98",
+          "current_bytes": 24627,
+          "historical_bytes": 24627,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Core.lean",
+          "current_sha256": "0ff37f39f7bd26840a2f12d78989f88350f4ec1d5dbdf8dbc504c71967e0b49e",
+          "historical_sha256": "0ff37f39f7bd26840a2f12d78989f88350f4ec1d5dbdf8dbc504c71967e0b49e",
+          "current_bytes": 22125,
+          "historical_bytes": 22125,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/DirectionalKernel.lean",
+          "current_sha256": "143bfcd799840586bce5bb21bb7bff28b01ff65af8dab908045b6833e28c9e55",
+          "historical_sha256": "143bfcd799840586bce5bb21bb7bff28b01ff65af8dab908045b6833e28c9e55",
+          "current_bytes": 19745,
+          "historical_bytes": 19745,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/FiberPlanes.lean",
+          "current_sha256": "4584c01b702784ef97cf7bfadd7de2097883f2df8c939b9d44a17fdf1a2c74c1",
+          "historical_sha256": "4584c01b702784ef97cf7bfadd7de2097883f2df8c939b9d44a17fdf1a2c74c1",
+          "current_bytes": 8406,
+          "historical_bytes": 8406,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Fibers.lean",
+          "current_sha256": "37fcf7c021fcfa47e66208b205b87e1cb9adcac36fe45d9df64e76420ae9f0d1",
+          "historical_sha256": "37fcf7c021fcfa47e66208b205b87e1cb9adcac36fe45d9df64e76420ae9f0d1",
+          "current_bytes": 7203,
+          "historical_bytes": 7203,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Gaps.lean",
+          "current_sha256": "f76bc5d3e1f6d72d75ed130fa811de34efa12e003bee6a415d47e9bbd3eb28bb",
+          "historical_sha256": "f76bc5d3e1f6d72d75ed130fa811de34efa12e003bee6a415d47e9bbd3eb28bb",
+          "current_bytes": 5152,
+          "historical_bytes": 5152,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/ImageEquations.lean",
+          "current_sha256": "2d2cdb3bc53122365ce84ac07ed00f7d5a078be9820460041f8b50c6a2870bf8",
+          "historical_sha256": "2d2cdb3bc53122365ce84ac07ed00f7d5a078be9820460041f8b50c6a2870bf8",
+          "current_bytes": 11749,
+          "historical_bytes": 11749,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/JacobianRank.lean",
+          "current_sha256": "d8124fa6bc3a5a966130570891670b8cf1c17d119005e2472d79597f793ed35c",
+          "historical_sha256": "d8124fa6bc3a5a966130570891670b8cf1c17d119005e2472d79597f793ed35c",
+          "current_bytes": 14897,
+          "historical_bytes": 14897,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/MatrixBridge.lean",
+          "current_sha256": "2fc9b4a99b673f911f961bf76d4968abfbafb924114689c7466bd9f4b7868fe6",
+          "historical_sha256": "2fc9b4a99b673f911f961bf76d4968abfbafb924114689c7466bd9f4b7868fe6",
+          "current_bytes": 2622,
+          "historical_bytes": 2622,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/MatrixWitness.lean",
+          "current_sha256": "e5a9269f5f1d533a0e7e1d255304a6c079b2a2a8710a735ad730abfc37b547bf",
+          "historical_sha256": "e5a9269f5f1d533a0e7e1d255304a6c079b2a2a8710a735ad730abfc37b547bf",
+          "current_bytes": 10589,
+          "historical_bytes": 10589,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Octonion.lean",
+          "current_sha256": "9aef972a39c471ca79419e83b6815df3edfb94e105dd1724a5cf8284cdf50b16",
+          "historical_sha256": "9aef972a39c471ca79419e83b6815df3edfb94e105dd1724a5cf8284cdf50b16",
+          "current_bytes": 8284,
+          "historical_bytes": 8284,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/PairPolynomial.lean",
+          "current_sha256": "99fa88a4805279166683dcc81bfc92870cedb7616c6bd5d66578a07066ecc99b",
+          "historical_sha256": "99fa88a4805279166683dcc81bfc92870cedb7616c6bd5d66578a07066ecc99b",
+          "current_bytes": 3493,
+          "historical_bytes": 3493,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Sharpness.lean",
+          "current_sha256": "3df3a6183d74918d3264e148657209961d0a6c181b03010e9e114035a74af0ea",
+          "historical_sha256": "3df3a6183d74918d3264e148657209961d0a6c181b03010e9e114035a74af0ea",
+          "current_bytes": 20545,
+          "historical_bytes": 20545,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Witness.lean",
+          "current_sha256": "19a9b81d9855c50416dcc52822ccac32392e329fb1d2ec34167431fc2a3b04fd",
+          "historical_sha256": "19a9b81d9855c50416dcc52822ccac32392e329fb1d2ec34167431fc2a3b04fd",
+          "current_bytes": 4523,
+          "historical_bytes": 4523,
+          "identical": true
+        }
+      ]
+    },
+    {
+      "group": "analytic",
+      "evidence_commit": "3460446ccf3d086925db8cf2db4a55c1a84ff69b",
+      "expected_distinct_selected_declarations": 16,
+      "actual_distinct_selected_declarations": 16,
+      "selected_count_matches_expected": true,
+      "audit_count": 1,
+      "unique_project_and_audit_files_compared": 8,
+      "all_files_byte_identical": true,
+      "audits": [
+        {
+          "audit_file": "AuditAnalytic.lean",
+          "selected_declaration_count": 16,
+          "selected_declarations": [
+            "SedenionicHopf.AnalyticDerivative.hasFDerivAt_fourier",
+            "SedenionicHopf.AnalyticDerivative.marked_eq",
+            "SedenionicHopf.AnalyticDerivative.marked_fibers",
+            "SedenionicHopf.AnalyticDerivative.marked01_fibers",
+            "SedenionicHopf.AnalyticDerivative.marked12_fibers",
+            "SedenionicHopf.AnalyticDerivative.marked20_fibers",
+            "SedenionicHopf.AnalyticDerivative.readout_zero_iff",
+            "SedenionicHopf.AnalyticDerivative.readout_rank_eq",
+            "SedenionicHopf.AnalyticDerivative.hasFDerivAt_observe",
+            "SedenionicHopf.AnalyticDerivative.tangentDerivative_eq",
+            "SedenionicHopf.AnalyticDerivative.hasFDerivAt_normSq",
+            "SedenionicHopf.AnalyticDerivative.tangent_eq_norm_kernel",
+            "SedenionicHopf.AnalyticDerivative.rank_pairs",
+            "SedenionicHopf.AnalyticDerivative.rankF_regular",
+            "SedenionicHopf.AnalyticDerivative.rankF_noncollinear",
+            "SedenionicHopf.AnalyticDerivative.rankF_collinear"
+          ],
+          "selected_declarations_identical": true,
+          "current_recursive_project_files": [
+            "AuditAnalytic.lean",
+            "SedenionicHopf/AnalyticDerivative.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/DirectionalKernel.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/ImageEquations.lean",
+            "SedenionicHopf/JacobianRank.lean",
+            "SedenionicHopf/Octonion.lean"
+          ],
+          "historical_recursive_project_files": [
+            "AuditAnalytic.lean",
+            "SedenionicHopf/AnalyticDerivative.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/DirectionalKernel.lean",
+            "SedenionicHopf/Fibers.lean",
+            "SedenionicHopf/ImageEquations.lean",
+            "SedenionicHopf/JacobianRank.lean",
+            "SedenionicHopf/Octonion.lean"
+          ],
+          "project_import_closure_identical": true,
+          "current_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "historical_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "missing_current_files": [],
+          "missing_historical_files": []
+        }
+      ],
+      "file_comparisons": [
+        {
+          "path": "AuditAnalytic.lean",
+          "current_sha256": "6abb9bc554c00e95771a430d0ab30180fc68aee316e3146cafc0c246790ce7ff",
+          "historical_sha256": "6abb9bc554c00e95771a430d0ab30180fc68aee316e3146cafc0c246790ce7ff",
+          "current_bytes": 1078,
+          "historical_bytes": 1078,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/AnalyticDerivative.lean",
+          "current_sha256": "548ec3acdfb264c601df987d097f920617203b9f4c7e6fb1b8000a38b5aa4692",
+          "historical_sha256": "548ec3acdfb264c601df987d097f920617203b9f4c7e6fb1b8000a38b5aa4692",
+          "current_bytes": 13688,
+          "historical_bytes": 13688,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Core.lean",
+          "current_sha256": "0ff37f39f7bd26840a2f12d78989f88350f4ec1d5dbdf8dbc504c71967e0b49e",
+          "historical_sha256": "0ff37f39f7bd26840a2f12d78989f88350f4ec1d5dbdf8dbc504c71967e0b49e",
+          "current_bytes": 22125,
+          "historical_bytes": 22125,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/DirectionalKernel.lean",
+          "current_sha256": "143bfcd799840586bce5bb21bb7bff28b01ff65af8dab908045b6833e28c9e55",
+          "historical_sha256": "143bfcd799840586bce5bb21bb7bff28b01ff65af8dab908045b6833e28c9e55",
+          "current_bytes": 19745,
+          "historical_bytes": 19745,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Fibers.lean",
+          "current_sha256": "37fcf7c021fcfa47e66208b205b87e1cb9adcac36fe45d9df64e76420ae9f0d1",
+          "historical_sha256": "37fcf7c021fcfa47e66208b205b87e1cb9adcac36fe45d9df64e76420ae9f0d1",
+          "current_bytes": 7203,
+          "historical_bytes": 7203,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/ImageEquations.lean",
+          "current_sha256": "2d2cdb3bc53122365ce84ac07ed00f7d5a078be9820460041f8b50c6a2870bf8",
+          "historical_sha256": "2d2cdb3bc53122365ce84ac07ed00f7d5a078be9820460041f8b50c6a2870bf8",
+          "current_bytes": 11749,
+          "historical_bytes": 11749,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/JacobianRank.lean",
+          "current_sha256": "d8124fa6bc3a5a966130570891670b8cf1c17d119005e2472d79597f793ed35c",
+          "historical_sha256": "d8124fa6bc3a5a966130570891670b8cf1c17d119005e2472d79597f793ed35c",
+          "current_bytes": 14897,
+          "historical_bytes": 14897,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Octonion.lean",
+          "current_sha256": "9aef972a39c471ca79419e83b6815df3edfb94e105dd1724a5cf8284cdf50b16",
+          "historical_sha256": "9aef972a39c471ca79419e83b6815df3edfb94e105dd1724a5cf8284cdf50b16",
+          "current_bytes": 8284,
+          "historical_bytes": 8284,
+          "identical": true
+        }
+      ]
+    },
+    {
+      "group": "spectra",
+      "evidence_commit": "3460446ccf3d086925db8cf2db4a55c1a84ff69b",
+      "expected_distinct_selected_declarations": 13,
+      "actual_distinct_selected_declarations": 13,
+      "selected_count_matches_expected": true,
+      "audit_count": 1,
+      "unique_project_and_audit_files_compared": 10,
+      "all_files_byte_identical": true,
+      "audits": [
+        {
+          "audit_file": "AuditSpectra.lean",
+          "selected_declaration_count": 13,
+          "selected_declarations": [
+            "SedenionicHopf.SpectralBlocks.M1_det",
+            "SedenionicHopf.SpectralBlocks.M2_det",
+            "SedenionicHopf.SpectralBlocks.criticalH_det",
+            "SedenionicHopf.SpectralBlocks.criticalH_root_factor",
+            "SedenionicHopf.MatrixSpectra.critical_H3_of_state",
+            "SedenionicHopf.MatrixSpectra.actual_pair_axis_det",
+            "SedenionicHopf.MatrixSpectra.actual_triple_axis_det",
+            "SedenionicHopf.TripleNormalForm.canonical_full_triple_det",
+            "SedenionicHopf.CriticalGap.pair_min_root",
+            "SedenionicHopf.CriticalGap.triple_min_root",
+            "SedenionicHopf.CriticalGap.collinear_pair_gap",
+            "SedenionicHopf.CriticalGap.collinear_triple_gap",
+            "SedenionicHopf.CriticalGap.axis_least_positive_roots"
+          ],
+          "selected_declarations_identical": true,
+          "current_recursive_project_files": [
+            "AuditSpectra.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/CriticalGap.lean",
+            "SedenionicHopf/Gaps.lean",
+            "SedenionicHopf/MatrixSpectra.lean",
+            "SedenionicHopf/MatrixWitness.lean",
+            "SedenionicHopf/Octonion.lean",
+            "SedenionicHopf/PairPolynomial.lean",
+            "SedenionicHopf/SpectralBlocks.lean",
+            "SedenionicHopf/TripleNormalForm.lean"
+          ],
+          "historical_recursive_project_files": [
+            "AuditSpectra.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/CriticalGap.lean",
+            "SedenionicHopf/Gaps.lean",
+            "SedenionicHopf/MatrixSpectra.lean",
+            "SedenionicHopf/MatrixWitness.lean",
+            "SedenionicHopf/Octonion.lean",
+            "SedenionicHopf/PairPolynomial.lean",
+            "SedenionicHopf/SpectralBlocks.lean",
+            "SedenionicHopf/TripleNormalForm.lean"
+          ],
+          "project_import_closure_identical": true,
+          "current_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "historical_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "missing_current_files": [],
+          "missing_historical_files": []
+        }
+      ],
+      "file_comparisons": [
+        {
+          "path": "AuditSpectra.lean",
+          "current_sha256": "839e5a89873bad0a894d59f59e0b5b8bebd053b88917d880f843a4d64adeb949",
+          "historical_sha256": "839e5a89873bad0a894d59f59e0b5b8bebd053b88917d880f843a4d64adeb949",
+          "current_bytes": 867,
+          "historical_bytes": 867,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Core.lean",
+          "current_sha256": "0ff37f39f7bd26840a2f12d78989f88350f4ec1d5dbdf8dbc504c71967e0b49e",
+          "historical_sha256": "0ff37f39f7bd26840a2f12d78989f88350f4ec1d5dbdf8dbc504c71967e0b49e",
+          "current_bytes": 22125,
+          "historical_bytes": 22125,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/CriticalGap.lean",
+          "current_sha256": "8b22a7813fafe516f2957da2c7ff04d6dab84610b6776ea41aefd8f5c105f742",
+          "historical_sha256": "8b22a7813fafe516f2957da2c7ff04d6dab84610b6776ea41aefd8f5c105f742",
+          "current_bytes": 10527,
+          "historical_bytes": 10527,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Gaps.lean",
+          "current_sha256": "f76bc5d3e1f6d72d75ed130fa811de34efa12e003bee6a415d47e9bbd3eb28bb",
+          "historical_sha256": "f76bc5d3e1f6d72d75ed130fa811de34efa12e003bee6a415d47e9bbd3eb28bb",
+          "current_bytes": 5152,
+          "historical_bytes": 5152,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/MatrixSpectra.lean",
+          "current_sha256": "cb68dfb0a01fdec8cd0deba3a9831afbc5b1d8374339d5c8489ebd9be3612d1e",
+          "historical_sha256": "cb68dfb0a01fdec8cd0deba3a9831afbc5b1d8374339d5c8489ebd9be3612d1e",
+          "current_bytes": 15645,
+          "historical_bytes": 15645,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/MatrixWitness.lean",
+          "current_sha256": "e5a9269f5f1d533a0e7e1d255304a6c079b2a2a8710a735ad730abfc37b547bf",
+          "historical_sha256": "e5a9269f5f1d533a0e7e1d255304a6c079b2a2a8710a735ad730abfc37b547bf",
+          "current_bytes": 10589,
+          "historical_bytes": 10589,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Octonion.lean",
+          "current_sha256": "9aef972a39c471ca79419e83b6815df3edfb94e105dd1724a5cf8284cdf50b16",
+          "historical_sha256": "9aef972a39c471ca79419e83b6815df3edfb94e105dd1724a5cf8284cdf50b16",
+          "current_bytes": 8284,
+          "historical_bytes": 8284,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/PairPolynomial.lean",
+          "current_sha256": "99fa88a4805279166683dcc81bfc92870cedb7616c6bd5d66578a07066ecc99b",
+          "historical_sha256": "99fa88a4805279166683dcc81bfc92870cedb7616c6bd5d66578a07066ecc99b",
+          "current_bytes": 3493,
+          "historical_bytes": 3493,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/SpectralBlocks.lean",
+          "current_sha256": "9015aa5edbc33c60e47ad6ad70a68f9b684c35c2ed351efedf808a5ad1fa90b9",
+          "historical_sha256": "9015aa5edbc33c60e47ad6ad70a68f9b684c35c2ed351efedf808a5ad1fa90b9",
+          "current_bytes": 5488,
+          "historical_bytes": 5488,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/TripleNormalForm.lean",
+          "current_sha256": "a48f0f645ac217566a63642140815cf36bb4e3e2a97d7e26aa19db7314515d29",
+          "historical_sha256": "a48f0f645ac217566a63642140815cf36bb4e3e2a97d7e26aa19db7314515d29",
+          "current_bytes": 7832,
+          "historical_bytes": 7832,
+          "identical": true
+        }
+      ]
+    },
+    {
+      "group": "quantum_support",
+      "evidence_commit": "f01594f36266944259ed09cad6d0b8b6f766219f",
+      "expected_distinct_selected_declarations": 12,
+      "actual_distinct_selected_declarations": 12,
+      "selected_count_matches_expected": true,
+      "audit_count": 1,
+      "unique_project_and_audit_files_compared": 8,
+      "all_files_byte_identical": true,
+      "audits": [
+        {
+          "audit_file": "AuditQuantumSupport.lean",
+          "selected_declaration_count": 12,
+          "selected_declarations": [
+            "SedenionicHopf.QuantumSupport.gram_trace_re",
+            "SedenionicHopf.QuantumSupport.gram_trace_zero_iff",
+            "SedenionicHopf.QuantumSupport.expect_nonneg",
+            "SedenionicHopf.QuantumSupport.expect_zero_iff",
+            "SedenionicHopf.QuantumSupport.range_in_kernel_iff",
+            "SedenionicHopf.QuantumSupport.gamma_anticomm",
+            "SedenionicHopf.QuantumSupport.obs_anticomm",
+            "SedenionicHopf.QuantumSupport.selectedWitness_psd",
+            "SedenionicHopf.QuantumSupport.expectation_of_fixed",
+            "SedenionicHopf.QuantumSupport.exact_support",
+            "SedenionicHopf.QuantumSupport.triple_support",
+            "SedenionicHopf.QuantumSupport.pair01_support"
+          ],
+          "selected_declarations_identical": true,
+          "current_recursive_project_files": [
+            "AuditQuantumSupport.lean",
+            "SedenionicHopf/Completion.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/MatrixBridge.lean",
+            "SedenionicHopf/MatrixWitness.lean",
+            "SedenionicHopf/Octonion.lean",
+            "SedenionicHopf/QuantumSupport.lean",
+            "SedenionicHopf/Witness.lean"
+          ],
+          "historical_recursive_project_files": [
+            "AuditQuantumSupport.lean",
+            "SedenionicHopf/Completion.lean",
+            "SedenionicHopf/Core.lean",
+            "SedenionicHopf/MatrixBridge.lean",
+            "SedenionicHopf/MatrixWitness.lean",
+            "SedenionicHopf/Octonion.lean",
+            "SedenionicHopf/QuantumSupport.lean",
+            "SedenionicHopf/Witness.lean"
+          ],
+          "project_import_closure_identical": true,
+          "current_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "historical_external_imports_excluded": [
+            "Mathlib"
+          ],
+          "missing_current_files": [],
+          "missing_historical_files": []
+        }
+      ],
+      "file_comparisons": [
+        {
+          "path": "AuditQuantumSupport.lean",
+          "current_sha256": "447bed27860da51a43481a8487c879a59e65278050f5e1c77a3e496e3ab6cbd7",
+          "historical_sha256": "447bed27860da51a43481a8487c879a59e65278050f5e1c77a3e496e3ab6cbd7",
+          "current_bytes": 763,
+          "historical_bytes": 763,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Completion.lean",
+          "current_sha256": "a1c8fc70ca6239ec32e9339c67241a3819ede59af48fbcaf27c459e4f3cd7f98",
+          "historical_sha256": "a1c8fc70ca6239ec32e9339c67241a3819ede59af48fbcaf27c459e4f3cd7f98",
+          "current_bytes": 24627,
+          "historical_bytes": 24627,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Core.lean",
+          "current_sha256": "0ff37f39f7bd26840a2f12d78989f88350f4ec1d5dbdf8dbc504c71967e0b49e",
+          "historical_sha256": "0ff37f39f7bd26840a2f12d78989f88350f4ec1d5dbdf8dbc504c71967e0b49e",
+          "current_bytes": 22125,
+          "historical_bytes": 22125,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/MatrixBridge.lean",
+          "current_sha256": "2fc9b4a99b673f911f961bf76d4968abfbafb924114689c7466bd9f4b7868fe6",
+          "historical_sha256": "2fc9b4a99b673f911f961bf76d4968abfbafb924114689c7466bd9f4b7868fe6",
+          "current_bytes": 2622,
+          "historical_bytes": 2622,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/MatrixWitness.lean",
+          "current_sha256": "e5a9269f5f1d533a0e7e1d255304a6c079b2a2a8710a735ad730abfc37b547bf",
+          "historical_sha256": "e5a9269f5f1d533a0e7e1d255304a6c079b2a2a8710a735ad730abfc37b547bf",
+          "current_bytes": 10589,
+          "historical_bytes": 10589,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Octonion.lean",
+          "current_sha256": "9aef972a39c471ca79419e83b6815df3edfb94e105dd1724a5cf8284cdf50b16",
+          "historical_sha256": "9aef972a39c471ca79419e83b6815df3edfb94e105dd1724a5cf8284cdf50b16",
+          "current_bytes": 8284,
+          "historical_bytes": 8284,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/QuantumSupport.lean",
+          "current_sha256": "8a730c0266611fea79e0dd678296b14030eb65dfb001da60bf805e9dc455d9b8",
+          "historical_sha256": "8a730c0266611fea79e0dd678296b14030eb65dfb001da60bf805e9dc455d9b8",
+          "current_bytes": 13538,
+          "historical_bytes": 13538,
+          "identical": true
+        },
+        {
+          "path": "SedenionicHopf/Witness.lean",
+          "current_sha256": "19a9b81d9855c50416dcc52822ccac32392e329fb1d2ec34167431fc2a3b04fd",
+          "historical_sha256": "19a9b81d9855c50416dcc52822ccac32392e329fb1d2ec34167431fc2a3b04fd",
+          "current_bytes": 4523,
+          "historical_bytes": 4523,
+          "identical": true
+        }
+      ]
+    }
+  ]
+}

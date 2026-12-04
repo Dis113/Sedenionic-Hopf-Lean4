@@ -262,7 +262,7 @@ theorem associator_distance (u v x y : Vec7) :
 theorem gram_distance (s t : State) (hs : IsUnitSource s) (ht : IsUnitSource t) :
     hsSq (gram s-gram t)=4*(bivSq ((2:ℝ) • wedgeMat s.u s.v-(2:ℝ) • wedgeMat t.u t.v)
       +Vec7.sq (Vec7.sub (z s) (z t))) := by
-  rw [gram_unit s hs,gram_unit t ht,add_sub_add_left_cancel,
+  rw [gram_unit s hs,gram_unit t ht,add_sub_add_left_eq_sub,
     correction_distance,associator_distance]
   simp [bivSq,hsSq,z,Vec7.sq,Vec7.sub,Vec7.scale,Matrix.sub_apply,Matrix.smul_apply,
     smul_eq_mul,Fin.sum_univ_succ] <;> ring

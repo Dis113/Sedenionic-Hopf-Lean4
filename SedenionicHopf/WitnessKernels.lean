@@ -175,6 +175,89 @@ theorem pair_triple_real_kernel (s : State) (hs : IsUnitSource s) :
     ambientKernel (W2 s)=ambientKernel (W3 s) :=
   submodule_eq_of_unit _ _ ((pair_unit_kernel s hs).trans (triple_unit_kernel s hs).symm)
 
+private theorem unit_pair_zero_iff (a b c d : Block)
+    (ha : blockSq a=1) (hb : blockSq b=1)
+    (hc : blockSq c=1) (hd : blockSq d=1) :
+    2-blockDot a c-blockDot b d=0 ↔ a=c ∧ b=d := by
+  have hac := block_diff_identity a c
+  have hbd := block_diff_identity b d
+  rw [ha,hc] at hac
+  rw [hb,hd] at hbd
+  constructor
+  · intro h
+    have h1 : Completion.blockDiffSq a c=0 := by
+      linarith [Completion.blockDiffSq_nonneg a c,Completion.blockDiffSq_nonneg b d]
+    have h2 : Completion.blockDiffSq b d=0 := by
+      linarith [Completion.blockDiffSq_nonneg a c,Completion.blockDiffSq_nonneg b d]
+    exact ⟨(block_diff_zero_iff a c).mp h1,(block_diff_zero_iff b d).mp h2⟩
+  · intro h
+    have h1 := (block_diff_zero_iff a c).mpr h.1
+    have h2 := (block_diff_zero_iff b d).mpr h.2
+    linarith only [hac,hbd,h1,h2]
+
+private theorem unit_kernel_of_eval (s : State) (M : Mat16) (hPSD : M.PosSemidef)
+    (hzero : ∀ v, IsUnitSource v → (eval M v=0 ↔ SameTriple s v)) :
+    unitIn (ambientKernel M)=fiber s := by
+  ext x
+  change (x ∈ ambientKernel M ∧ IsUnitSource (unpack16 x)) ↔
+    (IsUnitSource (unpack16 x) ∧ SameTriple s (unpack16 x))
+  rw [mem_ambientKernel,← hPSD.dotProduct_mulVec_zero_iff (coordinates (unpack16 x))]
+  change (eval M (unpack16 x)=0 ∧ IsUnitSource (unpack16 x)) ↔ _
+  constructor
+  · rintro ⟨h,hx⟩
+    exact ⟨hx,(hzero _ hx).mp h⟩
+  · rintro ⟨hx,h⟩
+    exact ⟨(hzero _ hx).mpr h,hx⟩
+
+/-- The two rotated blocks have exactly the same unit-sphere kernel as
+the full three-block witness. -/
+theorem pair12_unit_kernel (s : State) (hs : IsUnitSource s) :
+    unitIn (ambientKernel ((1-K1 s)+(1-K2 s)))=fiber s := by
+  have hp1 := involution_defect_psd _ (complexify_hermitian _ (K1_symm s))
+    (complexify_square _ (K1_square s hs))
+  have hp2 := involution_defect_psd _ (complexify_hermitian _ (K2_symm s))
+    (complexify_square _ (K2_square s hs))
+  have hPSD : (complexify ((1-K1 s)+(1-K2 s))).PosSemidef := by
+    simpa only [complexify,map_add,map_sub,map_one] using hp1.add hp2
+  apply unit_kernel_of_eval s _ (real_psd_of_complexify _ hPSD)
+  intro v hv
+  change sourceSq v=1 at hv
+  have he : eval ((1-K1 s)+(1-K2 s)) v =
+      2-blockDot (h1 s) (h1 v)-blockDot (h2 s) (h2 v) := by
+    simp only [eval_add,eval_sub,eval_one,eval_K1,eval_K2,hv]
+    ring
+  rw [he]
+  exact (unit_pair_zero_iff _ _ _ _ (hopf_unit s hs).2.1 (hopf_unit s hs).2.2
+    (hopf_unit v hv).2.1 (hopf_unit v hv).2.2).trans (pair12_complete s v)
+
+/-- The last and first blocks also recover the entire unit-sphere kernel. -/
+theorem pair20_unit_kernel (s : State) (hs : IsUnitSource s) :
+    unitIn (ambientKernel ((1-K2 s)+(1-K0 s)))=fiber s := by
+  have hp2 := involution_defect_psd _ (complexify_hermitian _ (K2_symm s))
+    (complexify_square _ (K2_square s hs))
+  have hp0 := involution_defect_psd _ (complexify_hermitian _ (K0_symm s))
+    (complexify_square _ (K0_square s hs))
+  have hPSD : (complexify ((1-K2 s)+(1-K0 s))).PosSemidef := by
+    simpa only [complexify,map_add,map_sub,map_one] using hp2.add hp0
+  apply unit_kernel_of_eval s _ (real_psd_of_complexify _ hPSD)
+  intro v hv
+  change sourceSq v=1 at hv
+  have he : eval ((1-K2 s)+(1-K0 s)) v =
+      2-blockDot (h2 s) (h2 v)-blockDot (h0 s) (h0 v) := by
+    simp only [eval_add,eval_sub,eval_one,eval_K2,eval_K0,hv]
+    ring
+  rw [he]
+  exact (unit_pair_zero_iff _ _ _ _ (hopf_unit s hs).2.2 (hopf_unit s hs).1
+    (hopf_unit v hv).2.2 (hopf_unit v hv).1).trans (pair20_complete s v)
+
+theorem pair12_triple_real_kernel (s : State) (hs : IsUnitSource s) :
+    ambientKernel ((1-K1 s)+(1-K2 s))=ambientKernel (W3 s) :=
+  submodule_eq_of_unit _ _ ((pair12_unit_kernel s hs).trans (triple_unit_kernel s hs).symm)
+
+theorem pair20_triple_real_kernel (s : State) (hs : IsUnitSource s) :
+    ambientKernel ((1-K2 s)+(1-K0 s))=ambientKernel (W3 s) :=
+  submodule_eq_of_unit _ _ ((pair20_unit_kernel s hs).trans (triple_unit_kernel s hs).symm)
+
 theorem triple_real_dim_noncollinear (s : State) (hs : IsUnitSource s)
     (ha : A s=0) (hw : Vec7.cross s.u s.v≠Vec7.zero) :
     finrank ℝ (realKernel (W3 s))=6 := by
@@ -206,7 +289,7 @@ theorem triple_real_dim_regular (s : State) (hs : IsUnitSource s) (ha : 0<A s) :
       exact ⟨hs,rfl,rfl,rfl⟩
     rw [← triple_unit_kernel s hs] at h
     exact h.1
-  have hLV : L≤V := Submodule.span_singleton_le_iff_mem.mpr hmem
+  have hLV : L≤V := (Submodule.span_singleton_le_iff_mem (pack16 s) V).mpr hmem
   have hVL : V≤L := by
     intro x hx
     by_cases h0 : x=0
@@ -272,7 +355,11 @@ def kernelPartsEquiv (M : Mat16) :
   map_add' x y := by
     apply Prod.ext <;> apply Subtype.ext <;> funext i <;> rfl
   map_smul' a x := by
-    apply Prod.ext <;> apply Subtype.ext <;> funext i <;> rfl
+    apply Prod.ext <;> apply Subtype.ext <;> funext i
+    · change (a • (x.1 i)).re = a • (x.1 i).re
+      exact Complex.smul_re a (x.1 i)
+    · change (a • (x.1 i)).im = a • (x.1 i).im
+      exact Complex.smul_im a (x.1 i)
 
 theorem complex_kernel_dim (M : Mat16) :
     finrank ℂ (complexKernel M)=finrank ℝ (realKernel M) := by
@@ -285,17 +372,28 @@ theorem complex_kernel_dim (M : Mat16) :
   rw [hC,h] at ht
   omega
 
-theorem pair_triple_complex_kernel (s : State) (hs : IsUnitSource s) :
-    complexKernel (W2 s)=complexKernel (W3 s) := by
-  have hr : realKernel (W2 s)=realKernel (W3 s) := by
+private theorem complex_kernel_eq_of_ambient_eq (M N : Mat16)
+    (h : ambientKernel M=ambientKernel N) : complexKernel M=complexKernel N := by
+  have hr : realKernel M=realKernel N := by
     ext x
-    have h := pair_triple_real_kernel s hs
     have h' := SetLike.ext_iff.mp h (coordEquiv.symm x)
-    change coordEquiv (coordEquiv.symm x) ∈ realKernel (W2 s) ↔
-      coordEquiv (coordEquiv.symm x) ∈ realKernel (W3 s) at h'
+    change coordEquiv (coordEquiv.symm x) ∈ realKernel M ↔
+      coordEquiv (coordEquiv.symm x) ∈ realKernel N at h'
     simpa using h'
   ext x
   rw [complex_kernel_parts,complex_kernel_parts,hr]
+
+theorem pair_triple_complex_kernel (s : State) (hs : IsUnitSource s) :
+    complexKernel (W2 s)=complexKernel (W3 s) :=
+  complex_kernel_eq_of_ambient_eq _ _ (pair_triple_real_kernel s hs)
+
+theorem pair12_triple_complex_kernel (s : State) (hs : IsUnitSource s) :
+    complexKernel ((1-K1 s)+(1-K2 s))=complexKernel (W3 s) :=
+  complex_kernel_eq_of_ambient_eq _ _ (pair12_triple_real_kernel s hs)
+
+theorem pair20_triple_complex_kernel (s : State) (hs : IsUnitSource s) :
+    complexKernel ((1-K2 s)+(1-K0 s))=complexKernel (W3 s) :=
+  complex_kernel_eq_of_ambient_eq _ _ (pair20_triple_real_kernel s hs)
 
 theorem triple_complex_dim_regular (s : State) (hs : IsUnitSource s) (ha : 0<A s) :
     finrank ℂ (complexKernel (W3 s))=1 := by

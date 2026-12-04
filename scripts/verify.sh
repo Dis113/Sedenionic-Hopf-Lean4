@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Run after installing the pinned toolchain and fetching the Mathlib cache.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+lean --version | tee toolchain.log
+git rev-parse HEAD | tee source-commit.log
+git status --short | tee source-status.log
+git -C .lake/packages/mathlib rev-parse HEAD | tee mathlib-revision.log
+sha256sum SedenionicHopf/*.lean SedenionicHopf.lean CoreAudit.lean Audit*.lean \
+  lakefile.toml lean-toolchain lake-manifest.json scripts/*.py scripts/*.sh > source-hashes.log
+python3 scripts/check_multiplication_gram.py | tee independent-gram.log
+# Stage the project modules so memory-heavy Mathlib imports do not compete.
+# The final default-target build is still mandatory and covers new root imports.
+modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupport
+  FiniteMeasurements Fibers ImageEquations DirectionalKernel JacobianRank
+  FiberPlanes WitnessKernels DensityUniqueness DensityFaces AnalyticDerivative MetricWitness
+  MultiplicationGram Sharpness Gaps PairPolynomial SpectralBlocks MatrixSpectra
+  CriticalGap TripleNormalForm)
+: > build.log
+for module in "${modules[@]}"; do
+  lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log
+done
+lake build 2>&1 | tee -a build.log
+if grep -E "sorryAx|declaration uses .sorry." build.log; then
+  exit 1
+fi
+for audit in CoreAudit.lean Audit*.lean; do
+  lake env lean "$audit" 2>&1 | tee "$audit.log"
+  python3 scripts/check_axioms.py --source "$audit" "$audit.log"
+done
+sha256sum --check source-hashes.log

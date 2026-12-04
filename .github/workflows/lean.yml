@@ -5,57 +5,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
-    name: Verify ${{ matrix.group }}
+    name: Build and audit the complete library
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - group: core
-            targets: "SedenionicHopf.Fibers SedenionicHopf.PairPolynomial"
-            audits: "CoreAudit.lean"
-          - group: image
-            targets: "SedenionicHopf.ImageEquations"
-            audits: "AuditImage.lean"
-          - group: rank
-            targets: "SedenionicHopf.JacobianRank"
-            audits: "AuditDirectional.lean AuditRank.lean"
-          - group: fiber-planes
-            targets: "SedenionicHopf.FiberPlanes"
-            audits: "AuditFiberPlanes.lean"
-          - group: analytic
-            targets: "SedenionicHopf.AnalyticDerivative"
-            audits: "AuditAnalytic.lean"
-          - group: stability
-            targets: "SedenionicHopf.Sharpness SedenionicHopf.Gaps"
-            audits: "AuditStability.lean"
-          - group: witness
-            targets: "SedenionicHopf.MatrixBridge"
-            audits: "AuditWitness.lean"
-          - group: quantum-support
-            targets: "SedenionicHopf.QuantumSupport"
-            audits: "AuditQuantumSupport.lean"
-          - group: finite-measurements
-            targets: "SedenionicHopf.FiniteMeasurements"
-            audits: "AuditFiniteMeasurements.lean"
-          - group: witness-kernels
-            targets: "SedenionicHopf.WitnessKernels"
-            audits: "AuditWitnessKernels.lean"
-          - group: metric-witness
-            targets: "SedenionicHopf.MetricWitness"
-            audits: "AuditMetricWitness.lean"
-          - group: multiplication-gram
-            targets: "SedenionicHopf.MultiplicationGram"
-            audits: "AuditMultiplicationGram.lean"
-          - group: spectra
-            targets: "SedenionicHopf.CriticalGap SedenionicHopf.TripleNormalForm"
-            audits: "AuditSpectra.lean"
-          - group: full
-            targets: "SedenionicHopf"
-            audits: "Audit.lean CoreAudit.lean AuditImage.lean AuditDirectional.lean AuditRank.lean AuditAnalytic.lean AuditFiberPlanes.lean AuditQuantumSupport.lean AuditFiniteMeasurements.lean AuditWitnessKernels.lean AuditMetricWitness.lean AuditMultiplicationGram.lean"
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -66,34 +23,26 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install "$(cat lean-toolchain)"
-          lean --version | tee toolchain.log
-      - name: Fetch dependencies and mathlib cache
+      - name: Fetch pinned dependencies and Mathlib cache
         run: |
           set -euo pipefail
           lake update 2>&1 | tee dependencies.log
+          git diff --exit-code -- lake-manifest.json
           lake exe cache get 2>&1 | tee cache.log
-          git -C .lake/packages/mathlib rev-parse HEAD | tee mathlib-revision.log
-      - name: Build selected modules
-        env:
-          TARGETS: ${{ matrix.targets }}
-        run: |
-          set -euo pipefail
-          lake build $TARGETS 2>&1 | tee build.log
-          if grep -E "sorryAx|declaration uses .sorry." build.log; then exit 1; fi
-      - name: Audit theorems
-        env:
-          AUDITS: ${{ matrix.audits }}
-        run: |
-          set -euo pipefail
-          for audit in $AUDITS; do
-            lake env lean "$audit" 2>&1 | tee "$audit.log"
-            python3 scripts/check_axioms.py "$audit.log"
-          done
+      - name: Restore project build cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: lean-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            lean-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Build all modules and run every theorem audit
+        run: bash scripts/verify.sh
       - name: Preserve diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lean-verification-${{ matrix.group }}
+          name: lean-verification-full
           path: |
             *.log
             lean-toolchain

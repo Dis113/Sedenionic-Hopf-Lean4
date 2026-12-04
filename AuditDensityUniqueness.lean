@@ -1,0 +1,17 @@
+import SedenionicHopf.DensityUniqueness
+
+#print axioms SedenionicHopf.DensityUniqueness.normalized_line_unique
+#print axioms SedenionicHopf.DensityUniqueness.sourceVector_normalized
+#print axioms SedenionicHopf.DensityUniqueness.sourceVector_ne_zero
+#print axioms SedenionicHopf.DensityUniqueness.sourceDensity_psd
+#print axioms SedenionicHopf.DensityUniqueness.sourceDensity_trace
+#print axioms SedenionicHopf.DensityUniqueness.sourceVector_in_kernel
+#print axioms SedenionicHopf.DensityUniqueness.regular_kernel_span
+#print axioms SedenionicHopf.DensityUniqueness.sourceDensity_supported
+#print axioms SedenionicHopf.DensityUniqueness.regular_support_unique
+#print axioms SedenionicHopf.DensityUniqueness.selectedWitness_pair12
+#print axioms SedenionicHopf.DensityUniqueness.selectedWitness_pair20
+#print axioms SedenionicHopf.DensityUniqueness.regular_triple_unique
+#print axioms SedenionicHopf.DensityUniqueness.regular_pair01_unique
+#print axioms SedenionicHopf.DensityUniqueness.regular_pair12_unique
+#print axioms SedenionicHopf.DensityUniqueness.regular_pair20_unique

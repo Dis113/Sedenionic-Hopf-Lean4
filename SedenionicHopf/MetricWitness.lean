@@ -82,7 +82,8 @@ theorem metric_coefficient (h : State → Block) (s x : State) (v : Block)
     (hp : h (plus s x)=badd (badd (h s) (h x)) v)
     (hm : h (minus s x)=bsub (badd (h s) (h x)) v) :
     blockSq v=2*sourceSq s*sourceSq x-2*blockDot (h s) (h x)+4*(innerState s x)^2 := by
-  have H := add_eq_add (hn (plus s x)) (hn (minus s x))
+  have H := congrArg₂ (fun a b : ℝ => a+b) (hn (plus s x)) (hn (minus s x))
+  dsimp only at H
   rw [hp,hm,norm_pair,hn s,hn x,norm_plus,norm_minus] at H
   linear_combination H/2
 
@@ -177,7 +178,8 @@ theorem metric_witness_pair12 (s : State) (hs : IsUnitSource s) (x : tangent s) 
     sqPair (tangentDerivative marked12 s x)=2*eval (W12 s) (unpack16 x.1) := by
   rw [deriv_pair12]
   simp only [sqPair,sqB,unpack_packB]
-  rw [metric1,metric2,W12,eval_add,eval_sub,eval_sub,eval_one,eval_K1,eval_K2]
+  rw [metric1,metric2]
+  simp only [W12,eval_add,eval_sub,eval_one,eval_K1,eval_K2]
   change sourceSq s=1 at hs
   rw [hs,tangent_orth s x]
   ring
@@ -186,7 +188,8 @@ theorem metric_witness_pair20 (s : State) (hs : IsUnitSource s) (x : tangent s) 
     sqPair (tangentDerivative marked20 s x)=2*eval (W20 s) (unpack16 x.1) := by
   rw [deriv_pair20]
   simp only [sqPair,sqB,unpack_packB]
-  rw [metric2,metric0,W20,eval_add,eval_sub,eval_sub,eval_one,eval_K2,eval_K0]
+  rw [metric2,metric0]
+  simp only [W20,eval_add,eval_sub,eval_one,eval_K2,eval_K0]
   change sourceSq s=1 at hs
   rw [hs,tangent_orth s x]
   ring

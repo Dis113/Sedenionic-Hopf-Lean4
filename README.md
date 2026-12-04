@@ -1,199 +1,97 @@
-# Sedenionic Hopf Geometry — formalization
+# Sedenionic Hopf Geometry — Lean 4 formalization
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-**Revision 3.1: first CI build exposed errors in Gaps, Completion and MatrixWitness; corrected sources are being tested.** The first build successfully compiled Octonion, Core, Fibers and PairPolynomial. Those modules cover the algebraic core, not the topological or differential claims. The independent CoreAudit step checks selected declarations before the full build. The compiler smoke test is not a certificate of any manuscript theorem. A passing build and axiom audit must be inspected for the exact commit. The repository currently contains the Lean sources and CI, not the independent Python generation/check scripts referred to in the original revision notes below.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, version 1.8, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
 
-# Sedenionic Hopf Geometry v1.8 — Lean 4 / Mathlib, revision 3
+**Current recorded evidence: 193 distinct selected declarations have passed Lean compilation and axiom audits: 117 in pinned historical CI jobs and 76 in six local module audits.** The historical audit sources and their complete project import closures were checked byte for byte against the current sources. The local results are tied to source hashes and complete logs in the [4 December 2026 evidence package](verification/2026-12-04/manifest.json). A successful full integration run of the current revision is not yet asserted, and the repository does not formalize the whole manuscript. [VERIFICATION.md](VERIFICATION.md) records the exact evidence and remaining obligations.
 
-**Status: proof-source draft, not kernel-checked.**
+## Verified scope
 
-Basis: `Sedenionic_Hopf_Geometry_v1_8.pdf`, version 1.8 (3 December 2026).
-This revision retains revision 2 and builds the actual 16×16 real witnesses,
-their complex positive-semidefinite representations, and full characteristic
-polynomials on two normal forms. It is pinned to Lean 4.19.0 and Mathlib v4.19.0.
-All statements below describe source code and intended proofs; they do not
-assert successful Lean elaboration. `verify.sh` was actually run and exited 127
-because Lake/Lean was unavailable. The release host could not be resolved in
-this environment. No `.olean` output, successful build, or axiom audit is claimed.
+The source coordinates are `(a, b, u₁, …, u₇, v₁, …, v₇)`, where `u, v ∈ ℝ⁷`. The three marked blocks each have nine real observation coordinates. Their matrices are constructed explicitly; the required algebraic identities are proved from those constructions.
 
-## New modules
+| Area | Verified result and its scope |
+|---|---|
+| Algebra and fibers | Seven-dimensional cross-product identities; the Hopf norm identity; the order-three source rotation; equivalence of each of the three marked pairs with the full triple; regular fibers up to sign; explicit critical fiber descriptions. |
+| Image equations | Necessary and sufficient conditions for the observation image, with explicit lifts in the regular and critical cases. |
+| Singular fiber planes | The entire unit sphere of an explicit real subspace equals the fiber. Its dimension is six in the noncollinear critical case and seven in the collinear case. Topological identifications and projective quotients require further work. |
+| Derivatives and ranks | The coordinate first variation is the actual Fréchet derivative. Its restriction to the kernel of the source norm derivative has rank 15, 10, or 9 on the regular, noncollinear critical, or collinear critical stratum, respectively. All three marked pairs have the same rank as the triple. |
+| Stability | Global square-root Hölder completion bounds for all three pairs; optimality against every exponent greater than 1/2; local sharpness at the collinear pole for the first pair; exact scalar closing-gap limits. |
+| Witness matrices | Explicit Clifford matrices, the marked involutions, positive-semidefinite complex witnesses, and exact quadratic secant identities. |
+| Real and complex witness kernels | Locally checked: the real kernel unit spheres equal the fibers; every pair kernel equals the triple kernel; the complex kernel dimensions are 1, 6, 7. |
+| Complex density support and finite data | At a unit source and for arbitrary positive-semidefinite complex matrices of trace one, matching the nine coordinates per selected block is equivalent to support in the selected witness kernel. Each marked pair's 18 observations gives the same solution set as the full 27, including critical sources. |
+| Regular density uniqueness | For a unit source with `A > 0`, the triple or any marked pair uniquely determines the source projection among all complex density matrices. No reality or purity assumption is imposed on the unknown state. |
+| Tangent metric | At a unit source, the squared coordinate Euclidean norm of the actual tangent derivative is twice the witness quadratic form, for the triple and all three pairs. |
+| Multiplication Gram reconstruction | The actual Cayley–Dickson left-multiplication Gram determines the oriented bivector and marked axis, with an exact Hilbert–Schmidt distance identity on unit sources. |
+| Characteristic determinants | Full 16-dimensional factorizations on the aligned critical slice and the canonical triple source family. The aligned critical slice also has verified least-positive-characteristic-root statements, including the collinear endpoint. General orientation reduction remains outstanding. |
 
-| Module | Manuscript reference | Exact scope of draft statements |
-|---|---|---|
-| `MatrixWitness.lean` | (6.1), (6.3)–(6.4) | Explicit Γ, Brown rotation, K0/K1/K2 and W2/W3 matrices; Γ²=\|n\|²I, symmetry, trace, K involutions on unit sources; complex PSD via factorization of I−K; real quadratic evaluation. |
-| `MatrixBridge.lean` | (6.13) | Exact two- and three-block secant identities in terms of actual matrices, and real unit-source zero set. |
-| `MatrixSpectra.lean` | (7.7), (7.10) | General critical matrix entries for A=0; full determinants **on z=k e3**, with arbitrary d, ξ and including k=0. All blocks obtained by an explicit permutation of the 16 coordinates. |
-| `TripleNormalForm.lean` | (7.1)–(7.2) | Full determinant of W3/3 on s=(a+b e1,c e2), a²+b²+c²=1, including degenerate endpoints. Explicit permutation and determinant calculations. |
-| `CriticalGap.lean` | (7.6), (7.10)–(7.12) | Full factors of W2, W3; least positive characteristic root and endpoint rank-jump factors on z=k e3. `axis_least_positive_roots` connects those roots to the scalar gap limits of revision 2. |
+The rank strata above use `A = a² + b²`: the regular case has `A > 0`; the two critical cases have `A = 0`, distinguished by whether `u × v` is nonzero. Fiber and tangent-rank statements carry the normalization hypotheses stated in their Lean declarations.
 
-Coordinate order throughout is (alpha,beta,u1,...,u7,v1,...,v7). The change
-from the manuscript's octonion-pair order is just a fixed permutation. Matrices
-are built directly, not declared as axioms having the desired spectrum.
-The real characteristic determinant is `cdet M x = det(x I - M)`; real symmetric
-matrices have real spectrum. `LeastPositiveRoot` uses the full characteristic
-determinant, not a separately assumed eigenvalue expression. Multiplicities in
-this revision are represented by polynomial factors, not yet by a formal
-identification with Mathlib's eigenspace dimensions.
+### Spectral results: precise restrictions
 
-### Critical slice
+On the critical slice `A = 0`, `z = k e₃`, with `k² + d² + ξ² = 1`, put `r² = d² + ξ²` and `0 ≤ r ≤ 1`. For `H₂ = (K₀ + K₁)/2` and `H₃ = (K₀ + K₁ + K₂)/3`, the proved determinants are
 
-For A=0, z=k e3, d²+ξ²+k²=1, let r²=d²+ξ², 0≤r≤1. For the half-pair
-H2=(K0+K1)/2 and the third-triple H3=(K0+K1+K2)/3 the characteristic determinants are
+$$
+\det(xI-H_2)=(x^2-1)^6\left(x^4-\frac{3r^2+2}{4}x^2+\frac{(3r^2-1)^2}{16}\right),
+$$
 
-    det(xI-H2) = (x²-1)^6 [x^4-(3r²+2)x²/4+(3r²-1)²/16]
-    det(xI-H3) = (x²-1)^6 x² (x²-r²).
+$$
+\det(xI-H_3)=(x^2-1)^6x^2(x^2-r^2).
+$$
 
-For r<1 the least positive roots of the W2 and W3 characteristic determinants
-are 2-(3r+sqrt(4-3r²))/2 and 3(1-r). On k=0 the characteristic factors are
-x^7(x-4)^7(x-1)(x-3) and x^7(x-6)^7(x-3)^2, with least positive roots 1 and 3.
-Do not confuse the one-sided limits of the closing eigenvalue with the positive
-gap at the endpoint. The earlier scalar limits are 3/4 after dividing the
-pair closing gap by k^4 and 3/2 after dividing the triple closing gap by k².
+For `r < 1`, the least positive characteristic roots of the actual witnesses `W₂` and `W₃` are `2 − (3r + √(4 − 3r²))/2` and `3(1 − r)`. At the collinear endpoint `k = 0`, their least positive roots are **1** and **3**. The closing root has joined the kernel there; its one-sided limit is distinct from the positive endpoint gap.
 
-### Canonical triple
+`TripleNormalForm` proves the complete characteristic determinant of `W₃/3` for the unit source `(a + b e₁, c e₂)`, including degenerate parameter values. The passage from every source to this canonical family, or from every critical axis to `e₃`, has not been formalized. Polynomial factor multiplicities are retained, but a general identification with Mathlib eigenspace dimensions is a separate obligation.
 
-For s=(a+b e1,c e2) of unit norm, write A=a² and r²=(b²-c²)². With
-P=(x-2+A)(x²-(1+2A)x+2A²)-2Ar², the full factorization is
+## Locally checked modules in this revision
 
-    det(xI-W3/3) = x(x-1)(x-A)^4(x-2+A)^5((x-1)^2-r²) P.
+All six module builds and their exact-coverage axiom audits passed with Lean 4.19.0 and the pinned Mathlib revision. The audit logs permit only `propext`, `Classical.choice`, and `Quot.sound`.
 
-The coordinate reduction from an arbitrary s to this family, preserving the
-spectrum, is **not** proved in Lean here. Likewise the aligned critical
-slice is not yet a proof for all directions of z. Both limitations are
-explicit in the theorem statements. The general marked-pair formula (7.17)
-and sharp optimal bound (7.19)–(7.21) are not completed by these new modules.
+| Module | Selected audit declarations | Locally checked scope |
+|---|---:|---|
+| `WitnessKernels` | 23 | Real kernel unit spheres equal the fibers; all three real and complex pair kernels equal the triple kernel; complex kernel dimensions 1, 6, 7. |
+| `FiniteMeasurements` | 7 | Nine coordinate observables per selected block are equivalent to all real directions; finite-data support characterization; actual Clifford projector compression. |
+| `MetricWitness` | 9 | Exact metric–witness identity at a unit source for the actual tangent Fréchet derivative of the triple and all three pairs, using the explicit coordinate Euclidean quadratic form. |
+| `MultiplicationGram` | 18 | Actual Cayley–Dickson left multiplication, complete Gram identity, associator inversion, oriented bivector and axis recovery, and exact Hilbert–Schmidt secant identity. |
+| `DensityUniqueness` | 15 | Source density and support; uniqueness among all complex positive-semidefinite trace-one matrices for regular triple data and for each marked pair. |
+| `DensityFaces` | 4 | Each pair's 18 coordinate expectations defines the same complex density-matrix solution set as the full 27, for every unit source, including both critical strata. |
+| **Local total** | **76** | **117 historical + 76 local = 193 distinct selected declarations.** |
 
-## Independent exact symbolic checks
+The audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. These counts describe the selected formal declarations, not the number or percentage of manuscript theorems.
 
-`check_r3.py` constructs the Cayley–Dickson signs independently by recursion,
-constructs the actual matrices, detects connected matrix blocks, calculates
-full characteristic determinants by block multiplication, and reduces polynomial
-residuals modulo the relevant normalization relation. Fourteen `PASS` lines
-were obtained, recorded in `SYMBOLIC_STATUS_R3.txt`. These cover Clifford
-symmetry and square, Brown orthogonality and order three, general critical
-triple entries, full critical determinants and W scaling, endpoint factors,
-quartic roots, full canonical triple determinant and quadratic evaluation.
-The eleven earlier exact checks also passed on rerun (`SYMBOLIC_STATUS_R2_RERUN.txt`).
-These are algebraic checks, not Lean proof certificates. `make_matrix_sources.py`
-generates the three matrix modules and their explicit polynomial residual
-certificates; reproducibility was checked by comparing SHA-256 hashes before
-and after regeneration. SymPy is a build-time aid for this generation and the
-checks; it is not an axiom or tactic imported into the Lean files.
+`DensityFaces` establishes equality of the finite-data solution sets. A separate convex-face predicate and the affine dimensions 0, 35, 48 have not yet been formalized. The checked complex kernel dimensions 1, 6, 7 alone do not complete those geometric statements.
 
-## Earlier work retained
+## Reproduce the verification
 
-Revision 2 includes explicit seven-dimensional cross products; pair/triple
-fiber equivalence; algebraic regular and singular fiber descriptions; global
-Hölder bound and sharpness with rational curves; scalar critical gap limits;
-shifted pair polynomial coefficients; real secant identities. See `README_R2.md`
-for details and caveats. Some old limitations in that README are addressed by
-revision 3, but none of the modules have yet been compiled in this environment.
-
-## Outstanding
-
-* Successful elaboration of every module, including imported revision-2 code,
-  and inspection of all transitive axioms. Tactic/API corrections may be needed.
-* Full arbitrary-orientation spectral reduction, all regular marked-pair
-  spectra, and the sharp fixed-A bounds; differential ranks 15,10,9 and
-  identification of the characteristic multiplicities with actual eigenspaces.
-* Full complex density-operator face, distance-to-fiber inequalities, optimal
-  verification protocols, topology, K-theory, bundle connections and qutrit
-  reduction. The PSD statements do not by themselves prove these.
-
-## Verification
-
-Install Lean with Elan (https://lean-lang.org/install/), unpack the archive,
-enter its root and run (network needed for dependencies and cache):
+From a checkout with Elan installed and available on `PATH`, run:
 
 ```sh
+elan toolchain install "$(cat lean-toolchain)"
 lake update
+git diff --exit-code -- lake-manifest.json
 lake exe cache get
-lake build
-lake env lean Audit.lean
+bash scripts/verify.sh
 ```
 
-Alternatively run `./verify.sh` on Linux/macOS. Inspect `build.log` and
-`axioms.log`; a successful build must report no `sorryAx` or project-specific
-postulated axioms in the audited declarations. Standard Lean foundations may
-appear. Save the exact toolchain, Mathlib revision and logs. A source scan for
-admissions is not a substitute for checking the elaborated declarations.
+`scripts/verify.sh` records the toolchain, source commit, working-tree status, Mathlib revision, and source hashes. It runs the independent integer check, builds the project modules sequentially in dependency order, and then performs a mandatory complete root-library build. Sequential staging avoids competing memory-heavy Mathlib imports. The script rejects admitted-proof warnings, runs `CoreAudit.lean` and every `Audit*.lean`, and requires each audit log to contain exactly the declarations named by its source file. Only `propext`, `Classical.choice`, and `Quot.sound` are allowed. Finally it checks that the hashed sources have not changed during verification.
 
-To repeat the independent symbolic checks (Python with SymPy):
+The GitHub Actions workflow runs the same script with a three-hour allowance for the full initial build. It checks the dependency manifest, restores a project build cache keyed by the toolchain, manifest, and commit, and still runs normal Lake rebuilding and every audit after a cache restore. Available logs are uploaded even when verification fails. The separate compiler smoke test checks the toolchain installation; its success does not certify a manuscript result.
+
+### Independent exact multiplication check
 
 ```sh
-python check_r2.py
-python check_r3.py
+python3 scripts/check_multiplication_gram.py
 ```
 
-Neither this source draft nor symbolic checks establish priority, peer review,
-or the physical vacuum hypothesis. Do not describe the manuscript as
-Lean-verified before successful kernel checking.
+This script reconstructs Cayley–Dickson multiplication recursively, without using the seven-dimensional cross-product table or the proposed associator matrix formula. It parses the actual `leftMul` coefficient table from the Lean source and performs:
 
-## GitHub Actions (CI-ready packaging)
+- **4,096** exact integer comparisons for left multiplication on basis pairs.
+- **34,816** exact integer Gram-entry comparisons at the 136 vectors `eₐ + eᵦ`, with `a ≤ b`.
 
-The included `.github/workflows/lean.yml` installs the pinned Lean toolchain,
-fetches Mathlib, builds the project and runs the existing selected-theorem
-axiom audit. It uploads available diagnostic logs even on failure. Push the
-contents of this archive (including the hidden `.github` directory) into a
-private GitHub repository with Actions enabled. The workflow also has a
-manual `workflow_dispatch` trigger. The workflow has not yet been executed;
-CI packaging does not imply that Lean accepts the proofs. The existing
-`Audit.lean` checks selected main declarations, not every declaration in the
-project. Inspect unexpected axioms in the resulting logs separately.
+The output includes the checked source's SHA-256 hash. These checks are independent algebraic evidence for the coefficient table and Gram construction; they do not replace Lean compilation or the axiom audit, and do not certify all the reconstruction and distance theorems in `MultiplicationGram`.
 
-## Revision 3.2 — exact image equations
+## Evidence and remaining work
 
-The new ImageEquations module formalizes the proposed proof of Proposition 4.2: both necessity and sufficiency, with explicit real source constructions in the regular and critical cases. It is included in a separate pre-full-build check. Its verification status is pending CI; it is not asserted to be certified before the build and axiom audit succeed.
+The historically CI-verified 117-declaration set consists of the [76-declaration baseline](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47241685223), the [16-declaration analytic audit](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47257399941/job/144788058868), the [12-declaration complex-support audit](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47261648433/job/144802279034), and the [13-declaration spectral audit](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47257399941/job/144788058680). These are successful individual jobs at their pinned commits; an overall run can have failed in another module. The additional six local audits passed for 76 further distinct declarations, bringing the selected verified total to 193. Complete local build and audit logs, source hashes, and the historical-source comparison are preserved in [verification/2026-12-04](verification/2026-12-04/).
 
-## Revision 3.3 — directional kernels
-
-Proposition 4.2 (ImageEquations) passed its independent Lean build and six-declaration axiom audit in run 47128556900. The new DirectionalKernel module gives the explicit first-order Fourier variation and proposes proofs of its zero-set classification for every real source stratum. It also proves exact polarization and equivalence of the marked pairs at the level of zero directions. Its build and audit are pending. Full differential identification and finrank statements still require separate proofs.
-
-## Revision 3.4 — compiler-driven repair
-
-The completed runs 47125012292 and 47130353247 confirmed the successful 15- and 6-declaration core/image audits. Run 47125012292 also compiled Gaps, Completion (global Hölder upper bounds), SpectralBlocks, Witness, MatrixWitness and MatrixBridge. It exposed elaboration errors in Sharpness and MatrixSpectra; run 47130353247 exposed one proof simplification error in the critical endpoint of DirectionalKernel. This revision repairs those reported errors and separates the stability, witness and spectral axiom checks so that a failure in one module does not prevent independent verification of other modules. New checks are not claimed to have passed until CI reports success.
-
-## Revision 3.5 — tangent rank
-
-The new JacobianRank module bundles the explicit Fourier first variation as a real linear map. It constructs linear equivalences of its kernels to the zero subspace, a codimension-two subspace of the seven imaginary coordinates, or a codimension-one subspace, including the collinear endpoint. It proposes the resulting ranks 15, 10 and 9 on the tangent hyperplane. This code is pending CI. Analytic identification with the Fréchet derivative and passage to the original marked observation coordinates remain separate obligations; no rank claim is made solely from the kernel parametrization.
-
-## Revision 3.6 — audited ranks and witness, final compiler repairs
-
-Completed run [47161076018](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47161076018) confirmed 53 audited declarations across the core (15), image equations (6), witness (11), directional kernel (11), and tangent Jacobian rank (10). Only standard Lean axioms were reported. It also compiled MatrixSpectra, TripleNormalForm, Gaps and Completion. It failed in Sharpness (one remaining real-power notation/coercion mismatch) and CriticalGap (two deep-recursion errors in determinant rescaling plus an endpoint simplification). This revision addresses these errors; the full build remains pending until CI confirms it. These ranks concern the bundled first variation on the tangent hyperplane; the analytic link to the original observations is still a separate task.
-
-## Revision 3.7 — analytic derivative and original marked coordinates
-
-AnalyticDerivative proposes the proof that the bundled first variation is the Fréchet derivative of the explicit quadratic Fourier observation map. It also constructs the three marked blocks and all pairs as linear readouts of Fourier coordinates and uses exact polarization to transfer their kernel and rank, while identifying the tangent hyperplane as the kernel of the actual source norm derivative. This module has its own CI audit. It is not marked verified until the corresponding job succeeds.
-
-## Revision 3.8 — entire singular unit-sphere fibers
-
-FiberPlanes constructs explicit linear subspaces of the 16-dimensional real coordinate space whose entire sum-of-squares unit spheres equal the marked fibers. The proposed proofs derive dimensions six and seven by rank-nullity and injective linear parameterization. The module is pending CI; projective quotients and global topology remain separate. See VERIFICATION.md for the precise distinction between checked results and submitted proof sources.
-
-## Revision 3.9 — stability and fiber-plane verification confirmed
-
-Run [47241685223](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47241685223) passed the complete stability audit (14 declarations) and fiber-plane audit (9), in addition to the prior 53 declarations. The total checked set is now 76. The analytic and spectral integration jobs still failed. This revision addresses the determinant-rescaling stack overflow by abstracting the matrix index type, and addresses the nested-product typeclass budget in AnalyticDerivative. The repairs require CI verification. See [VERIFICATION.md](VERIFICATION.md).
-
-## Revision 3.10 — complex density support
-
-The new QuantumSupport module proposes the exact compatibility/support proof for arbitrary complex positive trace-one matrices and any subset of the marked blocks. It proves the abstract trace-saturation lemma from PSD factorization, polarizes the actual Clifford square to obtain anticommutators, and uses these to characterize range inclusion in the witness kernel. Matching all real linear directions is the current formulation; equivalence to the finite coordinate list and complex/affine dimensions are still obligations. The new proof source is pending CI.
-
-## Revision 3.11 — analytic rank audit passed
-
-The 16-declaration analytic audit in run 47257399941 passed, bringing the selected audited set to 92 declarations. The rank statements are now proved for the Fréchet derivative of the original marked observation maps restricted to the norm-derivative tangent hyperplane, not just for a formal variation. QuantumSupport had three proof elaboration errors, now repaired subject to CI. See VERIFICATION.md for the exact coverage.
-
-## Revision 3.12 — finite measurements and Clifford compression
-
-FiniteMeasurements proposes the equivalence between the nine coordinate observables per selected block and the all-directions formulation of QuantumSupport, and the explicit compression identity (6.7) with the actual projector. The new module and the support repairs require CI verification; face dimensions and uniqueness remain separate obligations.
-
-## Revision 3.13 — real and complex witness kernels
-
-WitnessKernels proposes the proof that the real witness kernel unit spheres equal the already verified fibers, that the pair and triple kernels coincide, and that real and imaginary parts identify the complex kernel with two real copies of the real kernel. The submitted proof derives complex dimensions 1, 6, 7 rather than assuming them. All new declarations are pending CI; affine dimensions of density faces remain separate.
-
-## Revision 3.14 — metric–witness identity
-
-MetricWitness proposes a direct proof of Lemma 6.1 using the exact plus/minus quadratic Hopf norm identity. It identifies the coordinate squared pullback metric of the actual tangent Fréchet derivative with twice the matrix witness quadratic form for all three observations and each pair. The new proof source is pending CI.
-
-## Revision 3.15 — multiplication Gram reconstruction
-
-MultiplicationGram proposes a concrete proof of the actual Cayley–Dickson left multiplication action, the complete Gram formula, associator transform, exceptional projection inversion, recovery of the oriented bivector and axis, and the exact Hilbert–Schmidt distance identity of Theorem 11.1. The generated coefficient table was additionally checked on all pairs of coordinate basis vectors (34816 exact integer Gram-entry comparisons); this is not a Lean certificate. The module is pending CI. Sharp norm constants and the refined topology are separate obligations.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, affine density-face dimensions, projective fiber and quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and results already established. Historical revision notes in `README_R2.md` are not the current verification ledger.

@@ -1,0 +1,6 @@
+import SedenionicHopf.DensityFaces
+
+#print axioms SedenionicHopf.DensityFaces.kernel_support_iff
+#print axioms SedenionicHopf.DensityFaces.pair01_triple_finite_iff
+#print axioms SedenionicHopf.DensityFaces.pair12_triple_finite_iff
+#print axioms SedenionicHopf.DensityFaces.pair20_triple_finite_iff

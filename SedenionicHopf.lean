@@ -30,3 +30,7 @@ import SedenionicHopf.WitnessKernels
 import SedenionicHopf.MetricWitness
 
 import SedenionicHopf.MultiplicationGram
+
+import SedenionicHopf.DensityUniqueness
+
+import SedenionicHopf.DensityFaces
