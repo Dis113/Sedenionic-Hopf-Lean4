@@ -161,3 +161,7 @@ The new JacobianRank module bundles the explicit Fourier first variation as a re
 ## Revision 3.6 — audited ranks and witness, final compiler repairs
 
 Completed run [47161076018](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47161076018) confirmed 53 audited declarations across the core (15), image equations (6), witness (11), directional kernel (11), and tangent Jacobian rank (10). Only standard Lean axioms were reported. It also compiled MatrixSpectra, TripleNormalForm, Gaps and Completion. It failed in Sharpness (one remaining real-power notation/coercion mismatch) and CriticalGap (two deep-recursion errors in determinant rescaling plus an endpoint simplification). This revision addresses these errors; the full build remains pending until CI confirms it. These ranks concern the bundled first variation on the tangent hyperplane; the analytic link to the original observations is still a separate task.
+
+## Revision 3.7 — analytic derivative and original marked coordinates
+
+AnalyticDerivative proposes the proof that the bundled first variation is the Fréchet derivative of the explicit quadratic Fourier observation map. It also constructs the three marked blocks and all pairs as linear readouts of Fourier coordinates and uses exact polarization to transfer their kernel and rank, while identifying the tangent hyperplane as the kernel of the actual source norm derivative. This module has its own CI audit. It is not marked verified until the corresponding job succeeds.

@@ -16,3 +16,5 @@ import SedenionicHopf.ImageEquations
 import SedenionicHopf.DirectionalKernel
 
 import SedenionicHopf.JacobianRank
+
+import SedenionicHopf.AnalyticDerivative

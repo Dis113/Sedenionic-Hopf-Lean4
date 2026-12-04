@@ -1,0 +1,18 @@
+import SedenionicHopf.AnalyticDerivative
+
+#print axioms SedenionicHopf.AnalyticDerivative.hasFDerivAt_fourier
+#print axioms SedenionicHopf.AnalyticDerivative.marked_eq
+#print axioms SedenionicHopf.AnalyticDerivative.marked_fibers
+#print axioms SedenionicHopf.AnalyticDerivative.marked01_fibers
+#print axioms SedenionicHopf.AnalyticDerivative.marked12_fibers
+#print axioms SedenionicHopf.AnalyticDerivative.marked20_fibers
+#print axioms SedenionicHopf.AnalyticDerivative.readout_zero_iff
+#print axioms SedenionicHopf.AnalyticDerivative.readout_rank_eq
+#print axioms SedenionicHopf.AnalyticDerivative.hasFDerivAt_observe
+#print axioms SedenionicHopf.AnalyticDerivative.tangentDerivative_eq
+#print axioms SedenionicHopf.AnalyticDerivative.hasFDerivAt_normSq
+#print axioms SedenionicHopf.AnalyticDerivative.tangent_eq_norm_kernel
+#print axioms SedenionicHopf.AnalyticDerivative.rank_pairs
+#print axioms SedenionicHopf.AnalyticDerivative.rankF_regular
+#print axioms SedenionicHopf.AnalyticDerivative.rankF_noncollinear
+#print axioms SedenionicHopf.AnalyticDerivative.rankF_collinear
