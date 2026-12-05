@@ -37,4 +37,6 @@ import SedenionicHopf.DensityFaces
 
 import SedenionicHopf.BrodyBounds
 import SedenionicHopf.BrodyProjector
+import SedenionicHopf.BrodyWindow
 import SedenionicHopf.HexagonalModes
+import SedenionicHopf.CriticalDistinguishability

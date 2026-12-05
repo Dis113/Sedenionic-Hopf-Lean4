@@ -1,6 +1,7 @@
 import SedenionicHopf.BrodyBounds
 import SedenionicHopf.BrodyProjector
 import SedenionicHopf.HexagonalModes
+import SedenionicHopf.BrodyWindow
 
 #print axioms SedenionicHopf.Brody.log_bounds
 #print axioms SedenionicHopf.Brody.log_remainder
@@ -33,3 +34,5 @@ import SedenionicHopf.HexagonalModes
 #print axioms SedenionicHopf.Brody.hexagonal_even_peak
 #print axioms SedenionicHopf.Brody.hexagonal_odd_peak
 #print axioms SedenionicHopf.Brody.reciprocal_peak_error
+
+#print axioms SedenionicHopf.Brody.gaussian_window_upper

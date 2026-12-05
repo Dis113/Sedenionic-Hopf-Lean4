@@ -1,10 +1,10 @@
 # Verification ledger
 
-## Current status
+## Evidence for the 4 December baseline
 
-**193 distinct selected declarations have passed Lean compilation and axiom audits: 117 in pinned historical CI jobs and 76 in six local module audits.** The [evidence manifest](verification/2026-12-04/manifest.json) identifies the checked source snapshot, compiler and Mathlib revisions, selected declarations, log hashes, and compiled-module hashes. The current audit sources name **193 distinct declarations**, represented by **246 printed records across 17 audit files**. The 53 records in `Audit.lean` duplicate declarations in the specialized audits.
+**193 distinct selected declarations have passed Lean compilation and axiom audits: 117 in pinned historical CI jobs and 76 in six local module audits.** The [evidence manifest](verification/2026-12-04/manifest.json) identifies the checked source snapshot, compiler and Mathlib revisions, selected declarations, log hashes, and compiled-module hashes. The baseline audit sources name **193 distinct declarations**, represented by **246 printed records across 17 audit files**. The 53 records in `Audit.lean` duplicate declarations in the specialized audits.
 
-The source-coverage count is not a count of manuscript theorems or a percentage of the manuscript formalized. This ledger does not yet assert a successful complete integration run of the current revision. Successful selected audits establish the declarations they print, including their transitive axiom dependencies; they do not establish every manuscript claim.
+The source-coverage count is not a count of manuscript theorems or a percentage of the manuscript formalized. The archived package records the checks run on that snapshot. Successful selected audits establish the declarations they print, including their transitive axiom dependencies; they do not establish every manuscript claim.
 
 ## Pinned successful evidence
 
@@ -113,9 +113,9 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 `TripleNormalForm` proves the full characteristic determinant of `W₃/3` for the normalized source `(a + b e₁, c e₂)`. These are full 16-dimensional determinants, with polynomial factor multiplicities. No theorem here reduces every source or every critical orientation to these special families. A general bridge from characteristic factor multiplicity to Mathlib eigenspace dimension is also separate from these statements.
 
-## Current integration status and geometric boundary
+## Integration status and geometric boundary of the baseline
 
-Every selected declaration in the current 17 audit sources is covered by the recorded local or unchanged historical evidence. The repository has 26 source modules. A successful complete build and audit run of the published revision is not yet asserted by this ledger; the full workflow remains the integration gate.
+The 4 December snapshot included 26 source modules and 17 audit files. Its archived local and historical evidence covers every declaration selected by those audits. The full workflow builds the library and audits every declaration selected at the revision it checks.
 
 No affine dimension theorem or separately packaged convex-face predicate for the density solution sets is asserted. The complex kernel dimensions **1, 6, 7** are checked, and all pair/triple finite-data solution sets are now proved equal. The manuscript's affine dimensions **0, 35, 48** still require further formal work. The proposed next steps are documented as an unverified plan in [docs/DENSITY_FACE_PLAN.md](docs/DENSITY_FACE_PLAN.md).
 
@@ -168,3 +168,24 @@ The following manuscript work remains after the checks recorded above:
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.
+
+## Manuscript v4.2 additions
+
+| Source | Checked statement | Connection to the manuscript |
+|---|---|---|
+| `BrodyTrace`, `BrodyFourier`, `BrodyProjector` | Fourier inversion for a continuous integrable planar kernel with a nonnegative integrable Fourier density, positivity of an integrated cosine mode, the trace lower bound and the rank-one overlap formula. | These give the reverse integral inequality in the proof of Theorem 20.5 on a compact measured window. Scaling can be incorporated in the window's coordinate map. |
+| `BrodyWindow` | On a bounded measurable planar window, a test that is nonpositive outside a ball and overlap bounded locally by the normalized Gaussian plus an error give an upper bound on the double integral. | This proves the integral comparison in the forward inequality in Theorem 20.5. The estimate on the overlap of the holomorphic lifts is a hypothesis. |
+| `HexagonalModes` | The six shortest vectors of the triangular quadratic form, the gap to the next shell, a uniform estimate for polynomially weighted Gaussian tails, and the minimum of the first-shell trigonometric polynomial for each parity. | The peak coefficients in Proposition 20.7 follow from the stated uniform first-shell approximation. The construction of the associated holomorphic theta map and the derivation of its energy expansion remain open here. |
+| `BrodyBounds` | A bound on the peak of a periodic candidate yields a bound on the deficit, which combines with the Fourier estimate to give the exponential rate. The sharper two-sided estimates imply the polynomial exponent and logarithmic remainder. | The sequence `D` and exponent `B` are parameters. Applying the results to the geometric deficit $1-\rho_{1,d}$ and specializing $B=\pi/\sqrt{3}$ in Theorems 20.1 and 20.17 requires the geometric estimates and the sharp planar Fourier certificate. The local holomorphic estimates, thin-annulus argument and full asymptotics for Brody energy density remain open here. |
+| `CriticalDistinguishability` | At each noncollinear critical unit source, two distinct positive trace-one states of ranks 1 and 6 reproduce all 27 coordinates. A projective measurement gives probabilities 1 and 1/6 on these states. | The six-dimensional witness kernel and the coordinate observables are those of the existing project. The theorem constructs a rank-one state and a uniform mixture in that kernel. A second result instantiates the source with $u=3e_1/5$ and $v=4e_2/5$. |
+
+To build and audit these additions after fetching the pinned Mathlib cache:
+
+```sh
+lake build SedenionicHopf.BrodyBounds SedenionicHopf.BrodyProjector SedenionicHopf.BrodyWindow
+lake build SedenionicHopf.HexagonalModes SedenionicHopf.CriticalDistinguishability
+lake env lean AuditBrody.lean > AuditBrody.lean.log
+python3 scripts/check_axioms.py --source AuditBrody.lean AuditBrody.lean.log
+lake env lean AuditCriticalDistinguishability.lean > AuditCriticalDistinguishability.lean.log
+python3 scripts/check_axioms.py --source AuditCriticalDistinguishability.lean AuditCriticalDistinguishability.lean.log
+```

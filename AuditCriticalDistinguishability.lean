@@ -1,0 +1,6 @@
+import SedenionicHopf.CriticalDistinguishability
+
+#print axioms SedenionicHopf.CriticalDistinguishability.distinguish_in_frame
+#print axioms SedenionicHopf.CriticalDistinguishability.exists_kernel_frame
+#print axioms SedenionicHopf.CriticalDistinguishability.critical_distinguishable_states
+#print axioms SedenionicHopf.CriticalDistinguishability.explicit_distinguishable_states
