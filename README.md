@@ -2,9 +2,13 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, version 1.8, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, starting with the version 1.8 coordinate and matrix proofs and extending to the version 4.2 results below. The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
 
-**Current recorded evidence: 193 distinct selected declarations have passed Lean compilation and axiom audits: 117 in pinned historical CI jobs and 76 in six local module audits.** The historical audit sources and their complete project import closures were checked byte for byte against the current sources. The local results are tied to source hashes and complete logs in the [4 December 2026 evidence package](verification/2026-12-04/manifest.json). A successful full integration run of the current revision is not yet asserted, and the repository does not formalize the whole manuscript. [VERIFICATION.md](VERIFICATION.md) records the exact evidence and remaining obligations.
+**4 December baseline evidence: 193 distinct selected declarations have passed Lean compilation and axiom audits: 117 in pinned historical CI jobs and 76 in six local module audits.** The historical audit sources and their complete project import closures were checked byte for byte against the current sources. The local results are tied to source hashes and complete logs in the [4 December 2026 evidence package](verification/2026-12-04/manifest.json). The package records the selected checks run on that snapshot. [VERIFICATION.md](VERIFICATION.md) records the exact evidence and remaining obligations.
+
+## Manuscript v4.2 additions
+
+Chapter 20 uses a positive Fourier kernel to bound the integrated overlap of rank-one projectors. The planar formalization includes that lower bound, the complementary upper bound from a local Gaussian overlap estimate, the first six triangular-lattice modes and a Gaussian tail estimate. The logarithmic results take the geometric deficit estimates as explicit hypotheses. The finite-measurement formalization also constructs two compatible density matrices with different predictions for a further measurement. See the [theorem-level scope and commands](VERIFICATION.md#manuscript-v42-additions).
 
 ## Verified scope
 
@@ -57,7 +61,7 @@ All six module builds and their exact-coverage axiom audits passed with Lean 4.1
 | `DensityFaces` | 4 | Each pair's 18 coordinate expectations defines the same complex density-matrix solution set as the full 27, for every unit source, including both critical strata. |
 | **Local total** | **76** | **117 historical + 76 local = 193 distinct selected declarations.** |
 
-The audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. These counts describe the selected formal declarations, not the number or percentage of manuscript theorems.
+The 4 December baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. These counts describe the selected formal declarations, not the number or percentage of manuscript theorems.
 
 `DensityFaces` establishes equality of the finite-data solution sets. A separate convex-face predicate and the affine dimensions 0, 35, 48 have not yet been formalized. The checked complex kernel dimensions 1, 6, 7 alone do not complete those geometric statements.
 

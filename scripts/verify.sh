@@ -16,7 +16,8 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   FiniteMeasurements Fibers ImageEquations DirectionalKernel JacobianRank
   FiberPlanes WitnessKernels DensityUniqueness DensityFaces AnalyticDerivative MetricWitness
   MultiplicationGram Sharpness Gaps PairPolynomial SpectralBlocks MatrixSpectra
-  CriticalGap TripleNormalForm)
+  CriticalGap TripleNormalForm BrodyBounds BrodyTrace BrodyFourier BrodyProjector
+  BrodyWindow HexagonalModes CriticalDistinguishability)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log
