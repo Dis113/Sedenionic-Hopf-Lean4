@@ -36,4 +36,5 @@ import SedenionicHopf.DensityUniqueness
 import SedenionicHopf.DensityFaces
 
 import SedenionicHopf.BrodyBounds
+import SedenionicHopf.BrodyProjector
 import SedenionicHopf.HexagonalModes

@@ -180,4 +180,33 @@ theorem rate_of_fourier_and_periodic {K : ℝ} (hC : 0 < C)
     apply (div_le_iff₀ hdp).2
     linarith
 
+/-- The density of a single admissible construction bounds the optimal density
+from below. For a mean-one energy field its reciprocal peak is that density. -/
+theorem periodic_bound_of_reciprocal_peak {ρ M : ℕ → ℝ}
+    (hcandidate : ∀ᶠ d in atTop, 1 / M d ≤ ρ d)
+    (hpeak : ∀ᶠ d : ℕ in atTop,
+      1 ≤ M d ∧ M d ≤ 1 + C * (d : ℝ) * Real.exp (-B * d)) :
+    ∀ᶠ d : ℕ in atTop, 1 - ρ d ≤ C * (d : ℝ) * Real.exp (-B * d) := by
+  filter_upwards [hcandidate, hpeak] with d hc hp
+  have hM : 0 < M d := zero_lt_one.trans_le hp.1
+  calc
+    1 - ρ d ≤ 1 - 1 / M d := sub_le_sub_left hc 1
+    _ = (M d - 1) / M d := by field_simp [hM.ne']
+    _ ≤ M d - 1 := div_le_self (sub_nonneg.mpr hp.1) hp.1
+    _ ≤ _ := by linarith [hp.2]
+
+/-- The Fourier obstruction and the peak estimate on an admissible periodic
+family yield the leading rate for the optimal deficit. Taking `B = π / √3`
+gives the planar sharp exponent in (20.2). -/
+theorem rate_of_fourier_and_reciprocal_peak {ρ M : ℕ → ℝ} {K : ℝ} (hC : 0 < C)
+    (hpos : ∀ᶠ d in atTop, 0 < 1 - ρ d)
+    (hfourier : ∀ᶠ d : ℕ in atTop, -Real.log (1 - ρ d) ≤
+      B * d + K * Real.sqrt ((d : ℝ) * Real.log (d : ℝ)))
+    (hcandidate : ∀ᶠ d in atTop, 1 / M d ≤ ρ d)
+    (hpeak : ∀ᶠ d : ℕ in atTop,
+      1 ≤ M d ∧ M d ≤ 1 + C * (d : ℝ) * Real.exp (-B * d)) :
+    Tendsto (fun d : ℕ => -Real.log (1 - ρ d) / (d : ℝ)) atTop (𝓝 B) :=
+  rate_of_fourier_and_periodic (D := fun d => 1 - ρ d) hC hpos hfourier
+    (periodic_bound_of_reciprocal_peak hcandidate hpeak)
+
 end SedenionicHopf.Brody
