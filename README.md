@@ -2,9 +2,9 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. A further extension proves concrete analytical foundations of **Chapter 20**, including its elementary admissible Schwartz test and the finite-radius Fourier integral comparison. The full 43 numbered results of Chapter 20 remain open. The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. A further extension proves concrete analytical foundations of **Chapter 20**, including its elementary admissible Schwartz test and the finite-radius Fourier integral comparison. **Lemma 20.9 is now fully formalized for the actual Bargmann integral, including both correlation identities and an explicit uniform bound for its final O-term. The other 42 numbered results remain open.** The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
 
-**Current recorded evidence covers 549 distinct selected declarations: 333 in the successful complete fiber-topology CI run, plus 216 public definitions, instances, and theorems in the locally compiled and exhaustively axiom-audited Chapter 20 extension.** The [complete parent run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48384717949) passed at commit `4f1bfce9ca6ace2b8e0744def1ef02744d9e53d2` on 9 December 2026; its full log was inspected. All 59 parent module and audit sources are unchanged. Exact source hashes, build/audit logs, and the unchanged-parent receipt are in the [Chapter 20 evidence package](verification/2026-12-09-chapter20/manifest.json). The earlier [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json) and [density-face](verification/2026-12-09/manifest.json) evidence is retained. Full integration for each published commit is tracked by [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml). [VERIFICATION.md](VERIFICATION.md) records the exact mathematical scope and remaining manuscript obligations.
+**Current recorded evidence covers 709 distinct selected declarations: 549 in the successful complete Chapter 20 foundation CI run, plus 160 exhaustively audited declarations in the Gaussian-correlation continuation.** The [complete parent run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48416471554) passed at commit `ff65d4ae85450abc3eedee45e441733998abee6c`; its full log was inspected, as was the successful [PR integration run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48416909862). All 75 parent module and audit sources are unchanged. Exact source hashes, build/audit logs and the parent-CI receipt are in the [Gaussian-correlation evidence package](verification/2026-12-10-gaussian-correlation/manifest.json). The earlier [Chapter 20 foundations](verification/2026-12-09-chapter20/manifest.json), [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), and [density-face](verification/2026-12-09/manifest.json) evidence is retained. The complete repository selection is **65 modules, 24 audits and 762 printed records**. Full integration for each published commit is tracked by [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); [VERIFICATION.md](VERIFICATION.md) distinguishes local verification from that commit-specific gate.
 
 ## Verified scope
 
@@ -26,6 +26,7 @@ The source coordinates are `(a, b, u₁, …, u₇, v₁, …, v₇)`, where `u,
 | Multiplication Gram reconstruction | The actual Cayley–Dickson left-multiplication Gram determines the oriented bivector and marked axis, with an exact Hilbert–Schmidt distance identity on unit sources. |
 | Characteristic determinants | Full 16-dimensional factorizations on the aligned critical slice and the canonical triple source family. The aligned critical slice also has verified least-positive-characteristic-root statements, including the collinear endpoint. General orientation reduction remains outstanding. |
 | Chapter 20 analytical foundations | Infinite rank of the exponential kernel on any complex Euclidean ball; actual Fourier positivity and matrix-integral comparison; normalized homogeneous projectors; explicit first-moment boundary error; uniform averaging over all centers; and a complete elementary Gaussian Schwartz certificate. The finite-radius obstruction states its Gaussian-overlap hypothesis explicitly. |
+| Chapter 20, Lemma 20.9 | Both exact Gaussian correlation identities for the actual compactly supported Bargmann integral; actual spectral square integrability; the sharp total integral bound; and a quantitative, dimension-independent-in-the-target version of the contextual window bound. |
 
 The rank strata above use `A = a² + b²`: the regular case has `A > 0`; the two critical cases have `A = 0`, distinguished by whether `u × v` is nonzero. Fiber and tangent-rank statements carry the normalization hypotheses stated in their Lean declarations.
 
@@ -45,7 +46,69 @@ For `r < 1`, the least positive characteristic roots of the actual witnesses `W�
 
 `TripleNormalForm` proves the complete characteristic determinant of `W₃/3` for the unit source `(a + b e₁, c e₂)`, including degenerate parameter values. The passage from every source to this canonical family, or from every critical axis to `e₃`, has not been formalized. Polynomial factor multiplicities are retained, but a general identification with Mathlib eigenspace dimensions is a separate obligation.
 
-## Chapter 20: concrete analytical foundations
+## Chapter 20: complete Gaussian correlation lemma 20.9
+
+`Chapter20GaussianCorrelation.lemma_20_9` and its concrete complex-space
+specialization `lemma_20_9_complex` prove the full correlation lemma for
+
+$$
+F(z)=\int_{B_T}e^{\pi\sum_jz_j\overline{w_j}}G(w)e^{-\pi\|w\|^2}\,dw.
+$$
+
+The input assumptions are coordinatewise integrability of `G` on the
+actual ball, `T >= 0`, and `lambda > 0`. The theorem uses the existing
+Euclidean norm, its natural Borel structure and Lebesgue measure. Define
+`p(x) = exp(-pi*lambda*norm(x)^2) F(x)F(x)*`, `b = trace p`, and
+`D(xi) = exp(pi*norm(xi)^2/(2*lambda))*fourier(b)(xi)`. For the literal
+phase-weighted correlation `K` in the manuscript, the conclusions are
+
+$$
+\widehat K_h(\xi)
+ =D(\xi)e^{-\pi\|\xi-\lambda Jh\|^2/(2\lambda)},
+$$
+
+$$
+\int\operatorname{Tr}\bigl(p(x+h/2)p(x-h/2)\bigr)\,dx
+ =\int |D(\xi)|^2e^{-\pi\lambda\|h+J\xi/\lambda\|^2}\,d\xi,
+\qquad
+\int|D|^2\le\lambda^n\left(\int b\right)^2.
+$$
+
+Here `Jz = i*z` and the real source dimension is `2*n`. Integrability of
+`b` and `norm(D)^2` is a proved conclusion. No output Fourier identity,
+contour shift or output-integrability condition is an assumption of the
+final theorem. The second identity is also stated with the actual complex
+`Matrix.trace`; its reality is proved from the constructed matrices.
+
+For the contextual window, `window_deconvolved_norm_sq_integral_le`
+assumes the actual input bound
+`norm(G(w)) * exp(-pi*norm(w)^2/2) <= M` almost everywhere on the input
+ball, using the **Euclidean target norm**, with `M >= 0`. For
+`lambda = 1 + (S^2)^(-1)`, `S >= 1`, and `Vwindow = (S^2/2)^n`, it proves
+
+$$
+\int|D|^2\le128^n M^4 V_{\mathrm{window}}^2.
+$$
+
+The constant is uniform in the target dimension `d`, input radius `T`,
+and window scale `S`. This gives an explicit version of the source's
+`O(Vwindow^2)`. The preceding construction of a near-flat holomorphic
+lift in 20.8, the estimate of `F-G`, and the linearization of `b` are
+separate obligations; this lemma does not claim them.
+
+The proof uses literal Gaussian integrals with independent real and
+imaginary linear terms, absolute Gaussian majorants, Fourier/Fubini,
+Parseval derived from integrable Fourier inversion, and the actual
+outer-product Cauchy--Schwarz inequality. Thirteen new modules and all
+**160 public declarations**, including the complex-structure interface,
+passed their combined import-closure build and exhaustive axiom audit.
+Only `propext`, `Classical.choice`, and `Quot.sound` occur.
+
+The [complete result map](docs/CHAPTER20_FORMALIZATION.md) marks **20.9 as
+complete and the other 42 numbered results as open**. The previously
+proved foundations below remain available independently.
+
+## Chapter 20: earlier analytical foundations
 
 Fourteen new modules prove the kernel, Fourier, projector, ball-geometry and
 averaging arguments used in Chapter 20. The main assembled result is
@@ -106,13 +169,16 @@ bounds, and compact-source dependencies from Chapter 19 are also separate.
 The [complete 43-result scope and dependency map](docs/CHAPTER20_FORMALIZATION.md)
 states these boundaries for every numbered result.
 
-The two Chapter 20 audit files select every public non-abbreviation
-declaration exactly once: **163** in `AuditChapter20Fourier.lean` and **53**
+The two original Chapter 20 audit files select every public non-abbreviation
+declaration of the fourteen foundation modules exactly once: **163** in `AuditChapter20Fourier.lean` and **53**
 in `AuditChapter20Integral.lean`. The new
 `scripts/check_chapter20_coverage.py` enforces this 216-declaration coverage
 and rejects admission or additional-axiom commands in these modules.
-Both audits passed, allowing only `propext`, `Classical.choice`, and
-`Quot.sound`; the combined new-target build also passed.
+Both foundation audits passed, allowing only `propext`, `Classical.choice`, and
+`Quot.sound`; their complete published-commit integration subsequently passed.
+The Gaussian continuation adds `AuditChapter20Gaussian.lean` with 160
+declarations. The same coverage gate now enforces **376 declarations across
+27 Chapter 20 modules**.
 
 ## Fiber topology extension for v4.13
 
@@ -146,7 +212,7 @@ All six module builds and their exact-coverage axiom audits passed with Lean 4.1
 | `DensityFaces` | 4 | Each pair's 18 coordinate expectations defines the same complex density-matrix solution set as the full 27, for every unit source, including both critical strata. |
 | **Local total** | **76** | **117 historical + 76 local = 193 distinct selected declarations.** |
 
-The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension added another 79 declarations in two audits, reaching 333 declarations and 386 printed records. The Chapter 20 foundation extension adds 216 public declarations in two audits, bringing the current selection to **549 distinct declarations and 602 printed records across 23 files**, with **52 source modules**. These counts describe formal declarations, not the number or percentage of manuscript theorems.
+The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension added another 79 declarations in two audits, reaching 333 declarations and 386 printed records. The Chapter 20 foundation extension added 216 public declarations in two audits, reaching 549 distinct declarations and 602 printed records across 23 files, with 52 source modules. The Gaussian-correlation continuation adds 160 declarations in one audit and 13 modules, bringing the current selection to **709 distinct declarations and 762 printed records across 24 files**, with **65 source modules**. These counts describe formal declarations, not the number or percentage of manuscript theorems.
 
 The earlier `DensityFaces` module establishes equality of the finite-data solution sets. The new `DensityExposed` and `DensityFaceDimensions` modules complete the separate geometric face predicates and the affine dimensions **0, 35, 48**.
 
@@ -185,4 +251,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. The full numbered results of Chapter 20 remain separate from the analytical foundations proved here. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20, the 42 full numbered results other than the completed Lemma 20.9 remain open. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

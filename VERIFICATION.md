@@ -2,9 +2,90 @@
 
 ## Current status
 
-**549 distinct selected declarations have verification evidence: 333 in a successful complete fiber-topology CI run and 216 in the new locally compiled and exhaustively axiom-audited Chapter 20 extension.** The current audit sources contain **602 printed records across 23 audit files**, covering selections from **52 source modules**. The 53 records in `Audit.lean` duplicate specialized audits. The [Chapter 20 evidence manifest](verification/2026-12-09-chapter20/manifest.json) identifies the new source snapshot, every selected declaration, build/audit logs, and compiled-module hashes. The [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), [density-face](verification/2026-12-09/manifest.json), and [earlier](verification/2026-12-04/manifest.json) evidence is retained.
+**709 distinct selected declarations have verification evidence: 549 in the successful complete Chapter 20 foundation CI run and 160 in the locally compiled and exhaustively axiom-audited Gaussian-correlation continuation.** The current audit sources contain **762 printed records across 24 audit files**, covering selections from **65 source modules**. The 53 records in `Audit.lean` duplicate specialized audits. The [Gaussian-correlation manifest](verification/2026-12-10-gaussian-correlation/manifest.json) identifies the new source snapshot, every selected declaration, build/audit logs and compiled-module hashes. The earlier [Chapter 20 foundations](verification/2026-12-09-chapter20/manifest.json), [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), [density-face](verification/2026-12-09/manifest.json), and [baseline](verification/2026-12-04/manifest.json) evidence is retained.
 
 The source-coverage count is not a count of manuscript theorems or a percentage of the manuscript formalized. Successful audits establish the declarations they print, including their transitive axiom dependencies. Full integration for each subsequent commit is reported by the repository's [verification workflow](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); local checks and completed parent runs are identified separately below.
+
+## Complete Lemma 20.9 checked on 10 December 2026 (Europe/Warsaw)
+
+The full Gaussian correlation lemma is now proved for the literal Bargmann
+integral in `Chapter20GaussianCorrelation.lemma_20_9`, with its concrete
+standard complex Euclidean specialization `lemma_20_9_complex`. The
+source is `BargmannLift.lift`, an actual Lebesgue integral over `ball 0 T`
+of `exp(pi*h(z,w)) G(w) exp(-pi*norm(w)^2)`.
+
+The final hypotheses concern coordinatewise integrable input on the ball,
+`T >= 0`, `lambda > 0`, and real source dimension `2*n`. Both exact
+correlation identities and the sharp inequality
+
+$$
+\int |D(\xi)|^2\,d\xi
+\le\lambda^n\left(\int b(x)\,dx\right)^2
+$$
+
+are conclusions. The required integrability of the actual output density,
+Fourier transforms, and `norm(D)^2` is derived. The first Fourier identity
+is not an assumption of the final result. The second identity has a
+version with the literal complex `Matrix.trace` of the constructed
+weighted outer products, and the concrete source uses `Jz = i*z`, its
+existing Euclidean norm and its natural Borel measure.
+
+The contextual final `O(Vwindow^2)` is completed by
+`window_deconvolved_norm_sq_integral_le`: for the actual Euclidean input
+bound `norm(G(w))*exp(-pi*norm(w)^2/2) <= M` almost everywhere on the
+input ball, `M >= 0`, `S >= 1`, `lambda = 1 + (S^2)^(-1)` and
+`Vwindow = (S^2/2)^n`, the bound is explicitly
+
+$$
+\int |D|^2\le128^n M^4 V_{\mathrm{window}}^2.
+$$
+
+This constant is independent of the target dimension `d`, input radius
+`T`, and window scale `S`. The proof uses the norm of one actual
+Euclidean-vector Bochner integral, so no sum of coordinate estimates
+introduces a hidden factor of `d`.
+
+All **13 new modules** and their complete import closure passed
+`lake build SedenionicHopf.Chapter20GaussianCorrelation`, without warnings.
+`AuditChapter20Gaussian.lean` then printed exactly **160 declarations**;
+`scripts/check_axioms.py --source` accepted every record, with only
+`propext`, `Classical.choice`, and `Quot.sound` allowed. The selection
+includes all explicitly written public definitions and theorems plus the
+complex-structure type, constructor, and its two projections. Private
+proof dependencies are checked transitively. No admitted proof or
+additional axiom is used.
+
+The Chapter 20 coverage gate now checks **376 declarations in 27 modules**:
+163 in the Fourier audit, 53 in the integral audit, and 160 in the new
+Gaussian audit. The new [evidence package](verification/2026-12-10-gaussian-correlation/manifest.json)
+contains the complete new audit log, combined-target build log, all 13
+compiled-module hashes, and **97 exact source/configuration/script hashes**.
+The local check date is 10 December in Europe/Warsaw; the UTC timestamp
+is recorded separately in the manifest.
+
+**Lemma 20.9 is complete; the other 42 numbered results remain open.**
+This does not prove the preceding local metric reduction in 20.8, the
+approximation of `G` by `F`, or the window linearization. Nor does it close
+the projective capacity, theta, advanced moment, or compact-source
+results. The [full result map](docs/CHAPTER20_FORMALIZATION.md) makes these
+boundaries explicit.
+
+### Complete parent integration for the Gaussian continuation
+
+[Run 48416471554, job 148705804235](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48416471554/job/148705804235)
+passed for commit `ff65d4ae85450abc3eedee45e441733998abee6c`. Its full log
+records **53 successful build stages (52 modules plus the root), 23 audits,
+602 records, 549 distinct selected declarations, and 83 source-hash checks**.
+The corresponding [PR run 48416909862](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48416909862)
+also passed; its tested merge tree was identical to the head tree.
+
+All **52 parent module sources and 23 parent audit sources are unchanged**.
+The [parent receipt](verification/2026-12-10-gaussian-correlation/parent-ci.json)
+and [log excerpt](verification/2026-12-10-gaussian-correlation/parent-ci-excerpt.txt)
+preserve that evidence. No fresh complete local rebuild of the expensive
+older spectral modules is claimed. Full integration for the new published
+commit is the separate GitHub Actions gate; its result is recorded in
+the continuation PR after the complete workflow finishes.
 
 ## Chapter 20 foundations checked on 9 December 2026
 
@@ -52,8 +133,9 @@ actual admissible Schwartz witness `(1-‖x‖²) exp(-(n+1)‖x‖²)` in real
 dimension `2*n`, including all derivative/decay bounds, the literal Fourier
 formula, signs, values at zero, and exact exponent
 `B = (n+1)^(1+1/n)/2`. This completes the unnumbered elementary-test
-calculation following 20.5. **All 43 full numbered results of Chapter 20
-remain open.** See the [full scope and dependency map](docs/CHAPTER20_FORMALIZATION.md).
+calculation following 20.5. This foundation snapshot alone did not close a
+full numbered Chapter 20 result. The Gaussian continuation above now closes
+20.9; the other 42 remain open. See the [full scope and dependency map](docs/CHAPTER20_FORMALIZATION.md).
 
 ### Complete parent integration confirmed
 
@@ -222,7 +304,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-Every selected declaration in the current 23 audit sources is covered by the unchanged complete parent evidence or the new local checks. The repository has 52 source modules. The full workflow remains the integration gate for each published commit; its status must be read for that commit.
+Every selected declaration in the current 24 audit sources is covered by the unchanged complete parent evidence or the new local checks. The repository has 65 source modules. The full workflow remains the integration gate for each published commit; its status must be read for that commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
@@ -248,7 +330,7 @@ The verification script performs these gates:
 4. Reject `sorryAx` and admitted-proof warnings in the build log.
 5. Run `CoreAudit.lean` and every `Audit*.lean`. For each log, `scripts/check_axioms.py --source` requires exactly the declaration names and repetition counts requested by that audit source. Empty, incomplete, extra, or unexpected-axiom audit results fail the check.
 6. Require every audited axiom dependency to be one of `propext`, `Classical.choice`, or `Quot.sound`.
-7. Check that the Chapter 20 audits cover every public non-abbreviation declaration in its fourteen modules exactly once, with no admission or additional-axiom commands.
+7. Check that the three Chapter 20 audits cover every explicitly written public definition and theorem in its 27 modules exactly once, together with the complex-structure interface, with no admission or additional-axiom commands.
 8. Recheck the source hashes so concurrent source changes invalidate the run.
 
 CI uses this same script with a 180-minute job allowance for the initial full build. It checks that dependency updating leaves the tracked manifest unchanged, and caches only the project build directory `.lake/build` under keys containing the toolchain, manifest, and commit. A cache restore does not skip normal Lake rebuilding or any audit. Diagnostics are uploaded on success or failure. Newer runs on the same ref cancel obsolete in-progress runs.
@@ -275,7 +357,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- All full numbered statements 20.1--20.43: the holomorphic gauge and polarization bridges, capacity definitions and uniform asymptotics, theta constructions, advanced moment and optimization arguments, and the compact-source dependencies from Chapter 19. The concrete analytical foundations and elementary Schwartz certificate listed above are completed subresults.
+- The 42 numbered Chapter 20 statements other than the completed Lemma 20.9: the holomorphic gauge and polarization bridges, local metric reduction, capacity definitions and uniform asymptotics, theta constructions, advanced moment and optimization arguments, and the compact-source dependencies from Chapter 19. The Gaussian correlation lemma, earlier analytical foundations and elementary Schwartz certificate are completed at the scopes recorded above.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

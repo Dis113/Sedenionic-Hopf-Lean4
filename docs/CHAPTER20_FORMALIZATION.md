@@ -1,21 +1,37 @@
 # Chapter 20: formalization scope and dependencies
 
-**All 43 full numbered statements of Chapter 20 remain open.** The current
-work proves concrete ingredients, including an explicit finite-radius
-Fourier inequality for actual normalized projectors on Euclidean balls
-and an elementary admissible Schwartz test with its exact Fourier
-transform and exponent. These are substantial parts of the argument, but
-they do not yet imply the manuscript's holomorphic capacity theorems.
+**Lemma 20.9 is complete for the manuscript's actual Bargmann integral,
+including both identities, the sharp total integral estimate, and an
+explicit form of the contextual `O(Vwindow²)` bound. The other 42 full
+numbered statements remain open.** The verified foundation also includes
+the finite-radius Fourier inequality used in 20.5 and an elementary
+admissible Schwartz test. These results do not yet prove the manuscript's
+holomorphic capacity theorems.
 
-All fourteen local builds and their combined import-closure build passed.
-**Every one of the 216 public non-abbreviation declarations passed the
-exhaustive axiom audit**, allowing only `propext`, `Classical.choice`, and
-`Quot.sound`. The two audits contain 163 and 53 declarations, respectively.
-The [verification package](../verification/2026-12-09-chapter20/manifest.json)
-records the exact source snapshot, compiled-module hashes, and complete
-local logs. Full integration for the published commit is tracked by the
-repository's GitHub Actions workflow. The [verification ledger](../VERIFICATION.md)
-separates that gate from the successful local checks and completed parent CI.
+## Verification snapshots
+
+The historical Fourier-transfer foundation consists of **14 modules and
+216 public non-abbreviation declarations**. Its two exhaustive audits
+contain 163 and 53 declarations, and all builds and audits passed with
+only `propext`, `Classical.choice`, and `Quot.sound`. The
+[foundation verification package](../verification/2026-12-09-chapter20/manifest.json)
+records its source snapshot, compiled-module hashes, and local logs.
+The published foundation commit is
+`ff65d4ae85450abc3eedee45e441733998abee6c`; its
+[full CI run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48416471554/job/148705804235)
+passed. These historical counts do not include the Gaussian-correlation extension.
+
+The Lemma 20.9 extension adds **13 modules and 160 public declarations**.
+The combined build of `Chapter20GaussianCorrelation` and its import closure
+passed, and `AuditChapter20Gaussian.lean` covered all 160 declarations,
+again using only the three standard axioms above. The
+[Gaussian-correlation verification package](../verification/2026-12-10-gaussian-correlation/manifest.json)
+records this local verification, completed on 10 December 2026 in the
+Europe/Warsaw timezone. Together the two extensions comprise **27 modules
+and 376 audited public declarations**. Full remote CI for the new published
+extension is a separate integration gate; this document does not claim
+that it has already passed. The [verification ledger](../VERIFICATION.md)
+tracks the publication and CI evidence separately from the completed local checks.
 
 The integral version of v4.13 contains **43 numbered results, 20.1--20.43**.
 The last result is Corollary 20.43, not an unnumbered consequence of
@@ -47,7 +63,7 @@ Source locations below refer to this snapshot. `R` means
 the first line of the numbered result. The source bundle is separate from
 this Lean repository.
 
-## Concrete core and verification boundary
+## Fourier-transfer foundation: 14 modules
 
 | Module or work item | Mathematical content | Verification status |
 |---|---|---|
@@ -66,13 +82,11 @@ this Lean repository.
 | `GaussianOverlap` | Integration of a stated Gaussian overlap estimate, with the error confined to the interaction ball. | Local build successful |
 | `LocalFourierObstruction` | The explicit finite-radius numerical inequality assembled from actual projectors, a Fourier-positive test, ball geometry, and a stated Gaussian overlap estimate. | Local build successful |
 
-The statuses refer to local checking of the listed source modules. A
-combined local build of `ExponentialKernel`, `LocalFourierObstruction`,
-and `GaussianFourierCertificate`, including their import closure, also
-succeeded. The final integration record must additionally identify the source revision,
-the declarations covered by the axiom audit, and the complete build and
-CI outcome. A successful local build does not by itself establish all of
-those repository-wide claims.
+The table records the historical foundation. Its combined build of
+`ExponentialKernel`, `LocalFourierObstruction`, and
+`GaussianFourierCertificate`, its exhaustive axiom audits, and its published
+CI outcome are recorded above. The completed Lemma 20.9 extension is
+described separately below.
 
 ### Exponential kernel
 
@@ -319,8 +333,173 @@ estimate as a hypothesis. `GaussianOverlap` and
 the holomorphic argument establishing that hypothesis is still Lemma
 20.4. All norms in that bridge are the existing Euclidean norms, and the
 Fourier phase and Gaussian normalization are consistent throughout. This
-review concerns mathematical scope; the final integration and axiom
-audit remain separate verification obligations.
+review concerns mathematical scope. The verification records above
+identify the completed local builds and axiom audits; publication and
+remote CI remain distinct integration checks.
+
+## Completed Lemma 20.9: actual Gaussian correlation
+
+The source is `lem:gauss33` at R:694, with the Bargmann construction
+introduced at R:669. The complete application is
+`Chapter20GaussianCorrelation.lemma_20_9`, its literal complex-space
+specialization is `lemma_20_9_complex`, and the contextual window bound is
+`window_deconvolved_norm_sq_integral_le`. The application module and its
+entire import closure have passed the local build and exhaustive axiom
+audit described above.
+
+### Input and exact objects
+
+On the existing Euclidean space `EuclideanSpace ℂ (Fin n)`, take `T >= 0`,
+`lambda > 0`, and a vector `G` with `d` complex coordinates, each integrable
+with respect to Lebesgue measure restricted to `B_T(0)`. These are
+hypotheses on the input. No transform identity, spectral integrability,
+or estimate on the output is assumed.
+
+`ComplexStructure.canonical n` is multiplication by `i`. Its real inner
+product, norm, topology, Borel measurable structure, and Lebesgue measure
+are the existing Euclidean ones. `hermitian_eq_sum` proves agreement with
+the manuscript's convention, linear in the first argument. The actual
+function in `BargmannLift.lift` is therefore
+
+\[
+ F(z)=\int_{B_T(0)}
+       e^{\pi\sum_jz_j\overline{w_j}}G(w)e^{-\pi\|w\|^2}\,dw.
+\]
+
+The coordinate definition is proved equal to a single Bochner integral
+in the Euclidean target `C^d`. In particular, its target norm is the sum
+of squared coordinate moduli, followed by the square root, rather than
+the supremum norm on a function type.
+
+The matrix and spectral definitions are exactly
+
+\[
+ p(x)=e^{-\pi\lambda\|x\|^2}F(x)F(x)^*,\qquad
+ b(x)=\operatorname{Tr}p(x),\qquad
+ D(\xi)=e^{\pi\|\xi\|^2/(2\lambda)}\widehat b(\xi).
+\]
+
+Here `matrixField` uses the actual outer product, with the displayed
+Gaussian weight. The trace is proved real and nonnegative. It is not
+normalized to trace one. The Fourier transform is Mathlib's actual
+Lebesgue Fourier integral with phase `exp(-2 pi i <x,xi>)`; `D` is a
+complex-valued amplitude.
+
+The correlation is also literal:
+
+\[
+ K(x,h)=e^{\pi i\lambda x\cdot Jh
+              -\pi\lambda(\|x\|^2+\|h\|^2/4)}
+              F(x-h/2)^*F(x+h/2),\qquad Jh=ih.
+\]
+
+### Verified conclusions
+
+The public bundle proves `b` is integrable and `|D|^2` is integrable,
+as well as both identities, for every displacement and frequency:
+
+\[
+ \mathcal F_xK(\xi,h)
+ =D(\xi)e^{-\pi\|\xi-\lambda Jh\|^2/(2\lambda)},
+\]
+
+\[
+ \int\operatorname{Tr}\bigl(p(x+h/2)p(x-h/2)\bigr)\,dx
+ =\int|D(\xi)|^2e^{-\pi\lambda\|h+J\xi/\lambda\|^2}\,d\xi.
+\]
+
+The second statement is available with the literal complex matrix trace,
+not only its real part; `trace_matrixField_mul` proves that taking the
+real part loses no information. The same application proves the sharp
+total integral estimate
+
+\[
+ \int|D(\xi)|^2\,d\xi
+ \le\lambda^n\left(\int b(x)\,dx\right)^2.
+\]
+
+The source's hypotheses on the holomorphic lift are stronger than the
+componentwise `L1` condition needed for these identities. The result
+therefore applies to the actual construction for arbitrary suitable
+input, including the manuscript's lift. It is not a specialization to
+constant input or a finite sum substituted for the displayed integral.
+
+### Explicit contextual `O(Vwindow²)` bound
+
+For `S >= 1`, set
+
+\[
+ \lambda=1+S^{-2},\qquad
+ V_{\mathrm{window}}=(S^2/2)^n.
+\]
+
+Suppose `M >= 0` bounds the actual weighted Euclidean norm of the input
+almost everywhere on the input ball:
+
+\[
+ \|G(w)\|e^{-\pi\|w\|^2/2}\le M.
+\]
+
+The proof uses the norm of the vector Bochner integral to obtain
+
+\[
+ \|F(x)\|e^{-\pi\|x\|^2/2}\le2^nM,
+ \qquad \int b\le8^nM^2V_{\mathrm{window}}.
+\]
+
+It then proves the explicit chain
+
+\[
+ \int|D|^2
+ \le\lambda^n\left(\int b\right)^2
+ \le128^nM^4V_{\mathrm{window}}^2.
+\]
+
+The constant depends only on `n` and `M`. It is independent of the target
+dimension `d`, input radius `T`, window size `S >= 1`, and input `G`
+satisfying the same bound. Thus it gives the manuscript's contextual
+`O(Vwindow²)` for any family with a uniform input bound `M`; uniformity
+is stated explicitly rather than hidden in an asymptotic notation.
+
+### Proof route and module boundary
+
+| New module | Role in the complete lemma |
+|---|---|
+| `ComplexStructure` | Orthogonal complex structure, its real/Hermitian identities, and the concrete `Jz = iz` specialization. |
+| `GaussianLinearSource` | Actual Gaussian integration with independent real and imaginary linear sources. |
+| `BargmannKernel` | Exact Fourier formula and displacement covariance for each literal elementary source pair. |
+| `FourierParameterIntegral` | Fourier transformation through a parameter integral, justified by joint absolute integrability. |
+| `BargmannIntegral` | Actual scalar and vector Bargmann integrals, continuity, bounds, and the product expansion. |
+| `BargmannPairIntegral` | Integration of the computed pair formula against the two actual source functions. |
+| `BargmannKernelBounds` | Gaussian spectral domination derived from the exact pair transform. |
+| `BargmannSpectral` | Integrability of the actual pair transforms and their Gaussian-renormalized amplitudes and squares. |
+| `ParsevalL1` | Parseval and square integrability from continuous `L1` Fourier inversion and Fubini. |
+| `GaussianCorrelationConsequences` | The actual matrix, trace, correlation, and spectral definitions; trace identities, Parseval consequence, and total mass estimate. |
+| `BargmannCorrelation` | Assembly for actual vector Bargmann integrals, discharging every analytic hypothesis of the consequence lemmas. |
+| `BargmannLift` | Literal restriction to the source ball and Gaussian input weight; Euclidean-vector bound and the uniform window constants. |
+| `Chapter20GaussianCorrelation` | The complete public theorem, the actual `C^n` specialization, and the explicit contextual window bound. |
+
+The first identity is proved by expanding the two actual source
+integrals, applying the mixed-source Gaussian formula, and cancelling
+the displacement terms. No contour-shift theorem or assumed correlation
+is used. The required spatial and spectral integrability is derived
+before applying Fourier Fubini and Parseval. The total estimate follows
+from the proved matrix inequality `Tr(p(z)p(w)) <= b(z)b(w)`, translation
+invariance, and the Gaussian mass `lambda^(-n)`.
+
+The generic consequence lemmas accept a Fourier identity as a premise,
+but the final application supplies that premise from the actual
+Bargmann-kernel calculation. Its public hypotheses contain no such
+identity. Likewise, the `L1` and squared-integrability hypotheses of
+those helpers are discharged by `BargmannSpectral` and
+`BargmannCorrelation`.
+
+This completion does not prove the existence of the near-flat lift in
+20.8, the preceding approximation of `F` by `G` on an inner ball, or the
+linearization `b = W + W theta v + negligible error`. Those are separate
+inputs to subsequent results. The window corollary assumes the uniform
+weighted bound on the actual input `G`, exactly where the manuscript's
+context supplies it; it does not assume the desired bound on `D`.
 
 ## The manuscript's main Fourier bound
 
@@ -392,9 +571,10 @@ quantifiers.
 
 ## Complete numbered-result map
 
-**Every full manuscript result in the following table is currently open.**
-The kernel modules above address specific ingredients rather than the
-full conclusions of these rows.
+**Lemma 20.9 is complete as described above; the other 42 full manuscript
+results in this table remain open.** The Fourier-transfer foundation
+addresses additional ingredients without establishing the full
+conclusions of those remaining rows.
 
 | Result | Source label | Location | Full mathematical target |
 |---|---|---|---|
@@ -406,7 +586,7 @@ full conclusions of these rows.
 | 20.6 | `prop:eight32` | R:397 | Periodic lower examples from polarized lattices, including E8 and Leech. |
 | 20.7 | `prop:hex32` | R:494 | Hexagonal theta curves in every target dimension, with parity-dependent prefactors. |
 | 20.8 | `lem:local33` | R:600 | Local reduction of small integrated metric error to a controlled lift and pointwise error. |
-| 20.9 | `lem:gauss33` | R:694 | Exact Gaussian correlation and positive frequency representation. |
+| 20.9 | `lem:gauss33` | R:694 | **Complete:** both exact correlation identities for the actual Bargmann integral, spectral integrability, the sharp total integral estimate, and the explicit contextual window bound. |
 | 20.10 | `lem:shell33` | R:730 | Frequency cost at the sign change of the Fourier test. |
 | 20.11 | `thm:slope33` | R:816 | Sharp lower bound for quadratic error from the Fourier slope. |
 | 20.12 | `cor:concentrate33` | R:911 | Quantitative spectral concentration for nearly optimal maps. |
@@ -447,10 +627,10 @@ full conclusions of these rows.
 | Results | Essential dependencies |
 |---|---|
 | 20.1 | 20.3--20.5; theta constructions 20.6--20.7; sharp Fourier certificates in real dimensions 2, 8, 24. |
-| 20.2, 20.12 | Local reduction 20.8, Gaussian correlation 20.9, shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
+| 20.2, 20.12 | Local reduction 20.8, Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
 | 20.3--20.5 | Genuine projective maps and pullback metrics; uniform complex-analytic estimates; Fourier positivity; overlap-volume bounds; Fubini and asymptotic optimization. |
 | 20.6--20.7 | Polarized lattices and theta sections; reproducing kernels; exact dimension `q^n`; periodic averaging and contraction by rescaling. |
-| 20.8--20.11 | Harmonic-map monotonicity for unrestricted maps, local gauges, the actual Bargmann extension, Gaussian Fourier identities, localization, and weighted derivative estimates. |
+| 20.8--20.11 | 20.9 is proved. The remaining results require harmonic-map monotonicity for unrestricted maps, local gauges, approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
@@ -538,8 +718,8 @@ repository.
 ## Elementary admissible Schwartz certificate
 
 The unnumbered elementary test immediately after 20.5, at R:384--388, is
-now implemented as a concrete Schwartz witness. This result is distinct
-from the 43 numbered statements, all of which remain open.
+now implemented as a concrete Schwartz witness. This unnumbered result
+is separate from the numbered-result count.
 
 For `s > 0` and real dimension `2n`,
 `GaussianFourierTest.fourier_elementaryTest` proves the literal Fourier
@@ -595,28 +775,26 @@ supplies the sharp Fourier inputs required by 20.1.
 
 ## Remaining analytic and geometric targets
 
-Lemma 20.9 remains an independent analytic target once `F` is defined by
-the actual compactly supported Bargmann integral from R:669--674. Its
-correlation identity may be approached by Gaussian integration and
-Fubini, avoiding an assumed contour-translation formula. The Fourier
-transform defining `D`, the matrix `p`, and all integrability conditions
-must be established for that actual `F`. Proving the identity only for a
-constant lift would leave the lemma's stated generality open. The
-Gaussian and polynomial-Gaussian transform calculations above do not
-prove this general Bargmann correlation theorem.
+With Lemma 20.9 complete, the adjacent unresolved analytic inputs are
+the metric reduction in 20.8 and the shell estimate in 20.10, followed by
+the slope argument in 20.11. The actual Bargmann construction and its
+correlation identities are available for their input data; the
+approximation and localization estimates needed to use them in those
+arguments still require proofs.
 
 The theta constructions and optimizer results in 20.6--20.7 and
 20.23--20.40 require actual theta sections, their Fourier/Weyl expansions,
 and the stated rank or modulus optimizations. The advanced moment chain
-20.8--20.20 still requires its metric reduction, Gaussian correlation,
-shell, restriction, packet, and damping estimates. The compact-source
+20.8--20.20 still requires its metric reduction, shell, restriction,
+packet, and damping estimates, and their combination with the proved
+Gaussian correlation lemma. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,
 including the polarized kernel, frame freezing, connection restoration,
 and dimension law. The elementary certificate and finite-radius
 inequality do not remove these obligations.
 
 The mathematical review found no contradiction in the selected
-20.3--20.5 mechanism or the 20.21 construction. It did not independently
-validate every proof of the remaining 39 numbered results. Completion
-claims must continue to refer to precise Lean declarations and their
-verified mathematical domains.
+20.3--20.5 mechanism or the 20.21 construction. The remaining unformalized
+arguments have not all been independently validated. Completion claims
+continue to refer to precise Lean declarations and their verified
+mathematical domains; the completed result count is one of 43.
