@@ -1,0 +1,199 @@
+{
+  "checked_on": "2026-12-09",
+  "recorded_at_utc": "2026-12-09T18:49:06.984127+00:00",
+  "base_commit": "98c0afa345c33b5036807bc1040a06a254b58a38",
+  "snapshot_identification": "Working tree with new files; exact checked Lean/configuration/script bytes are identified by source-sha256.txt, not by the base commit alone.",
+  "compiler": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "dependency_manifest_unchanged": true,
+  "manuscript": {
+    "version": "4.13",
+    "target": "Theorem 6.2 and compatible-state part of Corollary 6.3",
+    "latex_sha256": "56e66912330f19b1aaaa2ee47765f479ae7e26bedc49a60afbde1d75ee1a3044",
+    "pdf_pages": "13-14 (printed page numbers in attached integral PDF)"
+  },
+  "new_modules": [
+    "DensityGeometry",
+    "KernelEmbedding",
+    "DensityCompression",
+    "SupportedDensity",
+    "DensityExposed",
+    "DensityFaceDimensions"
+  ],
+  "new_public_theorems": 61,
+  "selected_new_declarations": [
+    "SedenionicHopf.DensityGeometry.realPart_selfAdjoint",
+    "SedenionicHopf.DensityGeometry.imaginaryPart_selfAdjoint",
+    "SedenionicHopf.DensityGeometry.hermitian_finrank",
+    "SedenionicHopf.DensityGeometry.realTrace_apply",
+    "SedenionicHopf.DensityGeometry.trace_eq_realTrace",
+    "SedenionicHopf.DensityGeometry.posSemidef_real_smul",
+    "SedenionicHopf.DensityGeometry.realTrace_identity",
+    "SedenionicHopf.DensityGeometry.realTrace_ne_zero",
+    "SedenionicHopf.DensityGeometry.trace_kernel_finrank",
+    "SedenionicHopf.DensityGeometry.gramMatrix_val",
+    "SedenionicHopf.DensityGeometry.realTrace_gram_nonneg",
+    "SedenionicHopf.DensityGeometry.traceless_as_density_difference",
+    "SedenionicHopf.DensityGeometry.densitySet_nonempty",
+    "SedenionicHopf.DensityGeometry.density_direction",
+    "SedenionicHopf.DensityGeometry.density_finrank",
+    "SedenionicHopf.DensityGeometry.matrixDensitySet_eq_image",
+    "SedenionicHopf.DensityGeometry.matrix_density_finrank",
+    "SedenionicHopf.KernelEmbedding.euclideanSubspace_finrank",
+    "SedenionicHopf.KernelEmbedding.columnMatrix_gram",
+    "SedenionicHopf.KernelEmbedding.columnMatrix_range",
+    "SedenionicHopf.KernelEmbedding.exists_orthonormal_columns",
+    "SedenionicHopf.DensityCompression.expand_apply",
+    "SedenionicHopf.DensityCompression.compress_apply",
+    "SedenionicHopf.DensityCompression.compress_expand",
+    "SedenionicHopf.DensityCompression.expand_injective",
+    "SedenionicHopf.DensityCompression.trace_expand",
+    "SedenionicHopf.DensityCompression.expand_psd",
+    "SedenionicHopf.DensityCompression.compress_psd",
+    "SedenionicHopf.DensityCompression.expand_range_le",
+    "SedenionicHopf.DensityCompression.projection_mul_eq",
+    "SedenionicHopf.DensityCompression.expand_compress",
+    "SedenionicHopf.DensityCompression.density_image",
+    "SedenionicHopf.DensityCompression.affineSpan_finrank_image",
+    "SedenionicHopf.DensityCompression.supported_density_finrank",
+    "SedenionicHopf.DensityExposed.trace_mul_eq_ofReal_expect",
+    "SedenionicHopf.DensityExposed.obs_hermitian",
+    "SedenionicHopf.DensityExposed.compatibleStates_iff_complex_trace",
+    "SedenionicHopf.DensityExposed.compatibleStates_eq_witness",
+    "SedenionicHopf.DensityExposed.sourceDensity_mem",
+    "SedenionicHopf.DensityExposed.compatibleStates_nonempty",
+    "SedenionicHopf.DensityExposed.compatibleStates_eq_zero",
+    "SedenionicHopf.DensityExposed.witnessFunctional_apply",
+    "SedenionicHopf.DensityExposed.compatibleStates_isExposed",
+    "SedenionicHopf.DensityExposed.allDensity_convex",
+    "SedenionicHopf.DensityExposed.compatibleStates_convex",
+    "SedenionicHopf.DensityExposed.compatibleStates_isExtreme",
+    "SedenionicHopf.DensityFaceDimensions.compatible_eq_supported",
+    "SedenionicHopf.DensityFaceDimensions.witness_kernel_finrank_pos",
+    "SedenionicHopf.DensityFaceDimensions.compatible_finrank",
+    "SedenionicHopf.DensityFaceDimensions.compatible_finrank_regular",
+    "SedenionicHopf.DensityFaceDimensions.compatible_finrank_noncollinear",
+    "SedenionicHopf.DensityFaceDimensions.compatible_finrank_collinear",
+    "SedenionicHopf.DensityFaceDimensions.compatible_eq_singleton_regular",
+    "SedenionicHopf.DensityFaceDimensions.compatible_face_and_finrank",
+    "SedenionicHopf.DensityFaceDimensions.pair01_eq_compatible",
+    "SedenionicHopf.DensityFaceDimensions.pair12_eq_compatible",
+    "SedenionicHopf.DensityFaceDimensions.pair20_eq_compatible",
+    "SedenionicHopf.DensityFaceDimensions.marked_pair_finrank",
+    "SedenionicHopf.DensityFaceDimensions.two_block_eq_compatible",
+    "SedenionicHopf.DensityFaceDimensions.two_block_finrank",
+    "SedenionicHopf.DensityFaceDimensions.two_block_face_and_finrank"
+  ],
+  "new_audits": [
+    {
+      "source": "AuditDensityGeometry.lean",
+      "declarations": 34,
+      "exit_code": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source": "AuditDensityDimensions.lean",
+      "declarations": 27,
+      "exit_code": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiled_modules": {
+    "DensityGeometry": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/DensityGeometry.olean",
+      "sha256": "8fe356eebf88bc744e533565db63ba95b6d091a1f769f6bafe9dbe5aacf59cc2",
+      "bytes": 729376
+    },
+    "KernelEmbedding": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/KernelEmbedding.olean",
+      "sha256": "3566693700acb7e50c5c58f55dfecf26d28a8800c781e2d6a8c998082db6e1f5",
+      "bytes": 364640
+    },
+    "DensityCompression": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/DensityCompression.olean",
+      "sha256": "42bb57e8e9c6589c5669b853f6f9e694abff59891c28ff34eb704674f47c499e",
+      "bytes": 343696
+    },
+    "SupportedDensity": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/SupportedDensity.olean",
+      "sha256": "078ae3dea563d3967315f30dfbc87bacc028fd4edd9c35f69b510f07ffcc906b",
+      "bytes": 139904
+    },
+    "DensityExposed": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/DensityExposed.olean",
+      "sha256": "ba140285d4e3049794b02c03ba6b81773862307c0eaa031a8b14f9ce83c48c68",
+      "bytes": 268952
+    },
+    "DensityFaceDimensions": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/DensityFaceDimensions.olean",
+      "sha256": "3c3e7cc0dcddaac2ad5021df05ee3cc6dcb255a6299c91b02a80c52f46cff42e",
+      "bytes": 280632
+    }
+  },
+  "new_target_build": {
+    "command": "lake build SedenionicHopf.DensityFaceDimensions",
+    "exit_code": 0,
+    "log": "local/BuildDensityFaceDimensions.txt"
+  },
+  "baseline_existing_import_closure_built_locally": [
+    "Octonion",
+    "Core",
+    "Completion",
+    "Witness",
+    "MatrixWitness",
+    "MatrixBridge",
+    "QuantumSupport",
+    "FiniteMeasurements",
+    "Fibers",
+    "ImageEquations",
+    "DirectionalKernel",
+    "JacobianRank",
+    "FiberPlanes",
+    "WitnessKernels",
+    "DensityUniqueness",
+    "DensityFaces"
+  ],
+  "current_audit_selection": {
+    "distinct_declarations": 254,
+    "printed_records": 307,
+    "audit_files": 19
+  },
+  "baseline_full_ci": "baseline-ci.json",
+  "integration_scope": "The complete baseline has a successful GitHub Actions run. New target and import closure were built locally and all 61 new public declarations were axiom-audited. Full integration for the published revision is reported by its own GitHub Actions run.",
+  "logs": {
+    "local/AuditDensityDimensions.txt": {
+      "sha256": "7e1364bc3c1dae84a2a2f64b6cf46bf5e20b362b69bdc344c636f6ece5b520ae",
+      "bytes": 3245
+    },
+    "local/AuditDensityGeometry.txt": {
+      "sha256": "a8591c5a6b698f816ac71607898bb6093d1275c355fcea9afb22e777d2b079ee",
+      "bytes": 3823
+    },
+    "local/BuildDensityCompression.txt": {
+      "sha256": "0e3f95115fb8a6e604c149674684f771c539a90675bf5321665cda85b55255b8",
+      "bytes": 86
+    },
+    "local/BuildDensityExposed.txt": {
+      "sha256": "f8f013cd0f9e4f77744ff0da936a295d39f465ba4fc4688c25689512d45b64b8",
+      "bytes": 17347
+    },
+    "local/BuildDensityFaceDimensions.txt": {
+      "sha256": "b761ac304116bfbf147a1ae8b70034bf23eb79c43871a5111474c44759a7666c",
+      "bytes": 17354
+    },
+    "local/BuildSupportedDensity.txt": {
+      "sha256": "a6f037df54769f0658be78452449a2f419c858f3ad8d684c010b04d62741dfba",
+      "bytes": 84
+    }
+  },
+  "source_hashes_file": "source-sha256.txt",
+  "source_hashes_sha256": "1cba3730be3b660541c4de372889c9fdc305d81d81d0b70165f725851c33f0b2"
+}

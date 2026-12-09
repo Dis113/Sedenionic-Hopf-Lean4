@@ -34,3 +34,5 @@ import SedenionicHopf.MultiplicationGram
 import SedenionicHopf.DensityUniqueness
 
 import SedenionicHopf.DensityFaces
+
+import SedenionicHopf.DensityFaceDimensions

@@ -1,0 +1,2 @@
+✔ [6653/6653] Built SedenionicHopf.DensityCompression
+Build completed successfully.

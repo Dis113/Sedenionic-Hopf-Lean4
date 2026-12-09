@@ -2,9 +2,29 @@
 
 ## Current status
 
-**193 distinct selected declarations have passed Lean compilation and axiom audits: 117 in pinned historical CI jobs and 76 in six local module audits.** The [evidence manifest](verification/2026-12-04/manifest.json) identifies the checked source snapshot, compiler and Mathlib revisions, selected declarations, log hashes, and compiled-module hashes. The current audit sources name **193 distinct declarations**, represented by **246 printed records across 17 audit files**. The 53 records in `Audit.lean` duplicate declarations in the specialized audits.
+**254 distinct selected declarations have verification evidence: 193 in a successful complete baseline CI run and 61 in the new locally compiled and axiom-audited density-face extension.** The current audit sources contain **307 printed records across 19 audit files**. The 53 records in `Audit.lean` duplicate specialized audits. The [9 December evidence manifest](verification/2026-12-09/manifest.json) identifies the new source snapshot, selected declarations, build/audit logs, and compiled-module hashes. The [earlier evidence package](verification/2026-12-04/manifest.json) is retained.
 
-The source-coverage count is not a count of manuscript theorems or a percentage of the manuscript formalized. This ledger does not yet assert a successful complete integration run of the current revision. Successful selected audits establish the declarations they print, including their transitive axiom dependencies; they do not establish every manuscript claim.
+The source-coverage count is not a count of manuscript theorems or a percentage of the manuscript formalized. Successful audits establish the declarations they print, including their transitive axiom dependencies. Full integration for each subsequent commit is reported by the repository's [verification workflow](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); local checks and a baseline run are identified separately below.
+
+## Density-face extension checked on 9 December 2026
+
+The six new modules compile with the pinned Lean and Mathlib. The complete existing import closure through `DensityFaces` was also built locally. `lake build SedenionicHopf.DensityFaceDimensions` completed successfully, followed by both exact-coverage axiom audits:
+
+| Audit | New public declarations | Result |
+|---|---:|---|
+| `AuditDensityGeometry.lean` | 34 | Passed; only `propext`, `Classical.choice`, `Quot.sound`. |
+| `AuditDensityDimensions.lean` | 27 | Passed; only `propext`, `Classical.choice`, `Quot.sound`. |
+| **Total** | **61** | **Every public theorem in the six new modules is listed exactly once.** |
+
+The result concerns the actual affine span in the full complex matrix space, with real scalars. `compatibleStates` imposes positivity, trace one, and the literal 27 observation equations; `compatibleStates_iff_complex_trace` proves their equivalence to the full complex trace equations of the paper. The set is nonempty, `IsExposed`, `Convex`, and `IsExtreme`. Its real affine dimension is **0, 35, 48** in the regular, noncollinear critical, and collinear critical strata. The regular set is exactly the source-projection singleton. The same set and dimension are obtained from any distinct two block labels.
+
+The construction and theorem-to-manuscript mapping are documented in [DENSITY_FACE_FORMALIZATION.md](docs/DENSITY_FACE_FORMALIZATION.md). This completes the geometric and dimension obligations of Theorem 6.2 and the compatible-state part of Corollary 6.3 in v4.13. The differential-rank part of that corollary remains the separately established result of the existing derivative/rank modules.
+
+### Complete baseline CI confirmed
+
+The earlier ledger was written before completion of the full baseline integration. [Run 47273385077, job 144841171722](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077/job/144841171722) subsequently passed at commit `98c0afa345c33b5036807bc1040a06a254b58a38`, finishing on 4 December 2026 at 07:03:48 UTC. Its log records the complete root-library build, all **17 audits / 246 records / 193 distinct selected declarations**, and all **50 source-hash checks**. This run's status, steps, and full log were inspected on 9 December.
+
+All 26 baseline module sources and 17 baseline audit sources remain byte-identical to that commit. The root import file and verification script are extended to include the new modules. The [baseline receipt](verification/2026-12-09/baseline-ci.json) records the unchanged-file hashes and links to the original run; [a log excerpt](verification/2026-12-09/baseline-ci-excerpt.txt) preserves the audit and hash-check results. This baseline evidence does not substitute for the two new audits or a subsequent commit's integration run.
 
 ## Pinned successful evidence
 
@@ -55,7 +75,7 @@ These are local compilation and axiom-audit results for this source snapshot. Th
 
 The [historical provenance report](verification/2026-12-04/historical-provenance.json) compares each historical audit and the union of its historical and current recursive project import closures. Across 10 audit files, 30 unique audit/project files, and 47 group/file comparisons, it found **zero differences**. The audit selections and import closures agree. `lean-toolchain` and `lakefile.toml` are byte-identical to their historical counterparts; the current dependency manifest and actual Mathlib checkout identify the same Mathlib revision used by the inspected CI jobs.
 
-This comparison establishes source continuity for the historical 117-declaration evidence. It does not rerun Lean or independently re-audit the historical outputs. The historical and local selected sets are disjoint, and their union is exactly the current 193-declaration audit coverage.
+This earlier comparison establishes source continuity for the historical 117-declaration evidence. The historical and local selected sets are disjoint, and their union is exactly the baseline 193-declaration selection. The complete baseline CI confirmation and the new extension are recorded above.
 
 ## Interpretation of the spectral result
 
@@ -115,9 +135,9 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-Every selected declaration in the current 17 audit sources is covered by the recorded local or unchanged historical evidence. The repository has 26 source modules. A successful complete build and audit run of the published revision is not yet asserted by this ledger; the full workflow remains the integration gate.
+Every selected declaration in the current 19 audit sources is covered by the unchanged complete baseline evidence or the new local checks. The repository has 32 source modules. The full workflow remains the integration gate for each published commit; its status must be read for that commit.
 
-No affine dimension theorem or separately packaged convex-face predicate for the density solution sets is asserted. The complex kernel dimensions **1, 6, 7** are checked, and all pair/triple finite-data solution sets are now proved equal. The manuscript's affine dimensions **0, 35, 48** still require further formal work. The proposed next steps are documented as an unverified plan in [docs/DENSITY_FACE_PLAN.md](docs/DENSITY_FACE_PLAN.md).
+The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
 ## Reproducible verification procedure
 
@@ -161,7 +181,6 @@ The following manuscript work remains after the checks recorded above:
 
 - General orientation reduction for the critical and regular spectral problems; the general marked-pair spectral formula and the sharp fixed-`A` bounds. Existing scalar polynomial certificates do not establish the missing link to every full witness matrix.
 - The remaining sharp finite-distance and distance-to-fiber estimates and verification-protocol statements beyond the bounds explicitly audited.
-- Affine geometry and dimensions of the full density faces, including the 0, 35, 48 dimension statements. Finite-data solution-set equality, support, and kernel dimension statements do not complete this formalization.
 - Formal sphere and projective fiber identifications, global quotient topology, and the associated homogeneous-space, quadric, and cohomology constructions.
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
