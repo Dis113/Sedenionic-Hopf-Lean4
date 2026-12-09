@@ -16,7 +16,8 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   FiniteMeasurements Fibers ImageEquations DirectionalKernel JacobianRank
   FiberPlanes WitnessKernels DensityUniqueness DensityFaces
   DensityGeometry DensityCompression KernelEmbedding SupportedDensity DensityExposed
-  DensityFaceDimensions AnalyticDerivative MetricWitness
+  DensityFaceDimensions AnalyticDerivative SubspaceSphere AntipodalQuotient
+  FiberTopology FiberObservation FiberProjective CriticalLocus MetricWitness
   MultiplicationGram Sharpness Gaps PairPolynomial SpectralBlocks MatrixSpectra
   CriticalGap TripleNormalForm)
 : > build.log

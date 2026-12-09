@@ -1,0 +1,111 @@
+2026-12-09T18:52:00.5396247Z Build completed successfully.
+2026-12-09T18:52:02.0639166Z Build completed successfully.
+2026-12-09T18:52:03.4836764Z Build completed successfully.
+2026-12-09T18:52:04.9021154Z Build completed successfully.
+2026-12-09T18:52:06.3273726Z Build completed successfully.
+2026-12-09T18:52:07.7389242Z Build completed successfully.
+2026-12-09T18:52:09.1442750Z Build completed successfully.
+2026-12-09T18:52:10.5528246Z Build completed successfully.
+2026-12-09T18:52:11.9606282Z Build completed successfully.
+2026-12-09T18:52:13.3823689Z Build completed successfully.
+2026-12-09T18:52:14.6876867Z Build completed successfully.
+2026-12-09T18:52:16.0905639Z Build completed successfully.
+2026-12-09T18:52:17.4946646Z Build completed successfully.
+2026-12-09T18:52:18.9026792Z Build completed successfully.
+2026-12-09T18:52:20.3389693Z Build completed successfully.
+2026-12-09T18:52:21.6375678Z Build completed successfully.
+2026-12-09T18:52:31.7459692Z Build completed successfully.
+2026-12-09T18:52:36.6652226Z Build completed successfully.
+2026-12-09T18:52:43.3824555Z Build completed successfully.
+2026-12-09T18:52:47.3991947Z Build completed successfully.
+2026-12-09T18:52:51.7254163Z Build completed successfully.
+2026-12-09T18:52:55.9421891Z Build completed successfully.
+2026-12-09T18:52:57.3593424Z Build completed successfully.
+2026-12-09T18:52:58.7875696Z Build completed successfully.
+2026-12-09T18:53:00.2023885Z Build completed successfully.
+2026-12-09T18:53:01.6150068Z Build completed successfully.
+2026-12-09T18:53:03.0390173Z Build completed successfully.
+2026-12-09T18:53:04.4633061Z Build completed successfully.
+2026-12-09T18:53:05.8837246Z Build completed successfully.
+2026-12-09T18:53:07.3021069Z Build completed successfully.
+2026-12-09T18:53:08.7268404Z Build completed successfully.
+2026-12-09T18:53:10.1457886Z Build completed successfully.
+2026-12-09T18:53:13.8751712Z Build completed successfully.
+2026-12-09T18:53:19.8290628Z CoreAudit.lean.log: audited 15 declarations; only standard Lean axioms allowed
+2026-12-09T18:53:50.7588105Z Audit.lean.log: audited 53 declarations; only standard Lean axioms allowed
+2026-12-09T18:54:01.3756822Z AuditAnalytic.lean.log: audited 16 declarations; only standard Lean axioms allowed
+2026-12-09T18:54:53.3038830Z AuditDensityDimensions.lean.log: audited 27 declarations; only standard Lean axioms allowed
+2026-12-09T18:55:02.3815610Z AuditDensityFaces.lean.log: audited 4 declarations; only standard Lean axioms allowed
+2026-12-09T18:55:16.6332125Z AuditDensityGeometry.lean.log: audited 34 declarations; only standard Lean axioms allowed
+2026-12-09T18:55:34.9747808Z AuditDensityUniqueness.lean.log: audited 15 declarations; only standard Lean axioms allowed
+2026-12-09T18:55:40.4457428Z AuditDirectional.lean.log: audited 11 declarations; only standard Lean axioms allowed
+2026-12-09T18:55:46.8649404Z AuditFiberPlanes.lean.log: audited 9 declarations; only standard Lean axioms allowed
+2026-12-09T18:55:55.6433325Z AuditFiniteMeasurements.lean.log: audited 7 declarations; only standard Lean axioms allowed
+2026-12-09T18:55:59.6792342Z AuditImage.lean.log: audited 6 declarations; only standard Lean axioms allowed
+2026-12-09T18:56:06.6384125Z AuditMetricWitness.lean.log: audited 9 declarations; only standard Lean axioms allowed
+2026-12-09T18:56:20.4961574Z AuditMultiplicationGram.lean.log: audited 18 declarations; only standard Lean axioms allowed
+2026-12-09T18:56:34.2450808Z AuditQuantumSupport.lean.log: audited 12 declarations; only standard Lean axioms allowed
+2026-12-09T18:56:41.8670981Z AuditRank.lean.log: audited 10 declarations; only standard Lean axioms allowed
+2026-12-09T18:56:59.8777480Z AuditSpectra.lean.log: audited 13 declarations; only standard Lean axioms allowed
+2026-12-09T18:57:06.6107141Z AuditStability.lean.log: audited 14 declarations; only standard Lean axioms allowed
+2026-12-09T18:57:15.1847131Z AuditWitness.lean.log: audited 11 declarations; only standard Lean axioms allowed
+2026-12-09T18:57:46.1521427Z AuditWitnessKernels.lean.log: audited 23 declarations; only standard Lean axioms allowed
+2026-12-09T18:57:46.1571139Z SedenionicHopf/AnalyticDerivative.lean: OK
+2026-12-09T18:57:46.1571487Z SedenionicHopf/Completion.lean: OK
+2026-12-09T18:57:46.1571757Z SedenionicHopf/Core.lean: OK
+2026-12-09T18:57:46.1572009Z SedenionicHopf/CriticalGap.lean: OK
+2026-12-09T18:57:46.1572279Z SedenionicHopf/DensityCompression.lean: OK
+2026-12-09T18:57:46.1572592Z SedenionicHopf/DensityExposed.lean: OK
+2026-12-09T18:57:46.1572888Z SedenionicHopf/DensityFaceDimensions.lean: OK
+2026-12-09T18:57:46.1573167Z SedenionicHopf/DensityFaces.lean: OK
+2026-12-09T18:57:46.1573430Z SedenionicHopf/DensityGeometry.lean: OK
+2026-12-09T18:57:46.1573700Z SedenionicHopf/DensityUniqueness.lean: OK
+2026-12-09T18:57:46.1573979Z SedenionicHopf/DirectionalKernel.lean: OK
+2026-12-09T18:57:46.1574246Z SedenionicHopf/FiberPlanes.lean: OK
+2026-12-09T18:57:46.1574492Z SedenionicHopf/Fibers.lean: OK
+2026-12-09T18:57:46.1574748Z SedenionicHopf/FiniteMeasurements.lean: OK
+2026-12-09T18:57:46.1575014Z SedenionicHopf/Gaps.lean: OK
+2026-12-09T18:57:46.1575249Z SedenionicHopf/ImageEquations.lean: OK
+2026-12-09T18:57:46.1575501Z SedenionicHopf/JacobianRank.lean: OK
+2026-12-09T18:57:46.1575753Z SedenionicHopf/KernelEmbedding.lean: OK
+2026-12-09T18:57:46.1576160Z SedenionicHopf/MatrixBridge.lean: OK
+2026-12-09T18:57:46.1576422Z SedenionicHopf/MatrixSpectra.lean: OK
+2026-12-09T18:57:46.1576680Z SedenionicHopf/MatrixWitness.lean: OK
+2026-12-09T18:57:46.1576934Z SedenionicHopf/MetricWitness.lean: OK
+2026-12-09T18:57:46.1577199Z SedenionicHopf/MultiplicationGram.lean: OK
+2026-12-09T18:57:46.1577436Z SedenionicHopf/Octonion.lean: OK
+2026-12-09T18:57:46.1577644Z SedenionicHopf/PairPolynomial.lean: OK
+2026-12-09T18:57:46.1577857Z SedenionicHopf/QuantumSupport.lean: OK
+2026-12-09T18:57:46.1578059Z SedenionicHopf/Sharpness.lean: OK
+2026-12-09T18:57:46.1578271Z SedenionicHopf/SpectralBlocks.lean: OK
+2026-12-09T18:57:46.1578483Z SedenionicHopf/SupportedDensity.lean: OK
+2026-12-09T18:57:46.1578699Z SedenionicHopf/TripleNormalForm.lean: OK
+2026-12-09T18:57:46.1578906Z SedenionicHopf/Witness.lean: OK
+2026-12-09T18:57:46.1579169Z SedenionicHopf/WitnessKernels.lean: OK
+2026-12-09T18:57:46.1579411Z SedenionicHopf.lean: OK
+2026-12-09T18:57:46.1579607Z CoreAudit.lean: OK
+2026-12-09T18:57:46.1579803Z Audit.lean: OK
+2026-12-09T18:57:46.1580002Z AuditAnalytic.lean: OK
+2026-12-09T18:57:46.1580226Z AuditDensityDimensions.lean: OK
+2026-12-09T18:57:46.1580464Z AuditDensityFaces.lean: OK
+2026-12-09T18:57:46.1580700Z AuditDensityGeometry.lean: OK
+2026-12-09T18:57:46.1580944Z AuditDensityUniqueness.lean: OK
+2026-12-09T18:57:46.1581181Z AuditDirectional.lean: OK
+2026-12-09T18:57:46.1581405Z AuditFiberPlanes.lean: OK
+2026-12-09T18:57:46.1581650Z AuditFiniteMeasurements.lean: OK
+2026-12-09T18:57:46.1581898Z AuditImage.lean: OK
+2026-12-09T18:57:46.1582413Z AuditMetricWitness.lean: OK
+2026-12-09T18:57:46.1582755Z AuditMultiplicationGram.lean: OK
+2026-12-09T18:57:46.1583006Z AuditQuantumSupport.lean: OK
+2026-12-09T18:57:46.1583221Z AuditRank.lean: OK
+2026-12-09T18:57:46.1583414Z AuditSpectra.lean: OK
+2026-12-09T18:57:46.1583579Z AuditStability.lean: OK
+2026-12-09T18:57:46.1583742Z AuditWitness.lean: OK
+2026-12-09T18:57:46.1583915Z AuditWitnessKernels.lean: OK
+2026-12-09T18:57:46.1584099Z lakefile.toml: OK
+2026-12-09T18:57:46.1584253Z lean-toolchain: OK
+2026-12-09T18:57:46.1584409Z lake-manifest.json: OK
+2026-12-09T18:57:46.1584674Z scripts/check_axioms.py: OK
+2026-12-09T18:57:46.1584866Z scripts/check_multiplication_gram.py: OK
+2026-12-09T18:57:46.1585074Z scripts/verify.sh: OK
+2026-12-09T18:57:49.4412196Z Cache saved with key: lean-build-Linux-21f39349e9a4a0a4f5aa1e6c4d5630d1b875bbe2295a63bc2e37190ef46bade9-8739abe700a51d054317720056559359df58c4d3

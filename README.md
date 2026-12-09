@@ -2,9 +2,9 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8; the density-face extension completes Theorem 6.2 and the compatible-state part of Corollary 6.3 in **version 4.13**. The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
 
-**Current recorded evidence covers 254 distinct selected declarations: 193 in the successful complete baseline CI run, plus 61 new declarations compiled and axiom-audited locally.** The [complete baseline run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077) passed at commit `98c0afa345c33b5036807bc1040a06a254b58a38`; its result was checked on 9 December 2026. All 43 baseline module and audit source files are unchanged. The new density-face results have source hashes and build/audit logs in the [9 December evidence package](verification/2026-12-09/manifest.json). Full integration for subsequent commits is tracked by [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml). The repository formalizes selected manuscript results; [VERIFICATION.md](VERIFICATION.md) records their scope and the remaining obligations.
+**Current recorded evidence covers 333 distinct selected declarations: 254 in the successful complete density-extension CI run, plus 79 public definitions, instances, and theorems in the locally compiled and axiom-audited fiber-topology extension.** The [complete parent run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48378725199) passed at commit `8739abe700a51d054317720056559359df58c4d3` on 9 December 2026; its full log was inspected. All 51 parent module and audit sources are unchanged. The new topology constructions have source hashes and build/audit logs in the [fiber-topology evidence package](verification/2026-12-09-fiber-topology/manifest.json), alongside the [density-face evidence](verification/2026-12-09/manifest.json). Full integration for subsequent commits is tracked by [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml). [VERIFICATION.md](VERIFICATION.md) records the exact mathematical scope and remaining manuscript obligations.
 
 ## Verified scope
 
@@ -14,11 +14,11 @@ The source coordinates are `(a, b, u₁, …, u₇, v₁, …, v₇)`, where `u,
 |---|---|
 | Algebra and fibers | Seven-dimensional cross-product identities; the Hopf norm identity; the order-three source rotation; equivalence of each of the three marked pairs with the full triple; regular fibers up to sign; explicit critical fiber descriptions. |
 | Image equations | Necessary and sufficient conditions for the observation image, with explicit lifts in the regular and critical cases. |
-| Singular fiber planes | The entire unit sphere of an explicit real subspace equals the fiber. Its dimension is six in the noncollinear critical case and seven in the collinear case. Topological identifications and projective quotients require further work. |
+| Fiber topology and projective quotients | The actual real fibers, with their inherited topology, are homeomorphic to `S⁰`, `S⁵`, and `S⁶`. Their antipodal quotients are respectively a point, `ℝP⁵`, and `ℝP⁶`, using the standard quotient topology. The rank-loss locus is exactly `A = 0` and is homeomorphic to `S¹³`. |
 | Derivatives and ranks | The coordinate first variation is the actual Fréchet derivative. Its restriction to the kernel of the source norm derivative has rank 15, 10, or 9 on the regular, noncollinear critical, or collinear critical stratum, respectively. All three marked pairs have the same rank as the triple. |
 | Stability | Global square-root Hölder completion bounds for all three pairs; optimality against every exponent greater than 1/2; local sharpness at the collinear pole for the first pair; exact scalar closing-gap limits. |
 | Witness matrices | Explicit Clifford matrices, the marked involutions, positive-semidefinite complex witnesses, and exact quadratic secant identities. |
-| Real and complex witness kernels | Locally checked: the real kernel unit spheres equal the fibers; every pair kernel equals the triple kernel; the complex kernel dimensions are 1, 6, 7. |
+| Real and complex witness kernels | The real kernel unit spheres equal the fibers; every pair kernel equals the triple kernel; the complex kernel dimensions are 1, 6, 7. |
 | Complex density support and finite data | At a unit source and for arbitrary positive-semidefinite complex matrices of trace one, matching the nine coordinates per selected block is equivalent to support in the selected witness kernel. Each marked pair's 18 observations gives the same solution set as the full 27, including critical sources. |
 | Regular density uniqueness | For a unit source with `A > 0`, the triple or any marked pair uniquely determines the source projection among all complex density matrices. No reality or purity assumption is imposed on the unknown state. |
 | Density-face geometry and dimensions | The literal compatible complex density set is a nonempty exposed convex face. Its real affine dimension is 0, 35, or 48 in the three source strata. Any two distinct marked blocks define the same face and dimension. A separate theorem identifies the real-coordinate predicate with the paper's full complex trace equations. |
@@ -44,6 +44,16 @@ For `r < 1`, the least positive characteristic roots of the actual witnesses `W�
 
 `TripleNormalForm` proves the complete characteristic determinant of `W₃/3` for the unit source `(a + b e₁, c e₂)`, including degenerate parameter values. The passage from every source to this canonical family, or from every critical axis to `e₃`, has not been formalized. Polynomial factor multiplicities are retained, but a general identification with Mathlib eigenspace dimensions is a separate obligation.
 
+## Fiber topology extension for v4.13
+
+`SubspaceSphere`, `AntipodalQuotient`, `FiberTopology`, `FiberObservation`, `FiberProjective`, and `CriticalLocus` construct the sphere and projective homeomorphisms of Theorem 3.1. The three final classification statements combine these homeomorphisms with the ranks **15, 10, 9** of the actual tangent Frechet derivative. Their hypotheses use the manuscript's axis `z`, with a proved bridge to `u × v`.
+
+The source and its fibers retain their standard coordinate and subspace topologies. An explicit continuous linear coordinate equivalence proves that its Euclidean squared norm is `sourceSq`; the proof accounts for the different default norm on nested products. Orthonormal coordinates identify the witness-kernel unit spheres with `S⁰`, `S⁵`, and `S⁶`. The homeomorphisms preserve negation and descend through the actual antipodal quotient topology. The regular quotient has an explicit homeomorphism to `PUnit`.
+
+The critical-locus module proves `rankF s < 15 ↔ A s = 0` for unit sources and constructs a homeomorphism from the actual rank-loss locus to `S¹³`. This is the first assertion of Corollary 3.2. The corollary's critical-image and zero-divisor assertions remain separate obligations.
+
+All **79 public definitions, instances, and theorems** in these six modules are covered exactly once by `AuditFiberGeometry.lean` (56) and `AuditFiberClassification.lean` (23). Both audits passed, allowing only `propext`, `Classical.choice`, and `Quot.sound`. Type abbreviations contain no separate proof. The audits include the constructed homeomorphisms, quotient relation, and named instances as well as the theorems. See the [formalization map and proof explanation](docs/FIBER_TOPOLOGY_FORMALIZATION.md).
+
 ## Density-face extension for v4.13
 
 The new modules `DensityGeometry`, `KernelEmbedding`, `DensityCompression`, `SupportedDensity`, `DensityExposed`, and `DensityFaceDimensions` prove the geometry of the actual positive-semidefinite trace-one solution set in `Matrix (Fin 16) (Fin 16) ℂ`.
@@ -66,7 +76,7 @@ All six module builds and their exact-coverage axiom audits passed with Lean 4.1
 | `DensityFaces` | 4 | Each pair's 18 coordinate expectations defines the same complex density-matrix solution set as the full 27, for every unit source, including both critical strata. |
 | **Local total** | **76** | **117 historical + 76 local = 193 distinct selected declarations.** |
 
-The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The two new audit files bring the current selection to **254 distinct declarations and 307 printed records across 19 files**. These counts describe formal declarations, not the number or percentage of manuscript theorems.
+The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension adds another 79 declarations in two audits, bringing the current selection to **333 distinct declarations and 386 printed records across 21 files**. These counts describe formal declarations, not the number or percentage of manuscript theorems.
 
 The earlier `DensityFaces` module establishes equality of the finite-data solution sets. The new `DensityExposed` and `DensityFaceDimensions` modules complete the separate geometric face predicates and the affine dimensions **0, 35, 48**.
 

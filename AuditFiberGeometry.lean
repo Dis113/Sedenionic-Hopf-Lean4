@@ -1,0 +1,68 @@
+import SedenionicHopf.FiberTopology
+import SedenionicHopf.AntipodalQuotient
+
+/-! Axiom audit for all public definitions, instances and theorems in the
+new sphere and antipodal-quotient construction modules. Type abbreviations
+contain no proofs and are not separate audit targets. -/
+
+-- SubspaceSphere
+#print axioms SedenionicHopf.SubspaceSphere.unitSphereInvolutiveNeg
+#print axioms SedenionicHopf.SubspaceSphere.coe_neg_unitSphere
+#print axioms SedenionicHopf.SubspaceSphere.unitSphereContinuousNeg
+#print axioms SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph
+#print axioms SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph_coe
+#print axioms SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph_neg
+#print axioms SedenionicHopf.SubspaceSphere.linearIsometrySphereHomeomorph
+#print axioms SedenionicHopf.SubspaceSphere.linearIsometrySphereHomeomorph_neg
+#print axioms SedenionicHopf.SubspaceSphere.intrinsicSphereHomeomorph
+#print axioms SedenionicHopf.SubspaceSphere.sphereHomeomorph
+#print axioms SedenionicHopf.SubspaceSphere.sphereHomeomorph_apply_coe
+#print axioms SedenionicHopf.SubspaceSphere.sphereHomeomorph_neg
+#print axioms SedenionicHopf.SubspaceSphere.sphereHomeomorphOfFinrank
+#print axioms SedenionicHopf.SubspaceSphere.sphereHomeomorphOfFinrank_neg
+#print axioms SedenionicHopf.SubspaceSphere.nonempty_sphereHomeomorphOfFinrank
+
+-- AntipodalQuotient
+#print axioms SedenionicHopf.AntipodalQuotient.setoid
+#print axioms SedenionicHopf.AntipodalQuotient.mk
+#print axioms SedenionicHopf.AntipodalQuotient.mk_surjective
+#print axioms SedenionicHopf.AntipodalQuotient.mk_eq_mk_iff
+#print axioms SedenionicHopf.AntipodalQuotient.mk_neg
+#print axioms SedenionicHopf.AntipodalQuotient.continuous_mk
+#print axioms SedenionicHopf.AntipodalQuotient.isQuotientMap_mk
+#print axioms SedenionicHopf.AntipodalQuotient.symm_odd
+#print axioms SedenionicHopf.AntipodalQuotient.relation_iff
+#print axioms SedenionicHopf.AntipodalQuotient.homeomorph
+#print axioms SedenionicHopf.AntipodalQuotient.homeomorph_mk
+#print axioms SedenionicHopf.AntipodalQuotient.homeomorph_symm_mk
+
+-- FiberTopology
+#print axioms SedenionicHopf.FiberTopology.ambientEuclideanEquiv
+#print axioms SedenionicHopf.FiberTopology.ambientEuclidean_norm_sq
+#print axioms SedenionicHopf.FiberTopology.isUnitSource_iff_euclidean_norm
+#print axioms SedenionicHopf.FiberTopology.isUnitSource_iff_euclidean_sphere
+#print axioms SedenionicHopf.FiberTopology.unitSource_neg
+#print axioms SedenionicHopf.FiberTopology.unpack16_neg
+#print axioms SedenionicHopf.FiberTopology.unitInInvolutiveNeg
+#print axioms SedenionicHopf.FiberTopology.coe_neg_unitIn
+#print axioms SedenionicHopf.FiberTopology.unitInContinuousNeg
+#print axioms SedenionicHopf.FiberTopology.fiberInvolutiveNeg
+#print axioms SedenionicHopf.FiberTopology.coe_neg_fiber
+#print axioms SedenionicHopf.FiberTopology.fiberContinuousNeg
+#print axioms SedenionicHopf.FiberTopology.euclideanSubspace
+#print axioms SedenionicHopf.FiberTopology.mem_euclideanSubspace
+#print axioms SedenionicHopf.FiberTopology.euclideanSubspace_finrank
+#print axioms SedenionicHopf.FiberTopology.unitInEuclideanHomeomorph
+#print axioms SedenionicHopf.FiberTopology.unitInEuclideanHomeomorph_neg
+#print axioms SedenionicHopf.FiberTopology.unitInHomeomorphSphere
+#print axioms SedenionicHopf.FiberTopology.unitInHomeomorphSphere_neg
+#print axioms SedenionicHopf.FiberTopology.fiberKernelHomeomorph
+#print axioms SedenionicHopf.FiberTopology.fiberKernelHomeomorph_neg
+#print axioms SedenionicHopf.FiberTopology.fiberHomeomorphSphere
+#print axioms SedenionicHopf.FiberTopology.fiberHomeomorphSphere_neg
+#print axioms SedenionicHopf.FiberTopology.regularFiberHomeomorph
+#print axioms SedenionicHopf.FiberTopology.regularFiberHomeomorph_neg
+#print axioms SedenionicHopf.FiberTopology.noncollinearFiberHomeomorph
+#print axioms SedenionicHopf.FiberTopology.noncollinearFiberHomeomorph_neg
+#print axioms SedenionicHopf.FiberTopology.collinearFiberHomeomorph
+#print axioms SedenionicHopf.FiberTopology.collinearFiberHomeomorph_neg

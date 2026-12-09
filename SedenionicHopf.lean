@@ -36,3 +36,7 @@ import SedenionicHopf.DensityUniqueness
 import SedenionicHopf.DensityFaces
 
 import SedenionicHopf.DensityFaceDimensions
+
+import SedenionicHopf.FiberProjective
+
+import SedenionicHopf.CriticalLocus

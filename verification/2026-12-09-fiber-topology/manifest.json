@@ -1,0 +1,303 @@
+{
+  "checked_on": "2026-12-09",
+  "recorded_at_utc": "2026-12-09T19:19:45.729958+00:00",
+  "base_commit": "8739abe700a51d054317720056559359df58c4d3",
+  "snapshot_identification": "Working tree with new files; exact checked Lean/configuration/script bytes are identified by source-sha256.txt, not by the base commit alone.",
+  "compiler": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "dependency_manifest_unchanged": true,
+  "manuscript": {
+    "version": "4.13",
+    "target": "Theorem 3.1 (sphere/projective topology, combined with existing ranks); first assertion of Corollary 3.2 (critical source locus S13)",
+    "latex_sha256": "56e66912330f19b1aaaa2ee47765f479ae7e26bedc49a60afbde1d75ee1a3044",
+    "labels": [
+      "thm:fibers",
+      "cor:critical"
+    ]
+  },
+  "new_modules": [
+    "SubspaceSphere",
+    "AntipodalQuotient",
+    "FiberTopology",
+    "FiberObservation",
+    "FiberProjective",
+    "CriticalLocus"
+  ],
+  "new_public_definitions_instances_and_theorems": 79,
+  "excluded_type_abbreviations": [
+    "unitSphere",
+    "Space",
+    "RealProjectiveSpace",
+    "Sphere",
+    "ProjectiveFiber"
+  ],
+  "selected_new_declarations": [
+    "SedenionicHopf.SubspaceSphere.unitSphereInvolutiveNeg",
+    "SedenionicHopf.SubspaceSphere.coe_neg_unitSphere",
+    "SedenionicHopf.SubspaceSphere.unitSphereContinuousNeg",
+    "SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph",
+    "SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph_coe",
+    "SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph_neg",
+    "SedenionicHopf.SubspaceSphere.linearIsometrySphereHomeomorph",
+    "SedenionicHopf.SubspaceSphere.linearIsometrySphereHomeomorph_neg",
+    "SedenionicHopf.SubspaceSphere.intrinsicSphereHomeomorph",
+    "SedenionicHopf.SubspaceSphere.sphereHomeomorph",
+    "SedenionicHopf.SubspaceSphere.sphereHomeomorph_apply_coe",
+    "SedenionicHopf.SubspaceSphere.sphereHomeomorph_neg",
+    "SedenionicHopf.SubspaceSphere.sphereHomeomorphOfFinrank",
+    "SedenionicHopf.SubspaceSphere.sphereHomeomorphOfFinrank_neg",
+    "SedenionicHopf.SubspaceSphere.nonempty_sphereHomeomorphOfFinrank",
+    "SedenionicHopf.AntipodalQuotient.setoid",
+    "SedenionicHopf.AntipodalQuotient.mk",
+    "SedenionicHopf.AntipodalQuotient.mk_surjective",
+    "SedenionicHopf.AntipodalQuotient.mk_eq_mk_iff",
+    "SedenionicHopf.AntipodalQuotient.mk_neg",
+    "SedenionicHopf.AntipodalQuotient.continuous_mk",
+    "SedenionicHopf.AntipodalQuotient.isQuotientMap_mk",
+    "SedenionicHopf.AntipodalQuotient.symm_odd",
+    "SedenionicHopf.AntipodalQuotient.relation_iff",
+    "SedenionicHopf.AntipodalQuotient.homeomorph",
+    "SedenionicHopf.AntipodalQuotient.homeomorph_mk",
+    "SedenionicHopf.AntipodalQuotient.homeomorph_symm_mk",
+    "SedenionicHopf.FiberTopology.ambientEuclideanEquiv",
+    "SedenionicHopf.FiberTopology.ambientEuclidean_norm_sq",
+    "SedenionicHopf.FiberTopology.isUnitSource_iff_euclidean_norm",
+    "SedenionicHopf.FiberTopology.isUnitSource_iff_euclidean_sphere",
+    "SedenionicHopf.FiberTopology.unitSource_neg",
+    "SedenionicHopf.FiberTopology.unpack16_neg",
+    "SedenionicHopf.FiberTopology.unitInInvolutiveNeg",
+    "SedenionicHopf.FiberTopology.coe_neg_unitIn",
+    "SedenionicHopf.FiberTopology.unitInContinuousNeg",
+    "SedenionicHopf.FiberTopology.fiberInvolutiveNeg",
+    "SedenionicHopf.FiberTopology.coe_neg_fiber",
+    "SedenionicHopf.FiberTopology.fiberContinuousNeg",
+    "SedenionicHopf.FiberTopology.euclideanSubspace",
+    "SedenionicHopf.FiberTopology.mem_euclideanSubspace",
+    "SedenionicHopf.FiberTopology.euclideanSubspace_finrank",
+    "SedenionicHopf.FiberTopology.unitInEuclideanHomeomorph",
+    "SedenionicHopf.FiberTopology.unitInEuclideanHomeomorph_neg",
+    "SedenionicHopf.FiberTopology.unitInHomeomorphSphere",
+    "SedenionicHopf.FiberTopology.unitInHomeomorphSphere_neg",
+    "SedenionicHopf.FiberTopology.fiberKernelHomeomorph",
+    "SedenionicHopf.FiberTopology.fiberKernelHomeomorph_neg",
+    "SedenionicHopf.FiberTopology.fiberHomeomorphSphere",
+    "SedenionicHopf.FiberTopology.fiberHomeomorphSphere_neg",
+    "SedenionicHopf.FiberTopology.regularFiberHomeomorph",
+    "SedenionicHopf.FiberTopology.regularFiberHomeomorph_neg",
+    "SedenionicHopf.FiberTopology.noncollinearFiberHomeomorph",
+    "SedenionicHopf.FiberTopology.noncollinearFiberHomeomorph_neg",
+    "SedenionicHopf.FiberTopology.collinearFiberHomeomorph",
+    "SedenionicHopf.FiberTopology.collinearFiberHomeomorph_neg",
+    "SedenionicHopf.FiberObservation.continuous_jointObservation",
+    "SedenionicHopf.FiberObservation.fiber_eq_observation_preimage",
+    "SedenionicHopf.FiberObservation.z_eq_zero_iff_cross_eq_zero",
+    "SedenionicHopf.FiberObservation.z_ne_zero_iff_cross_ne_zero",
+    "SedenionicHopf.FiberProjective.sourcePoint",
+    "SedenionicHopf.FiberProjective.regular_fiber_antipodal",
+    "SedenionicHopf.FiberProjective.regular_projective_eq_source",
+    "SedenionicHopf.FiberProjective.regular_projective_subsingleton",
+    "SedenionicHopf.FiberProjective.regularProjectiveFiberHomeomorph",
+    "SedenionicHopf.FiberProjective.noncollinearProjectiveFiberHomeomorph",
+    "SedenionicHopf.FiberProjective.collinearProjectiveFiberHomeomorph",
+    "SedenionicHopf.FiberProjective.regular_fiber_classification",
+    "SedenionicHopf.FiberProjective.noncollinear_fiber_classification",
+    "SedenionicHopf.FiberProjective.collinear_fiber_classification",
+    "SedenionicHopf.CriticalLocus.criticalPlane",
+    "SedenionicHopf.CriticalLocus.mem_criticalPlane",
+    "SedenionicHopf.CriticalLocus.criticalPlaneEquiv",
+    "SedenionicHopf.CriticalLocus.criticalPlane_finrank",
+    "SedenionicHopf.CriticalLocus.rankF_lt_15_iff_A_eq_zero",
+    "SedenionicHopf.CriticalLocus.mem_criticalPlane_iff_A_eq_zero",
+    "SedenionicHopf.CriticalLocus.criticalLocus",
+    "SedenionicHopf.CriticalLocus.criticalLocus_eq_unitIn",
+    "SedenionicHopf.CriticalLocus.criticalLocusHomeomorph"
+  ],
+  "module_declarations": {
+    "SubspaceSphere": [
+      "SedenionicHopf.SubspaceSphere.unitSphereInvolutiveNeg",
+      "SedenionicHopf.SubspaceSphere.coe_neg_unitSphere",
+      "SedenionicHopf.SubspaceSphere.unitSphereContinuousNeg",
+      "SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph",
+      "SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph_coe",
+      "SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph_neg",
+      "SedenionicHopf.SubspaceSphere.linearIsometrySphereHomeomorph",
+      "SedenionicHopf.SubspaceSphere.linearIsometrySphereHomeomorph_neg",
+      "SedenionicHopf.SubspaceSphere.intrinsicSphereHomeomorph",
+      "SedenionicHopf.SubspaceSphere.sphereHomeomorph",
+      "SedenionicHopf.SubspaceSphere.sphereHomeomorph_apply_coe",
+      "SedenionicHopf.SubspaceSphere.sphereHomeomorph_neg",
+      "SedenionicHopf.SubspaceSphere.sphereHomeomorphOfFinrank",
+      "SedenionicHopf.SubspaceSphere.sphereHomeomorphOfFinrank_neg",
+      "SedenionicHopf.SubspaceSphere.nonempty_sphereHomeomorphOfFinrank"
+    ],
+    "AntipodalQuotient": [
+      "SedenionicHopf.AntipodalQuotient.setoid",
+      "SedenionicHopf.AntipodalQuotient.mk",
+      "SedenionicHopf.AntipodalQuotient.mk_surjective",
+      "SedenionicHopf.AntipodalQuotient.mk_eq_mk_iff",
+      "SedenionicHopf.AntipodalQuotient.mk_neg",
+      "SedenionicHopf.AntipodalQuotient.continuous_mk",
+      "SedenionicHopf.AntipodalQuotient.isQuotientMap_mk",
+      "SedenionicHopf.AntipodalQuotient.symm_odd",
+      "SedenionicHopf.AntipodalQuotient.relation_iff",
+      "SedenionicHopf.AntipodalQuotient.homeomorph",
+      "SedenionicHopf.AntipodalQuotient.homeomorph_mk",
+      "SedenionicHopf.AntipodalQuotient.homeomorph_symm_mk"
+    ],
+    "FiberTopology": [
+      "SedenionicHopf.FiberTopology.ambientEuclideanEquiv",
+      "SedenionicHopf.FiberTopology.ambientEuclidean_norm_sq",
+      "SedenionicHopf.FiberTopology.isUnitSource_iff_euclidean_norm",
+      "SedenionicHopf.FiberTopology.isUnitSource_iff_euclidean_sphere",
+      "SedenionicHopf.FiberTopology.unitSource_neg",
+      "SedenionicHopf.FiberTopology.unpack16_neg",
+      "SedenionicHopf.FiberTopology.unitInInvolutiveNeg",
+      "SedenionicHopf.FiberTopology.coe_neg_unitIn",
+      "SedenionicHopf.FiberTopology.unitInContinuousNeg",
+      "SedenionicHopf.FiberTopology.fiberInvolutiveNeg",
+      "SedenionicHopf.FiberTopology.coe_neg_fiber",
+      "SedenionicHopf.FiberTopology.fiberContinuousNeg",
+      "SedenionicHopf.FiberTopology.euclideanSubspace",
+      "SedenionicHopf.FiberTopology.mem_euclideanSubspace",
+      "SedenionicHopf.FiberTopology.euclideanSubspace_finrank",
+      "SedenionicHopf.FiberTopology.unitInEuclideanHomeomorph",
+      "SedenionicHopf.FiberTopology.unitInEuclideanHomeomorph_neg",
+      "SedenionicHopf.FiberTopology.unitInHomeomorphSphere",
+      "SedenionicHopf.FiberTopology.unitInHomeomorphSphere_neg",
+      "SedenionicHopf.FiberTopology.fiberKernelHomeomorph",
+      "SedenionicHopf.FiberTopology.fiberKernelHomeomorph_neg",
+      "SedenionicHopf.FiberTopology.fiberHomeomorphSphere",
+      "SedenionicHopf.FiberTopology.fiberHomeomorphSphere_neg",
+      "SedenionicHopf.FiberTopology.regularFiberHomeomorph",
+      "SedenionicHopf.FiberTopology.regularFiberHomeomorph_neg",
+      "SedenionicHopf.FiberTopology.noncollinearFiberHomeomorph",
+      "SedenionicHopf.FiberTopology.noncollinearFiberHomeomorph_neg",
+      "SedenionicHopf.FiberTopology.collinearFiberHomeomorph",
+      "SedenionicHopf.FiberTopology.collinearFiberHomeomorph_neg"
+    ],
+    "FiberObservation": [
+      "SedenionicHopf.FiberObservation.continuous_jointObservation",
+      "SedenionicHopf.FiberObservation.fiber_eq_observation_preimage",
+      "SedenionicHopf.FiberObservation.z_eq_zero_iff_cross_eq_zero",
+      "SedenionicHopf.FiberObservation.z_ne_zero_iff_cross_ne_zero"
+    ],
+    "FiberProjective": [
+      "SedenionicHopf.FiberProjective.sourcePoint",
+      "SedenionicHopf.FiberProjective.regular_fiber_antipodal",
+      "SedenionicHopf.FiberProjective.regular_projective_eq_source",
+      "SedenionicHopf.FiberProjective.regular_projective_subsingleton",
+      "SedenionicHopf.FiberProjective.regularProjectiveFiberHomeomorph",
+      "SedenionicHopf.FiberProjective.noncollinearProjectiveFiberHomeomorph",
+      "SedenionicHopf.FiberProjective.collinearProjectiveFiberHomeomorph",
+      "SedenionicHopf.FiberProjective.regular_fiber_classification",
+      "SedenionicHopf.FiberProjective.noncollinear_fiber_classification",
+      "SedenionicHopf.FiberProjective.collinear_fiber_classification"
+    ],
+    "CriticalLocus": [
+      "SedenionicHopf.CriticalLocus.criticalPlane",
+      "SedenionicHopf.CriticalLocus.mem_criticalPlane",
+      "SedenionicHopf.CriticalLocus.criticalPlaneEquiv",
+      "SedenionicHopf.CriticalLocus.criticalPlane_finrank",
+      "SedenionicHopf.CriticalLocus.rankF_lt_15_iff_A_eq_zero",
+      "SedenionicHopf.CriticalLocus.mem_criticalPlane_iff_A_eq_zero",
+      "SedenionicHopf.CriticalLocus.criticalLocus",
+      "SedenionicHopf.CriticalLocus.criticalLocus_eq_unitIn",
+      "SedenionicHopf.CriticalLocus.criticalLocusHomeomorph"
+    ]
+  },
+  "new_audits": [
+    {
+      "source": "AuditFiberGeometry.lean",
+      "declarations": 56,
+      "exit_code": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source": "AuditFiberClassification.lean",
+      "declarations": 23,
+      "exit_code": 0,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "compiled_modules": {
+    "SubspaceSphere": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/SubspaceSphere.olean",
+      "sha256": "5461e2bc45f43596742bf6ba935fc77908519696ed49aa29a5b9a8829ab4f803",
+      "bytes": 323656
+    },
+    "AntipodalQuotient": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/AntipodalQuotient.olean",
+      "sha256": "94ce0ac0281f3ce9b21dc40ce7268fece5a77298191521da24d4aebd9a2a6afc",
+      "bytes": 128032
+    },
+    "FiberTopology": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/FiberTopology.olean",
+      "sha256": "a18bdacdd1be18b46fc149e5503f4eab324dad8a1e93948aec51eb0ed5d569bf",
+      "bytes": 399664
+    },
+    "FiberObservation": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/FiberObservation.olean",
+      "sha256": "831772b0a6822cfe5d8650d7602ea7c0d03d401f900cd302211a4315afdc83a5",
+      "bytes": 157528
+    },
+    "FiberProjective": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/FiberProjective.olean",
+      "sha256": "e5ed65a3a9180ae233361f6dbca532b9ec9b0dc64c211eb5deeca549f8862478",
+      "bytes": 158800
+    },
+    "CriticalLocus": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/CriticalLocus.olean",
+      "sha256": "4fea877f5513ecf492e718421daa513d7f113186abd867dddcf592348fc9b1f8",
+      "bytes": 163632
+    }
+  },
+  "new_targets_build": {
+    "command": "lake build SedenionicHopf.FiberProjective SedenionicHopf.CriticalLocus",
+    "exit_code": 0,
+    "log": "local/BuildFiberExtension.txt"
+  },
+  "complete_local_root_build_performed": false,
+  "parent_complete_ci": "parent-ci.json",
+  "published_commit_integration_gate": "GitHub Actions complete-library verification for the continuation commit",
+  "current_audit_selection": {
+    "audit_files": 21,
+    "printed_records": 386,
+    "distinct_declarations": 333,
+    "source_modules": 38
+  },
+  "source_hash_count": 66,
+  "evidence_files": {
+    "local/AuditFiberClassification.txt": {
+      "sha256": "8f8e1864a20117d2caa94480c95ec1c005e2562e575be61a9f6723b5445baba3",
+      "bytes": 2722
+    },
+    "local/AuditFiberGeometry.txt": {
+      "sha256": "a77ca0e0e9c982d437cc68cfa69364e58b4e973280aac978b22ba35c5ef59906",
+      "bytes": 6172
+    },
+    "local/BuildFiberExtension.txt": {
+      "sha256": "25b81c5262cb336c5a801d134e42bc7702e726d0f619f21602bbf0ee67a0262b",
+      "bytes": 18485
+    },
+    "parent-ci-excerpt.txt": {
+      "sha256": "2c44cb810abb8adc4a31fb767f0c4f9710d6ad737f5a3a91f2e641b3a7387317",
+      "bytes": 7860
+    },
+    "parent-ci.json": {
+      "sha256": "8579bf63c511a77b4c3713b4d6390cac0bbbb24e710beee8f1e9caccbacda14d",
+      "bytes": 5981
+    },
+    "source-sha256.txt": {
+      "sha256": "52ce07c650c1edb0baa26dbceca92df63a8f11bf071a17d0115effacf3ba2061",
+      "bytes": 6274
+    }
+  }
+}
