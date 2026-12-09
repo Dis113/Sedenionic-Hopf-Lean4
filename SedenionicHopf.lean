@@ -46,3 +46,4 @@ import SedenionicHopf.ExponentialKernel
 import SedenionicHopf.GaussianFourierCertificate
 
 import SedenionicHopf.LocalFourierObstruction
+import SedenionicHopf.Chapter20GaussianCorrelation

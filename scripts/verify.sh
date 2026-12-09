@@ -20,7 +20,11 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   FiberTopology FiberObservation FiberProjective CriticalLocus
   ExponentialKernel FourierPositive FourierProjector FourierScaling ProjectiveProjector
   FourierTransfer BallAverages BallOverlap KernelBallIntegral GaussianFourierTest
-  GaussianSchwartz GaussianFourierCertificate GaussianOverlap LocalFourierObstruction MetricWitness
+  GaussianSchwartz GaussianFourierCertificate GaussianOverlap LocalFourierObstruction
+  ComplexStructure GaussianLinearSource ParsevalL1 FourierParameterIntegral
+  BargmannIntegral BargmannKernel BargmannKernelBounds GaussianCorrelationConsequences
+  BargmannPairIntegral BargmannSpectral BargmannLift BargmannCorrelation
+  Chapter20GaussianCorrelation MetricWitness
   MultiplicationGram Sharpness Gaps PairPolynomial SpectralBlocks MatrixSpectra
   CriticalGap TripleNormalForm)
 : > build.log
