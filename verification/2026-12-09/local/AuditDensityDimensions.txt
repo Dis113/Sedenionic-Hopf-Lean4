@@ -1,0 +1,47 @@
+'SedenionicHopf.DensityExposed.trace_mul_eq_ofReal_expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityExposed.obs_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityExposed.compatibleStates_iff_complex_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DensityExposed.compatibleStates_eq_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityExposed.sourceDensity_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityExposed.compatibleStates_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityExposed.compatibleStates_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityExposed.witnessFunctional_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityExposed.compatibleStates_isExposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityExposed.allDensity_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityExposed.compatibleStates_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityExposed.compatibleStates_isExtreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.compatible_eq_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.witness_kernel_finrank_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.compatible_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.compatible_finrank_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.compatible_finrank_noncollinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.compatible_finrank_collinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.compatible_eq_singleton_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.compatible_face_and_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.pair01_eq_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.pair12_eq_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.pair20_eq_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.marked_pair_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.two_block_eq_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.two_block_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DensityFaceDimensions.two_block_face_and_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

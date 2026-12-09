@@ -14,7 +14,9 @@ python3 scripts/check_multiplication_gram.py | tee independent-gram.log
 # The final default-target build is still mandatory and covers new root imports.
 modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupport
   FiniteMeasurements Fibers ImageEquations DirectionalKernel JacobianRank
-  FiberPlanes WitnessKernels DensityUniqueness DensityFaces AnalyticDerivative MetricWitness
+  FiberPlanes WitnessKernels DensityUniqueness DensityFaces
+  DensityGeometry DensityCompression KernelEmbedding SupportedDensity DensityExposed
+  DensityFaceDimensions AnalyticDerivative MetricWitness
   MultiplicationGram Sharpness Gaps PairPolynomial SpectralBlocks MatrixSpectra
   CriticalGap TripleNormalForm)
 : > build.log

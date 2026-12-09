@@ -2,9 +2,9 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, version 1.8, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8; the density-face extension completes Theorem 6.2 and the compatible-state part of Corollary 6.3 in **version 4.13**. The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
 
-**Current recorded evidence: 193 distinct selected declarations have passed Lean compilation and axiom audits: 117 in pinned historical CI jobs and 76 in six local module audits.** The historical audit sources and their complete project import closures were checked byte for byte against the current sources. The local results are tied to source hashes and complete logs in the [4 December 2026 evidence package](verification/2026-12-04/manifest.json). A successful full integration run of the current revision is not yet asserted, and the repository does not formalize the whole manuscript. [VERIFICATION.md](VERIFICATION.md) records the exact evidence and remaining obligations.
+**Current recorded evidence covers 254 distinct selected declarations: 193 in the successful complete baseline CI run, plus 61 new declarations compiled and axiom-audited locally.** The [complete baseline run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077) passed at commit `98c0afa345c33b5036807bc1040a06a254b58a38`; its result was checked on 9 December 2026. All 43 baseline module and audit source files are unchanged. The new density-face results have source hashes and build/audit logs in the [9 December evidence package](verification/2026-12-09/manifest.json). Full integration for subsequent commits is tracked by [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml). The repository formalizes selected manuscript results; [VERIFICATION.md](VERIFICATION.md) records their scope and the remaining obligations.
 
 ## Verified scope
 
@@ -21,6 +21,7 @@ The source coordinates are `(a, b, u₁, …, u₇, v₁, …, v₇)`, where `u,
 | Real and complex witness kernels | Locally checked: the real kernel unit spheres equal the fibers; every pair kernel equals the triple kernel; the complex kernel dimensions are 1, 6, 7. |
 | Complex density support and finite data | At a unit source and for arbitrary positive-semidefinite complex matrices of trace one, matching the nine coordinates per selected block is equivalent to support in the selected witness kernel. Each marked pair's 18 observations gives the same solution set as the full 27, including critical sources. |
 | Regular density uniqueness | For a unit source with `A > 0`, the triple or any marked pair uniquely determines the source projection among all complex density matrices. No reality or purity assumption is imposed on the unknown state. |
+| Density-face geometry and dimensions | The literal compatible complex density set is a nonempty exposed convex face. Its real affine dimension is 0, 35, or 48 in the three source strata. Any two distinct marked blocks define the same face and dimension. A separate theorem identifies the real-coordinate predicate with the paper's full complex trace equations. |
 | Tangent metric | At a unit source, the squared coordinate Euclidean norm of the actual tangent derivative is twice the witness quadratic form, for the triple and all three pairs. |
 | Multiplication Gram reconstruction | The actual Cayley–Dickson left-multiplication Gram determines the oriented bivector and marked axis, with an exact Hilbert–Schmidt distance identity on unit sources. |
 | Characteristic determinants | Full 16-dimensional factorizations on the aligned critical slice and the canonical triple source family. The aligned critical slice also has verified least-positive-characteristic-root statements, including the collinear endpoint. General orientation reduction remains outstanding. |
@@ -43,7 +44,15 @@ For `r < 1`, the least positive characteristic roots of the actual witnesses `W�
 
 `TripleNormalForm` proves the complete characteristic determinant of `W₃/3` for the unit source `(a + b e₁, c e₂)`, including degenerate parameter values. The passage from every source to this canonical family, or from every critical axis to `e₃`, has not been formalized. Polynomial factor multiplicities are retained, but a general identification with Mathlib eigenspace dimensions is a separate obligation.
 
-## Locally checked modules in this revision
+## Density-face extension for v4.13
+
+The new modules `DensityGeometry`, `KernelEmbedding`, `DensityCompression`, `SupportedDensity`, `DensityExposed`, and `DensityFaceDimensions` prove the geometry of the actual positive-semidefinite trace-one solution set in `Matrix (Fin 16) (Fin 16) ℂ`.
+
+The dimension is `Module.finrank ℝ (affineSpan ℝ (compatibleStates s)).direction`. It is proved to equal the square of the complex witness-kernel dimension minus one. The proof constructs orthonormal coordinates on the support, proves the compression/expansion inverse identities, and computes the affine hull of the positive density set using two normalized Gram matrices. It also proves `IsExposed`, `Convex`, `IsExtreme`, regular singleton uniqueness, and the result for any distinct labels `i j : Fin 3`.
+
+All **61 public theorems** in these six modules are covered exactly once by `AuditDensityGeometry.lean` (34) and `AuditDensityDimensions.lean` (27). Both audits passed, allowing only `propext`, `Classical.choice`, and `Quot.sound`. No admitted proof or additional axiom is used. See the [formalization map and proof explanation](docs/DENSITY_FACE_FORMALIZATION.md).
+
+## Earlier local checks, 4 December 2026
 
 All six module builds and their exact-coverage axiom audits passed with Lean 4.19.0 and the pinned Mathlib revision. The audit logs permit only `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -57,9 +66,9 @@ All six module builds and their exact-coverage axiom audits passed with Lean 4.1
 | `DensityFaces` | 4 | Each pair's 18 coordinate expectations defines the same complex density-matrix solution set as the full 27, for every unit source, including both critical strata. |
 | **Local total** | **76** | **117 historical + 76 local = 193 distinct selected declarations.** |
 
-The audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. These counts describe the selected formal declarations, not the number or percentage of manuscript theorems.
+The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The two new audit files bring the current selection to **254 distinct declarations and 307 printed records across 19 files**. These counts describe formal declarations, not the number or percentage of manuscript theorems.
 
-`DensityFaces` establishes equality of the finite-data solution sets. A separate convex-face predicate and the affine dimensions 0, 35, 48 have not yet been formalized. The checked complex kernel dimensions 1, 6, 7 alone do not complete those geometric statements.
+The earlier `DensityFaces` module establishes equality of the finite-data solution sets. The new `DensityExposed` and `DensityFaceDimensions` modules complete the separate geometric face predicates and the affine dimensions **0, 35, 48**.
 
 ## Reproduce the verification
 
@@ -94,4 +103,6 @@ The output includes the checked source's SHA-256 hash. These checks are independ
 
 The historically CI-verified 117-declaration set consists of the [76-declaration baseline](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47241685223), the [16-declaration analytic audit](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47257399941/job/144788058868), the [12-declaration complex-support audit](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47261648433/job/144802279034), and the [13-declaration spectral audit](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47257399941/job/144788058680). These are successful individual jobs at their pinned commits; an overall run can have failed in another module. The additional six local audits passed for 76 further distinct declarations, bringing the selected verified total to 193. Complete local build and audit logs, source hashes, and the historical-source comparison are preserved in [verification/2026-12-04](verification/2026-12-04/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, affine density-face dimensions, projective fiber and quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and results already established. Historical revision notes in `README_R2.md` are not the current verification ledger.
+The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
+
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, projective fiber and quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

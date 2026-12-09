@@ -1,0 +1,69 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+CoreAudit.lean.log: audited 15 declarations; only standard Lean axioms allowed
+Audit.lean.log: audited 53 declarations; only standard Lean axioms allowed
+AuditAnalytic.lean.log: audited 16 declarations; only standard Lean axioms allowed
+AuditDensityFaces.lean.log: audited 4 declarations; only standard Lean axioms allowed
+AuditDensityUniqueness.lean.log: audited 15 declarations; only standard Lean axioms allowed
+AuditDirectional.lean.log: audited 11 declarations; only standard Lean axioms allowed
+AuditFiberPlanes.lean.log: audited 9 declarations; only standard Lean axioms allowed
+AuditFiniteMeasurements.lean.log: audited 7 declarations; only standard Lean axioms allowed
+AuditImage.lean.log: audited 6 declarations; only standard Lean axioms allowed
+AuditMetricWitness.lean.log: audited 9 declarations; only standard Lean axioms allowed
+AuditMultiplicationGram.lean.log: audited 18 declarations; only standard Lean axioms allowed
+AuditQuantumSupport.lean.log: audited 12 declarations; only standard Lean axioms allowed
+AuditRank.lean.log: audited 10 declarations; only standard Lean axioms allowed
+AuditSpectra.lean.log: audited 13 declarations; only standard Lean axioms allowed
+AuditStability.lean.log: audited 14 declarations; only standard Lean axioms allowed
+AuditWitness.lean.log: audited 11 declarations; only standard Lean axioms allowed
+AuditWitnessKernels.lean.log: audited 23 declarations; only standard Lean axioms allowed
+SedenionicHopf/AnalyticDerivative.lean: OK
+SedenionicHopf/Completion.lean: OK
+SedenionicHopf/Core.lean: OK
+SedenionicHopf/CriticalGap.lean: OK
+SedenionicHopf/DensityFaces.lean: OK
+SedenionicHopf/DensityUniqueness.lean: OK
+SedenionicHopf/DirectionalKernel.lean: OK
+SedenionicHopf/FiberPlanes.lean: OK
+SedenionicHopf/Fibers.lean: OK
+SedenionicHopf/FiniteMeasurements.lean: OK
+SedenionicHopf/Gaps.lean: OK
+SedenionicHopf/ImageEquations.lean: OK
+SedenionicHopf/JacobianRank.lean: OK
+SedenionicHopf/MatrixBridge.lean: OK
+SedenionicHopf/MatrixSpectra.lean: OK
+SedenionicHopf/MatrixWitness.lean: OK
+SedenionicHopf/MetricWitness.lean: OK
+SedenionicHopf/MultiplicationGram.lean: OK
+SedenionicHopf/Octonion.lean: OK
+SedenionicHopf/PairPolynomial.lean: OK
+SedenionicHopf/QuantumSupport.lean: OK
+SedenionicHopf/Sharpness.lean: OK
+SedenionicHopf/SpectralBlocks.lean: OK
+SedenionicHopf/TripleNormalForm.lean: OK
+SedenionicHopf/Witness.lean: OK
+SedenionicHopf/WitnessKernels.lean: OK
+SedenionicHopf.lean: OK
+CoreAudit.lean: OK
+Audit.lean: OK
+AuditAnalytic.lean: OK
+AuditDensityFaces.lean: OK
+AuditDensityUniqueness.lean: OK
+AuditDirectional.lean: OK
+AuditFiberPlanes.lean: OK
+AuditFiniteMeasurements.lean: OK
+AuditImage.lean: OK
+AuditMetricWitness.lean: OK
+AuditMultiplicationGram.lean: OK
+AuditQuantumSupport.lean: OK
+AuditRank.lean: OK
+AuditSpectra.lean: OK
+AuditStability.lean: OK
+AuditWitness.lean: OK
+AuditWitnessKernels.lean: OK
+lakefile.toml: OK
+lean-toolchain: OK
+lake-manifest.json: OK
+scripts/check_axioms.py: OK
+scripts/check_multiplication_gram.py: OK
+scripts/verify.sh: OK
+Cache saved with key: lean-build-Linux-21f39349e9a4a0a4f5aa1e6c4d5630d1b875bbe2295a63bc2e37190ef46bade9-98c0afa345c33b5036807bc1040a06a254b58a38

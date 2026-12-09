@@ -1,0 +1,34 @@
+import SedenionicHopf.DensityFaceDimensions
+
+/-! Axiom audit for every public theorem in the new density-face modules. -/
+
+-- DensityExposed
+#print axioms SedenionicHopf.DensityExposed.trace_mul_eq_ofReal_expect
+#print axioms SedenionicHopf.DensityExposed.obs_hermitian
+#print axioms SedenionicHopf.DensityExposed.compatibleStates_iff_complex_trace
+#print axioms SedenionicHopf.DensityExposed.compatibleStates_eq_witness
+#print axioms SedenionicHopf.DensityExposed.sourceDensity_mem
+#print axioms SedenionicHopf.DensityExposed.compatibleStates_nonempty
+#print axioms SedenionicHopf.DensityExposed.compatibleStates_eq_zero
+#print axioms SedenionicHopf.DensityExposed.witnessFunctional_apply
+#print axioms SedenionicHopf.DensityExposed.compatibleStates_isExposed
+#print axioms SedenionicHopf.DensityExposed.allDensity_convex
+#print axioms SedenionicHopf.DensityExposed.compatibleStates_convex
+#print axioms SedenionicHopf.DensityExposed.compatibleStates_isExtreme
+
+-- DensityFaceDimensions
+#print axioms SedenionicHopf.DensityFaceDimensions.compatible_eq_supported
+#print axioms SedenionicHopf.DensityFaceDimensions.witness_kernel_finrank_pos
+#print axioms SedenionicHopf.DensityFaceDimensions.compatible_finrank
+#print axioms SedenionicHopf.DensityFaceDimensions.compatible_finrank_regular
+#print axioms SedenionicHopf.DensityFaceDimensions.compatible_finrank_noncollinear
+#print axioms SedenionicHopf.DensityFaceDimensions.compatible_finrank_collinear
+#print axioms SedenionicHopf.DensityFaceDimensions.compatible_eq_singleton_regular
+#print axioms SedenionicHopf.DensityFaceDimensions.compatible_face_and_finrank
+#print axioms SedenionicHopf.DensityFaceDimensions.pair01_eq_compatible
+#print axioms SedenionicHopf.DensityFaceDimensions.pair12_eq_compatible
+#print axioms SedenionicHopf.DensityFaceDimensions.pair20_eq_compatible
+#print axioms SedenionicHopf.DensityFaceDimensions.marked_pair_finrank
+#print axioms SedenionicHopf.DensityFaceDimensions.two_block_eq_compatible
+#print axioms SedenionicHopf.DensityFaceDimensions.two_block_finrank
+#print axioms SedenionicHopf.DensityFaceDimensions.two_block_face_and_finrank
