@@ -1,0 +1,68 @@
+'SedenionicHopf.SubspaceSphere.unitSphereInvolutiveNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.coe_neg_unitSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.unitSphereContinuousNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.ambientSphereHomeomorph_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.linearIsometrySphereHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.SubspaceSphere.linearIsometrySphereHomeomorph_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.SubspaceSphere.intrinsicSphereHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.sphereHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.sphereHomeomorph_apply_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.sphereHomeomorph_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.sphereHomeomorphOfFinrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.sphereHomeomorphOfFinrank_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SubspaceSphere.nonempty_sphereHomeomorphOfFinrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AntipodalQuotient.setoid' does not depend on any axioms
+'SedenionicHopf.AntipodalQuotient.mk' does not depend on any axioms
+'SedenionicHopf.AntipodalQuotient.mk_surjective' does not depend on any axioms
+'SedenionicHopf.AntipodalQuotient.mk_eq_mk_iff' depends on axioms: [propext, Quot.sound]
+'SedenionicHopf.AntipodalQuotient.mk_neg' depends on axioms: [propext, Quot.sound]
+'SedenionicHopf.AntipodalQuotient.continuous_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AntipodalQuotient.isQuotientMap_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AntipodalQuotient.symm_odd' depends on axioms: [propext, Quot.sound]
+'SedenionicHopf.AntipodalQuotient.relation_iff' depends on axioms: [propext, Quot.sound]
+'SedenionicHopf.AntipodalQuotient.homeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AntipodalQuotient.homeomorph_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AntipodalQuotient.homeomorph_symm_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.ambientEuclideanEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.ambientEuclidean_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.isUnitSource_iff_euclidean_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiberTopology.isUnitSource_iff_euclidean_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiberTopology.unitSource_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.unpack16_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.unitInInvolutiveNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.coe_neg_unitIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.unitInContinuousNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.fiberInvolutiveNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.coe_neg_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.fiberContinuousNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.euclideanSubspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.mem_euclideanSubspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.euclideanSubspace_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.unitInEuclideanHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.unitInEuclideanHomeomorph_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.unitInHomeomorphSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.unitInHomeomorphSphere_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.fiberKernelHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.fiberKernelHomeomorph_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.fiberHomeomorphSphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.fiberHomeomorphSphere_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.regularFiberHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.regularFiberHomeomorph_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.noncollinearFiberHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.noncollinearFiberHomeomorph_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiberTopology.collinearFiberHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberTopology.collinearFiberHomeomorph_neg' depends on axioms: [propext, Classical.choice, Quot.sound]

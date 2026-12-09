@@ -2,9 +2,29 @@
 
 ## Current status
 
-**254 distinct selected declarations have verification evidence: 193 in a successful complete baseline CI run and 61 in the new locally compiled and axiom-audited density-face extension.** The current audit sources contain **307 printed records across 19 audit files**. The 53 records in `Audit.lean` duplicate specialized audits. The [9 December evidence manifest](verification/2026-12-09/manifest.json) identifies the new source snapshot, selected declarations, build/audit logs, and compiled-module hashes. The [earlier evidence package](verification/2026-12-04/manifest.json) is retained.
+**333 distinct selected declarations have verification evidence: 254 in a successful complete density-extension CI run and 79 in the new locally compiled and axiom-audited fiber-topology extension.** The current audit sources contain **386 printed records across 21 audit files**. The 53 records in `Audit.lean` duplicate specialized audits. The [fiber-topology evidence manifest](verification/2026-12-09-fiber-topology/manifest.json) identifies the new source snapshot, selected declarations, build/audit logs, and compiled-module hashes. The [density-face evidence](verification/2026-12-09/manifest.json) and [earlier evidence](verification/2026-12-04/manifest.json) are retained.
 
-The source-coverage count is not a count of manuscript theorems or a percentage of the manuscript formalized. Successful audits establish the declarations they print, including their transitive axiom dependencies. Full integration for each subsequent commit is reported by the repository's [verification workflow](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); local checks and a baseline run are identified separately below.
+The source-coverage count is not a count of manuscript theorems or a percentage of the manuscript formalized. Successful audits establish the declarations they print, including their transitive axiom dependencies. Full integration for each subsequent commit is reported by the repository's [verification workflow](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); local checks and completed parent runs are identified separately below.
+
+## Fiber topology checked on 9 December 2026
+
+The six new modules compile with Lean 4.19.0 and the pinned Mathlib. The combined local build of `SedenionicHopf.FiberProjective` and `SedenionicHopf.CriticalLocus` covers their complete import closures, including every new topology module and the actual derivative module. Both exact-coverage audits passed:
+
+| Audit | New public definitions, instances, and theorems | Result |
+|---|---:|---|
+| `AuditFiberGeometry.lean` | 56 | Passed; only `propext`, `Classical.choice`, `Quot.sound`. |
+| `AuditFiberClassification.lean` | 23 | Passed; only `propext`, `Classical.choice`, `Quot.sound`. |
+| **Total** | **79** | **Every public non-abbreviation declaration in the six modules is listed exactly once.** |
+
+The audited constructions include the continuous coordinate equivalence, the sphere and quotient homeomorphisms, the antipodal equivalence relation, and the named negation instances. The three final statements give real fibers `S⁰/S⁵/S⁶`, actual tangent derivative ranks `15/10/9`, and sign quotients `point/ℝP⁵/ℝP⁶`. They use the actual observation fiber with its original subspace topology and the quotient topology on its antipodal classes. The Euclidean coordinate norm is proved equal to `sourceSq` before taking any sphere restriction.
+
+The critical-locus construction proves that the actual unit-source rank-loss set is exactly the unit sphere of the fourteen-dimensional plane `a = b = 0`, and is homeomorphic to `S¹³`. This completes the topological obligations of Theorem 3.1 and the first assertion of Corollary 3.2 in v4.13. The remaining critical-image and zero-divisor assertions are separate. See [FIBER_TOPOLOGY_FORMALIZATION.md](docs/FIBER_TOPOLOGY_FORMALIZATION.md) for the construction and statement map.
+
+### Complete parent integration confirmed
+
+[Run 48378725199, job 148570522571](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48378725199/job/148570522571) passed on the push of commit `8739abe700a51d054317720056559359df58c4d3`. Its inspected log records the complete root-library build, all **19 audits / 307 records / 254 distinct selected declarations**, and all **58 source-hash checks**. The corresponding [PR integration run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48378826822) also passed. This confirms full integration of the previous density-face extension.
+
+All 32 parent module sources and 19 parent audit sources remain byte-identical to that commit. The root imports and verification script now include the six topology modules and two new audits. The [parent receipt](verification/2026-12-09-fiber-topology/parent-ci.json) records the unchanged-file hashes and run identifiers; the [log excerpt](verification/2026-12-09-fiber-topology/parent-ci-excerpt.txt) preserves the audit and hash-check results. The new source snapshot is identified by its own hash list. Its complete integration is checked by the workflow for the published continuation commit.
 
 ## Density-face extension checked on 9 December 2026
 
@@ -89,7 +109,7 @@ The overall run also contained failing jobs for other modules. Its overall failu
 
 The checked core contains the explicit seven-dimensional cross-product identities, the Hopf norm identity, the order-three source rotation, and equivalence of each marked pair with the full triple. The real source fibers are classified algebraically in the regular and critical strata. `ImageEquations` proves both necessity and sufficiency of its image conditions, including constructive lifts.
 
-`FiberPlanes` identifies critical fibers with the **entire normalized unit spheres** of explicit linear subspaces of real dimension six or seven. This is stronger than a tangent-space dimension computation. It is not yet a formal construction of the corresponding sphere homeomorphisms or projective quotient topology.
+`FiberPlanes` identifies critical fibers with the **entire normalized unit spheres** of explicit linear subspaces of real dimension six or seven. `FiberTopology` now turns the real kernel-sphere descriptions in all three strata into actual homeomorphisms with `S⁰`, `S⁵`, and `S⁶`, retaining the original coordinate topology and proving the required Euclidean norm identity. `FiberProjective` identifies the actual sign quotients with a point, `ℝP⁵`, and `ℝP⁶`, using quotient topology and odd homeomorphisms. `CriticalLocus` identifies the rank-loss source locus with `S¹³`. The topology of the global observation image remains a separate obligation.
 
 ### Actual derivatives and ranks
 
@@ -135,9 +155,11 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-Every selected declaration in the current 19 audit sources is covered by the unchanged complete baseline evidence or the new local checks. The repository has 32 source modules. The full workflow remains the integration gate for each published commit; its status must be read for that commit.
+Every selected declaration in the current 21 audit sources is covered by the unchanged complete parent evidence or the new local checks. The repository has 38 source modules. The full workflow remains the integration gate for each published commit; its status must be read for that commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
+
+The individual fiber topology obligation is also completed. Standard coordinate and subspace topologies lead to actual sphere homeomorphisms; their compatibility with negation gives actual quotient homeomorphisms. The critical source locus has a separate `S¹³` homeomorphism. These results concern the fibers and source locus, while the global topology of the observation image remains on the list below.
 
 ## Reproducible verification procedure
 
@@ -181,9 +203,10 @@ The following manuscript work remains after the checks recorded above:
 
 - General orientation reduction for the critical and regular spectral problems; the general marked-pair spectral formula and the sharp fixed-`A` bounds. Existing scalar polynomial certificates do not establish the missing link to every full witness matrix.
 - The remaining sharp finite-distance and distance-to-fiber estimates and verification-protocol statements beyond the bounds explicitly audited.
-- Formal sphere and projective fiber identifications, global quotient topology, and the associated homogeneous-space, quadric, and cohomology constructions.
+- The critical image and normalized-zero-divisor assertions beyond the proved critical source locus; global observation-image quotient topology, homogeneous-space and quadric constructions, and cohomology. Individual sphere and projective fiber identifications are now implemented.
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
+- The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

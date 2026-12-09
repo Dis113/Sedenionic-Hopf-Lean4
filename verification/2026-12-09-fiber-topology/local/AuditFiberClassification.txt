@@ -1,0 +1,39 @@
+'SedenionicHopf.FiberObservation.continuous_jointObservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberObservation.fiber_eq_observation_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiberObservation.z_eq_zero_iff_cross_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberObservation.z_ne_zero_iff_cross_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberProjective.sourcePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberProjective.regular_fiber_antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberProjective.regular_projective_eq_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberProjective.regular_projective_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiberProjective.regularProjectiveFiberHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiberProjective.noncollinearProjectiveFiberHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiberProjective.collinearProjectiveFiberHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiberProjective.regular_fiber_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiberProjective.noncollinear_fiber_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiberProjective.collinear_fiber_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CriticalLocus.criticalPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CriticalLocus.mem_criticalPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CriticalLocus.criticalPlaneEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CriticalLocus.criticalPlane_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CriticalLocus.rankF_lt_15_iff_A_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CriticalLocus.mem_criticalPlane_iff_A_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CriticalLocus.criticalLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CriticalLocus.criticalLocus_eq_unitIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CriticalLocus.criticalLocusHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
