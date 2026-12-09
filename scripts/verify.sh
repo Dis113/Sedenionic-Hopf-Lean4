@@ -17,7 +17,10 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   FiberPlanes WitnessKernels DensityUniqueness DensityFaces
   DensityGeometry DensityCompression KernelEmbedding SupportedDensity DensityExposed
   DensityFaceDimensions AnalyticDerivative SubspaceSphere AntipodalQuotient
-  FiberTopology FiberObservation FiberProjective CriticalLocus MetricWitness
+  FiberTopology FiberObservation FiberProjective CriticalLocus
+  ExponentialKernel FourierPositive FourierProjector FourierScaling ProjectiveProjector
+  FourierTransfer BallAverages BallOverlap KernelBallIntegral GaussianFourierTest
+  GaussianSchwartz GaussianFourierCertificate GaussianOverlap LocalFourierObstruction MetricWitness
   MultiplicationGram Sharpness Gaps PairPolynomial SpectralBlocks MatrixSpectra
   CriticalGap TripleNormalForm)
 : > build.log
@@ -32,4 +35,5 @@ for audit in CoreAudit.lean Audit*.lean; do
   lake env lean "$audit" 2>&1 | tee "$audit.log"
   python3 scripts/check_axioms.py --source "$audit" "$audit.log"
 done
+python3 scripts/check_chapter20_coverage.py
 sha256sum --check source-hashes.log

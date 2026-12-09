@@ -1,0 +1,70 @@
+import SedenionicHopf.BallAverages
+import SedenionicHopf.BallOverlap
+import SedenionicHopf.KernelBallIntegral
+import SedenionicHopf.GaussianOverlap
+import SedenionicHopf.LocalFourierObstruction
+
+/-! Exact public-declaration axiom audit for the Chapter 20 extension. -/
+
+-- BallAverages
+#print axioms SedenionicHopf.BallAverages.ballIndicator
+#print axioms SedenionicHopf.BallAverages.integrable_ballIndicator
+#print axioms SedenionicHopf.BallAverages.integral_ballIndicator
+#print axioms SedenionicHopf.BallAverages.ballIndicator_convolution
+#print axioms SedenionicHopf.BallAverages.integrableOn_ball_of_bounded
+#print axioms SedenionicHopf.BallAverages.integral_lower_bound
+#print axioms SedenionicHopf.BallAverages.volume_real_ball_pos
+#print axioms SedenionicHopf.BallAverages.volume_real_ball_eq
+#print axioms SedenionicHopf.BallAverages.average_lower_bound
+#print axioms SedenionicHopf.BallAverages.uniform_average_lower_bound
+#print axioms SedenionicHopf.BallAverages.uniform_energy_upper_bound
+
+-- BallOverlap
+#print axioms SedenionicHopf.BallOverlap.ballOverlapRatio
+#print axioms SedenionicHopf.BallOverlap.ballOverlapRatio_nonneg
+#print axioms SedenionicHopf.BallOverlap.ballOverlapRatio_le_one
+#print axioms SedenionicHopf.BallOverlap.inner_ball_subset_inter
+#print axioms SedenionicHopf.BallOverlap.ballOverlapRatio_loss_le
+#print axioms SedenionicHopf.BallOverlap.ballOverlapRatio_loss_bounds
+#print axioms SedenionicHopf.BallOverlap.overlapRatio
+#print axioms SedenionicHopf.BallOverlap.overlapRatio_nonneg
+#print axioms SedenionicHopf.BallOverlap.overlapRatio_le_one
+#print axioms SedenionicHopf.BallOverlap.overlapRatio_loss_le
+#print axioms SedenionicHopf.BallOverlap.measurable_ballOverlapRatio
+#print axioms SedenionicHopf.BallOverlap.measurable_overlapRatio
+#print axioms SedenionicHopf.BallOverlap.integrable_mul_overlapRatio
+#print axioms SedenionicHopf.BallOverlap.weighted_overlap_error
+
+-- KernelBallIntegral
+#print axioms SedenionicHopf.KernelBallIntegral.kernel_integrable
+#print axioms SedenionicHopf.KernelBallIntegral.weighted_overlap_integrable
+#print axioms SedenionicHopf.KernelBallIntegral.integral_kernel_eq_overlap
+#print axioms SedenionicHopf.KernelBallIntegral.scaled_kernel_integrable
+#print axioms SedenionicHopf.KernelBallIntegral.scaled_weighted_overlap_integrable
+#print axioms SedenionicHopf.KernelBallIntegral.integral_scaled_kernel_eq_overlap
+
+-- GaussianOverlap
+#print axioms SedenionicHopf.GaussianOverlap.unitGaussian
+#print axioms SedenionicHopf.GaussianOverlap.unitGaussian_nonneg
+#print axioms SedenionicHopf.GaussianOverlap.unitGaussian_le_one
+#print axioms SedenionicHopf.GaussianOverlap.integrable_unitGaussian
+#print axioms SedenionicHopf.GaussianOverlap.integral_unitGaussian
+#print axioms SedenionicHopf.GaussianOverlap.difference_integrable
+#print axioms SedenionicHopf.GaussianOverlap.difference_integral_le
+#print axioms SedenionicHopf.GaussianOverlap.envelope
+#print axioms SedenionicHopf.GaussianOverlap.envelope_integrable
+#print axioms SedenionicHopf.GaussianOverlap.envelope_nonneg
+#print axioms SedenionicHopf.GaussianOverlap.envelope_integral_le
+#print axioms SedenionicHopf.GaussianOverlap.projector_integral_upper_bound
+
+-- LocalFourierObstruction
+#print axioms SedenionicHopf.LocalFourierObstruction.ballMeasure
+#print axioms SedenionicHopf.LocalFourierObstruction.ballMeasure_isFinite
+#print axioms SedenionicHopf.LocalFourierObstruction.ballMeasure_real_univ
+#print axioms SedenionicHopf.LocalFourierObstruction.ballMeasure_le_volume
+#print axioms SedenionicHopf.LocalFourierObstruction.firstMoment
+#print axioms SedenionicHopf.LocalFourierObstruction.firstMoment_integrable
+#print axioms SedenionicHopf.LocalFourierObstruction.firstMoment_nonneg
+#print axioms SedenionicHopf.LocalFourierObstruction.integral_real_eq_fourier_zero
+#print axioms SedenionicHopf.LocalFourierObstruction.scalar_integral_lower_bound
+#print axioms SedenionicHopf.LocalFourierObstruction.quantitative_fourier_obstruction
