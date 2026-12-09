@@ -40,3 +40,9 @@ import SedenionicHopf.DensityFaceDimensions
 import SedenionicHopf.FiberProjective
 
 import SedenionicHopf.CriticalLocus
+
+import SedenionicHopf.ExponentialKernel
+
+import SedenionicHopf.GaussianFourierCertificate
+
+import SedenionicHopf.LocalFourierObstruction

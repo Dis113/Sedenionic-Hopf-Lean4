@@ -1,0 +1,237 @@
+'SedenionicHopf.ExponentialKernel.expMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ExponentialKernel.expMatrix_eq_vandermonde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ExponentialKernel.expMatrix_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ExponentialKernel.expMatrix_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ExponentialKernel.expMatrix_not_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ExponentialKernel.not_finite_exponential_kernel_on_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ExponentialKernel.not_finite_flat_kernel_on_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ExponentialKernel.not_finite_flat_kernel_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierPositive.HasNonnegativeFourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.fourier_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.fourier_eq_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.norm_fourier_eq_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.integral_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.norm_le_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.origin_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.origin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.norm_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.continuous_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.phase_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.phase_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.transform_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.transform_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.continuous_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.norm_transform_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.integrable_phase_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.fourier_modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.convolution_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.integrable_weighted_transform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierPositive.transform_neg_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.integral_inverse_mul_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.quadratic_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.quadratic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.spectral_quadratic_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierPositive.quadratic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.abs_re_le_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.real_quadratic_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.quadratic_eq_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.quadratic_nonneg_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.finite_phase_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierPositive.finite_quadratic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.trace_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.isHermitian_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.trace_centered_mul_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.re_trace_mul_eq_entry_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.re_trace_mul_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.traceIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.entryIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.traceIntegrand_split_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.integral_trace_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.traceIntegrand_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.scalar_le_integral_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.entryIntegrand_integrable_of_bounded_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierProjector.integrable_centered_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierProjector.scalar_le_integral_trace_of_bounded_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierScaling.dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierScaling.dilate_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierScaling.dilate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierScaling.fourier_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierScaling.fourier_dilate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierScaling.dilate_hasNonnegativeFourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierScaling.fourier_dilate_zero_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierScaling.dilate_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierScaling.dilate_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierScaling.dilate_nonpos_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.hermitianProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.normSq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.normSq_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.normSq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.normSq_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.normSq_eq_euclidean_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveProjector.normSq_hermitianProduct_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveProjector.projector_eq_smul_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.isHermitian_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.trace_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.projector_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.normSq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.projector_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.posSemidef_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.posSemidef_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.trace_outer_mul_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.re_trace_projector_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.overlap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.overlap_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.norm_projector_apply_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveProjector.measurable_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveProjector.measurable_projector_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveProjector.integrable_projector_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierTransfer.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTransfer.kernel_aestronglyMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTransfer.kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTransfer.integral_spectral_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTransfer.trace_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTransfer.scalar_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTransfer.normalized_scalar_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierTransfer.signed_kernel_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTransfer.trace_integral_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTransfer.projective_overlap_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierTransfer.projective_overlap_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierTest.gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.gaussian_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.norm_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.continuous_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.integrable_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.integrable_real_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.fourier_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.integrable_sq_real_gaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierTest.integrable_sq_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.hasDerivAt_fourier_gaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierTest.fourier_sq_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.polynomialGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.integrable_polynomialGaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierTest.fourier_polynomialGaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierTest.elementaryTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.elementaryTest_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.elementaryTest_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.elementaryTest_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.elementaryTest_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierTest.fourier_elementaryTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.elementaryTest_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.pi_mul_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.fourier_elementaryTest_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierTest.fourier_elementaryTest_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierTest.fourier_elementaryTest_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierTest.elementary_origin_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.elementary_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.elementary_exponent_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierTest.twice_elementary_exponent_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianSchwartz.hasTemperateGrowth_affine_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianSchwartz.polynomial_weight_gaussian_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianSchwartz.realGaussianSchwartz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianSchwartz.realGaussianSchwartz_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianSchwartz.ofRealSchwartz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianSchwartz.ofRealSchwartz_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianSchwartz.gaussianSchwartz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianSchwartz.gaussianSchwartz_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianSchwartz.realPolynomialGaussianSchwartz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianSchwartz.realPolynomialGaussianSchwartz_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianSchwartz.polynomialGaussianSchwartz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianSchwartz.polynomialGaussianSchwartz_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_nonpos_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_hasNonnegativeFourier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_fourier_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_fourier_origin_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.elementary_exponent_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.twice_elementary_exponent_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianFourierCertificate.exists_elementary_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

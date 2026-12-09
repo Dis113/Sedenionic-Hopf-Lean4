@@ -1,0 +1,192 @@
+import SedenionicHopf.ExponentialKernel
+import SedenionicHopf.FourierPositive
+import SedenionicHopf.FourierProjector
+import SedenionicHopf.FourierScaling
+import SedenionicHopf.ProjectiveProjector
+import SedenionicHopf.FourierTransfer
+import SedenionicHopf.GaussianFourierTest
+import SedenionicHopf.GaussianSchwartz
+import SedenionicHopf.GaussianFourierCertificate
+
+/-! Exact public-declaration axiom audit for the Chapter 20 extension. -/
+
+-- ExponentialKernel
+#print axioms SedenionicHopf.ExponentialKernel.expMatrix
+#print axioms SedenionicHopf.ExponentialKernel.expMatrix_eq_vandermonde
+#print axioms SedenionicHopf.ExponentialKernel.expMatrix_det_ne_zero
+#print axioms SedenionicHopf.ExponentialKernel.expMatrix_rank
+#print axioms SedenionicHopf.ExponentialKernel.expMatrix_not_gram
+#print axioms SedenionicHopf.ExponentialKernel.not_finite_exponential_kernel_on_interval
+#print axioms SedenionicHopf.ExponentialKernel.not_finite_flat_kernel_on_disk
+#print axioms SedenionicHopf.ExponentialKernel.not_finite_flat_kernel_on_ball
+
+-- FourierPositive
+#print axioms SedenionicHopf.FourierPositive.HasNonnegativeFourier
+#print axioms SedenionicHopf.FourierPositive.fourier_integrable
+#print axioms SedenionicHopf.FourierPositive.fourier_eq_ofReal
+#print axioms SedenionicHopf.FourierPositive.norm_fourier_eq_re
+#print axioms SedenionicHopf.FourierPositive.integral_fourier
+#print axioms SedenionicHopf.FourierPositive.norm_le_origin
+#print axioms SedenionicHopf.FourierPositive.origin_nonneg
+#print axioms SedenionicHopf.FourierPositive.origin_pos
+#print axioms SedenionicHopf.FourierPositive.phase
+#print axioms SedenionicHopf.FourierPositive.norm_phase
+#print axioms SedenionicHopf.FourierPositive.continuous_phase
+#print axioms SedenionicHopf.FourierPositive.phase_sub
+#print axioms SedenionicHopf.FourierPositive.phase_symm
+#print axioms SedenionicHopf.FourierPositive.transform
+#print axioms SedenionicHopf.FourierPositive.transform_volume
+#print axioms SedenionicHopf.FourierPositive.transform_eq
+#print axioms SedenionicHopf.FourierPositive.continuous_transform
+#print axioms SedenionicHopf.FourierPositive.norm_transform_le
+#print axioms SedenionicHopf.FourierPositive.inversion
+#print axioms SedenionicHopf.FourierPositive.integrable_phase_mul
+#print axioms SedenionicHopf.FourierPositive.fourier_modulate
+#print axioms SedenionicHopf.FourierPositive.convolution_eq
+#print axioms SedenionicHopf.FourierPositive.integrable_weighted_transform
+#print axioms SedenionicHopf.FourierPositive.transform_neg_conj
+#print axioms SedenionicHopf.FourierPositive.integral_inverse_mul_conj
+#print axioms SedenionicHopf.FourierPositive.quadratic_integrable
+#print axioms SedenionicHopf.FourierPositive.quadratic_eq
+#print axioms SedenionicHopf.FourierPositive.spectral_quadratic_integrable
+#print axioms SedenionicHopf.FourierPositive.quadratic_nonneg
+#print axioms SedenionicHopf.FourierPositive.abs_re_le_origin
+#print axioms SedenionicHopf.FourierPositive.real_quadratic_integrable
+#print axioms SedenionicHopf.FourierPositive.quadratic_eq_real
+#print axioms SedenionicHopf.FourierPositive.quadratic_nonneg_real
+#print axioms SedenionicHopf.FourierPositive.finite_phase_quadratic
+#print axioms SedenionicHopf.FourierPositive.finite_quadratic_nonneg
+
+-- FourierProjector
+#print axioms SedenionicHopf.FourierProjector.centered
+#print axioms SedenionicHopf.FourierProjector.trace_centered
+#print axioms SedenionicHopf.FourierProjector.isHermitian_centered
+#print axioms SedenionicHopf.FourierProjector.trace_centered_mul_centered
+#print axioms SedenionicHopf.FourierProjector.re_trace_mul_eq_entry_sum
+#print axioms SedenionicHopf.FourierProjector.re_trace_mul_split
+#print axioms SedenionicHopf.FourierProjector.traceIntegrand
+#print axioms SedenionicHopf.FourierProjector.entryIntegrand
+#print axioms SedenionicHopf.FourierProjector.traceIntegrand_split_ae
+#print axioms SedenionicHopf.FourierProjector.integral_trace_split
+#print axioms SedenionicHopf.FourierProjector.traceIntegrand_integrable
+#print axioms SedenionicHopf.FourierProjector.scalar_le_integral_trace
+#print axioms SedenionicHopf.FourierProjector.entryIntegrand_integrable_of_bounded_kernel
+#print axioms SedenionicHopf.FourierProjector.integrable_centered_entry
+#print axioms SedenionicHopf.FourierProjector.scalar_le_integral_trace_of_bounded_kernel
+
+-- FourierScaling
+#print axioms SedenionicHopf.FourierScaling.dilate
+#print axioms SedenionicHopf.FourierScaling.dilate_apply
+#print axioms SedenionicHopf.FourierScaling.dilate_zero
+#print axioms SedenionicHopf.FourierScaling.fourier_dilate
+#print axioms SedenionicHopf.FourierScaling.fourier_dilate_zero
+#print axioms SedenionicHopf.FourierScaling.dilate_hasNonnegativeFourier
+#print axioms SedenionicHopf.FourierScaling.fourier_dilate_zero_pos
+#print axioms SedenionicHopf.FourierScaling.dilate_real
+#print axioms SedenionicHopf.FourierScaling.dilate_even
+#print axioms SedenionicHopf.FourierScaling.dilate_nonpos_outside
+
+-- ProjectiveProjector
+#print axioms SedenionicHopf.ProjectiveProjector.normSq
+#print axioms SedenionicHopf.ProjectiveProjector.hermitianProduct
+#print axioms SedenionicHopf.ProjectiveProjector.outer
+#print axioms SedenionicHopf.ProjectiveProjector.projector
+#print axioms SedenionicHopf.ProjectiveProjector.normSq_nonneg
+#print axioms SedenionicHopf.ProjectiveProjector.normSq_eq_zero_iff
+#print axioms SedenionicHopf.ProjectiveProjector.normSq_pos
+#print axioms SedenionicHopf.ProjectiveProjector.normSq_apply_le
+#print axioms SedenionicHopf.ProjectiveProjector.normSq_eq_euclidean_norm_sq
+#print axioms SedenionicHopf.ProjectiveProjector.normSq_hermitianProduct_le
+#print axioms SedenionicHopf.ProjectiveProjector.projector_eq_smul_outer
+#print axioms SedenionicHopf.ProjectiveProjector.isHermitian_projector
+#print axioms SedenionicHopf.ProjectiveProjector.trace_projector
+#print axioms SedenionicHopf.ProjectiveProjector.projector_mul_self
+#print axioms SedenionicHopf.ProjectiveProjector.normSq_smul
+#print axioms SedenionicHopf.ProjectiveProjector.projector_smul
+#print axioms SedenionicHopf.ProjectiveProjector.posSemidef_outer
+#print axioms SedenionicHopf.ProjectiveProjector.posSemidef_projector
+#print axioms SedenionicHopf.ProjectiveProjector.trace_outer_mul_outer
+#print axioms SedenionicHopf.ProjectiveProjector.re_trace_projector_mul
+#print axioms SedenionicHopf.ProjectiveProjector.overlap_nonneg
+#print axioms SedenionicHopf.ProjectiveProjector.overlap_le_one
+#print axioms SedenionicHopf.ProjectiveProjector.norm_projector_apply_le_one
+#print axioms SedenionicHopf.ProjectiveProjector.measurable_normSq
+#print axioms SedenionicHopf.ProjectiveProjector.measurable_projector_apply
+#print axioms SedenionicHopf.ProjectiveProjector.integrable_projector_apply
+
+-- FourierTransfer
+#print axioms SedenionicHopf.FourierTransfer.kernel_bound
+#print axioms SedenionicHopf.FourierTransfer.kernel_aestronglyMeasurable
+#print axioms SedenionicHopf.FourierTransfer.kernel_integrable
+#print axioms SedenionicHopf.FourierTransfer.integral_spectral_split
+#print axioms SedenionicHopf.FourierTransfer.trace_integrable
+#print axioms SedenionicHopf.FourierTransfer.scalar_lower_bound
+#print axioms SedenionicHopf.FourierTransfer.normalized_scalar_lower_bound
+#print axioms SedenionicHopf.FourierTransfer.signed_kernel_mul_le
+#print axioms SedenionicHopf.FourierTransfer.trace_integral_upper_bound
+#print axioms SedenionicHopf.FourierTransfer.projective_overlap_lower_bound
+#print axioms SedenionicHopf.FourierTransfer.projective_overlap_comparison
+
+-- GaussianFourierTest
+#print axioms SedenionicHopf.GaussianFourierTest.gaussian
+#print axioms SedenionicHopf.GaussianFourierTest.gaussian_real
+#print axioms SedenionicHopf.GaussianFourierTest.norm_gaussian
+#print axioms SedenionicHopf.GaussianFourierTest.continuous_gaussian
+#print axioms SedenionicHopf.GaussianFourierTest.integrable_gaussian
+#print axioms SedenionicHopf.GaussianFourierTest.integrable_real_gaussian
+#print axioms SedenionicHopf.GaussianFourierTest.fourier_gaussian
+#print axioms SedenionicHopf.GaussianFourierTest.integrable_sq_real_gaussian
+#print axioms SedenionicHopf.GaussianFourierTest.integrable_sq_gaussian
+#print axioms SedenionicHopf.GaussianFourierTest.hasDerivAt_fourier_gaussian
+#print axioms SedenionicHopf.GaussianFourierTest.fourier_sq_gaussian
+#print axioms SedenionicHopf.GaussianFourierTest.polynomialGaussian
+#print axioms SedenionicHopf.GaussianFourierTest.integrable_polynomialGaussian
+#print axioms SedenionicHopf.GaussianFourierTest.fourier_polynomialGaussian
+#print axioms SedenionicHopf.GaussianFourierTest.elementaryTest
+#print axioms SedenionicHopf.GaussianFourierTest.elementaryTest_complex
+#print axioms SedenionicHopf.GaussianFourierTest.elementaryTest_origin
+#print axioms SedenionicHopf.GaussianFourierTest.elementaryTest_nonpos
+#print axioms SedenionicHopf.GaussianFourierTest.elementaryTest_integrable
+#print axioms SedenionicHopf.GaussianFourierTest.fourier_elementaryTest
+#print axioms SedenionicHopf.GaussianFourierTest.elementaryTest_radial
+#print axioms SedenionicHopf.GaussianFourierTest.scale
+#print axioms SedenionicHopf.GaussianFourierTest.scale_pos
+#print axioms SedenionicHopf.GaussianFourierTest.pi_mul_scale
+#print axioms SedenionicHopf.GaussianFourierTest.fourier_elementaryTest_real
+#print axioms SedenionicHopf.GaussianFourierTest.fourier_elementaryTest_pos
+#print axioms SedenionicHopf.GaussianFourierTest.fourier_elementaryTest_origin
+#print axioms SedenionicHopf.GaussianFourierTest.elementary_origin_ratio
+#print axioms SedenionicHopf.GaussianFourierTest.elementary_exponent
+#print axioms SedenionicHopf.GaussianFourierTest.elementary_exponent_one
+#print axioms SedenionicHopf.GaussianFourierTest.twice_elementary_exponent_five
+
+-- GaussianSchwartz
+#print axioms SedenionicHopf.GaussianSchwartz.hasTemperateGrowth_affine_norm_sq
+#print axioms SedenionicHopf.GaussianSchwartz.polynomial_weight_gaussian_le
+#print axioms SedenionicHopf.GaussianSchwartz.realGaussianSchwartz
+#print axioms SedenionicHopf.GaussianSchwartz.realGaussianSchwartz_apply
+#print axioms SedenionicHopf.GaussianSchwartz.ofRealSchwartz
+#print axioms SedenionicHopf.GaussianSchwartz.ofRealSchwartz_apply
+#print axioms SedenionicHopf.GaussianSchwartz.gaussianSchwartz
+#print axioms SedenionicHopf.GaussianSchwartz.gaussianSchwartz_apply
+#print axioms SedenionicHopf.GaussianSchwartz.realPolynomialGaussianSchwartz
+#print axioms SedenionicHopf.GaussianSchwartz.realPolynomialGaussianSchwartz_apply
+#print axioms SedenionicHopf.GaussianSchwartz.polynomialGaussianSchwartz
+#print axioms SedenionicHopf.GaussianSchwartz.polynomialGaussianSchwartz_apply
+
+-- GaussianFourierCertificate
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_apply
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_coe
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_real
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_radial
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_even
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_nonpos_outside
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_origin
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_hasNonnegativeFourier
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_fourier_origin
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_fourier_origin_pos
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_exponent
+#print axioms SedenionicHopf.GaussianFourierCertificate.elementary_exponent_one
+#print axioms SedenionicHopf.GaussianFourierCertificate.twice_elementary_exponent_five
+#print axioms SedenionicHopf.GaussianFourierCertificate.exists_elementary_certificate
