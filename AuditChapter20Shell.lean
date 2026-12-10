@@ -1,0 +1,60 @@
+import SedenionicHopf.GaussianCorrectionMass
+import SedenionicHopf.Chapter20LowFrequency
+
+#print axioms SedenionicHopf.GaussianWindowFourier.fourier
+#print axioms SedenionicHopf.GaussianWindowFourier.norm_sq
+#print axioms SedenionicHopf.GaussianWindowFourier.mass
+#print axioms SedenionicHopf.GaussianWindowFourier.second_moment
+#print axioms SedenionicHopf.GaussianWindowFourier.spectralDensity
+#print axioms SedenionicHopf.GaussianWindowFourier.nonneg
+#print axioms SedenionicHopf.GaussianWindowFourier.normalized_mass
+#print axioms SedenionicHopf.GaussianWindowFourier.normalized_second_moment
+
+#print axioms SedenionicHopf.GaussianWindowFourierTilt.integral_eq
+#print axioms SedenionicHopf.GaussianWindowFourierTilt.bounds
+
+#print axioms SedenionicHopf.GaussianCorrection.truncated
+#print axioms SedenionicHopf.GaussianCorrection.truncated_nonneg
+#print axioms SedenionicHopf.GaussianCorrection.remainder
+#print axioms SedenionicHopf.GaussianCorrection.corrected
+#print axioms SedenionicHopf.GaussianCorrection.fourier_corrected
+#print axioms SedenionicHopf.GaussianCorrection.positive
+#print axioms SedenionicHopf.GaussianCorrection.pointwise
+#print axioms SedenionicHopf.GaussianCorrection.truncated_zero
+#print axioms SedenionicHopf.GaussianCorrection.fourier_corrected_zero
+#print axioms SedenionicHopf.GaussianCorrection.integrable_moment
+#print axioms SedenionicHopf.GaussianCorrection.moment_dilate
+#print axioms SedenionicHopf.GaussianCorrection.integrated
+#print axioms SedenionicHopf.GaussianCorrection.integrated_dilate
+
+#print axioms SedenionicHopf.GaussianCorrectionConvolution.gaussian_integrable
+#print axioms SedenionicHopf.GaussianCorrectionConvolution.gaussian_fourier
+#print axioms SedenionicHopf.GaussianCorrectionConvolution.integrable_convolution
+#print axioms SedenionicHopf.GaussianCorrectionConvolution.convolution_sub
+#print axioms SedenionicHopf.GaussianCorrectionConvolution.errorConstant
+#print axioms SedenionicHopf.GaussianCorrectionConvolution.errorConstant_nonneg
+#print axioms SedenionicHopf.GaussianCorrectionConvolution.uniform_sharp
+#print axioms SedenionicHopf.GaussianCorrectionConvolution.uniform
+#print axioms SedenionicHopf.GaussianCorrectionConvolution.uniform_shift
+
+#print axioms SedenionicHopf.GaussianCorrectionMass.discrepancy
+#print axioms SedenionicHopf.GaussianCorrectionMass.measurable_discrepancy
+#print axioms SedenionicHopf.GaussianCorrectionMass.discrepancy_le
+#print axioms SedenionicHopf.GaussianCorrectionMass.weighted
+#print axioms SedenionicHopf.GaussianCorrectionMass.coefficient
+#print axioms SedenionicHopf.GaussianCorrectionMass.coefficient_nonneg
+#print axioms SedenionicHopf.GaussianCorrectionMass.weighted_bargmann
+#print axioms SedenionicHopf.GaussianCorrectionMass.weighted_bargmann_quadratic
+
+#print axioms SedenionicHopf.GaussianDensityDifference.cutoff_bound
+#print axioms SedenionicHopf.GaussianDensityDifference.pointwise
+#print axioms SedenionicHopf.GaussianDensityDifference.integrable_fourier_window
+#print axioms SedenionicHopf.GaussianDensityDifference.integrable_fourier_density
+#print axioms SedenionicHopf.GaussianDensityDifference.bound
+
+#print axioms SedenionicHopf.GaussianLowMass.integrableOn_and_bound
+#print axioms SedenionicHopf.GaussianLowMass.bound
+
+#print axioms SedenionicHopf.GaussianLowDecay.budget
+
+#print axioms SedenionicHopf.Chapter20LowFrequency.low_mass

@@ -4,6 +4,48 @@
 
 **Eight of the 47 results in Chapter 20 of version 4.15 have complete Lean proofs.** These are 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9 and 20.9a. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 39 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
 
+## Gaussian localization checked on 10 December 2026
+
+This [verification record](verification/2026-12-10-window/manifest.json)
+extends [PR 12](https://github.com/Dis113/Sedenionic-Hopf-Lean4/pull/12)
+at [b1328bf1](https://github.com/Dis113/Sedenionic-Hopf-Lean4/commit/b1328bf1c4ef22a339654eaa4da6ca3ca7286fff).
+That parent passed both the [push](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48618610041)
+and [pull request](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48618672880) checks.
+
+The new proof covers the two unnumbered localization arguments and
+`eq:linear33`. The same lift satisfies the approximation estimate,
+the two error estimates and the improved deconvolution bound.
+The [chapter map](docs/CHAPTER20_FORMALIZATION.md) records the partial
+results for 20.10 and the remaining scalar-part and shell estimates.
+
+| Local check | Verified scope |
+|---|---|
+| Lean 4.19.0 and pinned Mathlib | 22 new modules built across two runs. All 205 chapter targets included in the final run. No warnings. |
+| [Window audit](verification/2026-12-10-window/Window.txt) | 71 selections, including the center conditions, integral, linearization and dimension-dependent theorem |
+| [Shell audit](verification/2026-12-10-window/Shell.txt) | 49 selections including convolution, Plancherel, normalized moments and low-frequency mass |
+| [Combined imports](verification/2026-12-10-window/combined.txt) | 29 selections including the eight completed results and twelve new checks |
+| [Coverage](verification/2026-12-10-window/coverage.txt) and [joint axiom check](verification/2026-12-10-window/joint.txt) | 1,463 selections without repetition across 16 chapter audits. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| [Integer multiplication and Gram checks](verification/2026-12-10-window/gram.txt) | Passed |
+
+The local scope is Chapter 20. The [full workflow](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
+runs the separate repository-wide checks. To reproduce the new chapter checks
+with the pinned dependencies, use the commands below.
+
+```bash
+set -e
+lake build $(python3 -B -c 'import scripts.check_chapter20_coverage as c; print(*(f"SedenionicHopf.{m}" for ms in c.GROUPS.values() for m in ms))')
+for name in Window Shell; do
+  file="AuditChapter20$name.lean"
+  lake env lean "$file" > "$file.log"
+  python3 scripts/check_axioms.py --source "$file" "$file.log"
+done
+python3 scripts/check_chapter20_coverage.py
+python3 verification/2026-12-10-local/check_joint.py
+python3 scripts/check_multiplication_gram.py
+```
+
+The following entries preserve historical snapshots and the counts at those stages.
+
 ## Local reduction checked on 10 December 2026
 
 The [local records](verification/2026-12-10-local/manifest.json) correspond to the extension of [PR 11](https://github.com/Dis113/Sedenionic-Hopf-Lean4/pull/11) at [0498c840](https://github.com/Dis113/Sedenionic-Hopf-Lean4/commit/0498c8402d2f5fc49a99414e9e956ae57608b73b).
@@ -18,7 +60,7 @@ The proof works on the prescribed open ball. It constructs the local lift, prove
 | Source coverage and joint axiom check | 1,343 declarations in 183 modules with each name selected once across the 14 chapter audits |
 | Independent multiplication and Gram check | Passed |
 
-Both targeted audits and the combined import check passed the exact-name and axiom checks. A [separate Lean traversal](verification/2026-12-10-local/check_joint.py) checked the union of all selected Chapter 20 dependencies in one environment. The only axioms found were `propext`, `Classical.choice` and `Quot.sound`. The repository now contains 221 source modules and 35 audits with 1,729 records for 1,676 distinct selections. The complete integration check is a separate [GitHub Actions workflow](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml).
+Both targeted audits and the combined import check passed the exact-name and axiom checks. A [separate Lean traversal](verification/2026-12-10-local/check_joint.py) checked the union of all selected Chapter 20 dependencies in one environment. The only axioms found were `propext`, `Classical.choice` and `Quot.sound`. At that stage the repository contained 221 source modules and 35 audits with 1,729 records for 1,676 distinct selections. The complete integration check is a separate [GitHub Actions workflow](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml).
 
 To repeat these chapter checks with the pinned dependencies, run
 
@@ -650,7 +692,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-The 35 audit sources cover 1,676 distinct selections across the 221-module project. The complete workflow remains the integration gate for each published commit.
+The 37 audit sources cover 1,796 distinct selections across the 243-module project. The complete workflow remains the integration gate for each published commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
@@ -676,7 +718,7 @@ The verification script performs these gates:
 4. Reject `sorryAx` and admitted-proof warnings in the build log.
 5. Run `CoreAudit.lean` and every `Audit*.lean`. For each log, `scripts/check_axioms.py --source` requires exactly the declaration names and repetition counts requested by that audit source. Empty, incomplete, extra, or unexpected-axiom audit results fail the check.
 6. Require every audited axiom dependency to be one of `propext`, `Classical.choice`, or `Quot.sound`.
-7. Check all 14 Chapter 20 audits for exhaustive coverage of the 1,343 public declarations in 183 modules, including the complex-structure interface, with no admission or additional-axiom commands.
+7. Check all 16 Chapter 20 audits for exhaustive coverage of the 1,463 public declarations in 205 modules, including the complex structure and window interfaces, with no admission or additional-axiom commands.
 8. Recheck the source hashes so concurrent source changes invalidate the run.
 
 CI uses this same script with a 180-minute job allowance for the initial full build. It checks that dependency updating leaves the tracked manifest unchanged, and caches only the project build directory `.lake/build` under keys containing the toolchain, manifest, and commit. A cache restore does not skip normal Lake rebuilding or any audit. Diagnostics are uploaded on success or failure. Newer runs on the same ref cancel obsolete in-progress runs.
@@ -703,7 +745,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 39 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, quadratic flatness, the Bargmann approximation and window localization, moment and optimization arguments, and compact-source dependencies on Chapter 19.
+- The 39 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, quadratic flatness, the remaining shell and slope estimates, moment and optimization arguments, and compact-source dependencies on Chapter 19.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

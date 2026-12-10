@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-10",
+  "version": "4.15",
+  "parent": "b1328bf1c4ef22a339654eaa4da6ca3ca7286fff",
+  "parent_pr": 12,
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "scope": "Chapter 20 build, two individual audits and the union of axiom dependencies for all chapter selections. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [],
+  "new_unnumbered_results": [
+    "Choosing the center of the window",
+    "Extending the lift",
+    "eq:linear33"
+  ],
+  "partial_result": "20.10: corrected Schwartz test, convolution and weighted error, exact window moments, Fourier density comparison and normalized low-frequency mass. The scalar test bound and final shell lower bound are open.",
+  "chapter_build": {
+    "module_targets": 205,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "WindowAveraging",
+      "WindowVolumeRatio",
+      "GaussianWindowNorms",
+      "GaussianWindowCenter",
+      "Chapter20WindowLift",
+      "GaussianCutoff",
+      "BargmannLocalMean",
+      "BargmannApproximation",
+      "BargmannInput",
+      "BargmannEntire",
+      "BargmannLinearization",
+      "WindowDecay",
+      "Chapter20Localization",
+      "GaussianWindowFourier",
+      "GaussianWindowFourierTilt",
+      "GaussianCorrection",
+      "GaussianCorrectionConvolution",
+      "GaussianCorrectionMass",
+      "GaussianDensityDifference",
+      "GaussianLowMass",
+      "GaussianLowDecay",
+      "Chapter20LowFrequency"
+    ],
+    "logs": [
+      "initial.txt",
+      "build.txt"
+    ],
+    "build_stages": [
+      "Build 16 localization and Fourier modules",
+      "Build all chapter targets, including the six remaining new modules"
+    ],
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20Window.lean": {
+      "output": "Window.txt",
+      "count": 71,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20Shell.lean": {
+      "output": "Shell.txt",
+      "count": 49,
+      "check_axioms_exit": 0
+    }
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "common_import_check": {
+    "log": "combined.txt",
+    "commands": [
+      "import SedenionicHopf.Chapter20Localization",
+      "import SedenionicHopf.GaussianCorrectionMass",
+      "import SedenionicHopf.Chapter20LowFrequency",
+      "import SedenionicHopf.Chapter20LocalReduction",
+      "import SedenionicHopf.PolarizedCompetitors",
+      "import SedenionicHopf.Chapter20SharpRates",
+      "import SedenionicHopf.Chapter20CapacityBounds",
+      "import SedenionicHopf.SharpRateReduction",
+      "import SedenionicHopf.Chapter20MatrixMass",
+      "",
+      "#print axioms SedenionicHopf.Chapter20ExactLift.lemma_20_3",
+      "#print axioms SedenionicHopf.Chapter20Polarization.lemma_20_4",
+      "#print axioms SedenionicHopf.Chapter20FourierTransfer.theorem_20_5",
+      "#print axioms SedenionicHopf.Chapter20GaussianCorrelation.lemma_20_9_complex",
+      "#print axioms SedenionicHopf.Chapter20MatrixMass.corollary_20_9a_complex",
+      "#print axioms SedenionicHopf.Chapter20CapacityBounds.fourier_bound_all_dimensions",
+      "#print axioms SedenionicHopf.SharpRateReduction.limit_of_lattice_bound",
+      "#print axioms SedenionicHopf.Chapter20SpecialLattices.proposition_20_6",
+      "#print axioms SedenionicHopf.PolarizedCompetitors.periodic_competitors",
+      "#print axioms SedenionicHopf.Chapter20Hexagonal.proposition_20_7",
+      "#print axioms SedenionicHopf.Chapter20Hexagonal.all_degrees",
+      "#print axioms SedenionicHopf.Chapter20SharpRates.lower_limits",
+      "#print axioms SedenionicHopf.Chapter20SharpRates.theorem_20_1_of_tests",
+      "#print axioms SedenionicHopf.Chapter20LocalReduction.lemma_20_8",
+      "#print axioms SedenionicHopf.Chapter20LocalReduction.uniform",
+      "#print axioms SedenionicHopf.LocalEnergyMonotone.monotone",
+      "#print axioms SedenionicHopf.LocalMetricBound.uniform",
+      "#print axioms SedenionicHopf.Chapter20WindowLift.uniform",
+      "#print axioms SedenionicHopf.BargmannEntire.entire",
+      "#print axioms SedenionicHopf.BargmannApproximation.approximation",
+      "#print axioms SedenionicHopf.BargmannLinearization.linearize",
+      "#print axioms SedenionicHopf.Chapter20Localization.linear33",
+      "#print axioms SedenionicHopf.Chapter20Localization.localization",
+      "#print axioms SedenionicHopf.GaussianWindowFourier.normalized_second_moment",
+      "#print axioms SedenionicHopf.GaussianWindowFourierTilt.integral_eq",
+      "#print axioms SedenionicHopf.GaussianCorrectionConvolution.uniform",
+      "#print axioms SedenionicHopf.GaussianCorrectionMass.weighted_bargmann_quadratic",
+      "#print axioms SedenionicHopf.GaussianDensityDifference.bound",
+      "#print axioms SedenionicHopf.Chapter20LowFrequency.low_mass"
+    ],
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "chapter_coverage": {
+    "public_declarations": 1463,
+    "modules": 205,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 243,
+    "audits": 37,
+    "records": 1849,
+    "distinct": 1796
+  },
+  "source_files": 288,
+  "log_and_hash_file_sha256": {
+    "Shell.txt": "6dcb090cdaaaf913f9c4bfa7ec4403833a554e484388d9e4ecf238746d895506",
+    "Window.txt": "e4b88484f940812fb2f150d693578f3cd71630b446419539af9f24b838d18619",
+    "build.txt": "b0c4e9d8872de878effedb632e2682e238a57b9ebc3636513cf1f904e5119adf",
+    "combined.txt": "1cef7b05e15546e9b148bb6f1f6f92b2f76ef01f7c1c183417ee95120de85c7c",
+    "coverage.txt": "110cd4bdb42f82934f3b79252daa5a7745570b45baa353cbf064792dfbfb6b57",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "initial.txt": "ad6eb55d7d498c1d1729d4917c264c626a929c88847124a17bf29c180e27e0d7",
+    "joint.txt": "ce1e95039177089bde3fa8928a808e77990c55f632ffc65e91e99cb25494335c",
+    "local-olean-sha256.txt": "321b8c58e5db7a638f29d51bfa972902af70066c955be45ddfa550d638a177ec",
+    "source-sha256.txt": "93714e4578073bb383c74fd7766a2978c60d61f52425a4bbab05b066eab00fb4"
+  }
+}

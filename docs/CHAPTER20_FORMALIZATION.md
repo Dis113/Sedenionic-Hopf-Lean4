@@ -15,6 +15,114 @@
 
 The other 39 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
+## Gaussian localization before Lemma 20.10
+
+The conclusions of both unnumbered arguments at R:768–804 and equation `eq:linear33`
+are proved. [Chapter20Localization.localization](../SedenionicHopf/Chapter20Localization.lean)
+uses $Q=d^{1/n}$. Its real-scale version `uniform` allows any target dimension.
+Both use one center and one local lift for all conclusions. The theorem
+`linear33` gives a threshold for each requested order $j$ that works
+simultaneously for every admissible lift.
+
+### One center for the two estimates
+
+Write $T=Q^2$, $A=20\sqrt n\,T$, $S=\kappa Q^{3/2}$ with $\kappa>0$,
+$W(x)=\exp(-\pi\lVert x\rVert^2/S^2)$ and $V=(S^2/2)^n$.
+For $n\ge 1$, $Q\ge80n\sqrt n$ and $p\ge1$, suppose $h\ge0$ on $B_{Q^3}$
+and $h^p$ is integrable there. Let $E$ be its normalized $L^p$ norm.
+[GaussianWindowCenter.choose_center](../SedenionicHopf/GaussianWindowCenter.lean)
+gives a center $c$ with $\overline B_A(c)\subset B_{Q^3}$ and
+
+$$
+\int_{B_T}W(y)^p h(c+y)^p\,dy
+\le \left(1+\frac{80n\sqrt n}{Q}\right)(2/p)^n V E^p,
+\qquad
+\left(\frac{1}{|B_A|}\int_{B_A} h(c+y)^p\,dy\right)^{1/p}
+\le \left(\frac{Q}{20\sqrt n}\right)^{2n}E.
+$$
+
+[Chapter20WindowLift.uniform](../SedenionicHopf/Chapter20WindowLift.lean)
+applies 20.8 at this center for sufficiently large $Q$. It uses $p=2$ for the Hilbert–Schmidt
+error and any $p\ge1$ for the absolute trace deficit under contractivity
+or in complex dimension one. Holomorphy is local on the original open ball.
+For $B>0$, $k\in\mathbb N$ and $E\le A_0 Q^k e^{-BQ}$, the polynomial exponent entering the local
+reduction is $k+2n$.
+
+### Entire approximation and linearization
+
+[BargmannEntire.entire](../SedenionicHopf/BargmannEntire.lean) proves complex
+differentiability on the whole space from coordinate integrability on $B_T$.
+The extension uses the literal integral of 20.9. For a holomorphic input
+with $\lVert G(w)\rVert e^{-\pi\lVert w\rVert^2/2}\le M$,
+[BargmannApproximation.approximation](../SedenionicHopf/BargmannApproximation.lean) gives
+
+$$
+\lVert F(z)-G(z)\rVert e^{-\pi\lVert z\rVert^2/2}
+\le 2\cdot4^n M e^{-\pi T^2/16}\quad (\lVert z\rVert<T/2).
+$$
+
+For nonvanishing holomorphic $G$ on $B_T$ with $|v|\le\varepsilon\le1$, the [input estimates](../SedenionicHopf/BargmannInput.lean)
+supply $M=2$, coordinate integrability and, for $S\ge1$, the mass estimate from 20.9a.
+The [cutoff](../SedenionicHopf/GaussianCutoff.lean) is a dilation of one fixed smooth bump.
+It equals one on $B_{T/4}$ and vanishes outside $B_{T/3}$. Its product with $v$ is
+smooth and compactly supported. Put $L=2^{n+1}$ and
+
+$$
+H=(L+2)4^{n+1}e^{-\pi T^2/16}+\varepsilon^2+
+(L^2+2)e^{-\pi T^2/(32 S^2)}.
+$$
+
+For $e=b-W-W\theta v$, [BargmannLinearization.linearize](../SedenionicHopf/BargmannLinearization.lean)
+proves that $e$ and $e^2$ are integrable, with
+
+$$
+\lVert e\rVert_1\le H(2S^2)^n,\qquad
+\lVert e\rVert_2\le H S^n .
+$$
+
+[WindowDecay.negligible](../SedenionicHopf/WindowDecay.lean) reserves half the Gaussian
+exponent for integration. When $\varepsilon=CQ^p e^{-BQ}$ with $p$ a fixed natural number,
+$\kappa>0$ and $0<B<\pi/(32\kappa^2)$, both norms are at most $Q^{-j} e^{-BQ}$
+for every fixed $j$ and all sufficiently large $Q$. The manuscript assumption
+$2B+1<\pi/(16\kappa^2)$ implies this rate condition. The weaker condition suffices
+for localization and for the low-frequency mass estimate below.
+
+### Proved parts of Lemma 20.10
+
+Let $\lambda=1+S^{-2}$, $R>0$, $R^2=\mu Q+t$, $\mu>0$, $B=\pi\mu/2$ and
+$s=\lVert\xi\rVert^2/\lambda^2$.
+
+- [GaussianCorrection](../SedenionicHopf/GaussianCorrection.lean) constructs the
+  Schwartz test and proves that its Fourier transform stays nonnegative when
+  the original transform is nonnegative. For $u\ge0$ the relative error satisfies
+  $0\le 1-e^{-u}\sum_{j=0}^k u^j/j!\le u^{k+1}/(k+1)!$.
+  [GaussianCorrectionConvolution](../SedenionicHopf/GaussianCorrectionConvolution.lean)
+  proves the uniform convolution error with an explicit Fourier moment.
+  [GaussianCorrectionMass.weighted_bargmann_quadratic](../SedenionicHopf/GaussianCorrectionMass.lean)
+  bounds its absolute integral against $|D|^2/V$ by $C/Q^2$ for $Q,S\ge1$,
+  $t\ge0$ and $k\ge3n+1$. This order suffices for the convolution error alone.
+- [GaussianWindowFourier](../SedenionicHopf/GaussianWindowFourier.lean) gives mass one
+  and second moment $n/(2\pi S^2)$ for $|\widehat W|^2/V$.
+  [GaussianWindowFourierTilt](../SedenionicHopf/GaussianWindowFourierTilt.lean)
+  computes the integral of $e^{\pi\lVert\xi\rVert^2/\lambda}$ against that
+  probability density as $(1+1/(2S^2+1))^n$.
+- [GaussianDensityDifference.bound](../SedenionicHopf/GaussianDensityDifference.lean)
+  proves $\lVert\widehat b-\widehat W\rVert_2\le(H+\varepsilon)S^n$.
+  [Chapter20LowFrequency.low_mass](../SedenionicHopf/Chapter20LowFrequency.lean)
+  combines this with the tilted integral. For fixed $t$ and the rate and input
+  bounds above, uniformly in the target dimension and lift, for large $Q$,
+
+$$
+V^{-1}\int_{s\le R^2/2} e^{\pi\lambda s}|\widehat b(\xi)|^2\,d\xi
+\le 1+\frac{2^n+1}{\kappa^2Q^3}.
+$$
+
+The last estimate concerns the mass before multiplication by the radial test.
+The remaining work includes testing the actual matrix correlation with the
+corrected function, estimating the scalar Fourier term at zero to relative
+order $Q^{-2}$, and combining the sign decomposition with the radius expansion
+to obtain the required lower bound on the shell. **Lemma 20.10 remains open.**
+
 ## Local metric reduction, Lemma 20.8
 
 Write $T=Q^2$, $U=B_{20\sqrt n T}$ and $E=AQ^p e^{-BQ}$ for $B>0$ and
@@ -750,11 +858,9 @@ identity. Likewise, the `L1` and squared-integrability hypotheses of
 those helpers are discharged by `BargmannSpectral` and
 `BargmannCorrelation`.
 
-Lemma 20.8 supplies the near-flat lift. The approximation of `F` by
-`G` on an inner ball and the linearization
-`b = W + W theta v + negligible error` remain open. The window corollary assumes the uniform
-weighted bound on the actual input `G`, exactly where the manuscript's
-context supplies it; it does not assume the desired bound on `D`.
+Lemma 20.8 supplies the near-flat lift. The localization proof now
+derives the input bound with $M=2$ and applies the improved window estimate
+to its actual extension.
 
 ## Holomorphic gauges and the qualitative flat-metric obstruction
 
@@ -1586,7 +1692,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.8 | `lem:local33` | R:709 | **Complete.** All three local inputs imply a controlled lift and a pointwise Hilbert–Schmidt error bound. |
 | 20.9 | `lem:gauss33` | R:806 | **Complete.** Both exact correlation identities for the actual Bargmann integral, spectral integrability, the sharp total integral estimate, and the explicit contextual window bound. |
 | 20.9a | `ext:mass415` | R:889 | **Complete.** Matrix mass identity, both equality cases, the window constant 32^n and a rank refinement. |
-| 20.10 | `lem:shell33` | R:950 | Frequency cost at the sign change of the Fourier test. |
+| 20.10 | `lem:shell33` | R:950 | **Partial.** Corrected test, convolution cost, transform comparison and low-frequency mass proved. The shell lower bound remains open. |
 | 20.11 | `thm:slope33` | R:1036 | Sharp lower bound for quadratic error from the Fourier slope. |
 | 20.12 | `cor:concentrate33` | R:1131 | Quantitative spectral concentration for nearly optimal maps. |
 | 20.13 | `thm:mean33` | R:1175 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. |
@@ -1632,7 +1738,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.2, 20.12 | Local reduction 20.8 (proved), Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
 | 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
 | 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
-| 20.8--20.11 | 20.8, 20.9 and 20.9a are proved. The remaining results require approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
+| 20.8--20.11 | 20.8, 20.9 and 20.9a are proved. Localization is proved. The scalar Fourier lower bound, shell argument and weighted derivative estimates remain. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
@@ -1780,10 +1886,8 @@ supplies the sharp Fourier inputs required by 20.1.
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
 The next numbered analytic targets are the shell estimate in 20.10
-and the slope argument in 20.11. The actual Bargmann construction and its
-correlation identities are available for their input data; the
-approximation and localization estimates needed to use them in those
-arguments still require proofs.
+and the slope argument in 20.11. The Bargmann extension, linearization,
+convolution error and low-frequency mass estimate are available for these proofs.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
 20.8--20.20 still requires the shell, restriction,

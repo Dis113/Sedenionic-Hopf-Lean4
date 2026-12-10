@@ -6,7 +6,7 @@ This repository formalizes selected results from *Sedenionic Hopf Geometry*, usi
 
 The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Eight of the 47 are fully proved.** All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **1,676 distinct declarations in 221 source modules** with **1,729 records in 35 audits**. The Chapter 20 audits select **1,343 public declarations in 183 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-10-local/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **1,796 distinct declarations in 243 source modules** with **1,849 records in 37 audits**. The Chapter 20 audits select **1,463 public declarations in 205 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-10-window/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -102,6 +102,30 @@ The constant is independent of the map, target dimension and polynomial
 degree. The threshold may depend on the degree. The proof of
 `uniform` allows an independent real scale $Q$. The theorem
 `lemma_20_8` specializes to $Q=d^{1/n}$.
+
+## Gaussian localization and progress on Lemma 20.10
+
+[Chapter20Localization.localization](SedenionicHopf/Chapter20Localization.lean)
+starts with the metric error on the original ball of radius $Q^3$.
+A single translated center has the required weighted mean and local
+metric control. The corresponding lift $G$ admits an entire Bargmann
+approximation $F$ on the half ball. For $Q=d^{1/n}$, $S=\kappa Q^{3/2}$
+and $T=Q^2$, the trace density satisfies
+
+$$
+b=W+W\theta v+e,\qquad
+\max(\lVert e\rVert_1,\lVert e\rVert_2)\le Q^{-j}e^{-BQ}
+$$
+
+for every fixed natural number $j$ and all sufficiently large $d$.
+The [chapter map](docs/CHAPTER20_FORMALIZATION.md) gives the constants
+and the weaker rate condition sufficient for this step.
+
+The [low-frequency estimate](SedenionicHopf/Chapter20LowFrequency.lean)
+bounds the normalized, exponentially weighted Fourier mass on $s\le R^2/2$
+by $1+(2^n+1)/(\kappa^2Q^3)$ for large $Q$. The
+[convolution estimate](SedenionicHopf/GaussianCorrectionMass.lean)
+controls a second error in Lemma 20.10. The shell lower bound remains open.
 
 ## Periodic competitors and sharp rates
 
@@ -396,8 +420,8 @@ $$
 
 The constant is uniform in the target dimension `d`, input radius `T`,
 and window scale `S`. This gives an explicit version of the source's
-`O(Vwindow^2)`. Lemma 20.8 now provides the lift. The estimate
-of `F-G` and the linearization of `b` remain separate obligations.
+`O(Vwindow^2)`. Lemma 20.8 provides the lift. The localization proof above
+uses the improved estimate from Corollary 20.9a with $M=2$.
 
 The proof uses literal Gaussian integrals with independent real and
 imaginary linear terms, absolute Gaussian majorants, Fourier/Fubini,
@@ -558,4 +582,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1, localization of the Bargmann integral and the shell estimate in 20.10. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1, the scalar-part lower bound and the final shell estimate in 20.10. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
