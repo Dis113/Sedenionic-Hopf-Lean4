@@ -1,0 +1,641 @@
+{
+  "parent_commit": "3132bba07d6308bf5fddc85863e3e25c67d4935f",
+  "parent_tree": "73e53a5d57012e4130de11d46f6ef029d70785c4",
+  "unchanged_parent_module_and_audit_sources": 119,
+  "unchanged_source_sha256": {
+    "Audit.lean": "a13c605fa7c84f18bcd3652463b2e89cff1f1192916440960074ca797bdaebcf",
+    "AuditAnalytic.lean": "6abb9bc554c00e95771a430d0ab30180fc68aee316e3146cafc0c246790ce7ff",
+    "AuditChapter20Cauchy.lean": "388bc53ff43395b2f8e90a9b396ac454c9b7b94e364b8af43458fdff87ce4df2",
+    "AuditChapter20Fourier.lean": "41dacdcf8119650952211f86cede8f110a1da855d062f8c381fed7e2fd35e569",
+    "AuditChapter20Gaussian.lean": "6a308f4ae4434cd156a9e0d94b63a43e0d71a1bd96a32d468d3451d0c8d71e80",
+    "AuditChapter20Holomorphic.lean": "9d283217ba4d2310fd00ff9e8c2c29b4740d474454e60d030c9d532befe0015c",
+    "AuditChapter20Integral.lean": "8e1d070a249e2e71d5331bf1a50530f380ee77d1e386ae627a2357c7fb07f47f",
+    "AuditDensityDimensions.lean": "5aca6322a837b38dd8f3af151a10a67005bf8efd15cb838ac6c357d874ece78a",
+    "AuditDensityFaces.lean": "ed2a53352bae58a70db6fe716534703b399762eb262de024698b9fac8f92212c",
+    "AuditDensityGeometry.lean": "546d8fdaa2b8e689861f54f1dd8dd928365783abff7f88a756c1cddc163f392e",
+    "AuditDensityUniqueness.lean": "ecdcef3a52d197196652d783cc0d67fd3224ce330346cf90304327e04e4766cc",
+    "AuditDirectional.lean": "dada69b152718e1b98d99f48f83a353569ec3bc10497df6b05d9098218250b72",
+    "AuditFiberClassification.lean": "95285f63796bc57cda30918afa8b8d4423f46dc6cee95410c67eb3f193dcfe8e",
+    "AuditFiberGeometry.lean": "5518e6aad791ef5669796d8c39db0b7607beae0c48f629e393cd4cf657f14622",
+    "AuditFiberPlanes.lean": "34d56f6d56a84697da0f1c0b4a26e5b4fb5d7918a8b42225641afcc74688c0f3",
+    "AuditFiniteMeasurements.lean": "8023fc5d7bcc339bdb87dc0d79509ec1e53cc5a3fe06658cb31d037779a9462b",
+    "AuditImage.lean": "8f40cd35a566cf21a1874696f3a7cb509332fcdb641fb8bff17c1cbba01f18c3",
+    "AuditMetricWitness.lean": "ff810c92b255a89ec200dec0f513c471e4ffd7abb7533dc088aff0f01927a810",
+    "AuditMultiplicationGram.lean": "81a4c4c0091ae9e09e7d547828731dfb0333c05e55638f45924f4562c5aaec00",
+    "AuditQuantumSupport.lean": "447bed27860da51a43481a8487c879a59e65278050f5e1c77a3e496e3ab6cbd7",
+    "AuditRank.lean": "2767fcb8d84b31a9d9706f15be642c840bb786bdefe41876feab4d1284708f77",
+    "AuditSpectra.lean": "839e5a89873bad0a894d59f59e0b5b8bebd053b88917d880f843a4d64adeb949",
+    "AuditStability.lean": "e4534b5aa07d8ffb8e6e6ed012d9cae4104d77b0fe8ac8fcadaed9f86509af2b",
+    "AuditWitness.lean": "b28632170f517723cc0b2527d0c810ae85fb09fd9151089b29c3600b764785b7",
+    "AuditWitnessKernels.lean": "15b01d62b1e35146dc36b3cd490976aefd8c129be705f72a2b3e24d86fc2dd14",
+    "CoreAudit.lean": "dfe173c404826898dc35069d16452b5ce8e2e31b84123c89e60eeebfef4552bd",
+    "SedenionicHopf/AnalyticDerivative.lean": "548ec3acdfb264c601df987d097f920617203b9f4c7e6fb1b8000a38b5aa4692",
+    "SedenionicHopf/AntipodalQuotient.lean": "3bbeeb229d270d458cb346d813a86f394c8416211adbf8e7a825329e5917e85b",
+    "SedenionicHopf/BallAverages.lean": "c8954908693dd10a1d8ab22bd22f5c01deaa0ba4d728efa893b701ec8a8b3942",
+    "SedenionicHopf/BallOverlap.lean": "d9bd750bdb91f36757f578fba774fba5cbd4eeddd4e2382074620486e9ffdd95",
+    "SedenionicHopf/BargmannCorrelation.lean": "59967290ef1bf57e2b45c20cfabe72e650f2d46f60e8b8fa0611ddfc2525f55f",
+    "SedenionicHopf/BargmannIntegral.lean": "ad7829fb8899badaa09d9bd0929a247d8e154cedbfe919b5c58055161ac186aa",
+    "SedenionicHopf/BargmannKernel.lean": "c6888b28032734eb94e27cc0ff28a55b9137d3bfb1bbdb5077f187d31fe2a6c0",
+    "SedenionicHopf/BargmannKernelBounds.lean": "5771df7bed2cce3a84718a3f02cfaf6a0471fd94f4f3d96d03b6163d2b7dc69f",
+    "SedenionicHopf/BargmannLift.lean": "0e8e4fc70e58775f68d19ca8ddf8ac1971901d8bb3dbb82024010945fde70f89",
+    "SedenionicHopf/BargmannPairIntegral.lean": "bcbc6ca3d9ea77d34b0acbce037a6aa9067bcdfe3ce27f9d640ee796060152e3",
+    "SedenionicHopf/BargmannSpectral.lean": "b0c6a25861dc8bff321b0fb883b88213933f0674a1eeb0c89c0ac251c670783e",
+    "SedenionicHopf/CauchyInteriorError.lean": "1d723f578027846ba6857c59e298ca4e9584f09a22da871924a76e56acdb8485",
+    "SedenionicHopf/CauchyParameter.lean": "f0e3a8bc4c3c469011c2b039deb6d757326f1ce21d744d5f2ae3271018825dfa",
+    "SedenionicHopf/CauchyPolydisk.lean": "4b5014f6c90253c128b23c6ae296ff6779fb1e95546d4243e38e574a4a9f1a18",
+    "SedenionicHopf/CauchyPolydiskAnalytic.lean": "c513c14e52bdb3e520bd3a6d4d9246a0bd4de72c01d72ebf7658ed2259807cf5",
+    "SedenionicHopf/CauchyProjection.lean": "01225f177a75c45fbee3d64ff2a5800ecec947f531ec9cee84a53462be513deb",
+    "SedenionicHopf/CauchyProjectionError.lean": "a2829f2dcb0f459f6082e73c1f0042b31c56c8752e71f2aa7f2812407a1e6b63",
+    "SedenionicHopf/Chapter20CauchyGauge.lean": "7bf7ffcf3ecfb0c2e6cb530ef6d8e3f16d92016a9986939914ac6f656631b6dd",
+    "SedenionicHopf/Chapter20ExponentialGauge.lean": "61621bca978be9a86f8cba26218f6826748aa2bc707863e79be9fffba949c26f",
+    "SedenionicHopf/Chapter20GaussianCorrelation.lean": "f66b967283ae6b223f8b8548c36d777380bee9d158cfb79b5827f8d126cc3c79",
+    "SedenionicHopf/Chapter20HolomorphicGauge.lean": "28d69ccdfe2d5153480adb7f1c72031693a7171b8a5ae05d77117a5e628762e6",
+    "SedenionicHopf/Chapter20PointwiseGauge.lean": "e7985f5d8bbee3991c57f24dc85cfe8d27f5db3200a78267d4bfcc4b5c329de6",
+    "SedenionicHopf/Completion.lean": "a1c8fc70ca6239ec32e9339c67241a3819ede59af48fbcaf27c459e4f3cd7f98",
+    "SedenionicHopf/ComplexHarmonic.lean": "22a6777a117a040f5e052ec6e6262b96426fe9f58677c6ea9d29d62d601b42f7",
+    "SedenionicHopf/ComplexStructure.lean": "3fb9acd9987adead8c7eb6402fa3f2af12658a2af8f42cfd1a51d708772719ed",
+    "SedenionicHopf/ControlledCovectorGauge.lean": "3ac5d9697c0064e90efbc2cd8e4c2f229fd816edd23095570708025ed2c33ef0",
+    "SedenionicHopf/ControlledHolomorphicGauge.lean": "43b014969b7fd12ceab1de01e91f06f0f0731e099d49461c2222a960114e60bb",
+    "SedenionicHopf/Core.lean": "0ff37f39f7bd26840a2f12d78989f88350f4ec1d5dbdf8dbc504c71967e0b49e",
+    "SedenionicHopf/CriticalGap.lean": "8b22a7813fafe516f2957da2c7ff04d6dab84610b6776ea41aefd8f5c105f742",
+    "SedenionicHopf/CriticalLocus.lean": "c2054479c06ac2eab69abf0ba71d5105cb61c63df815feac0ddff1e602434b1d",
+    "SedenionicHopf/DensityCompression.lean": "07db6bfef4b3bb10309a93f8d4c2458af1b2e37240618d6be021f504a7cf4258",
+    "SedenionicHopf/DensityExposed.lean": "04b901a7156ed699dc6119f9cd360dec374d1ec4272968cb1cc6e05d482eccb9",
+    "SedenionicHopf/DensityFaceDimensions.lean": "4d1749bcb12e10b17ede84cac358d30cc31d829496db773083ccc5d4ae5e702e",
+    "SedenionicHopf/DensityFaces.lean": "b5f3921faef39d7a5b082838a604f400fdccd634f3efd691229ec86a808395f2",
+    "SedenionicHopf/DensityGeometry.lean": "ccd32f294ad227b270d1883c5b252a88bf745d9878cd4f804b32d4cd16265545",
+    "SedenionicHopf/DensityUniqueness.lean": "082c680608fc3463b1a409bf94614a81013403d25d26d2cdec98685a35bd7369",
+    "SedenionicHopf/DirectionalFubiniStudy.lean": "eeed79b34b1a2f6dc34fd64c97e25e15d493249ae8e780694b51ef60cd7ad374",
+    "SedenionicHopf/DirectionalKernel.lean": "143bfcd799840586bce5bb21bb7bff28b01ff65af8dab908045b6833e28c9e55",
+    "SedenionicHopf/EuclideanWirtinger.lean": "d45c5fd4b33843ac29c53455583863ff2992914747152200349602ccf2ea2d62",
+    "SedenionicHopf/ExponentialAbsorption.lean": "fc77706a6b3ac8fe0e4f3a49364786e7052612110044b9d8927c67ecf793f3cd",
+    "SedenionicHopf/ExponentialKernel.lean": "484f4e621347717dd83dc214b711de5ef7d937ef844348eb01f9ed843822cbb2",
+    "SedenionicHopf/FiberObservation.lean": "c79f64c653815b95cbf71ee8e129455f8bc09a67825a1ec05e6f98bb85668adc",
+    "SedenionicHopf/FiberPlanes.lean": "4584c01b702784ef97cf7bfadd7de2097883f2df8c939b9d44a17fdf1a2c74c1",
+    "SedenionicHopf/FiberProjective.lean": "52fc7008b75e2fc853289d69f6955b3de9774b348a4d73f8dc8b2476b071aeca",
+    "SedenionicHopf/FiberTopology.lean": "f5f6484fe99430efc888201b9f88a705138cbea3f171323f80bc6fd7273f45ad",
+    "SedenionicHopf/Fibers.lean": "37fcf7c021fcfa47e66208b205b87e1cb9adcac36fe45d9df64e76420ae9f0d1",
+    "SedenionicHopf/FiniteMeasurements.lean": "340e60337945b01a611c6b38c4433c407a40bf12ec59aa4a6759a9a4cf158107",
+    "SedenionicHopf/FourierParameterIntegral.lean": "34374511c60bce62dbbe6e6c933ddf7e05457a84d4928a6d5615bf7a5316555a",
+    "SedenionicHopf/FourierPositive.lean": "664a76a84723e8a2a8e84aaa39ce03d159f7cd73703b264ba7952b2063f2a643",
+    "SedenionicHopf/FourierProjector.lean": "1d913a7d05ece40d9f716f92d210979ad99458d20776a90b7740d32e387ee12f",
+    "SedenionicHopf/FourierScaling.lean": "93df034c01553142d237a76da70d115a8ca6cfffa04286ab580245ddd710fae1",
+    "SedenionicHopf/FourierTransfer.lean": "ddab2bf8ca921eccdd0dd414e8af8f33041f04c729dd8c47cb42d8f3909173b1",
+    "SedenionicHopf/FubiniStudyHessian.lean": "22f1567c72b14f16835b01bc4d96f0dca70d8872a138c5d930051b84c2f2040a",
+    "SedenionicHopf/FubiniStudyMetric.lean": "a2ef78bbae0ca7f32219d6031f45622b212c085d4a212a36c8bb1ef96e3738a9",
+    "SedenionicHopf/FubiniStudyPotential.lean": "334f82e330f5a6d3766e9a737b0a423cb734d9aa06724fb533c813a7d1ddd30c",
+    "SedenionicHopf/Gaps.lean": "f76bc5d3e1f6d72d75ed130fa811de34efa12e003bee6a415d47e9bbd3eb28bb",
+    "SedenionicHopf/GaussianCorrelationConsequences.lean": "331ace6b4ad8653df533aaa3e0be41431e691cf929b12480cddb54cbbef7e878",
+    "SedenionicHopf/GaussianFourierCertificate.lean": "af61d0af9969e77fe4e8f74498632d30a71b61047dc91039bebc4e7b5317462a",
+    "SedenionicHopf/GaussianFourierTest.lean": "5d8c2d4564495918c46a70e7552d0d0e4fa3d913e26a9a292a8822a2080fa264",
+    "SedenionicHopf/GaussianLinearSource.lean": "e7496ac327497febbd9b431c7aa3121af882e021d27fcc408539bac8b214543d",
+    "SedenionicHopf/GaussianOverlap.lean": "09e4684127b6e92e5341fe0a2874a129fc1c9f94a5365f3f2d4c2ce03e0c27fe",
+    "SedenionicHopf/GaussianSchwartz.lean": "42b7bf9506ba40564f0831bcd1f6d0cf1b34778613b0e37b6d3910d77c2a68df",
+    "SedenionicHopf/HermitianTraceBound.lean": "13704d9688474db55ddb3934c4bb4dfdd32a2811d4ca5a735f78b9189294b041",
+    "SedenionicHopf/HolomorphicGauge.lean": "b8dda9a6113dd02cd32b18ac6d268314c977d03f1591c3ca6d2c00dcc8df0445",
+    "SedenionicHopf/HolomorphicPolarization.lean": "8d8d79ebe7280ab617785c375da02a71e52921ecde8640998534c8839f3921fa",
+    "SedenionicHopf/HolomorphicRadialGauge.lean": "85dd5aec7724514016b6ee5a78d63f5d5cac7ec81dfdef666658a491de203553",
+    "SedenionicHopf/ImageEquations.lean": "2d2cdb3bc53122365ce84ac07ed00f7d5a078be9820460041f8b50c6a2870bf8",
+    "SedenionicHopf/JacobianRank.lean": "d8124fa6bc3a5a966130570891670b8cf1c17d119005e2472d79597f793ed35c",
+    "SedenionicHopf/KernelBallIntegral.lean": "09e0bf275f6431a53d2632be18365d9e366090cbc7693f26d8c4999df1eeab8f",
+    "SedenionicHopf/KernelEmbedding.lean": "75ecc70cb4bc1a3258e311c03b539a05c150045a5b4d311860d923cf5a412e4d",
+    "SedenionicHopf/LaplacianCalculus.lean": "624208b2e2301ea8bda68749475eb7b456e47cb570b907baf1e5d89f97fdc741",
+    "SedenionicHopf/LocalFourierObstruction.lean": "ec2ac3f570e966e031e3f81066be3c5ee03e802adb1fbc120b7018f2997eed05",
+    "SedenionicHopf/MatrixBridge.lean": "2fc9b4a99b673f911f961bf76d4968abfbafb924114689c7466bd9f4b7868fe6",
+    "SedenionicHopf/MatrixSpectra.lean": "cb68dfb0a01fdec8cd0deba3a9831afbc5b1d8374339d5c8489ebd9be3612d1e",
+    "SedenionicHopf/MatrixWitness.lean": "e5a9269f5f1d533a0e7e1d255304a6c079b2a2a8710a735ad730abfc37b547bf",
+    "SedenionicHopf/MetricWitness.lean": "63a0dcb676ff08e427921b8b24a323d189f94ad380f4792c1eefa4280f384409",
+    "SedenionicHopf/MixedComplexHessian.lean": "218b545d90001c80f2800a43e63171e8a9ab41448d9a0bd770196dee29df10a2",
+    "SedenionicHopf/MultiplicationGram.lean": "f6e18846738c0de6db88f36118c91dc506ac8437ad08b856b76082e376fea820",
+    "SedenionicHopf/Octonion.lean": "9aef972a39c471ca79419e83b6815df3edfb94e105dd1724a5cf8284cdf50b16",
+    "SedenionicHopf/PairPolynomial.lean": "99fa88a4805279166683dcc81bfc92870cedb7616c6bd5d66578a07066ecc99b",
+    "SedenionicHopf/ParsevalL1.lean": "d82fc64d31024dce8324586fa68484f6df2ca039889f86e593bdbddc2b33f822",
+    "SedenionicHopf/ProjectedCovector.lean": "47dc963f2585a7e50f1389631e80c335bc021602c9ef8370cb7e89a777e3c5fc",
+    "SedenionicHopf/ProjectiveHolomorphic.lean": "143008cad55e7f9396d624c1030334f8dc947235afdcd27ae43f659dfde1da37",
+    "SedenionicHopf/ProjectiveProjector.lean": "c249828469b2b59d71a0927561b2932da0475b75e80ba4c04dde7b169606561f",
+    "SedenionicHopf/QuantumSupport.lean": "8a730c0266611fea79e0dd678296b14030eb65dfb001da60bf805e9dc455d9b8",
+    "SedenionicHopf/Sharpness.lean": "3df3a6183d74918d3264e148657209961d0a6c181b03010e9e114035a74af0ea",
+    "SedenionicHopf/SpectralBlocks.lean": "9015aa5edbc33c60e47ad6ad70a68f9b684c35c2ed351efedf808a5ad1fa90b9",
+    "SedenionicHopf/SubspaceSphere.lean": "001f13b2922c8cdee96f123bfa927212f99f0d5cd751bc98b05b4db2bae1ecaa",
+    "SedenionicHopf/SupportedDensity.lean": "71fcff4d3d3cd9dbf0cbf5efa6676bef9932ce2a51f55cf2dca2e94e8af936af",
+    "SedenionicHopf/TripleNormalForm.lean": "a48f0f645ac217566a63642140815cf36bb4e3e2a97d7e26aa19db7314515d29",
+    "SedenionicHopf/WirtingerCovector.lean": "deee738672005eab4ca48422e4e63346ebe1aa21713152a34da7cf0218e893c5",
+    "SedenionicHopf/Witness.lean": "19a9b81d9855c50416dcc52822ccac32392e329fb1d2ec34167431fc2a3b04fd",
+    "SedenionicHopf/WitnessKernels.lean": "3517a906742f2114af51c0559c8bfc4c06c38ae1dd0da3d612b543cda528c9b8"
+  },
+  "complete_downloaded_logs_verified": {
+    "push": {
+      "validation_passed": true,
+      "raw_log_characters": 679989,
+      "verification_characters": 485248,
+      "section_start": "Run bash scripts/verify.sh",
+      "section_end_excluded": "Run actions/upload-artifact",
+      "normalized_timestamps_ansi_bom": true,
+      "build_stages": 94,
+      "module_build_stages": 93,
+      "full_root_library_build": true,
+      "audit_files": 26,
+      "axiom_records": 1006,
+      "distinct_declarations": 953,
+      "exact_audit_multiset": true,
+      "exact_per_audit_multisets": true,
+      "exact_per_audit_checker_counts": true,
+      "differences": [],
+      "unexpected_axioms": [],
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source_hash_checks": 127,
+      "exact_hash_path_selection": true,
+      "compiler": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+      "lean_4_19_0": true,
+      "source_commit_logged": "3132bba07d6308bf5fddc85863e3e25c67d4935f",
+      "mathlib_revision_logged": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "source_status_empty": true,
+      "source_status_lines": [],
+      "source_status_inference": "No output between the logged source HEAD and Mathlib revision; the frozen verify.sh runs git status --short between exactly these commands.",
+      "no_admission_warning": true,
+      "no_lean_errors": true,
+      "no_github_action_error_in_complete_log": true,
+      "warning_line_count": 1821,
+      "historical_linter_warnings_are_allowed": true,
+      "chapter20_public_declarations": 620,
+      "chapter20_modules": 55,
+      "coverage": [
+        {
+          "file": "AuditChapter20Fourier.lean",
+          "declarations": 163,
+          "present_once": true
+        },
+        {
+          "file": "AuditChapter20Integral.lean",
+          "declarations": 53,
+          "present_once": true
+        },
+        {
+          "file": "AuditChapter20Gaussian.lean",
+          "declarations": 160,
+          "present_once": true
+        },
+        {
+          "file": "AuditChapter20Holomorphic.lean",
+          "declarations": 137,
+          "present_once": true
+        },
+        {
+          "file": "AuditChapter20Cauchy.lean",
+          "declarations": 107,
+          "present_once": true
+        }
+      ],
+      "integer_gram": {
+        "passed": true,
+        "source_sha256": "f6e18846738c0de6db88f36118c91dc506ac8437ad08b856b76082e376fea820",
+        "exact_left_action_entries": 4096,
+        "exact_gram_entries": 34816,
+        "quadratic_interpolation_points": 136,
+        "scope": "Independent exact-integer algebra check; not a Lean proof certificate."
+      },
+      "audits": [
+        {
+          "file": "CoreAudit.lean",
+          "declarations": 15,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "Audit.lean",
+          "declarations": 53,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditAnalytic.lean",
+          "declarations": 16,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditChapter20Cauchy.lean",
+          "declarations": 107,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditChapter20Fourier.lean",
+          "declarations": 163,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditChapter20Gaussian.lean",
+          "declarations": 160,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditChapter20Holomorphic.lean",
+          "declarations": 137,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditChapter20Integral.lean",
+          "declarations": 53,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditDensityDimensions.lean",
+          "declarations": 27,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditDensityFaces.lean",
+          "declarations": 4,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditDensityGeometry.lean",
+          "declarations": 34,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditDensityUniqueness.lean",
+          "declarations": 15,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditDirectional.lean",
+          "declarations": 11,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditFiberClassification.lean",
+          "declarations": 23,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditFiberGeometry.lean",
+          "declarations": 56,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditFiberPlanes.lean",
+          "declarations": 9,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditFiniteMeasurements.lean",
+          "declarations": 7,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditImage.lean",
+          "declarations": 6,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditMetricWitness.lean",
+          "declarations": 9,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditMultiplicationGram.lean",
+          "declarations": 18,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditQuantumSupport.lean",
+          "declarations": 12,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditRank.lean",
+          "declarations": 10,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditSpectra.lean",
+          "declarations": 13,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditStability.lean",
+          "declarations": 14,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditWitness.lean",
+          "declarations": 11,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditWitnessKernels.lean",
+          "declarations": 23,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        }
+      ],
+      "normalized_verification_sha256": "7ca8c0d03affb1f693f33c38c261b23607882b54093a564a2b1ca0429f38b5f0",
+      "commit": "3132bba07d6308bf5fddc85863e3e25c67d4935f",
+      "tested_commit": "3132bba07d6308bf5fddc85863e3e25c67d4935f",
+      "tree": "73e53a5d57012e4130de11d46f6ef029d70785c4",
+      "tested_tree": "73e53a5d57012e4130de11d46f6ef029d70785c4",
+      "head_tree_verified_from_local_commit_object": true,
+      "tested_tree_verified_from_local_commit_object": true,
+      "tested_tree_provenance": "local Git commit object",
+      "same_tree_for_head_and_tested_commit": true,
+      "published_tree_source_bytes_match_frozen_receipt": true,
+      "repository": "Dis113/Sedenionic-Hopf-Lean4",
+      "event": "push",
+      "run_id": 48451179001,
+      "job_id": 148827487104,
+      "url": "https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48451179001/job/148827487104",
+      "verified_at_utc": "2026-12-10T02:08:35.672229+00:00",
+      "raw_log_path": "/workspace/scratch/cd4b9628cfba/reference_cauchy_ci_full.txt",
+      "raw_log_bytes": 680646,
+      "raw_log_sha256": "5ea0b43be225a2d49de81971d1114f38f7e3a94fd3729f3e1953c99f40c6cef7",
+      "expected_audit_records_sha256": "14eeca88d535c2a6a3feebf0b7da0912ca632749fb0bff2764296911b03ae1c6",
+      "frozen_verify_script_sha256": "94749ca0644f919d157e3362e32ec79aece9b6a444ec9cfda410f2ea51c2f508",
+      "source_receipt_sha256": "bc7ded1901d7750364a956560526fb1501c8b9b0c4cac6ed2c01ea0af246ad9b",
+      "validator_sha256": "3a2ca6b3fe0f646d317e4d4b0a40671783dd22905e1e4d4c0b79be043ed144ba"
+    },
+    "pull_request": {
+      "validation_passed": true,
+      "raw_log_characters": 672848,
+      "verification_characters": 482446,
+      "section_start": "Run bash scripts/verify.sh",
+      "section_end_excluded": "Run actions/upload-artifact",
+      "normalized_timestamps_ansi_bom": true,
+      "build_stages": 94,
+      "module_build_stages": 93,
+      "full_root_library_build": true,
+      "audit_files": 26,
+      "axiom_records": 1006,
+      "distinct_declarations": 953,
+      "exact_audit_multiset": true,
+      "exact_per_audit_multisets": true,
+      "exact_per_audit_checker_counts": true,
+      "differences": [],
+      "unexpected_axioms": [],
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source_hash_checks": 127,
+      "exact_hash_path_selection": true,
+      "compiler": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+      "lean_4_19_0": true,
+      "source_commit_logged": "b926c82c984203ad53eb4890824e575622eb7f8f",
+      "mathlib_revision_logged": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "source_status_empty": true,
+      "source_status_lines": [],
+      "source_status_inference": "No output between the logged source HEAD and Mathlib revision; the frozen verify.sh runs git status --short between exactly these commands.",
+      "no_admission_warning": true,
+      "no_lean_errors": true,
+      "no_github_action_error_in_complete_log": true,
+      "warning_line_count": 1821,
+      "historical_linter_warnings_are_allowed": true,
+      "chapter20_public_declarations": 620,
+      "chapter20_modules": 55,
+      "coverage": [
+        {
+          "file": "AuditChapter20Fourier.lean",
+          "declarations": 163,
+          "present_once": true
+        },
+        {
+          "file": "AuditChapter20Integral.lean",
+          "declarations": 53,
+          "present_once": true
+        },
+        {
+          "file": "AuditChapter20Gaussian.lean",
+          "declarations": 160,
+          "present_once": true
+        },
+        {
+          "file": "AuditChapter20Holomorphic.lean",
+          "declarations": 137,
+          "present_once": true
+        },
+        {
+          "file": "AuditChapter20Cauchy.lean",
+          "declarations": 107,
+          "present_once": true
+        }
+      ],
+      "integer_gram": {
+        "passed": true,
+        "source_sha256": "f6e18846738c0de6db88f36118c91dc506ac8437ad08b856b76082e376fea820",
+        "exact_left_action_entries": 4096,
+        "exact_gram_entries": 34816,
+        "quadratic_interpolation_points": 136,
+        "scope": "Independent exact-integer algebra check; not a Lean proof certificate."
+      },
+      "audits": [
+        {
+          "file": "CoreAudit.lean",
+          "declarations": 15,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "Audit.lean",
+          "declarations": 53,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditAnalytic.lean",
+          "declarations": 16,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditChapter20Cauchy.lean",
+          "declarations": 107,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditChapter20Fourier.lean",
+          "declarations": 163,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditChapter20Gaussian.lean",
+          "declarations": 160,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditChapter20Holomorphic.lean",
+          "declarations": 137,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditChapter20Integral.lean",
+          "declarations": 53,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditDensityDimensions.lean",
+          "declarations": 27,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditDensityFaces.lean",
+          "declarations": 4,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditDensityGeometry.lean",
+          "declarations": 34,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditDensityUniqueness.lean",
+          "declarations": 15,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditDirectional.lean",
+          "declarations": 11,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditFiberClassification.lean",
+          "declarations": 23,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditFiberGeometry.lean",
+          "declarations": 56,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditFiberPlanes.lean",
+          "declarations": 9,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditFiniteMeasurements.lean",
+          "declarations": 7,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditImage.lean",
+          "declarations": 6,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditMetricWitness.lean",
+          "declarations": 9,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditMultiplicationGram.lean",
+          "declarations": 18,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditQuantumSupport.lean",
+          "declarations": 12,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditRank.lean",
+          "declarations": 10,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditSpectra.lean",
+          "declarations": 13,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditStability.lean",
+          "declarations": 14,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditWitness.lean",
+          "declarations": 11,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        },
+        {
+          "file": "AuditWitnessKernels.lean",
+          "declarations": 23,
+          "exact_multiset": true,
+          "checker_count_matches": true
+        }
+      ],
+      "normalized_verification_sha256": "82fd0225472ab6d8c0587fe0dcb24cf85480938daa36fc422f2106971d7a02fd",
+      "commit": "3132bba07d6308bf5fddc85863e3e25c67d4935f",
+      "tested_commit": "b926c82c984203ad53eb4890824e575622eb7f8f",
+      "tree": "73e53a5d57012e4130de11d46f6ef029d70785c4",
+      "tested_tree": "73e53a5d57012e4130de11d46f6ef029d70785c4",
+      "head_tree_verified_from_local_commit_object": true,
+      "tested_tree_verified_from_local_commit_object": true,
+      "tested_tree_provenance": "local Git commit object",
+      "same_tree_for_head_and_tested_commit": true,
+      "published_tree_source_bytes_match_frozen_receipt": true,
+      "repository": "Dis113/Sedenionic-Hopf-Lean4",
+      "event": "pull_request",
+      "run_id": 48451188657,
+      "job_id": 148827521175,
+      "url": "https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48451188657/job/148827521175",
+      "verified_at_utc": "2026-12-10T02:05:58.449763+00:00",
+      "raw_log_path": "/workspace/scratch/cd4b9628cfba/reference_cauchy_pr_ci_full.txt",
+      "raw_log_bytes": 673401,
+      "raw_log_sha256": "ab9a7ba45dffdacb6604a40e4c172cd64d0da8e7f1fe58fe3d9b93b59a09d71e",
+      "expected_audit_records_sha256": "14eeca88d535c2a6a3feebf0b7da0912ca632749fb0bff2764296911b03ae1c6",
+      "frozen_verify_script_sha256": "94749ca0644f919d157e3362e32ec79aece9b6a444ec9cfda410f2ea51c2f508",
+      "source_receipt_sha256": "bc7ded1901d7750364a956560526fb1501c8b9b0c4cac6ed2c01ea0af246ad9b",
+      "validator_sha256": "3a2ca6b3fe0f646d317e4d4b0a40671783dd22905e1e4d4c0b79be043ed144ba"
+    }
+  },
+  "scope": "Complete integration of the unchanged parent sources; not a claim about a new remote run."
+}

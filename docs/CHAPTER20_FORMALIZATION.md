@@ -1,23 +1,25 @@
 # Chapter 20: formalization scope and dependencies
 
-**Lemma 20.9 is complete for the manuscript's actual Bargmann integral,
-including both identities, the sharp total integral estimate, and an
-explicit form of the contextual `O(Vwindow²)` bound. The other 42 full
-numbered statements remain open.** The verified foundation also includes
-the finite-radius Fourier inequality used in 20.5 and an elementary
-admissible Schwartz test. These results do not yet prove the manuscript's
-holomorphic capacity theorems.
+**Lemma 20.9 is fully complete for the manuscript's actual Bargmann
+integral, including both identities, the sharp total integral estimate,
+and an explicit form of the contextual `O(Vwindow²)` bound. The main
+conclusion of Lemma 20.3 is now complete from its original mean-deficit
+hypothesis and actual holomorphic contractivity.** Its additional
+exact-exponent estimate `C_(n,b) Q^(C_n) exp(-b Q)` remains open, as do the
+other 41 numbered results. Thus the count of fully completed numbered
+statements remains **one of 43**, with this separate main-conclusion
+milestone for 20.3.
 
-The unnumbered qualitative obstruction to an exactly flat projective
-metric is complete for actual `Projectivization` values in an explicit
-local affine-chart model. The quantitative construction now takes an
-actual pointwise metric-deficit bound and a supplied analytic nonzero
-homogeneous lift to an explicit controlled lift. Its exponential estimate
-has a target-dimension threshold uniform in the supplied lift. **Lemma
-20.3 remains open:** the uniform mean-to-pointwise estimate and the
-construction of the initial lift on the required large domain are still
-missing. This progress does not increase the count of completed numbered
-results; the other 41 statements besides 20.3 and 20.9 also remain open.
+The verified foundation also includes the finite-radius Fourier
+inequality used in 20.5, an elementary admissible Schwartz test, and the
+qualitative obstruction to an exactly flat metric for actual
+`Projectivization` values. The new construction proves both the initial
+analytic nonzero homogeneous lift and uniform mean-to-pointwise deficit
+control with every strict loss in exponential rate. It then applies the
+previously completed explicit Cauchy/radial gauge. No initial global
+lift, pointwise deficit bound, or scalar Dolbeault solution is assumed in
+`Chapter20NearlyFlatLift.lemma_20_3_main`. These results do not yet prove
+the manuscript's holomorphic capacity theorems.
 
 ## Verification snapshots
 
@@ -64,21 +66,48 @@ passed, with their full logs checked. The merge commit is
 `555c5717aff71f260327c87d82795d131c1e7290` is identical to the published
 head's tree.
 
-The Cauchy/gauge continuation adds **15 modules and 107 public
-declarations**, bringing the current Chapter 20 source coverage to **55
-modules and 620 audited public declarations**. The combined build through
+The historical Cauchy/gauge continuation adds **15 modules and 107 public
+declarations**, bringing that Chapter 20 snapshot to **55 modules and
+620 audited public declarations**. The combined build through
 `Chapter20ExponentialGauge` passed cleanly, completing all 2,851 build
 stages. The exhaustive `AuditChapter20Cauchy.lean` run also passed with
 exit code zero; the checker accepted exactly 107 declarations, using only
-`propext`, `Classical.choice`, and `Quot.sound`. The current
-repository inventory is **93 modules and 26 audit files**, with **1,006
-audit records covering 953 distinct declarations**. The new
+`propext`, `Classical.choice`, and `Quot.sound`. That repository snapshot
+contains **93 modules and 26 audit files**, with **1,006 audit records
+covering 953 distinct declarations**. The
 [Cauchy/gauge verification package](../verification/2026-12-10-cauchy-gauge/manifest.json)
 records these results, 127 file hashes, and the check that all 103 parent
-module and audit files are unchanged. Publication and full remote CI for
-this continuation are separate gates. The
-[verification ledger](../VERIFICATION.md) tracks these snapshots
-separately.
+module and audit files are unchanged. The published PR 7 head is
+`3132bba07d6308bf5fddc85863e3e25c67d4935f`, checked by the successful
+[branch full CI](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48451179001/job/148827487104).
+The successful
+[PR full CI](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48451188657/job/148827521175)
+checked synthetic merge `b926c82c984203ad53eb4890824e575622eb7f8f`.
+Both trees are `73e53a5d57012e4130de11d46f6ef029d70785c4`; PR 7 remains
+an open draft and these CI records do not imply that it was merged.
+
+The lift-and-mean continuation adds **41 modules and 259 public
+declarations**, bringing Chapter 20 to **96 modules and 879 public
+declarations**. The complete repository selection is **134 source
+modules and 27 audit files**, with **1,265 printed records covering
+1,212 distinct declarations**. `AuditChapter20LiftMean.lean` selects
+every new public declaration exactly once. The combined local proof
+build through `Chapter20NearlyFlatLift` completed with exit code zero
+and no warnings. The exhaustive Lean audit and its exact-source checker
+both passed with exit code zero: **259 of 259 records**, using only
+`propext`, `Classical.choice`, and `Quot.sound`. The independent coverage
+gate also passed for all **879 public declarations in 96 Chapter 20
+modules**. The
+[lift-and-mean verification package](../verification/2026-12-10-lift-and-mean/manifest.json)
+tracks its exhaustive audit, **169 source/configuration/script hashes**,
+and parent-CI receipts. All
+**119 parent module and audit sources** are unchanged. The three key
+construction theorems for the smooth frame, actual Dolbeault potential
+and initial analytic lift have also been checked with `#print axioms`,
+which reports only `propext`, `Classical.choice`, and `Quot.sound`.
+Publication and full remote CI of the new snapshot remain separate
+integration gates. The [verification ledger](../VERIFICATION.md) tracks
+these snapshots separately.
 
 The integral version of v4.13 contains **43 numbered results, 20.1--20.43**.
 The last result is Corollary 20.43, not an unnumbered consequence of
@@ -346,9 +375,10 @@ proved and used when cancelling the normalization.
 
 This theorem has no holomorphic-map hypothesis and concludes no
 holomorphic capacity bound. Establishing its explicit overlap hypothesis
-from contractivity and a small metric deficit is precisely the missing
-geometric input from 20.3--20.4. The proof therefore isolates a concrete
-remaining obligation rather than silently assuming the final conclusion.
+from contractivity and a small metric deficit requires the overlap
+step of 20.4 after the now-proved main lift conclusion of 20.3. The
+explicit overlap premise remains an obligation when this Fourier
+inequality is applied to the capacity theorem.
 
 ### Assumptions checked in the core review
 
@@ -770,8 +800,10 @@ The Cauchy/gauge continuation completes the latter part of the proof of
 20.3 at R:224--248. It includes the metric-to-Hessian calculation, full
 interior Cauchy error, finite coordinate iteration, joint holomorphic
 regularity, the radial normalization, and absorption of a polynomial
-factor into a slower exponential. The initial analytic nonzero lift and
-the pointwise deficit bound are explicit input hypotheses.
+factor into a slower exponential. In these earlier component theorems,
+the initial analytic nonzero lift and the pointwise deficit bound are
+explicit inputs. The lift-and-mean construction below now derives both
+inputs from the original projective-map hypotheses.
 
 ### Public module boundary: 15 modules
 
@@ -979,28 +1011,241 @@ hypothesis. The manuscript's range `0 < a < b` is a specialization of
 the proved condition `a < b`. This closes the final polynomial-factor
 absorption step once the common pointwise deficit bound is available.
 
-### Why Lemma 20.3 is still open
+## Main conclusion of Lemma 20.3: constructed lift and original mean condition
 
-The new results start from a supplied analytic nonzero lift and a
-pointwise metric-deficit estimate. Two steps are still needed to obtain
-the manuscript's conclusion from its mean-deficit hypothesis:
+`Chapter20NearlyFlatLift.lemma_20_3_main` proves the principal assertion
+at R:159--169. Fix `n >= 1` and `0 < a < b`. It chooses a natural
+`d₀ >= 1` before the actual target dimension and map. For every `d >= d₀`
+and every
 
-1. **Uniform mean-to-pointwise deficit control:** derive
-   target-dimension-uniform local analytic bounds from contraction and
-   convert the small mean deficit into a common bound
-   `C(n,b) Q^s(n) exp(-b Q)` using the Taylor and Markov estimates.
-2. **The initial lift on the required large domain:** construct a
-   nonzero analytic homogeneous lift on a neighborhood of the closed
-   polydisk of radius `2 R` from the projective map itself. The local
-   affine-chart equivalence used in the qualitative contradiction does
-   not construct this lift on the whole required domain.
+\[
+ f:\mathbb C^n\longrightarrow\mathbb{CP}^{d-1},\qquad
+ Q=d^{1/n},\qquad R=Q^2,
+\]
 
-The actual metric-to-Hessian identity, full interior projection,
-finite iteration, holomorphic projected field, radial gauge, and uniform
-exponential absorption are now supplied by the Lean declarations above.
-They do not supply these two earlier inputs. **The only completed
-numbered statement remains 20.9; 20.3 and the other 41 numbered results
-remain open.**
+assume actual local holomorphic representatives, the actual directional
+metric bound `f*ω_FS <= ω_flat`, and
+
+\[
+ \operatorname{meanDeficit}(f,10\sqrt n\,Q^2)
+ =\frac{\int_{B_{10\sqrt n\,Q^2}}(1-e_f)}{|B_{10\sqrt n\,Q^2}|}
+ \le e^{-bQ}.
+\]
+
+The conclusion is a constructed nonzero holomorphic homogeneous lift
+`G` on the actual Euclidean ball `B_(Q²)(0)`, with its equality to `f` in
+Mathlib projectivization, satisfying
+
+\[
+ \left|\log\|G(z)\|^2-\pi\|z\|^2\right|\le e^{-aQ}.
+\]
+
+The threshold is uniform in `f` and `d`. `HasGaussianLift` packages only
+the output: differentiability, nonvanishing, equality of projective
+values, and the displayed error. It is not an input assumption. The
+original hypotheses do not supply a global lift, a pointwise estimate,
+a Taylor bound, or a solved differential equation.
+
+### Public module boundary: 41 modules
+
+The new modules separate the actual analytic constructions from their
+final assembly. The [exhaustive audit source](../AuditChapter20LiftMean.lean)
+lists every public declaration by name, including definitions and
+instances and excluding type abbreviations.
+
+| Proof stage | Modules | Public declarations | Main source boundaries |
+|---|---:|---:|---|
+| Intrinsic projectors and uniform charts | 4 | 41 | `UniformProjectiveChart`, `UniformProjectiveDifferential`, `UniformProjectiveLocal`, `UniformProjectiveRadius`. |
+| Multivariate holomorphic-to-analytic theorem | 3 | 33 | `CauchyBoundaryOperator`, `CauchyPolydiskPowerSeries`, `FiniteDimensionalHolomorphic`. |
+| Intrinsic deficit and actual analytic Taylor bounds | 6 | 40 | The four `AnalyticMetricDeficit` modules, `ProjectiveMetric`, `ProjectiveDeficitTaylor`. |
+| Fixed-order polynomial and mean estimates | 4 | 22 | `PolynomialMeanBound`, `AnalyticTaylorBound`, `PolynomialMeanBall`, `PolynomialMeanDecay`. |
+| Original mean condition and Euclidean domains | 2 | 8 | `Chapter20MeanGeometry`, `Chapter20MeanDeficit`. |
+| Constructed smooth frame and coordinate transport | 3 | 17 | `SmoothProjectiveFrame`, `GlobalProjectiveFrame`, `GlobalProjectiveLiftTransport`. |
+| Actual Dolbeault calculus and closed frame form | 5 | 38 | `DolbeaultDerivative`, `DolbeaultCalculus`, `DolbeaultDirections`, `DolbeaultMaps`, `DolbeaultFrameForm`. |
+| Coordinate integration and finite elimination | 4 | 24 | `DolbeaultCoordinates`, `DolbeaultFiniteElimination`, `DolbeaultCoordinatePrimitive`, `DolbeaultPolydisk`. |
+| Compact parameter integration | 2 | 6 | `CompactParameterIntegral`, `CompactDolbeaultIntegral`. |
+| Actual scalar Cauchy--Green operator | 5 | 25 | `CauchyGreenKernel`, `CauchyGreenFTC`, `CauchyGreenRegularity`, `CauchyGreenInverse`, `CauchyGreenParameter`. |
+| Final initial analytic homogeneous lift | 2 | 3 | `GlobalProjectiveLiftSpace`, `GlobalProjectiveLift`. |
+| Main conclusion of Lemma 20.3 | 1 | 2 | `Chapter20NearlyFlatLift`. |
+| **Total** | **41** | **259** | **Exact public-declaration coverage in `AuditChapter20LiftMean.lean`.** |
+
+### Uniform charts and the actual intrinsic deficit
+
+`UniformProjectiveChart` defines the intrinsic rank-one orthogonal
+projector onto each actual projective line. Its normalized homogeneous
+formula is proved from the submodule orthogonal projection. The actual
+Fréchet derivative and the contractive metric bound give
+
+\[
+ \|P(f(x))-P(f(y))\|\le2\sqrt\pi\,\|x-y\|.
+\]
+
+`UniformProjectiveRadius.exists_uniform_affine_chart` therefore supplies
+at every center a chart `f = [e+g]` on the common radius
+`ρ = 1/(16*sqrt(pi))`, with `norm e = 1`, `g(center) = 0`, `g` orthogonal
+to `e`, and `norm g <= 1/2`. The radius and vector norm bound do not
+depend on the target dimension. Actual local representatives prove the
+normalized chart's complex differentiability.
+
+`ProjectiveMetric.projectiveDeficit` is the actual normalized deficit
+of an original projective map. Its choice of local lift is proved
+irrelevant: `projectiveDeficit_eq_of_lift` identifies it with
+`1 - HermitianTraceBound.energyDensity F` in every eligible local lift.
+Its continuity, real analyticity and nonnegativity under contraction are
+proved. `Chapter20MeanDeficit.meanDeficit` is the literal normalized
+Lebesgue integral of this function on the stated Euclidean ball.
+
+The bounded affine chart gives holomorphic extensions of the actual
+deficit along complexified real lines. The normalized trace and
+Cauchy--Schwarz keep their bounds independent of the target dimension.
+`ProjectiveDeficitTaylor.exists_projectiveDeficit_powerSeries_bound`
+then supplies an actual real Fréchet power series at each center and,
+for each fixed order `k`, a common remainder estimate
+
+\[
+ |\delta_f(x+h)-p_{x,<k}(h)|\le A_k\|h\|^k
+ \quad(\|h\|\le\rho/8).
+\]
+
+The power series and its estimate are obtained from the map; they are
+not additional hypotheses of the main lemma.
+
+### A fixed-order route to every strict exponential rate
+
+`PolynomialMeanBound`, `AnalyticTaylorBound` and `PolynomialMeanBall`
+prove a norm-equivalence estimate for fixed-degree polynomial functions,
+then apply it to actual Taylor partial sums on translated and dilated
+closed balls. The measure and its Jacobian are the actual Haar measure
+and the actual real source dimension `m = 2*n`. Nonnegativity of the
+deficit bounds every small-ball integral by the original large-ball
+integral.
+
+For an intermediate rate `0 < c < b`, choose one fixed `k > 0` and
+`β > 0` satisfying
+
+\[
+ c<b-m\beta,\qquad c<k\beta.
+\]
+
+On small balls of radius `r_Q = exp(-βQ)`, the proved interpolation
+bound has the form
+
+\[
+ \delta_f(x)\le D_{n,k}
+ \left((10\sqrt n)^m Q^{2m}e^{-(b-m\beta)Q}
+       +A_k e^{-k\beta Q}\right).
+\]
+
+Both rates exceed `c`, so the actual exponential limits absorb the
+fixed constants and polynomial factor. This is
+`Chapter20MeanDeficit.exists_uniform_dimension_threshold`: the deficit
+is at most `exp(-cQ)` on the ball of radius `5*sqrt(n)*Q²`, uniformly in
+the map and target dimension. Its polydisk corollary covers the closed
+coordinate polydisk of radius `3Q²`. All constants, the fixed order,
+and the dimension threshold are selected before the map.
+
+This argument uses no growth estimate in `k` for the polynomial
+norm-equivalence constant. It proves exactly the strict-rate assertion
+needed for the main lemma. The stronger exact-`b` assertion requires an
+additional estimate, described below.
+
+### A constructed initial analytic homogeneous lift
+
+`GlobalProjectiveLift.exists_analytic_lift_on_euclideanClosedPolydisk`
+constructs an analytic nonzero homogeneous representative near any
+prescribed closed coordinate polydisk, from actual local
+holomorphicity and contractivity. Its target may be any
+finite-dimensional complex inner-product space.
+
+First, `FiniteDimensionalHolomorphic` proves that the original
+multivariate `DifferentiableOn ℂ` definition implies `AnalyticOnNhd ℂ`
+on an open set. The proof uses the literal polydisk Cauchy projection,
+its reproduction identity and a convergent power-series construction.
+Consequently the intrinsic projector is actually real smooth; extra
+smoothness is not imposed on the original projective map.
+
+For a sufficiently large integer `N`, `SmoothProjectiveFrame` uses the
+finite radial product
+
+\[
+ S(z)=P(f(z))P(f((N-1)z/N))\cdots P(f(z/N))v_0,
+ \qquad 0\ne v_0\in f(0).
+\]
+
+Adjacent projectors differ in operator norm by less than one on the
+prescribed closed ball. A projector that close to one fixing a nonzero
+vector cannot kill that vector. Induction proves nonvanishing and
+membership in the required line, while the finite product preserves
+smoothness. This supplies the frame by an explicit construction; no
+parallel-transport or bundle-triviality theorem is assumed.
+
+`DolbeaultDerivative` defines the actual directional operator from the
+real Fréchet derivative,
+
+\[
+ \bar\partial_uS(x)=\tfrac12\bigl(D_{\mathbb R}S(x)[u]
+       +iD_{\mathbb R}S(x)[iu]\bigr).
+\]
+
+`DolbeaultFrameForm` constructs
+
+\[
+ \alpha_S(x;u)=
+ \frac{\langle S(x),\bar\partial_uS(x)\rangle}{\|S(x)\|^2}.
+\]
+
+A normalized local holomorphic representative gives `S = c F` with
+actual smooth nonzero scalar `c`. Product rules yield
+`bar∂ S = α_S S` and `α_S = c⁻¹ bar∂ c`; actual Hessian symmetry proves
+that this scalar form is closed.
+
+`CauchyGreenKernel`, `CauchyGreenRegularity`, `CauchyGreenFTC`,
+`CauchyGreenInverse` and `CauchyGreenParameter` prove the literal
+one-coordinate solution operator, its real smoothness, its actual
+right-inverse identity, and commutation with other parameters. The
+nonsingular radial representation is differentiated under compact
+interval integrals and evaluated by the fundamental theorem of
+calculus. `DolbeaultCoordinatePrimitive` applies that operator on
+nested mixed-radius polydisks. `DolbeaultFiniteElimination` uses
+closedness to preserve previously vanishing components, giving the
+actual solution in `DolbeaultPolydisk.exists_potential`.
+
+Multiplication by `exp(-u)` removes the actual antiholomorphic
+derivative. The basis form of the Cauchy--Riemann converse proves
+complex differentiability, and the established analyticity theorem
+gives the final analytic lift. Coordinate transport is performed after
+the frame construction in the original Euclidean norm; it does not
+assume that changing to the coordinate supremum norm preserves metric
+contractivity.
+
+### Assembly and the exact-rate boundary
+
+The main theorem chooses `c = (a+b)/2`. The original mean bound gives
+pointwise deficit at most `exp(-cQ)` on the required closed polydisk.
+The initial analytic lift is constructed there and inherits the actual
+metric and deficit bounds by projective invariance. The earlier
+pointwise gauge yields
+
+\[
+ |\log\|G(z)\|^2-\pi\|z\|^2|
+ \le16\pi n^2(2^n-1)Q^4e^{-cQ}\le e^{-aQ}
+\]
+
+for all sufficiently large `d`. Taking the maximum of the two uniform
+thresholds completes the main conclusion from the original hypotheses.
+
+**The final sentence of the manuscript's Lemma 20.3, at R:170, is still
+open:** it claims `C_(n,b) Q^(C_n) exp(-bQ)` without any loss of the
+exponent `b`. A fixed order `k` does not prove that bound. The paper's
+route uses an order growing with `Q` and an explicit polynomial-in-order
+Markov estimate. The current fixed-degree norm-equivalence theorem
+places no such growth bound on its constant. The exact-rate claim is
+therefore neither inferred nor asserted by `lemma_20_3_main`.
+
+The two formerly missing inputs are complete for the main assertion.
+The count of **fully** completed numbered results remains **one of 43,
+Lemma 20.9**; **20.3 has its main assertion proved and its exact-rate
+bonus open**. The other 41 numbered results remain open.
 
 ## The manuscript's main Fourier bound
 
@@ -1023,8 +1268,10 @@ is `e_f = trace(M_f) / n`, and the capacity is
 
 The supremum is over all contractive entire holomorphic maps. A model
 using global nonvanishing homogeneous lifts must prove that it represents
-all these maps. The manuscript itself constructs the needed local lift;
-it does not assume a Gaussian-normalized lift as an input to Theorem 20.5.
+all these maps. The present formalization instead constructs the needed
+analytic lift near the finite closed polydisk and the Gaussian-normalized
+lift on its smaller ball directly from the actual projective map.
+Neither is assumed as an input to the eventual application of 20.5.
 
 For an admissible test `a`, put
 
@@ -1043,13 +1290,13 @@ Its stronger local assertion is a mean-deficit lower bound on **every**
 ball of radius `10 sqrt(n) Q^2`, for **every** admissible map. Constants
 are uniform in the map and target dimension. The main open steps are:
 
-1. **Lemma 20.3:** uniform analytic bounds for the metric coefficients
-   and Taylor/Markov estimates converting the mean deficit to a
-   pointwise bound, and an initial analytic nonzero lift on the required
-   large polydisk. The actual metric/Hessian bridge, full interior
-   Cauchy projection, coordinate iteration, holomorphic radial gauge,
-   and uniform target-dimension threshold are now proved from these
-   two inputs; obtaining the inputs from the projective map remains open.
+1. **Lemma 20.3, exact-rate bonus:** the main controlled-lift conclusion
+   from the original mean condition is proved, including the initial
+   analytic lift and uniform strict-rate mean-to-pointwise control.
+   The additional `C_(n,b) Q^(C_n) exp(-bQ)` estimate still needs a
+   quantitative polynomial-in-order interpolation bound or another
+   argument preserving the exact exponent. The main transfer mechanism
+   may use the already proved conclusion at every fixed `a < b`.
 2. **Lemma 20.4:** the rectangle/subharmonic maximum-principle argument
    that turns a diagonal norm estimate into a two-point overlap estimate
    at separations of order `sqrt Q`.
@@ -1076,16 +1323,17 @@ quantifiers.
 
 ## Complete numbered-result map
 
-**Lemma 20.9 is complete as described above; the other 42 full manuscript
-results in this table remain open.** The Fourier-transfer foundation
-addresses additional ingredients without establishing the full
-conclusions of those remaining rows.
+**Lemma 20.9 is fully complete. Lemma 20.3 has its main conclusion
+complete from the original hypotheses, while its additional exact-rate
+polynomial-loss assertion remains open. The other 41 numbered results
+remain open.** The Fourier-transfer foundation supplies further
+ingredients without establishing their full conclusions.
 
 | Result | Source label | Location | Full mathematical target |
 |---|---|---|---|
 | 20.1 | `thm:exactpack32` | R:70 | Exact energy-gap exponents `pi/sqrt(3)`, `pi`, and `2 pi` in complex dimensions 1, 4, and 12. |
 | 20.2 | `thm:rms33` | R:106 | Optimal quadratic flatness, including the leading constant `pi mu sqrt(K)`. |
-| 20.3 | `lem:lift32` | R:159 | **Open:** the mean-to-pointwise deficit estimate and initial analytic lift remain. From a supplied lift and pointwise deficit, the explicit controlled gauge and uniform dimension threshold are proved. |
+| 20.3 | `lem:lift32` | R:159 | **Main conclusion complete:** actual contractivity and the original mean deficit yield the constructed holomorphic Gaussian lift with error `exp(-aQ)` for every fixed `0 < a < b`, uniformly in the map. **Open:** the additional exact-`b` bound with only a polynomial loss. |
 | 20.4 | `lem:strip32` | R:251 | Polarization and overlap control up to a growing separation. |
 | 20.5 | `thm:transfer32` | R:324 | Transfer from an admissible Fourier test to the projective density gap. |
 | 20.6 | `prop:eight32` | R:397 | Periodic lower examples from polarized lattices, including E8 and Leech. |
@@ -1133,7 +1381,7 @@ conclusions of those remaining rows.
 |---|---|
 | 20.1 | 20.3--20.5; theta constructions 20.6--20.7; sharp Fourier certificates in real dimensions 2, 8, 24. |
 | 20.2, 20.12 | Local reduction 20.8, Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
-| 20.3--20.5 | The local affine-chart model, actual directional metric/Hessian bridge, full Cauchy iteration, controlled radial lift, and uniform exponential threshold are available. Uniform mean-to-pointwise estimates, the initial analytic lift on the large domain, growing-separation overlap control, and capacity optimization remain; Fourier positivity, overlap-volume bounds, and the numerical integral comparison are also proved. |
+| 20.3--20.5 | The main 20.3 lift conclusion, uniform strict-rate mean estimate, initial analytic lift, actual metric/Hessian bridge, full Cauchy iteration, and uniform threshold are proved. The exact-rate bonus in 20.3, growing-separation overlap control in 20.4, and capacity transfer in 20.5 remain. Fourier positivity, overlap-volume bounds, and the numerical integral comparison are also proved. |
 | 20.6--20.7 | Polarized lattices and theta sections; reproducing kernels; exact dimension `q^n`; periodic averaging and contraction by rescaling. |
 | 20.8--20.11 | 20.9 is proved. The remaining results require harmonic-map monotonicity for unrestricted maps, local gauges, approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
@@ -1281,11 +1529,13 @@ supplies the sharp Fourier inputs required by 20.1.
 ## Remaining analytic and geometric targets
 
 The qualitative exact-flat obstruction is complete in the explicit local
-projective-chart model. For 20.3, the actual pointwise metric deficit now
-produces the explicit controlled gauge from a supplied analytic nonzero
-lift, including a dimension threshold uniform in that lift. The two
-remaining targets are uniform mean-to-pointwise deficit control and
-construction of the initial lift on the required large polydisk.
+projective-chart model. The main conclusion of 20.3 is also complete from
+actual holomorphic contractivity and the original mean-deficit condition:
+the initial analytic lift and uniform strict-rate mean-to-pointwise
+estimate are proved constructions. The remaining assertion within 20.3
+is the exact-`b` exponential estimate with only a polynomial loss. The
+next unresolved steps of the main Fourier mechanism are the
+growing-separation overlap estimate in 20.4 and capacity transfer in 20.5.
 
 With Lemma 20.9 complete, the adjacent unresolved analytic inputs are
 the metric reduction in 20.8 and the shell estimate in 20.10, followed by
@@ -1309,4 +1559,5 @@ The mathematical review found no contradiction in the selected
 20.3--20.5 mechanism or the 20.21 construction. The remaining unformalized
 arguments have not all been independently validated. Completion claims
 continue to refer to precise Lean declarations and their verified
-mathematical domains; the completed result count is one of 43.
+mathematical domains; the fully completed numbered-result count is one
+of 43, with the main assertion of 20.3 additionally complete.

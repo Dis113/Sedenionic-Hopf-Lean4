@@ -1,0 +1,515 @@
+'SedenionicHopf.UniformProjectiveChart.lineProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.lineProjection_mk_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.lineProjection_apply_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.lineProjection_apply_eq_self_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.projectivization_lineProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.norm_lineProjection_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.norm_lineProjection_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.vectorProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.vectorProjection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.lineProjection_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.inner_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.horizontal_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.projectionDifferential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.norm_projectionDifferential_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.differentiableAt_vectorProjection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.fderiv_vectorProjection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.horizontal_div_norm_le_of_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.norm_projectionDifferential_le_of_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.norm_fderiv_vectorProjection_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.HasContractiveMetricAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.HasContractiveMetricAt.hasHolomorphicLiftAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.differentiableAt_lineProjection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.norm_fderiv_lineProjection_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.norm_lineProjection_apply_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.norm_lineProjection_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.normalizedProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.inner_normalizedProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.normalizedProjection_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.projectivization_normalizedProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.inner_ne_zero_of_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.normalizedProjection_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.inner_ne_zero_of_norm_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.norm_normalizedProjection_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.chartRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.chartRadius_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.norm_lineProjection_apply_sub_center_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.exists_unit_vector_in_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.differentiableOn_normalizedProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.normalizedProjection_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.UniformProjectiveChart.exists_uniform_affine_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.norm_fderiv_apply_le_of_chart_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.analyticAt_real_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.analyticAt_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.analyticAt_complex_inner_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.analyticAt_directionalMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.analyticAt_energyDeficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.polarizedInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.polarizedMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.polarizedMetric_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.norm_polarizedInner_affine_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.norm_polarizedMetric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.differentiableOn_polarizedInner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.differentiableOn_polarizedMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.boundaryExtend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.boundaryExtend_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.continuousOn_boundaryExtend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.contourLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.norm_contourLinear_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.contour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.contour_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.contour_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.curryLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.precomposeLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.consMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyBoundaryOperator.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.torusPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.torusPoint_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.boundaryData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.constantLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.boundaryCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.denominator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.analyticAt_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.isUnit_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.inverse_denominator_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.multiplyData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.analyticProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.analyticOnNhd_analyticProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.boundarySlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.boundarySlice_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.analyticProjection_eq_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyPolydiskPowerSeries.analyticOnNhd_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiniteDimensionalHolomorphic.projection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FiniteDimensionalHolomorphic.analyticOnNhd_polydisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiniteDimensionalHolomorphic.analyticAt_of_differentiableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FiniteDimensionalHolomorphic.analyticOnNhd_of_differentiableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.chartExtensionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.chartExtensionBound_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.exists_bounded_deficit_line_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialMeanBound.exists_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolynomialMeanBound.evaluationMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolynomialMeanBound.exists_polynomial_integral_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticTaylorBound.finiteTaylorMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AnalyticTaylorBound.exists_partialSum_integral_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticTaylorBound.exists_scaled_partialSum_integral_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticTaylorBound.partialSum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.AnalyticTaylorBound.exists_mean_remainder_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticTaylorBound.norm_sub_partialSum_le_of_coeff_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.hasFPowerSeriesOnBall_precomp_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.norm_cauchyPowerSeries_le_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.norm_sub_cauchy_partialSum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.partialSum_eq_re_cauchy_of_real_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.AnalyticMetricDeficit.norm_sub_partialSum_le_of_bounded_line_extensions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveMetric.unitVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveMetric.norm_unitVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveMetric.unitVector_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveMetric.canonicalLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveMetric.canonicalLift_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveMetric.exists_canonicalLift_neighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveMetric.projectiveDirectionalMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveMetric.projectiveDirectionalMetric_eq_of_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveMetric.hasContractiveMetricAt_iff_of_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveMetric.projectiveDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveMetric.projectiveDeficit_eq_of_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveMetric.projectiveDeficit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveMetric.analyticAt_projectiveDeficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveMetric.continuous_projectiveDeficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveDeficitTaylor.deficitTaylorRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveDeficitTaylor.deficitTaylorConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveDeficitTaylor.deficitTaylorRadius_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveDeficitTaylor.deficitTaylorConstant_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveDeficitTaylor.exists_projectiveDeficit_powerSeries_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialMeanBall.unitBall_compactSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolynomialMeanBall.unitBallMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolynomialMeanBall.unitBallMeasure_isFiniteMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialMeanBall.unitBallMeasure_isOpenPosMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialMeanBall.unitBallMeasure_real_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolynomialMeanBall.unitBallCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolynomialMeanBall.integral_closedBall_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolynomialMeanBall.integral_unitBall_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolynomialMeanBall.exists_closedBall_mean_remainder_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialMeanBall.exists_largeBall_mean_remainder_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialMeanDecay.exists_fixed_order_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolynomialMeanDecay.exists_uniform_mean_decay_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialMeanDecay.exists_uniform_dimension_mean_decay_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20MeanGeometry.norm_le_sqrt_mul_of_mem_closedPolydisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20MeanGeometry.meanRadiusFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20MeanGeometry.meanRadiusFactor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20MeanGeometry.norm_le_half_meanRadius_of_mem_closedPolydisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20MeanGeometry.norm_le_half_meanRadius_of_mem_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20MeanDeficit.meanDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20MeanDeficit.exists_uniform_dimension_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20MeanDeficit.exists_uniform_polydisk_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.SmoothProjectiveFrame.apply_ne_zero_of_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SmoothProjectiveFrame.finiteFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SmoothProjectiveFrame.finiteFrame_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SmoothProjectiveFrame.finiteFrame_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SmoothProjectiveFrame.finiteFrame_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SmoothProjectiveFrame.finiteFrame_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SmoothProjectiveFrame.contDiff_finiteFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SmoothProjectiveFrame.exists_smooth_fixed_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GlobalProjectiveFrame.HasSmoothLiftAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GlobalProjectiveFrame.hasSmoothLiftAt_of_hasHolomorphicLiftAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GlobalProjectiveFrame.contDiffAt_vectorProjection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GlobalProjectiveFrame.contDiffAt_lineProjection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GlobalProjectiveFrame.contDiff_realLineProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GlobalProjectiveFrame.exists_smooth_lift_on_closedBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GlobalProjectiveFrame.exists_smooth_lift_on_closedBall_of_contracting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbarLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.hasFDerivAt_dbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.fderiv_dbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_eq_zero_of_differentiableAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.barDerivative_affine_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.contDiffOn_dbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_congr_of_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.differentiableAt_of_dbar_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_comp_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_const_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_exp_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.differentiableAt_exp_neg_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbarDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbarDirection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_I_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_smul_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_eq_zero_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.differentiableAt_of_dbar_basis_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_comp_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_affine_line_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.dbar_eq_of_affine_line_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultDerivative.differentiableAt_exp_neg_smul_of_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.coordinateDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.coordinateDirection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.coordinateDirection_apply_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.coordinateDirection_eq_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.updateCLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.updateCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.update_affine_line_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.update_affine_line_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.mixedPolydisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.isOpen_mixedPolydisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.mixedPolydisk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.mixedPolydisk_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.mixedPolydisk_succ_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.closedPolydisk_subset_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.update_mem_mixedPolydisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.update_mem_previous_mixedPolydisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinates.coordinate_mem_ball_of_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GlobalProjectiveLiftTransport.hasHolomorphicLiftAt_comp_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GlobalProjectiveLiftTransport.exists_smooth_lift_on_closedPolydisk_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultFiniteElimination.exists_potential_of_coordinate_steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CompactParameterIntegral.partialFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CompactParameterIntegral.continuousOn_intervalIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CompactParameterIntegral.hasFDerivAt_intervalIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CompactParameterIntegral.contDiffOn_intervalIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CompactParameterIntegral.contDiffOn_infty_intervalIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CompactDolbeaultIntegral.dbar_intervalIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyGreenKernel.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenKernel.kernelAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenKernel.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenKernel.circle_sub_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenKernel.sweep_mem_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenKernel.contDiffOn_kernelAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenKernel.dbar_kernelAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenKernel.dbar_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenKernel.radial_tangential_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenKernel.dbar_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenFTC.integral_dbar_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenRegularity.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenRegularity.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenRegularity.contDiffOn_inner_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenRegularity.contDiffOn_primitive_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyGreenRegularity.contDiffOn_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenRegularity.contDiffOn_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenInverse.dbar_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenInverse.dbar_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenInverse.barDerivative_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenParameter.inner_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenParameter.primitive_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenParameter.primitive_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenParameter.dbar_inner_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyGreenParameter.dbar_primitive_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinatePrimitive.coordinatePrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinatePrimitive.contDiffOn_coordinatePrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinatePrimitive.dbar_coordinatePrimitive_same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinatePrimitive.dbar_coordinatePrimitive_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultCoordinatePrimitive.dbar_coordinatePrimitive_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultPolydisk.exists_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultFrameForm.frameForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultFrameForm.frameForm_eq_of_dbar_eq_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultFrameForm.eq_smul_of_projectivization_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultFrameForm.frameForm_eq_logarithmicDbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultFrameForm.logarithmicDbar_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultFrameForm.contDiffOn_frameForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultFrameForm.exists_local_logarithmic_frameForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DolbeaultFrameForm.dbar_eq_frameForm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DolbeaultFrameForm.frameForm_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GlobalProjectiveLiftSpace.exists_analytic_lift_on_smaller_polydisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GlobalProjectiveLift.exists_analytic_lift_on_closed_coordinatePolydisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GlobalProjectiveLift.exists_analytic_lift_on_euclideanClosedPolydisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20NearlyFlatLift.HasGaussianLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20NearlyFlatLift.lemma_20_3_main' depends on axioms: [propext, Classical.choice, Quot.sound]
