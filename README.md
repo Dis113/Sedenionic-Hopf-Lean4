@@ -2,11 +2,11 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8 and 20.9, Theorem 20.5, Propositions 20.6 and 20.7, and Corollary 20.9a** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8, 20.9 and 20.10, Theorem 20.5, Propositions 20.6 and 20.7, and Corollary 20.9a** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
 
 The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Eight of the 47 are fully proved.** All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **1,796 distinct declarations in 243 source modules** with **1,849 records in 37 audits**. The Chapter 20 audits select **1,463 public declarations in 205 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-10-window/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **1,856 distinct declarations in 262 source modules** with **1,909 records in 39 audits**. The Chapter 20 audits select **1,523 public declarations in 224 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-10-shell/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -39,6 +39,7 @@ The source coordinates are `(a, b, u₁, …, u₇, v₁, …, v₇)`, where `u,
 | Chapter 20, uniform mean-to-pointwise deficit | The original normalized mean deficit at most `exp(-b*Q)` on the ball of radius `10*sqrt(n)*Q^2` implies pointwise deficit at most `exp(-a*Q)` on the required inner region for every fixed `0 < a < b`, uniformly in the target dimension and map. |
 | Chapter 20, Lemma 20.3 | The original mean-deficit condition gives a nonvanishing holomorphic lift with log-norm error at most `C Q^(6n+4) exp(-bQ)`, uniformly in `d ≥ 1`, the map and `0 < b ≤ B`. For fixed `0 < a < b` the same lift also satisfies the bound `exp(-aQ)` for large `d`. |
 | Chapter 20, Corollary 20.9a | The exact integrated matrix identity, both equality cases, a lower bound using the actual matrix rank and the improved window bounds `(4λ³)^n M⁴ V² ≤ 32^n M⁴ V²`. |
+| Chapter 20, Lemma 20.10 | Lower bound on the normalized mass of the frequency shell. The same coefficient works for all polynomial input losses. A second statement applies directly to all three hypotheses of Lemma 20.8. |
 
 The rank strata above use `A = a² + b²`: the regular case has `A > 0`; the two critical cases have `A = 0`, distinguished by whether `u × v` is nonzero. Fiber and tangent-rank statements carry the normalization hypotheses stated in their Lean declarations.
 
@@ -103,7 +104,7 @@ degree. The threshold may depend on the degree. The proof of
 `uniform` allows an independent real scale $Q$. The theorem
 `lemma_20_8` specializes to $Q=d^{1/n}$.
 
-## Gaussian localization and progress on Lemma 20.10
+## Gaussian localization and Lemma 20.10
 
 [Chapter20Localization.localization](SedenionicHopf/Chapter20Localization.lean)
 starts with the metric error on the original ball of radius $Q^3$.
@@ -125,7 +126,26 @@ The [low-frequency estimate](SedenionicHopf/Chapter20LowFrequency.lean)
 bounds the normalized, exponentially weighted Fourier mass on $s\le R^2/2$
 by $1+(2^n+1)/(\kappa^2Q^3)$ for large $Q$. The
 [convolution estimate](SedenionicHopf/GaussianCorrectionMass.lean)
-controls a second error in Lemma 20.10. The shell lower bound remains open.
+controls a second error in Lemma 20.10.
+
+For $R^2=\mu Q+t$ with fixed $t>0$, $s=\lVert\xi\rVert^2/\lambda^2$ and
+a radial admissible test with profile $a$,
+[Chapter20Shell.lemma_20_10](SedenionicHopf/Chapter20Shell.lean) proves
+
+$$
+\frac{n a(0)t-L/Q}{R^2}
+\le \frac1V\int_{R^2/2\le s\le R^2}
+a_+(\sqrt{s}/R) e^{\pi\lambda s}|\widehat b(\xi)|^2\,d\xi.
+$$
+
+The proof obtains the scalar lower bound by Fourier positivity of each
+entry of the traceless remainder. [ShellCost.uniform](SedenionicHopf/ShellCost.lean)
+also treats a nonradial test at the rotated frequency.
+
+At $t=1/\pi$, [Chapter20CenteredEnergy.centered](SedenionicHopf/Chapter20CenteredEnergy.lean)
+gives the spectral lower bound in the proof of 20.11 at the same center
+as the weighted quadratic metric bound. The window derivative estimate
+and the final passage to the metric lower bound remain open.
 
 ## Periodic competitors and sharp rates
 
@@ -582,4 +602,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1, the scalar-part lower bound and the final shell estimate in 20.10. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1, the window derivative estimate and the remaining metric argument in 20.11. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

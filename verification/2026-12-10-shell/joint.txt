@@ -1,0 +1,1 @@
+1523 Chapter 20 declarations. Axiom union = [propext, Quot.sound, Classical.choice]

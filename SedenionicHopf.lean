@@ -60,3 +60,4 @@ import SedenionicHopf.Chapter20LocalReduction
 import SedenionicHopf.Chapter20Localization
 import SedenionicHopf.GaussianCorrectionMass
 import SedenionicHopf.Chapter20LowFrequency
+import SedenionicHopf.Chapter20CenteredEnergy
