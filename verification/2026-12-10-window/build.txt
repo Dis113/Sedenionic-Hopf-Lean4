@@ -1,0 +1,7 @@
+✔ [3098/3108] Built SedenionicHopf.GaussianCorrectionMass
+✔ [3102/3112] Built SedenionicHopf.GaussianLowMass
+✔ [3104/3112] Built SedenionicHopf.GaussianDensityDifference
+✔ [3105/3113] Built SedenionicHopf.GaussianLowDecay
+✔ [3108/3181] Built SedenionicHopf.Chapter20Localization
+✔ [3181/3181] Built SedenionicHopf.Chapter20LowFrequency
+Build completed successfully.

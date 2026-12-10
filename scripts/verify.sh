@@ -71,7 +71,13 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   LocalProjectiveLift MetricDiscrepancy LocalMetricInput LocalMetricGauge
   LocalMetricChart LocalMetricTaylor LocalMetricPeak MetricDoubling
   RadialMean RadialTrace LocalEnergyMean LocalEnergyMonotone
-  LocalMetricBound LocalMetricInterpolation LocalMetricScale Chapter20LocalReduction)
+  LocalMetricBound LocalMetricInterpolation LocalMetricScale Chapter20LocalReduction
+  WindowAveraging WindowVolumeRatio GaussianWindowNorms GaussianWindowCenter
+  Chapter20WindowLift GaussianCutoff BargmannLocalMean BargmannApproximation
+  BargmannInput BargmannEntire BargmannLinearization WindowDecay Chapter20Localization
+  GaussianWindowFourier GaussianWindowFourierTilt GaussianCorrection
+  GaussianCorrectionConvolution GaussianCorrectionMass GaussianDensityDifference
+  GaussianLowMass GaussianLowDecay Chapter20LowFrequency)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log

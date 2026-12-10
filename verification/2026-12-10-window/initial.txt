@@ -1,0 +1,17 @@
+✔ [3066/3075] Built SedenionicHopf.BargmannEntire
+✔ [3071/3076] Built SedenionicHopf.BargmannLocalMean
+✔ [3072/3082] Built SedenionicHopf.GaussianWindowNorms
+✔ [3074/3085] Built SedenionicHopf.BargmannInput
+✔ [3077/3085] Built SedenionicHopf.BargmannApproximation
+✔ [3079/3091] Built SedenionicHopf.WindowAveraging
+✔ [3081/3093] Built SedenionicHopf.WindowVolumeRatio
+✔ [3083/3093] Built SedenionicHopf.GaussianCutoff
+✔ [3085/3097] Built SedenionicHopf.GaussianWindowCenter
+✔ [3089/3097] Built SedenionicHopf.GaussianWindowFourier
+✔ [3091/3097] Built SedenionicHopf.BargmannLinearization
+✔ [3093/3097] Built SedenionicHopf.GaussianWindowFourierTilt
+✔ [3094/3097] Built SedenionicHopf.WindowDecay
+✔ [3095/3097] Built SedenionicHopf.Chapter20WindowLift
+✔ [3096/3097] Built SedenionicHopf.GaussianCorrection
+✔ [3097/3097] Built SedenionicHopf.GaussianCorrectionConvolution
+Build completed successfully.

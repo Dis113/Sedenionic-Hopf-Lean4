@@ -1,0 +1,69 @@
+'SedenionicHopf.GaussianWindowFourier.fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianWindowFourier.norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianWindowFourier.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianWindowFourier.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianWindowFourier.spectralDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianWindowFourier.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianWindowFourier.normalized_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianWindowFourier.normalized_second_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianWindowFourierTilt.integral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianWindowFourierTilt.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.truncated_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.fourier_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.truncated_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.fourier_corrected_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.integrable_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.moment_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrection.integrated_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionConvolution.gaussian_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrectionConvolution.gaussian_fourier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrectionConvolution.integrable_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrectionConvolution.convolution_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrectionConvolution.errorConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionConvolution.errorConstant_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrectionConvolution.uniform_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionConvolution.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionConvolution.uniform_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionMass.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionMass.measurable_discrepancy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrectionMass.discrepancy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionMass.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionMass.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionMass.coefficient_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionMass.weighted_bargmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrectionMass.weighted_bargmann_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianDensityDifference.cutoff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianDensityDifference.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianDensityDifference.integrable_fourier_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianDensityDifference.integrable_fourier_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianDensityDifference.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLowMass.integrableOn_and_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLowMass.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLowDecay.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20LowFrequency.low_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
