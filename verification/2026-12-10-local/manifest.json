@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-10",
+  "version": "4.15",
+  "parent": "0498c8402d2f5fc49a99414e9e956ae57608b73b",
+  "parent_pr": 11,
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "scope": "Chapter 20 build, two individual audits and the union of axiom dependencies for all chapter selections. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [
+    "20.8"
+  ],
+  "partial_result": "20.1 has all three unconditional liminf lower bounds. The matching limits follow from the corresponding sharp Schwartz tests. Existence of those tests and the independent rational planar interval remain open in Lean.",
+  "chapter_build": {
+    "module_targets": 183,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "LocalProjectiveLift",
+      "MetricDiscrepancy",
+      "LocalMetricInput",
+      "LocalMetricGauge",
+      "LocalMetricChart",
+      "LocalMetricTaylor",
+      "LocalMetricPeak",
+      "MetricDoubling",
+      "RadialMean",
+      "RadialTrace",
+      "LocalEnergyMean",
+      "LocalEnergyMonotone",
+      "LocalMetricBound",
+      "LocalMetricInterpolation",
+      "LocalMetricScale",
+      "Chapter20LocalReduction"
+    ],
+    "logs": [
+      "initial.txt",
+      "regression.txt",
+      "final-build.txt"
+    ],
+    "build_stages": [
+      "14 new modules and generalized interpolation for 20.3",
+      "Rebuild all previous chapter targets",
+      "Build all chapter targets including LocalMetricInterpolation and Chapter20LocalReduction"
+    ],
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20Local.lean": {
+      "output": "Local.txt",
+      "count": 47,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20Exact.lean": {
+      "output": "Exact.txt",
+      "count": 16,
+      "check_axioms_exit": 0
+    }
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "common_import_check": {
+    "log": "combined.txt",
+    "commands": [
+      "import SedenionicHopf.Chapter20LocalReduction",
+      "import SedenionicHopf.PolarizedCompetitors",
+      "import SedenionicHopf.Chapter20SharpRates",
+      "import SedenionicHopf.Chapter20CapacityBounds",
+      "import SedenionicHopf.SharpRateReduction",
+      "import SedenionicHopf.Chapter20MatrixMass",
+      "",
+      "#print axioms SedenionicHopf.Chapter20ExactLift.lemma_20_3",
+      "#print axioms SedenionicHopf.Chapter20Polarization.lemma_20_4",
+      "#print axioms SedenionicHopf.Chapter20FourierTransfer.theorem_20_5",
+      "#print axioms SedenionicHopf.Chapter20GaussianCorrelation.lemma_20_9_complex",
+      "#print axioms SedenionicHopf.Chapter20MatrixMass.corollary_20_9a_complex",
+      "#print axioms SedenionicHopf.Chapter20CapacityBounds.fourier_bound_all_dimensions",
+      "#print axioms SedenionicHopf.SharpRateReduction.limit_of_lattice_bound",
+      "#print axioms SedenionicHopf.Chapter20SpecialLattices.proposition_20_6",
+      "#print axioms SedenionicHopf.PolarizedCompetitors.periodic_competitors",
+      "#print axioms SedenionicHopf.Chapter20Hexagonal.proposition_20_7",
+      "#print axioms SedenionicHopf.Chapter20Hexagonal.all_degrees",
+      "#print axioms SedenionicHopf.Chapter20SharpRates.lower_limits",
+      "#print axioms SedenionicHopf.Chapter20SharpRates.theorem_20_1_of_tests",
+      "#print axioms SedenionicHopf.Chapter20LocalReduction.lemma_20_8",
+      "#print axioms SedenionicHopf.Chapter20LocalReduction.uniform",
+      "#print axioms SedenionicHopf.LocalEnergyMonotone.monotone",
+      "#print axioms SedenionicHopf.LocalMetricBound.uniform"
+    ],
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "chapter_coverage": {
+    "public_declarations": 1343,
+    "modules": 183,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 221,
+    "audits": 35,
+    "records": 1729,
+    "distinct": 1676
+  },
+  "source_files": 264,
+  "log_and_hash_file_sha256": {
+    "Exact.txt": "ccfff91079e47c8f61132ef01012ec648d3440d1f0c2c57f675b795196e05a1e",
+    "Local.txt": "3fbd5cddeabbef609a217a28ce0f4711d79da9cd969072f4b27c941124253c95",
+    "combined.txt": "50bf7a4f645286791f547a5278617d450e51a59e4a99adf929039048ddcd5884",
+    "coverage.txt": "abc5305292f97ff376bc9cb9b6cf7b0637bd72ad20f2480a6a3659492aa63ec9",
+    "final-build.txt": "521aac63c1376d3c64c16be518438a92066fe8578ee27c69df052a037be8bcc2",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "initial.txt": "b1d40d15b34b1461d378e50ad255530ac0f669559832fe599db256e77d33be5e",
+    "joint.txt": "e3d752a17be9b63293328c70fde3779610cc912c28aa7c25d32356fcdd5e973a",
+    "local-olean-sha256.txt": "5f38a2b2c5916ca6a0f24ba1e21c4f9f4b1cf6ed98ebcbebd0ff12d8f497ba23",
+    "regression.txt": "a84c81f042ce808b38af4a3ca73bcaea82ab5750672dff3d6ee18bfe525a306a",
+    "source-sha256.txt": "9e38cbfde3cff076ff764a38e36bfc31b77319c1a772e3e05bb1f9ab99efa66d"
+  }
+}

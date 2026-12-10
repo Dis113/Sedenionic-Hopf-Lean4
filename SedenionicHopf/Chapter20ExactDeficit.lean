@@ -22,10 +22,11 @@ noncomputable section
 attribute [local instance] Chapter20MeanDeficit.complexEuclideanMeasurableSpace
   Chapter20MeanDeficit.complexEuclideanBorelSpace
 
-private theorem choose_order {B b Q : ℝ} (hB : 0 < B) (hbB : b ≤ B) (hQ : 1 ≤ Q) :
+/-- The Taylor order depends only on the scale and rate bound. -/
+theorem choose_order {ρ B b Q : ℝ} (hr : 0 < ρ) (hB : 0 < B) (hbB : b ≤ B) (hQ : 1 ≤ Q) :
     ∃ k : ℕ, 0 < k ∧ (k : ℝ) + 1 ≤ (B / Real.log 2 + 2) * Q ∧
-      deficitTaylorConstant k * deficitTaylorRadius ^ k ≤
-        2 * chartExtensionBound chartRadius * Real.exp (-b * Q) := by
+      2 * chartExtensionBound ρ * (ρ / 4)⁻¹ ^ k * (ρ / 8) ^ k ≤
+        2 * chartExtensionBound ρ * Real.exp (-b * Q) := by
   have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hQp : 0 < Q := zero_lt_one.trans_le hQ
   have harg : 0 < B / Real.log 2 * Q := mul_pos (div_pos hB hlog) hQp
@@ -38,13 +39,12 @@ private theorem choose_order {B b Q : ℝ} (hB : 0 < B) (hbB : b ≤ B) (hQ : 1 
       rw [mul_div_right_comm]
       exact (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hbB hlog.le)
         hQp.le).trans (Nat.le_ceil _)
-    have hhalf : (chartRadius / 4)⁻¹ * (chartRadius / 8) = (2 : ℝ)⁻¹ := by
-      have hr := chartRadius_pos
+    have hhalf : (ρ / 4)⁻¹ * (ρ / 8) = (2 : ℝ)⁻¹ := by
       field_simp
       ring
     have hpow : (2 : ℝ) ^ k = Real.exp ((k : ℝ) * Real.log 2) := by
       rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
-    rw [deficitTaylorConstant, deficitTaylorRadius, mul_assoc, ← mul_pow, hhalf, inv_pow,
+    rw [mul_assoc, ← mul_pow, hhalf, inv_pow,
       hpow, ← Real.exp_neg]
     apply mul_le_mul_of_nonneg_left _ (mul_nonneg (by norm_num) (chartExtensionBound_nonneg _))
     exact Real.exp_le_exp.mpr (by rw [neg_mul]; exact neg_le_neg hrate)
@@ -64,7 +64,8 @@ private theorem margin {n : ℕ} (hn : 0 < n) {Q : ℝ} (hQ : 1 ≤ Q)
   unfold deficitTaylorRadius
   linarith
 
-private theorem combine {k : ℕ} (m : ℕ) {Q H r A K ε z : ℝ}
+/-- Interpolation cost for a common mean and Taylor error scale. -/
+theorem interpolation_cost {k : ℕ} (m : ℕ) {Q H r A K ε z : ℝ}
     (hQ : 1 ≤ Q) (hH : 0 < H) (hr : 0 < r) (hA : 0 ≤ A) (hε : 0 ≤ ε)
     (hk : (k : ℝ) + 1 ≤ K * Q) (hz : z ≤ A * ε) :
     ((k : ℝ) + 1) ^ m * 2 ^ m * ((H * Q ^ 2) ^ m * (r ^ m)⁻¹ * ε + z) ≤
@@ -111,7 +112,7 @@ theorem exists_uniform_dimension_threshold (n : ℕ) [NeZero n] {B : ℝ} (hB : 
   intro d hd b _hb hbB f hf hmean x hx
   let Q := dimensionScale n d
   have hQ : 1 ≤ Q := Real.one_le_rpow (by exact_mod_cast hd) (by positivity)
-  obtain ⟨k, hk, horder, htail⟩ := choose_order hB hbB hQ
+  obtain ⟨k, hk, horder, htail⟩ := choose_order chartRadius_pos hB hbB hQ
   obtain ⟨p, hp, herr⟩ := exists_projectiveDeficit_powerSeries_bound hn hf x k
   have herror (h : Source n) (hh : ‖h‖ ≤ deficitTaylorRadius) :
       ‖projectiveDeficit f (x + h) - p.partialSum k h‖ ≤
@@ -133,7 +134,7 @@ theorem exists_uniform_dimension_threshold (n : ℕ) [NeZero n] {B : ℝ} (hB : 
       Complex.finrank_real_complex, finrank_euclideanSpace_fin]
   rw [hdim] at hpoint
   rw [show 6 * n = 3 * (2 * n) by omega]
-  exact hpoint.trans (combine (2 * n) hQ hH hr hA (Real.exp_pos _).le horder htail)
+  exact hpoint.trans (interpolation_cost (2 * n) hQ hH hr hA (Real.exp_pos _).le horder htail)
 
 end
 end SedenionicHopf.Chapter20ExactDeficit

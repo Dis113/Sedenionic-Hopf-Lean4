@@ -1,0 +1,17 @@
+✔ [2910/2976] Built SedenionicHopf.LocalProjectiveLift
+✔ [2957/2976] Built SedenionicHopf.ExactMeanBall
+✔ [2959/2976] Built SedenionicHopf.LocalMetricChart
+✔ [2960/2977] Built SedenionicHopf.Chapter20ExactDeficit
+✔ [2965/2977] Built SedenionicHopf.MetricDiscrepancy
+✔ [2969/2984] Built SedenionicHopf.LocalMetricTaylor
+✔ [2970/2984] Built SedenionicHopf.LocalMetricInput
+✔ [2971/2984] Built SedenionicHopf.LocalMetricPeak
+✔ [2972/2984] Built SedenionicHopf.RadialTrace
+✔ [2974/2984] Built SedenionicHopf.RadialMean
+✔ [2976/2984] Built SedenionicHopf.LocalMetricScale
+✔ [2977/2984] Built SedenionicHopf.MetricDoubling
+✔ [2981/2984] Built SedenionicHopf.LocalEnergyMean
+✔ [2982/2984] Built SedenionicHopf.LocalMetricGauge
+✔ [2983/2984] Built SedenionicHopf.LocalEnergyMonotone
+✔ [2984/2984] Built SedenionicHopf.LocalMetricBound
+Build completed successfully.

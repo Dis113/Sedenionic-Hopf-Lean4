@@ -15,6 +15,12 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Local.lean": [
+        "LocalProjectiveLift", "MetricDiscrepancy", "LocalMetricInput", "LocalMetricGauge",
+        "LocalMetricChart", "LocalMetricTaylor", "LocalMetricPeak", "MetricDoubling",
+        "RadialMean", "RadialTrace", "LocalEnergyMean", "LocalEnergyMonotone",
+        "LocalMetricBound", "LocalMetricInterpolation", "LocalMetricScale", "Chapter20LocalReduction",
+    ],
     "AuditChapter20Theta.lean": [
         "BallDerivative", "PeriodicPotential", "PeriodicCapacity",
         "EllipticThetaSections", "EllipticPeriods", "HexagonalShell", "HexagonalTail",

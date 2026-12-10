@@ -1,0 +1,3 @@
+✔ [3149/3150] Built SedenionicHopf.LocalMetricInterpolation
+✔ [3150/3150] Built SedenionicHopf.Chapter20LocalReduction
+Build completed successfully.
