@@ -31,6 +31,13 @@ GROUPS = {
         "GaussianCorrelationConsequences", "BargmannLift",
         "BargmannCorrelation", "Chapter20GaussianCorrelation",
     ],
+    "AuditChapter20Holomorphic.lean": [
+        "HolomorphicPolarization", "HolomorphicRadialGauge", "ComplexHarmonic",
+        "HolomorphicGauge", "FubiniStudyPotential", "LaplacianCalculus",
+        "FubiniStudyMetric", "DirectionalFubiniStudy", "ProjectiveHolomorphic",
+        "ControlledHolomorphicGauge", "CauchyProjection", "CauchyProjectionError",
+        "Chapter20HolomorphicGauge",
+    ],
 }
 
 # These declarations belong to the structure interface, rather than to
@@ -95,7 +102,8 @@ def without_comments(source: str) -> str:
 
 DECLARATION = re.compile(
     r"^\s*(?:@\[[^\n]*?\]\s+)*(?:(?:noncomputable|protected)\s+)*"
-    r"(?:def|theorem|lemma|instance)\s+([A-Za-z_][A-Za-z0-9_']*)", re.M
+    r"(?:def|theorem|lemma|instance)\s+"
+    r"([A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)", re.M
 )
 AUDIT = re.compile(r"^\s*#print\s+axioms\s+(\S+)\s*$", re.M)
 

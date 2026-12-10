@@ -24,7 +24,11 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   ComplexStructure GaussianLinearSource ParsevalL1 FourierParameterIntegral
   BargmannIntegral BargmannKernel BargmannKernelBounds GaussianCorrelationConsequences
   BargmannPairIntegral BargmannSpectral BargmannLift BargmannCorrelation
-  Chapter20GaussianCorrelation MetricWitness
+  Chapter20GaussianCorrelation HolomorphicPolarization HolomorphicRadialGauge
+  ComplexHarmonic HolomorphicGauge FubiniStudyPotential LaplacianCalculus
+  FubiniStudyMetric DirectionalFubiniStudy ProjectiveHolomorphic
+  ControlledHolomorphicGauge CauchyProjection CauchyProjectionError
+  Chapter20HolomorphicGauge MetricWitness
   MultiplicationGram Sharpness Gaps PairPolynomial SpectralBlocks MatrixSpectra
   CriticalGap TripleNormalForm)
 : > build.log
