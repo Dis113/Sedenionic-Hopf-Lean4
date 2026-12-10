@@ -52,3 +52,5 @@ import SedenionicHopf.Chapter20ExponentialGauge
 import SedenionicHopf.Chapter20NearlyFlatLift
 import SedenionicHopf.Chapter20MatrixMass
 import SedenionicHopf.Chapter20ExactLift
+import SedenionicHopf.Chapter20CapacityBounds
+import SedenionicHopf.SharpRateReduction

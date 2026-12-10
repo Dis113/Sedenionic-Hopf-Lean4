@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-10",
+  "version": "4.15",
+  "parent": "d099ef722ce72e4b933e6b9a9a3af896403289ef",
+  "parent_successful_actions_runs": {
+    "push": 48595618859,
+    "pull_request": 48595693530
+  },
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "scope": "Chapter 20 build and three affected audits. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [
+    "20.4",
+    "20.5"
+  ],
+  "conditional_result": "The limit in 20.1 follows from a matching test and the lattice-side gap estimate. These inputs remain hypotheses.",
+  "chapter_build": {
+    "module_targets": 125,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "RectangleMaximum",
+      "PolarizationLine",
+      "GrowingPolarization",
+      "PolarizationScale",
+      "Chapter20Polarization",
+      "ProjectiveTranslation",
+      "ProjectiveCapacity",
+      "CapacityMonotone",
+      "CapacityAllDimensions",
+      "CapacityRate",
+      "FourierMargin",
+      "FourierSeparation",
+      "FourierTestMargin",
+      "BallFourierBridge",
+      "Chapter20LocalGap",
+      "Chapter20FourierTransfer",
+      "Chapter20CapacityBounds",
+      "SharpRateReduction"
+    ],
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20Polarization.lean": {
+      "output": "Polarization.txt",
+      "count": 25,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20Transfer.lean": {
+      "output": "Transfer.txt",
+      "count": 61,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20Integral.lean": {
+      "output": "Integral.txt",
+      "count": 53,
+      "check_axioms_exit": 0
+    }
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "common_import_check": {
+    "log": "combined.txt",
+    "commands": [
+      "import SedenionicHopf.Chapter20CapacityBounds",
+      "import SedenionicHopf.SharpRateReduction",
+      "import SedenionicHopf.Chapter20MatrixMass",
+      "",
+      "#print axioms SedenionicHopf.Chapter20ExactLift.lemma_20_3",
+      "#print axioms SedenionicHopf.Chapter20Polarization.lemma_20_4",
+      "#print axioms SedenionicHopf.Chapter20FourierTransfer.theorem_20_5",
+      "#print axioms SedenionicHopf.Chapter20GaussianCorrelation.lemma_20_9_complex",
+      "#print axioms SedenionicHopf.Chapter20MatrixMass.corollary_20_9a_complex",
+      "#print axioms SedenionicHopf.Chapter20CapacityBounds.fourier_bound_all_dimensions",
+      "#print axioms SedenionicHopf.SharpRateReduction.limit_of_lattice_bound"
+    ],
+    "exit": 0
+  },
+  "chapter_coverage": {
+    "public_declarations": 1004,
+    "modules": 125,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 163,
+    "audits": 31,
+    "records": 1390,
+    "distinct": 1337
+  },
+  "source_files": 202,
+  "log_and_hash_file_sha256": {
+    "Integral.txt": "62a3b9b11c682577ef53765209f2cff8b26e61ebc9c314c81a2e49d16bc60c9b",
+    "Polarization.txt": "1074f022350a4f5eefa00898fe41a8f024c88b56c5b842a59f94cd1f00ed5b00",
+    "Transfer.txt": "0be497486f6c02dd506803b97542a31e3a8ba8e4e38be4289bf888fdca0c7782",
+    "build.txt": "6f45d17bdbfc8309314eaab5c254ff26b46a11bd198460f72736dca86695b4a6",
+    "combined.txt": "9d793ff183643b01c481ac339f2205cafc943f6d39ccd05235bf8951e11a95b0",
+    "coverage.txt": "8bc5c60e80d3d5bdb56bf11833d09424ba9d5cd3e74d9e14110836931678e492",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "local-olean-sha256.txt": "a088e0795f35a7e9a80d56d7ab4fe7f3a0aa6b8b956a9b99adb0e599bf3c1453",
+    "source-sha256.txt": "faed2a2fdcd1cd8d17168b0c5560d786f4dc71057a6e9b872fc2b835169510b1"
+  }
+}

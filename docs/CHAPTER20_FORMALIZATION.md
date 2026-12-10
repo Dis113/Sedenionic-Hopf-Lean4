@@ -1,14 +1,22 @@
 # Chapter 20: formalization scope and dependencies
 
-**Three results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
+**Five results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
 | Lemma 20.3 | [`Chapter20ExactLift.lemma_20_3_exact`](../SedenionicHopf/Chapter20ExactLift.lean) and `lemma_20_3` | Exact exponential rate with polynomial factor, uniformity and both bounds for a single lift |
+| Lemma 20.4 | [`Chapter20Polarization.lemma_20_4`](../SedenionicHopf/Chapter20Polarization.lean) and `polarization_bound` | Uniform separation-dependent estimate for the actual projector overlap |
+| Theorem 20.5 | [`Chapter20FourierTransfer.theorem_20_5`](../SedenionicHopf/Chapter20FourierTransfer.lean) | Transfer from a Fourier test to a local mean-deficit bound for every center and to a global capacity bound |
 | Lemma 20.9 | [`Chapter20GaussianCorrelation.lemma_20_9_complex`](../SedenionicHopf/Chapter20GaussianCorrelation.lean) and `window_deconvolved_norm_sq_integral_le` | Both Gaussian identities, integrability, total mass and window estimate |
 | Corollary 20.9a | [`Chapter20MatrixMass.corollary_20_9a_complex`](../SedenionicHopf/Chapter20MatrixMass.lean) | Matrix mass, equality cases, a sharper rank bound and the improved window estimate |
 
-The other 44 results still have open obligations. The main analytic steps ahead are the growing-separation estimate in 20.4 and capacity transfer in 20.5. Several ingredients are proved separately, including the finite-radius Fourier comparison, an elementary admissible Schwartz test and the obstruction to an exactly flat projective metric.
+The other 42 entries have open obligations. For 20.1, the available proof of convergence has two explicit inputs. The sharp Fourier tests and the periodic lower constructions still need formal proofs.
+
+## Growing separation and transfer
+
+The proof chain goes from `Chapter20ExactLift` through `Chapter20Polarization` and `Chapter20LocalGap` to `Chapter20FourierTransfer`. The capacity uses a supremum over entire holomorphic contractive maps, a limsup over radii and an inner supremum over centers, in that order. The construction of an optimizer remains a separate question.
+
+The [local verification records](../verification/2026-12-10-transfer/manifest.json) cover 18 new modules and 86 new declarations. The chapter now has 1,004 public declarations across 125 modules. The detailed argument appears below under [the main Fourier bound](#the-manuscripts-main-fourier-bound).
 
 ## Matrix mass and energy
 
@@ -46,7 +54,7 @@ separate formalization of the monomial basis of the Fock space.
 
 ## Verification snapshots
 
-The version 4.15 continuation adds **38 public declarations in 11 new modules** and makes the midpoint identity public. The [local evidence](../verification/2026-12-10-chapter20-v415/manifest.json) records the chapter build, all three affected audits and the coverage check for 918 declarations. The totals below refer to the historical snapshots at which they were measured.
+The earlier exact-lift and matrix-mass continuation added **38 public declarations in 11 new modules** and makes the midpoint identity public. The [local evidence](../verification/2026-12-10-chapter20-v415/manifest.json) records the chapter build, all three affected audits and the coverage check for 918 declarations. The totals below refer to the historical snapshots at which they were measured.
 
 The historical Fourier-transfer foundation consists of **14 modules and
 216 public non-abbreviation declarations**. Its two exhaustive audits
@@ -218,8 +226,7 @@ Euclidean ball to one coordinate line and gives the same obstruction in
 every positive complex source dimension. The holomorphic polarization,
 harmonic gauge construction, and local projective-map argument connecting
 an exactly flat metric to this kernel are now proved in the
-holomorphic-gauge extension described below. The compactness and averaging
-arguments for the capacity defined below remain open.
+holomorphic-gauge extension described below. The averaging step is now complete for the capacity upper bound. Compactness and attainment remain separate.
 
 ### Fourier-positive kernels
 
@@ -259,8 +266,7 @@ requirements. Positivity on those actual centered entries then yields
 This matrix result applies to Hermitian trace-one fields. Its connection
 to the genuine rank-one projector, the scaled Fourier test, and the
 explicit integral comparison is provided by `ProjectiveProjector`,
-`FourierScaling`, `GaussianOverlap`, and `LocalFourierObstruction`. The
-complex-analytic proof producing the overlap estimate remains separate.
+`FourierScaling`, `GaussianOverlap`, and `LocalFourierObstruction`. The holomorphic bound is supplied by `Chapter20LocalGap.eventually_field`.
 
 ### Actual homogeneous projectors
 
@@ -355,7 +361,7 @@ and define the actual homogeneous projector
 
 with the proved zero extension at `G(x) = 0`.
 
-The remaining overlap hypothesis is explicit: for almost every pair in
+The integral theorem takes the following estimate for almost every pair in
 `U x U` with `norm (x-y) <= R`,
 
 \[
@@ -398,12 +404,7 @@ over the interaction ball. Thus its coefficient is `|B_R(0)|`, not the
 volume of the full observation ball. The positive volume of `U` is
 proved and used when cancelling the normalization.
 
-This theorem has no holomorphic-map hypothesis and concludes no
-holomorphic capacity bound. Establishing its explicit overlap hypothesis
-from contractivity and a small metric deficit requires the overlap
-step of 20.4 after the now-proved main lift conclusion of 20.3. The
-explicit overlap premise remains an obligation when this Fourier
-inequality is applied to the capacity theorem.
+The integral theorem applies to measurable coordinate fields. For the application to 20.5, `BallFourierBridge` extends the local field by zero and obtains the almost-everywhere hypotheses from a pointwise estimate on the observation ball. The proof of `Chapter20LocalGap.eventually_local_gap` uses this implication with the field supplied by 20.3 and 20.4.
 
 ### Assumptions checked in the core review
 
@@ -432,9 +433,7 @@ inequality itself remains valid for the zero test.
 
 `FourierTransfer.trace_integral_upper_bound` takes an actual overlap
 estimate as a hypothesis. `GaussianOverlap` and
-`LocalFourierObstruction` derive its quantitative integral consequences;
-the holomorphic argument establishing that hypothesis is still Lemma
-20.4. All norms in that bridge are the existing Euclidean norms, and the
+`LocalFourierObstruction` derive its quantitative integral consequences. Lemma 20.4 and `FourierSeparation.eventually_overlap` establish that hypothesis for 20.5. All norms in that bridge are the existing Euclidean norms, and the
 Fourier phase and Gaussian normalization are consistent throughout. This
 review concerns mathematical scope. The verification records above
 identify the completed local builds and axiom audits; publication and
@@ -724,10 +723,7 @@ For a map satisfying `HasHolomorphicLiftAt` at every point of the ball,
 `exists_nonflat_projective_point` supplies a point with a local
 holomorphic lift at which `HasFlatMetricAt` fails. The holomorphicity
 hypothesis ensures that this is genuine metric nonflatness, rather than
-merely the absence of a local lift. These results prove no uniform size
-of the discrepancy. In particular, the compactness, attainment, and
-averaging arguments needed to conclude a strict capacity gap remain
-separate obligations.
+merely the absence of a local lift. The Fourier transfer argument now supplies a quantitative local bound and proves a strict capacity gap in every positive dimension. The compactness and attainment statements in the introduction are outside this argument.
 
 ### The actual Cauchy projection and its central error
 
@@ -1317,7 +1313,7 @@ using global nonvanishing homogeneous lifts must prove that it represents
 all these maps. The present formalization instead constructs the needed
 analytic lift near the finite closed polydisk and the Gaussian-normalized
 lift on its smaller ball directly from the actual projective map.
-Neither is assumed as an input to the eventual application of 20.5.
+Both constructions are available in the formal proof of 20.5.
 
 For an admissible test `a`, put
 
@@ -1326,39 +1322,102 @@ For an admissible test `a`, put
  B(a)=\frac\pi2\mu(a),\quad Q=d^{1/n}.
 \]
 
-Theorem 20.5 asserts, for sufficiently large `d`,
+### Lemma 20.4 on a finite rectangle
 
-\[
- -\log(1-\rho_{n,d})\le B(a)Q+C_{a,n}\sqrt{Q\log Q}.
-\]
+The input is a holomorphic nonvanishing vector $G$ on $B_{Q^2}$ with
+log-norm error at most $P e^{-A}$ for some $P\ge0$. The explicit theorem
+applies for $Q\ge4$ and $0<8A\le Q^2$. It implies the manuscript statement
+when $P=CQ^C$ and $A/Q$ is bounded above. No positive lower bound on
+$A/Q$ enters the proof.
 
-Its stronger local assertion is a mean-deficit lower bound on **every**
-ball of radius `10 sqrt(n) Q^2`, for **every** admissible map. Constants
-are uniform in the map and target dimension. The main open steps are:
+Set $r=\|z-w\|$, $T=Q^2/2$ and $H=\sqrt{2A/\pi}/2$. For $r\le 2H$
+the affine complex line reaches $z$ and $w$ at the conjugate points
+$\pm ir/2$. The reflected Hermitian pairing is holomorphic as a function
+of the line parameter. For the error $F$ of that pairing relative to the
+polarized Gaussian, the bounds when $P e^{-A}\le1$ are $K e^{-A}$ on
+the base and $K e^A$ throughout the rectangle, with $K=(e+1)(1+P)$.
+`RectangleMaximum.axis_bound` applies the maximum-modulus principle
+to $F e^{-L}$ using
 
-1. **Lemma 20.4** uses the rectangle/subharmonic maximum-principle argument
-   that turns a diagonal norm estimate into a two-point overlap estimate
-   at separations of order `sqrt Q`.
-2. **Theorem 20.5** must connect the actual holomorphic metric and its deficit
-   to a local nonvanishing homogeneous field satisfying the overlap
-   hypothesis; choose the scales and error uniformly in the map and
-   target dimension; derive the local contradiction and the stated
-   logarithmic capacity bound. The numerical integral comparison,
-   overlap-volume bound, and measurable-function averaging step are now
-   available as separate proved ingredients. Their application to the
-   manuscript's supremum and limit quantifiers is still open.
+$$
+ L(t)=-A-\frac{2Ai}{H}t+\frac{2A}{T^2}(t^2+H^2).
+$$
 
-The arithmetic margin in the source is consistent. With
-`R^2 = 2(BQ + 1) / pi`, the same integral has the bounds
+The quadratic term has nonnegative real part on the rectangle. Its
+real part is at least $2A$ on the vertical sides and at most one on
+the imaginary axis because $2AH^2\le T^2$. Normalizing by the lengths
+of the two vectors and completing the square yields, with $D=e^2 K$,
 
-\[
- I\le a(0)+O(Q^{-3}),\qquad
- I\ge a(0)(1+1/(BQ))^n+O_a(Q^{-3/2}).
-\]
+$$
+ \sqrt{\operatorname{Tr}(P_z P_w)}\le
+ (1+D e^{-A})e^{-\pi r^2/2}
+ +D\exp\!\left(-\left(\sqrt A-\sqrt{\pi/2}\,r\right)^2\right).
+$$
 
-The positive term of order `Q^-1` exceeds both errors. This mathematical
-check does not provide the missing Lean proofs or replace their uniform
-quantifiers.
+For $P e^{-A}>1$ the second term alone dominates one. Here $P_z$ denotes
+the normalized rank-one projector and $P$ in the coefficient denotes
+the scalar input prefactor. The same statement covers $z=w$.
+
+### Theorem 20.5 and the explicit correction
+
+`Chapter20FourierTransfer.theorem_20_5` takes a Schwartz map on
+$\mathbb C^n$ represented by complex values with zero imaginary part.
+It requires a nonnegative Fourier transform, a positive value of the
+transform at zero and nonpositive spatial values at distance at least
+one. No additional symmetry assumption is needed. Set
+
+$$
+ M=1+\sqrt{4(B+1)(7n+8)},\qquad
+ A=BQ+M\sqrt{Q\log Q},\qquad R^2=2(BQ+1)/\pi .
+$$
+
+For all sufficiently large $d$, the same $A$ gives both
+
+$$
+ -\log(1-\rho_{n,d})\le A,\qquad
+ \fint_{B_{10\sqrt n\,Q^2}(c)}(1-e_f)>e^{-A}
+$$
+
+for every eligible map $f$ and every center $c$. The threshold may
+depend on the test and source dimension. The proof has four steps.
+
+1. `ProjectiveTranslation.translate_mean` preserves contractivity and
+   identifies the translated integral. Under the contrary assumption
+   the exact-rate lift applies with $b=A/Q\le B+1$.
+2. `FourierSeparation.eventually_overlap` uses the polynomial order
+   $k=6n+4$. Throughout $r\le R$ the penalty in 20.4 is at least
+   $(k+n+4)\log Q$. This yields the actual projector overlap bound
+   $e^{-\pi r^2}+Q^{-n-3}$ on $B_{Q^2/4}$.
+3. `BallFourierBridge` applies the integral comparison above.
+   `FourierMargin.eventually_margin` proves the strict reverse
+   inequality at this radius. The scalar gain is at least $a(0)/(BQ)$.
+   Multiplication by $Q$ sends both the first-moment boundary error and
+   the integrated overlap error to zero. This contradiction establishes
+   the local claim.
+4. `ProjectiveCapacity.capacity_le_of_local` uses the uniform translated
+   ball averaging theorem before taking the limsup and the supremum
+   over maps. It yields a positive capacity gap and the logarithmic bound.
+
+### All positive target dimensions and the sharp-rate reduction
+
+Composing a local lift with a complex linear isometric embedding preserves
+the directional metric and the energy. `CapacityMonotone.capacity_mono`
+therefore proves that capacity is nondecreasing in the target dimension.
+The elementary Gaussian test and monotonicity imply $\rho_{n,d}<1$ for
+every $n,d\ge1$. The one-coordinate target has capacity zero.
+
+`Chapter20CapacityBounds.fourier_bound_all_dimensions` absorbs the finitely
+many small dimensions into a possibly larger correction coefficient. It
+keeps the same leading term $BQ$. This extension concerns the global
+capacity. The local mean bound uses the original threshold.
+
+`Chapter20FourierTransfer.rate_le_exponent` gives a normalized limsup at
+most $B$. For $q=\lfloor Q\rfloor$, `SharpRateReduction.liminf_of_lattice_bound`
+shows that an eventual estimate $1-\rho_{n,d}\le C q e^{-Bq}$ implies
+a liminf at least $B$. With a matching test,
+`SharpRateReduction.limit_of_lattice_bound` proves convergence. The
+Fourier and lattice inputs for the three special dimensions in 20.1 are
+explicit hypotheses of this reduction.
 
 ## Complete numbered-result map
 
@@ -1369,8 +1428,8 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.1 | `thm:exactpack32` | R:89 | Exact energy-gap exponents `pi/sqrt(3)`, `pi`, and `2 pi` in complex dimensions 1, 4, and 12. |
 | 20.2 | `thm:rms33` | R:125 | Optimal quadratic flatness, including the leading constant `pi mu sqrt(K)`. |
 | 20.3 | `lem:lift32` | R:178 | **Complete.** The exact rate with polynomial factor `Q^(6n+4)` is uniform over `0 < b ≤ B` and all positive target dimensions. The same lift satisfies the strict-rate conclusion for sufficiently large dimensions. |
-| 20.4 | `lem:strip32` | R:331 | Polarization and overlap control up to a growing separation. |
-| 20.5 | `thm:transfer32` | R:415 | Transfer from an admissible Fourier test to the projective density gap. |
+| 20.4 | `lem:strip32` | R:331 | **Complete.** Projector overlap up to a growing separation with an explicit prefactor and only an upper bound on A/Q. |
+| 20.5 | `thm:transfer32` | R:415 | **Complete.** An explicit correction coefficient for all sufficiently large dimensions, every map and every center. The global bound extends to all positive target dimensions after enlarging the coefficient. |
 | 20.6 | `prop:eight32` | R:506 | Periodic lower examples from polarized lattices, including E8 and Leech. |
 | 20.7 | `prop:hex32` | R:603 | Hexagonal theta curves in every target dimension, with parity-dependent prefactors. |
 | 20.8 | `lem:local33` | R:709 | Local reduction of small integrated metric error to a controlled lift and pointwise error. |
@@ -1418,9 +1477,9 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 
 | Results | Essential dependencies |
 |---|---|
-| 20.1 | 20.3--20.5; theta constructions 20.6--20.7; sharp Fourier certificates in real dimensions 2, 8, 24. |
+| 20.1 | 20.3–20.5 and the conditional limit argument are proved. Periodic lower bounds and matching sharp Fourier certificates in real dimensions 2, 8 and 24 remain open. |
 | 20.2, 20.12 | Local reduction 20.8, Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
-| 20.3--20.5 | Lemma 20.3 is complete, including the exact exponential rate. The growing-separation estimate 20.4 and capacity transfer 20.5 remain. The Fourier positivity and integral comparison ingredients are proved. |
+| 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
 | 20.6--20.7 | Polarized lattices and theta sections; reproducing kernels; exact dimension `q^n`; periodic averaging and contraction by rescaling. |
 | 20.8--20.11 | 20.9 and 20.9a are proved. The remaining results require harmonic-map monotonicity for unrestricted maps, local gauges, approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
@@ -1567,9 +1626,7 @@ supplies the sharp Fourier inputs required by 20.1.
 
 ## Remaining analytic and geometric targets
 
-The qualitative exact-flat obstruction is complete in the explicit local
-projective-chart model. Lemma 20.3 is complete from the original hypotheses. The next unresolved steps are the
-growing-separation overlap estimate in 20.4 and capacity transfer in 20.5.
+The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The next steps toward 20.1 are matching Fourier tests and periodic examples. The compactness argument for attainment of the optimal centered average also remains open.
 
 With Lemma 20.9 complete, the adjacent unresolved analytic inputs are
 the metric reduction in 20.8 and the shell estimate in 20.10, followed by
