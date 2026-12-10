@@ -2,11 +2,11 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4 and 20.9, Theorem 20.5, Propositions 20.6 and 20.7, and Corollary 20.9a** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8 and 20.9, Theorem 20.5, Propositions 20.6 and 20.7, and Corollary 20.9a** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
 
-The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Seven of the 47 are fully proved.** All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
+The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Eight of the 47 are fully proved.** All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **1,626 distinct declarations in 205 source modules** with **1,679 records in 34 audits**. The Chapter 20 audits select **1,293 public declarations in 167 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-10-theta/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **1,676 distinct declarations in 221 source modules** with **1,729 records in 35 audits**. The Chapter 20 audits select **1,343 public declarations in 183 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-10-local/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -30,6 +30,7 @@ The source coordinates are `(a, b, u₁, …, u₇, v₁, …, v₇)`, where `u,
 | Chapter 20 analytical foundations | Infinite rank of the exponential kernel on any complex Euclidean ball; actual Fourier positivity and matrix-integral comparison; normalized homogeneous projectors; explicit first-moment boundary error; uniform averaging over all centers; and a complete elementary Gaussian Schwartz certificate. The finite-radius obstruction states its Gaussian-overlap hypothesis explicitly. |
 | Chapter 20, Lemma 20.4 | An explicit growing-separation estimate, valid already for `Q ≥ 4` and `0 < 8A ≤ Q²`, with an affine dependence on the input prefactor. |
 | Chapter 20, Theorem 20.5 | A strict local lower bound on every mean deficit at the prescribed radius and a quantitative capacity gap. The global estimate extends to all positive target dimensions after increasing its correction constant. |
+| Chapter 20, Lemma 20.8 | All three local input conditions imply a nonvanishing holomorphic lift and a uniform Hilbert–Schmidt metric bound. The actual map only needs to be holomorphic on the given ball. |
 | Chapter 20, Lemma 20.9 | Both exact Gaussian correlation identities for the actual compactly supported Bargmann integral; actual spectral square integrability; the sharp total integral bound; and a quantitative, dimension-independent-in-the-target version of the contextual window bound. |
 | Chapter 20, exact-flat obstruction | No holomorphic map from a positive-radius ball in positive complex dimension to a finite-dimensional projective space has the Euclidean flat Fubini--Study metric throughout the ball. Holomorphicity and the metric are defined by actual local lifts, proved equivalent to normalized affine-chart lifts, and the metric is proved independent of the representative. |
 | Chapter 20, constructive gauge and Cauchy estimates | The fixed-circle Cauchy error is at most `2 * R * epsilon` at every interior point. Finite polydisk iteration gives `4 * R * (2^n - 1) * eta`, with holomorphicity proved from continuous boundary data. The actual Wirtinger covector and mixed Hessian feed the constructed radial gauge. |
@@ -80,6 +81,27 @@ At those dimensions every contractive entire holomorphic map has mean deficit **
 [Chapter20CapacityBounds](SedenionicHopf/Chapter20CapacityBounds.lean) proves $\rho_{n,d}<1$ in all positive dimensions. The global estimate extends to all $d\ge1$ with a possibly larger correction constant. The elementary test bounds the normalized limsup by $(n+1)^{1+1/n}/2$, in particular by $2$ in the plane.
 
 [SharpRateReduction](SedenionicHopf/SharpRateReduction.lean) proves convergence when a matching Fourier test and a lattice estimate at $q=\lfloor Q\rfloor$ are supplied. The lattice estimates have now been proved.
+
+## Local reduction on an open ball
+
+[Lemma 20.8](SedenionicHopf/Chapter20LocalReduction.lean) works with
+$T=Q^2$ and $U=B_{20\sqrt n T}$. The [input conditions](SedenionicHopf/LocalMetricInput.lean)
+are a small root mean square Hilbert–Schmidt discrepancy, or a small
+mean absolute energy deficit under contractivity or in dimension one.
+
+For input at most $A Q^p e^{-BQ}$, Lean proves two bounds on $B_T$.
+
+$$
+\begin{aligned}
+\|M_f-I\|_{\rm HS} &\le C Q^{p+6n} e^{-BQ},\\
+\left|\log\|G(z)\|^2-\pi\|z\|^2\right| &\le C Q^{p+6n+4} e^{-BQ}.
+\end{aligned}
+$$
+
+The constant is independent of the map, target dimension and polynomial
+degree. The threshold may depend on the degree. The proof of
+`uniform` allows an independent real scale $Q$. The theorem
+`lemma_20_8` specializes to $Q=d^{1/n}$.
 
 ## Periodic competitors and sharp rates
 
@@ -374,9 +396,8 @@ $$
 
 The constant is uniform in the target dimension `d`, input radius `T`,
 and window scale `S`. This gives an explicit version of the source's
-`O(Vwindow^2)`. The preceding construction of a near-flat holomorphic
-lift in 20.8, the estimate of `F-G`, and the linearization of `b` are
-separate obligations; this lemma does not claim them.
+`O(Vwindow^2)`. Lemma 20.8 now provides the lift. The estimate
+of `F-G` and the linearization of `b` remain separate obligations.
 
 The proof uses literal Gaussian integrals with independent real and
 imaginary linear terms, absolute Gaussian majorants, Fourier/Fubini,
@@ -537,4 +558,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1, local metric reduction in 20.8 and the shell estimate in 20.10. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1, localization of the Bargmann integral and the shell estimate in 20.10. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

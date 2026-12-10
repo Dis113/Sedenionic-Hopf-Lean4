@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Seven results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
+**Eight results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -9,15 +9,96 @@
 | Theorem 20.5 | [`Chapter20FourierTransfer.theorem_20_5`](../SedenionicHopf/Chapter20FourierTransfer.lean) | Transfer from a Fourier test to a local mean-deficit bound for every center and to a global capacity bound |
 | Proposition 20.6 | [`Chapter20SpecialLattices.proposition_20_6`](../SedenionicHopf/Chapter20SpecialLattices.lean) | General lattice gap for all positive target dimensions and the two lower rates from explicit bases |
 | Proposition 20.7 | [`Chapter20Hexagonal.proposition_20_7`](../SedenionicHopf/Chapter20Hexagonal.lean) and `all_degrees` | Actual periodic curves, the parity-dependent expansion and the one-sided capacity bound |
+| Lemma 20.8 | [`Chapter20LocalReduction.lemma_20_8`](../SedenionicHopf/Chapter20LocalReduction.lean) and `uniform` | All three local hypotheses, including the noncontractive quadratic and planar cases, with explicit polynomial losses |
 | Lemma 20.9 | [`Chapter20GaussianCorrelation.lemma_20_9_complex`](../SedenionicHopf/Chapter20GaussianCorrelation.lean) and `window_deconvolved_norm_sq_integral_le` | Both Gaussian identities, integrability, total mass and window estimate |
 | Corollary 20.9a | [`Chapter20MatrixMass.corollary_20_9a_complex`](../SedenionicHopf/Chapter20MatrixMass.lean) | Matrix mass, equality cases, a sharper rank bound and the improved window estimate |
 
-The other 40 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 39 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+
+## Local metric reduction, Lemma 20.8
+
+Write $T=Q^2$, $U=B_{20\sqrt n T}$ and $E=AQ^p e^{-BQ}$ for $B>0$ and
+$p\in\mathbb N$. The map needs local holomorphic representatives at every
+point of $U$. [The input](../SedenionicHopf/LocalMetricInput.lean) is one of
+
+1. $(\frac{1}{|U|}\int_U\|M_f-I\|_{\mathrm{HS}}^2)^{1/2}\le E$,
+2. $\frac{1}{|U|}\int_U|1-e_f|\le E$ with $M_f\le I$, or
+3. $\frac{1}{|U|}\int_U|1-e_f|\le E$ with $n=1$.
+
+The relevant integrability conditions are explicit on the open ball.
+`MetricDiscrepancy.form_apply_of_lift` identifies the intrinsic Hermitian
+form with the mixed Hessian of the logarithmic error divided by $\pi$.
+In the quadratic case the Hilbert–Schmidt norm itself majorizes each
+directional error on the unit ball in the tangent space. Integrated
+variance bounds its mean. In the other cases $n|1-e_f|$ is a common
+majorant by positivity of $I-M_f$ or the scalar identity.
+
+### Weighted monotonicity
+
+The [monotonicity proof](../SedenionicHopf/LocalEnergyMonotone.lean)
+uses the following quantity at interior centers $c$ and $0<t\le 1$.
+
+$$
+m_c(t)=t^2\int_{\|y\|\le1}(1-\|y\|^2)^2 e_f(c+ty)\,dy .
+$$
+
+Let $v$ be the log squared norm of a holomorphic lift in translated
+coordinates. `RadialTrace.trace_integral` integrates by parts against a
+weight that vanishes together with its first derivative at the boundary.
+It gives
+
+$$
+\pi n m_c(t)=\int_{\|y\|\le1}(1-\|y\|^2)\,t Dv(ty)[y]\,dy .
+$$
+
+After differentiation, add the integral of the angular derivative of
+$(1-\|y\|^2)Dv(ty)[iy]$ under $y\mapsto e^{is}y$. Rotation invariance
+makes this integral zero. The resulting expression is
+
+$$
+\pi n m_c'(t)=t\int_{\|y\|\le1}(1-\|y\|^2)
+\bigl(D^2 v(ty)[y,y]+D^2 v(ty)[iy,iy]\bigr)\,dy\ge0 .
+$$
+
+The last inequality uses positivity of the line Laplacian. This proves
+the weighted monotonicity needed for the reduction using only a local
+potential and two real derivatives. The unweighted boundary identity
+in the manuscript is a separate statement.
+
+At a fixed small outer radius, the integrated trace error bounds $m_c$.
+If the trace is large, maximizing the trace times the squared distance
+to the boundary gives a point where it is large but locally controlled.
+A first-order Taylor estimate forces a fixed minimum weighted mass at a
+smaller scale. Monotonicity rules this out. The resulting
+[`LocalMetricBound.uniform`](../SedenionicHopf/LocalMetricBound.lean)
+depends only on the source dimension and needs no sign assumption on the
+trace error.
+
+### Polynomial losses
+
+The chart and signed Taylor bounds now hold with a fixed radius. The
+Taylor order is linear in $Q$. Evaluation at the center costs $Q^{2n}$
+and the outer volume contributes $Q^{4n}$. The signed interpolation
+estimate also recovers the earlier nonnegative estimate used in 20.3.
+A finite product of projectors and the local Dolbeault construction
+supply an initial analytic lift. Cauchy projection and the radial gauge
+then cost a further $T^2$. On $B_T$ we obtain
+
+$$
+\|M_f-I\|_{\mathrm{HS}}\le C Q^{p+6n} e^{-BQ},\qquad
+|\log\|G(z)\|^2-\pi\|z\|^2|\le C Q^{p+6n+4} e^{-BQ}.
+$$
+
+For fixed $n,A,B$, the same $C>0$ works for every $p$ once $Q$ is
+large enough for that $p$. The theorem `uniform` quantifies over all
+target dimensions at each such real scale. The theorem `lemma_20_8`
+uses $Q=d^{1/n}$. The [verification record](../verification/2026-12-10-local/manifest.json)
+includes the exact-rate regression audit.
 
 ## Periodic competitors
 
 The [verification records](../verification/2026-12-10-theta/manifest.json)
-cover 42 new modules and 289 new declarations. The chapter has 1,293
+cover 42 new modules and 289 new declarations. At that stage the chapter had 1,293
 public declarations in 167 modules.
 
 ### Mean energy
@@ -669,10 +750,9 @@ identity. Likewise, the `L1` and squared-integrability hypotheses of
 those helpers are discharged by `BargmannSpectral` and
 `BargmannCorrelation`.
 
-This completion does not prove the existence of the near-flat lift in
-20.8, the preceding approximation of `F` by `G` on an inner ball, or the
-linearization `b = W + W theta v + negligible error`. Those are separate
-inputs to subsequent results. The window corollary assumes the uniform
+Lemma 20.8 supplies the near-flat lift. The approximation of `F` by
+`G` on an inner ball and the linearization
+`b = W + W theta v + negligible error` remain open. The window corollary assumes the uniform
 weighted bound on the actual input `G`, exactly where the manuscript's
 context supplies it; it does not assume the desired bound on `D`.
 
@@ -1503,7 +1583,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.5 | `thm:transfer32` | R:415 | **Complete.** An explicit correction coefficient for all sufficiently large dimensions, every map and every center. The global bound extends to all positive target dimensions after enlarging the coefficient. |
 | 20.6 | `prop:eight32` | R:506 | **Complete.** General periodic estimate and explicit bases with squared minima 2 and 4. |
 | 20.7 | `prop:hex32` | R:603 | **Complete.** Hexagonal theta competitors with both parity constants and an explicit uniform remainder bound. |
-| 20.8 | `lem:local33` | R:709 | Local reduction of small integrated metric error to a controlled lift and pointwise error. |
+| 20.8 | `lem:local33` | R:709 | **Complete.** All three local inputs imply a controlled lift and a pointwise Hilbert–Schmidt error bound. |
 | 20.9 | `lem:gauss33` | R:806 | **Complete.** Both exact correlation identities for the actual Bargmann integral, spectral integrability, the sharp total integral estimate, and the explicit contextual window bound. |
 | 20.9a | `ext:mass415` | R:889 | **Complete.** Matrix mass identity, both equality cases, the window constant 32^n and a rank refinement. |
 | 20.10 | `lem:shell33` | R:950 | Frequency cost at the sign change of the Fourier test. |
@@ -1549,10 +1629,10 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | Results | Essential dependencies |
 |---|---|
 | 20.1 | 20.3–20.7 give all three lower rates and the conditional limits. Sharp Fourier witnesses in real dimensions 2, 8 and 24 remain open. |
-| 20.2, 20.12 | Local reduction 20.8, Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
+| 20.2, 20.12 | Local reduction 20.8 (proved), Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
 | 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
 | 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
-| 20.8--20.11 | 20.9 and 20.9a are proved. The remaining results require harmonic-map monotonicity for unrestricted maps, local gauges, approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
+| 20.8--20.11 | 20.8, 20.9 and 20.9a are proved. The remaining results require approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
@@ -1699,15 +1779,14 @@ supplies the sharp Fourier inputs required by 20.1.
 
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
-With Lemma 20.9 complete, the adjacent unresolved analytic inputs are
-the metric reduction in 20.8 and the shell estimate in 20.10, followed by
-the slope argument in 20.11. The actual Bargmann construction and its
+The next numbered analytic targets are the shell estimate in 20.10
+and the slope argument in 20.11. The actual Bargmann construction and its
 correlation identities are available for their input data; the
 approximation and localization estimates needed to use them in those
 arguments still require proofs.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
-20.8--20.20 still requires its metric reduction, shell, restriction,
+20.8--20.20 still requires the shell, restriction,
 packet, and damping estimates, and their combination with the proved
 Gaussian correlation lemma. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,

@@ -67,7 +67,11 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   PolarizedCoordinates PolarizedE8Data PolarizedE8Basis PolarizedE8
   PolarizedLeechData PolarizedLeechBasis PolarizedGolay PolarizedLeechGram
   PolarizedLeechMinimum Chapter20SpecialLattices
-  Chapter20SharpRates)
+  Chapter20SharpRates
+  LocalProjectiveLift MetricDiscrepancy LocalMetricInput LocalMetricGauge
+  LocalMetricChart LocalMetricTaylor LocalMetricPeak MetricDoubling
+  RadialMean RadialTrace LocalEnergyMean LocalEnergyMonotone
+  LocalMetricBound LocalMetricInterpolation LocalMetricScale Chapter20LocalReduction)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log

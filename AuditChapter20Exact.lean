@@ -14,8 +14,11 @@ import SedenionicHopf.Chapter20ExactLift
 #print axioms SedenionicHopf.PolynomialCenterBound.partialSum_center_bound_sharp_order
 #print axioms SedenionicHopf.PolynomialCenterBound.partialSum_center_bound
 
+#print axioms SedenionicHopf.ExactMeanBall.signed_mean_remainder_bound
 #print axioms SedenionicHopf.ExactMeanBall.largeBall_mean_remainder_bound
 
+#print axioms SedenionicHopf.Chapter20ExactDeficit.choose_order
+#print axioms SedenionicHopf.Chapter20ExactDeficit.interpolation_cost
 #print axioms SedenionicHopf.Chapter20ExactDeficit.exists_uniform_dimension_threshold
 
 #print axioms SedenionicHopf.Chapter20ExactLift.lemma_20_3_exact

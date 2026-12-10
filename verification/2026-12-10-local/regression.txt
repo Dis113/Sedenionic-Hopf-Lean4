@@ -1,0 +1,14 @@
+✔ [3122/3134] Built SedenionicHopf.Chapter20ExactLift
+✔ [3123/3134] Built SedenionicHopf.Chapter20LocalGap
+✔ [3124/3134] Built SedenionicHopf.Chapter20FourierTransfer
+✔ [3125/3134] Built SedenionicHopf.SharpRateReduction
+✔ [3126/3134] Built SedenionicHopf.Chapter20CapacityBounds
+✔ [3127/3134] Built SedenionicHopf.PeriodicCapacity
+✔ [3128/3134] Built SedenionicHopf.PolarizedRate
+✔ [3129/3134] Built SedenionicHopf.EllipticThetaMetric
+✔ [3130/3134] Built SedenionicHopf.Chapter20Lattice
+✔ [3131/3134] Built SedenionicHopf.Chapter20Hexagonal
+✔ [3132/3134] Built SedenionicHopf.Chapter20SpecialLattices
+✔ [3133/3134] Built SedenionicHopf.PolarizedCompetitors
+✔ [3134/3134] Built SedenionicHopf.Chapter20SharpRates
+Build completed successfully.
