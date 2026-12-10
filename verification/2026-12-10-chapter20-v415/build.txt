@@ -1,0 +1,12 @@
+✔ [2943/2963] Built SedenionicHopf.BargmannMatrixMass
+✔ [2955/2963] Built SedenionicHopf.MatrixMassSpectrum
+✔ [2956/2968] Built SedenionicHopf.BargmannWindowMass
+✔ [2961/2968] Built SedenionicHopf.IntegratedMatrixOverlap
+✔ [2964/3058] Built SedenionicHopf.Chapter20MatrixMass
+✔ [3053/3058] Built SedenionicHopf.IntegralEvaluationPoint
+✔ [3054/3058] Built SedenionicHopf.PolynomialEvaluationPoint
+✔ [3055/3058] Built SedenionicHopf.PolynomialCenterBound
+✔ [3056/3058] Built SedenionicHopf.ExactMeanBall
+✔ [3057/3058] Built SedenionicHopf.Chapter20ExactDeficit
+✔ [3058/3058] Built SedenionicHopf.Chapter20ExactLift
+Build completed successfully.

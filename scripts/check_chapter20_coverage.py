@@ -15,6 +15,14 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Mass.lean": [
+        "BargmannMatrixMass", "MatrixMassSpectrum", "IntegratedMatrixOverlap",
+        "BargmannWindowMass", "Chapter20MatrixMass",
+    ],
+    "AuditChapter20Exact.lean": [
+        "IntegralEvaluationPoint", "PolynomialEvaluationPoint", "PolynomialCenterBound",
+        "ExactMeanBall", "Chapter20ExactDeficit", "Chapter20ExactLift",
+    ],
     "AuditChapter20Fourier.lean": [
         "ExponentialKernel", "FourierPositive", "FourierProjector",
         "FourierScaling", "ProjectiveProjector", "FourierTransfer",

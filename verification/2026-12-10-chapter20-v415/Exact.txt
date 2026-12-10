@@ -1,0 +1,29 @@
+'SedenionicHopf.IntegralEvaluationPoint.exists_bounded_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.IntegralEvaluationPoint.exists_evaluation_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialEvaluationPoint.finrank_restrictDegree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialEvaluationPoint.exists_unitBall_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialCenterBound.exists_affine_partialSum_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialCenterBound.halfBall_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolynomialCenterBound.partialSum_center_bound_of_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialCenterBound.partialSum_center_bound_sharp_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.PolynomialCenterBound.partialSum_center_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ExactMeanBall.largeBall_mean_remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20ExactDeficit.exists_uniform_dimension_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20ExactLift.lemma_20_3_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20ExactLift.lemma_20_3' depends on axioms: [propext, Classical.choice, Quot.sound]

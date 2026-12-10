@@ -1,0 +1,22 @@
+import SedenionicHopf.Chapter20ExactLift
+
+/- Exhaustive audit of the exact-rate lift in Chapter 20. -/
+
+#print axioms SedenionicHopf.IntegralEvaluationPoint.exists_bounded_basis
+#print axioms SedenionicHopf.IntegralEvaluationPoint.exists_evaluation_point
+
+#print axioms SedenionicHopf.PolynomialEvaluationPoint.finrank_restrictDegree_le
+#print axioms SedenionicHopf.PolynomialEvaluationPoint.exists_unitBall_point
+
+#print axioms SedenionicHopf.PolynomialCenterBound.exists_affine_partialSum_polynomial
+#print axioms SedenionicHopf.PolynomialCenterBound.halfBall_integral_le
+#print axioms SedenionicHopf.PolynomialCenterBound.partialSum_center_bound_of_point
+#print axioms SedenionicHopf.PolynomialCenterBound.partialSum_center_bound_sharp_order
+#print axioms SedenionicHopf.PolynomialCenterBound.partialSum_center_bound
+
+#print axioms SedenionicHopf.ExactMeanBall.largeBall_mean_remainder_bound
+
+#print axioms SedenionicHopf.Chapter20ExactDeficit.exists_uniform_dimension_threshold
+
+#print axioms SedenionicHopf.Chapter20ExactLift.lemma_20_3_exact
+#print axioms SedenionicHopf.Chapter20ExactLift.lemma_20_3

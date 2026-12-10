@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-10",
+  "version": "4.15",
+  "parent": "d092be9d76c112589ab38ef35267fa95ee70489e",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "scope": "Local Chapter 20 build and affected audits. Full repository integration is checked separately by the lean.yml workflow.",
+  "chapter_build": {
+    "module_targets": 107,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "BargmannMatrixMass",
+      "MatrixMassSpectrum",
+      "IntegratedMatrixOverlap",
+      "BargmannWindowMass",
+      "Chapter20MatrixMass",
+      "IntegralEvaluationPoint",
+      "PolynomialEvaluationPoint",
+      "PolynomialCenterBound",
+      "ExactMeanBall",
+      "Chapter20ExactDeficit",
+      "Chapter20ExactLift"
+    ],
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20Exact.lean": {
+      "output": "Exact.txt",
+      "count": 13,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20Mass.lean": {
+      "output": "Mass.txt",
+      "count": 25,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20Gaussian.lean": {
+      "output": "Gaussian.txt",
+      "count": 161,
+      "check_axioms_exit": 0
+    }
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "common_import_check": {
+    "log": "combined.txt",
+    "imports": [
+      "import SedenionicHopf.Chapter20MatrixMass",
+      "import SedenionicHopf.Chapter20ExactLift",
+      "import SedenionicHopf.GaussianFourierCertificate",
+      "import SedenionicHopf.LocalFourierObstruction"
+    ],
+    "exit": 0
+  },
+  "chapter_coverage": {
+    "public_declarations": 918,
+    "modules": 107,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 145,
+    "audits": 29,
+    "records": 1304,
+    "distinct": 1251
+  },
+  "source_files": 182,
+  "log_and_hash_file_sha256": {
+    "Exact.txt": "f21fc8fef2ca03d9fd0fb51c60e6379497988c117c626f9d814abfbb72ecad0d",
+    "Gaussian.txt": "78821d1bb611da91259468dd2d5ceacac12d0ab0ddf0c56fd03a7aff903b0e23",
+    "Mass.txt": "01f701d0bfbd4debd0b32f8cd4b484e6ac9ee65fe7e7cfd4f4dece5b7dc9774c",
+    "build.txt": "4b38d2d0e33a525ef977f079d45ab470e0d753c8215b0086a3a9ef9cc73c1d2d",
+    "combined.txt": "2535f89d5833f11a4200e4371fe0c150284faf3bb135cfd8b924b2401dc3a9f6",
+    "coverage.txt": "da3ac82287a953b95717a39c4e02366e3eac1732e453c66ff1370ca8e5ee6606",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "local-olean-sha256.txt": "fd6eada42715578055d4d3bbbdaa82e34830af96dd6f471cd8a67d28de83242f",
+    "source-sha256.txt": "4faf0464ced310b06797ba3168120ab9e02c0701e394d51059ad287bda98bbcd"
+  }
+}

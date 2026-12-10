@@ -2,9 +2,11 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The **Chapter 20** formalization includes its elementary admissible Schwartz test, the finite-radius Fourier integral comparison, the complete Gaussian correlation **Lemma 20.9**, and the exact-flat Fubini--Study obstruction for actual projective maps. The latest continuation proves **the main conclusion of Lemma 20.3 directly from the original mean-deficit condition and actual holomorphic contractivity**. Both the initial analytic nonzero lift and the uniform mean-to-pointwise estimate with any strict loss in exponential rate are constructed. **The additional exact-rate bound `C_(n,b) Q^(C_n) exp(-b Q)` remains open.** Thus 20.9 remains the only fully completed numbered result; the main assertion of 20.3 is complete, and the other 41 numbered results remain open. The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs now cover **Lemma 20.3, Lemma 20.9 and Corollary 20.9a** in version 4.15. This includes the exact exponential rate for the nearly flat lift, the matrix identity and equality cases for the actual Bargmann integral, and the improved window constant. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
 
-**The current selection covers 1,212 distinct declarations: 953 in the successful complete parent CI runs and 259 new public declarations in 41 modules.** The repository contains **134 source modules, 27 audits and 1,265 printed audit records**; Chapter 20 accounts for **96 modules and 879 public declarations**. The parent Cauchy-gauge commit `3132bba07d6308bf5fddc85863e3e25c67d4935f` passed both the [complete branch run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48451179001/job/148827487104) and the [PR integration run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48451188657/job/148827521175). All 119 parent module and audit sources are unchanged. The current combined local proof build completed without warnings. The new exhaustive Lean audit and exact-source checker both passed: **259 of 259 declarations**, using only `propext`, `Classical.choice`, and `Quot.sound`. The [lift-and-mean evidence package](verification/2026-12-10-lift-and-mean/manifest.json) records these results, the 879-declaration Chapter 20 coverage check, source hashes and parent-CI receipts. Earlier [Cauchy-gauge](verification/2026-12-10-cauchy-gauge/manifest.json), [holomorphic-gauge](verification/2026-12-10-holomorphic-gauge/manifest.json), [Gaussian-correlation](verification/2026-12-10-gaussian-correlation/manifest.json), [Chapter 20 foundation](verification/2026-12-09-chapter20/manifest.json), [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), and [density-face](verification/2026-12-09/manifest.json) evidence is retained. Full integration for each published commit is tracked by [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); [VERIFICATION.md](VERIFICATION.md) distinguishes local verification from that commit-specific gate.
+The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Three of the 47 are fully proved.** The project also proves several ingredients of the open results, including the finite-radius Fourier inequality and the obstruction to an exactly flat projective metric.
+
+The current selection comprises **1,251 distinct declarations in 145 source modules** with **1,304 records in 29 audits**. The Chapter 20 audits select **918 public declarations in 107 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-10-chapter20-v415/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate source, Lean and repository checks.
 
 ## Verified scope
 
@@ -32,7 +34,8 @@ The source coordinates are `(a, b, u₁, …, u₇, v₁, …, v₇)`, where `u,
 | Chapter 20, pointwise metric deficit to Gaussian lift | Given a nonzero analytic lift on a neighborhood of the closed polydisk of radius `2*R`, a contractive Fubini--Study metric and normalized pointwise deficit at most `epsilon`, the constructed nonzero holomorphic lift represents the same projective map and has log-norm error at most `16*pi*n^2*(2^n-1)*R^2*epsilon` on the Euclidean ball of radius `R`. |
 | Chapter 20, initial analytic homogeneous lift | From actual local holomorphic representatives and contractivity, a finite product of intrinsic projectors constructs a smooth nonzero frame; the actual closed Dolbeault form is solved by coordinate Cauchy--Green integrals, giving an analytic nonzero lift near every prescribed closed polydisk. |
 | Chapter 20, uniform mean-to-pointwise deficit | The original normalized mean deficit at most `exp(-b*Q)` on the ball of radius `10*sqrt(n)*Q^2` implies pointwise deficit at most `exp(-a*Q)` on the required inner region for every fixed `0 < a < b`, uniformly in the target dimension and map. |
-| Chapter 20, Lemma 20.3 main conclusion | For every fixed `0 < a < b`, one threshold chosen before the target dimension and projective map yields a nonzero holomorphic lift with Gaussian log-norm error at most `exp(-a*Q)` on the ball of radius `Q^2`, directly from the original mean condition and contractivity. The stronger exact-`b` polynomial-loss assertion remains open. |
+| Chapter 20, Lemma 20.3 | The original mean-deficit condition gives a nonvanishing holomorphic lift with log-norm error at most `C Q^(6n+4) exp(-bQ)`, uniformly in `d ≥ 1`, the map and `0 < b ≤ B`. For fixed `0 < a < b` the same lift also satisfies the bound `exp(-aQ)` for large `d`. |
+| Chapter 20, Corollary 20.9a | The exact integrated matrix identity, both equality cases, a lower bound using the actual matrix rank and the improved window bounds `(4λ³)^n M⁴ V² ≤ 32^n M⁴ V²`. |
 
 The rank strata above use `A = a² + b²`: the regular case has `A > 0`; the two critical cases have `A = 0`, distinguished by whether `u × v` is nonzero. Fiber and tangent-rank statements carry the normalization hypotheses stated in their Lean declarations.
 
@@ -51,6 +54,18 @@ $$
 For `r < 1`, the least positive characteristic roots of the actual witnesses `W₂` and `W₃` are `2 − (3r + √(4 − 3r²))/2` and `3(1 − r)`. At the collinear endpoint `k = 0`, their least positive roots are **1** and **3**. The closing root has joined the kernel there; its one-sided limit is distinct from the positive endpoint gap.
 
 `TripleNormalForm` proves the complete characteristic determinant of `W₃/3` for the unit source `(a + b e₁, c e₂)`, including degenerate parameter values. The passage from every source to this canonical family, or from every critical axis to `e₃`, has not been formalized. Polynomial factor multiplicities are retained, but a general identification with Mathlib eigenspace dimensions is a separate obligation.
+
+## Exact lift and matrix mass in Chapter 20
+
+* [Chapter20ExactLift.lean](SedenionicHopf/Chapter20ExactLift.lean) proves `lemma_20_3_exact` for all positive target dimensions and `lemma_20_3` with both error bounds on one lift. An integral estimate for polynomials on a ball permits the Taylor order to grow with $Q=d^{1/n}$. This keeps the original exponential rate.
+* [Chapter20MatrixMass.lean](SedenionicHopf/Chapter20MatrixMass.lean) proves `corollary_20_9a_complex` on $\mathbb C^n$. For matrix mass $C$, trace $m$, energy $I=\int |D|^2$, and rank $r$, the proof gives
+
+$$
+ I=\lambda^n\operatorname{Tr}(C^2),\qquad
+ \lambda^n m^2\le rI,\qquad I\le\lambda^n m^2 .
+$$
+
+Equality in the rank estimate is equivalent, for $r>0$, to $C^2=(m/r)C$. The original lower bound with target dimension $d$ and its scalar-matrix equality condition are also proved. For $m>0$ the upper endpoint is attained exactly at rank one. The window estimate uses a scaled Gaussian integral and Cauchy–Schwarz.
 
 ## Chapter 20: main conclusion of Lemma 20.3 from the original hypotheses
 
@@ -109,15 +124,7 @@ remaining factor `16*pi*n^2*(2^n-1)*Q^4` between the intermediate rate
 nearly-flat-ball conclusion with its original mean hypothesis and a
 threshold uniform in the map.
 
-**Scope limit:** the manuscript adds the stronger estimate
-`C_(n,b)*Q^(C_n)*exp(-b*Q)`. The fixed-order proof above does not preserve
-the exact exponent `b` with only a polynomial loss. That additional
-sentence remains unformalized. Accordingly, the completed full numbered
-result count remains **1 of 43: Lemma 20.9**, with **the main assertion of
-20.3 now complete** and the other 41 numbered results open. The
-[lift-and-mean evidence](verification/2026-12-10-lift-and-mean/manifest.json)
-and [detailed scope map](docs/CHAPTER20_FORMALIZATION.md) record the new
-proof chain and this distinction.
+The [original lift-and-mean proof](verification/2026-12-10-lift-and-mean/manifest.json) uses a fixed Taylor order. The degree-dependent argument in `Chapter20ExactLift` obtains the exact exponent with polynomial loss.
 
 ## Chapter 20: controlled Gaussian lift from pointwise metric deficit
 
@@ -181,8 +188,7 @@ and the [complete result map](docs/CHAPTER20_FORMALIZATION.md).
 The lift-and-mean continuation above now supplies both inputs from the
 original projective map and its mean-deficit condition, proving the main
 conclusion of Lemma 20.3. This earlier pointwise theorem remains useful
-independently. The only remaining assertion within 20.3 is the stronger
-exact-`b` exponential bound with a polynomial loss.
+independently and provides the final factor `Q^4` in `lemma_20_3_exact`.
 
 ## Chapter 20: exact-flat projective obstruction and holomorphic gauge
 
@@ -273,9 +279,7 @@ also constructs the initial analytic lift and proves the required
 strict-rate mean estimate, completing the main conclusion of 20.3.
 The qualitative obstruction and this nearly-flat-ball lemma do not by
 themselves establish the capacity transfer in 20.5, or the compactness
-and attainment needed for the capacity claims. The full numbered-result
-count remains **1 of 43: Lemma 20.9**, because the additional exact-rate
-assertion in 20.3 is still open.
+and attainment needed for the capacity claims.
 
 ## Chapter 20: complete Gaussian correlation lemma 20.9
 
@@ -335,10 +339,7 @@ outer-product Cauchy--Schwarz inequality. Thirteen new modules and all
 passed their combined import-closure build and exhaustive axiom audit.
 Only `propext`, `Classical.choice`, and `Quot.sound` occur.
 
-The [complete result map](docs/CHAPTER20_FORMALIZATION.md) marks **20.9 as
-fully complete, the main assertion of 20.3 as complete with its
-exact-rate bonus open, and the other 41 numbered results as open**.
-The previously proved foundations below remain available independently.
+The [complete result map](docs/CHAPTER20_FORMALIZATION.md) tracks the subsequent refinement in Corollary 20.9a.
 
 ## Chapter 20: earlier analytical foundations
 
@@ -399,7 +400,7 @@ polarization, local projective-metric obstruction, and main nearly-flat
 lift conclusion of 20.3. The growing-separation overlap estimate in 20.4
 and the final capacity construction remain to be formalized. The theta constructions, advanced moment
 bounds, and compact-source dependencies from Chapter 19 are also separate.
-The [complete 43-result scope and dependency map](docs/CHAPTER20_FORMALIZATION.md)
+The [complete 47-result scope and dependency map](docs/CHAPTER20_FORMALIZATION.md)
 states these boundaries for every numbered result.
 
 The two original Chapter 20 audit files select every public non-abbreviation
@@ -418,9 +419,9 @@ with 107 declarations in 15 modules, reaching **620 declarations across
 55 Chapter 20 modules** at that checkpoint. The lift-and-mean continuation
 adds `AuditChapter20LiftMean.lean`, selecting all **259 public declarations
 in 41 new modules**. That Lean audit and its exact-source checker passed
-with only the three standard axioms. The six Chapter 20 audits select
+with only the three standard axioms. At that checkpoint the six Chapter 20 audits selected
 **879 declarations across 96 modules**, and the exhaustive coverage gate
-passed for this complete Chapter 20 selection.
+passed for that selection. Two new audits and one newly public midpoint identity bring this to 918 declarations in 107 modules.
 
 ## Fiber topology extension for v4.13
 
@@ -454,7 +455,7 @@ All six module builds and their exact-coverage axiom audits passed with Lean 4.1
 | `DensityFaces` | 4 | Each pair's 18 coordinate expectations defines the same complex density-matrix solution set as the full 27, for every unit source, including both critical strata. |
 | **Local total** | **76** | **117 historical + 76 local = 193 distinct selected declarations.** |
 
-The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension added another 79 declarations in two audits, reaching 333 declarations and 386 printed records. The Chapter 20 foundation extension added 216 public declarations in two audits, reaching 549 distinct declarations and 602 printed records across 23 files, with 52 source modules. The Gaussian-correlation continuation added 160 declarations in one audit and 13 modules, reaching 709 distinct declarations and 762 printed records across 24 files, with 65 source modules. The holomorphic-gauge continuation added 137 declarations in one audit and 13 modules, reaching 846 distinct declarations and 899 printed records across 25 files, with 78 source modules. The Cauchy-gauge continuation added 107 declarations in one audit and 15 modules, reaching **953 distinct declarations and 1006 printed records across 26 files**, with **93 source modules**. The lift-and-mean continuation adds 259 declarations in one audit and 41 modules, bringing the current selection to **1,212 distinct declarations and 1,265 printed records across 27 audits**, with **134 source modules**. These counts describe formal declarations, not the number or percentage of manuscript theorems.
+The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension added another 79 declarations in two audits, reaching 333 declarations and 386 printed records. The Chapter 20 foundation extension added 216 public declarations in two audits, reaching 549 distinct declarations and 602 printed records across 23 files, with 52 source modules. The Gaussian-correlation continuation added 160 declarations in one audit and 13 modules, reaching 709 distinct declarations and 762 printed records across 24 files, with 65 source modules. The holomorphic-gauge continuation added 137 declarations in one audit and 13 modules, reaching 846 distinct declarations and 899 printed records across 25 files, with 78 source modules. The Cauchy-gauge continuation added 107 declarations in one audit and 15 modules, reaching **953 distinct declarations and 1006 printed records across 26 files**, with **93 source modules**. The lift-and-mean continuation adds 259 declarations in one audit and 41 modules, bringing that selection to **1,212 distinct declarations and 1,265 printed records across 27 audits**, with **134 source modules**. The exact lift and matrix mass add 39 public declarations across 11 new modules and one existing module, for 1,251 distinct declarations and 1,304 printed records across 29 audits. The repository now contains 145 source modules.
 
 The earlier `DensityFaces` module establishes equality of the finite-data solution sets. The new `DensityExposed` and `DensityFaceDimensions` modules complete the separate geometric face predicates and the affine dimensions **0, 35, 48**.
 
@@ -493,4 +494,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20, Lemma 20.9 is fully complete and the main conclusion of Lemma 20.3 is proved from its original mean hypothesis and actual holomorphic contractivity. The stronger exact-`b` polynomial-loss sentence in 20.3 and the other 41 numbered results remain open. The initial analytic lift, uniform strict-rate mean-to-pointwise estimate, and subsequent controlled Gaussian normalization are proved above. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next analytic steps include growing-separation control in 20.4, capacity transfer in 20.5 and the shell estimate in 20.10. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
