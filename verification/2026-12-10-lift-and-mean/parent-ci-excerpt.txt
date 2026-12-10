@@ -1,0 +1,521 @@
+EVENT: push
+URL: https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48451179001/job/148827487104
+FULL LOG SHA256: 5ea0b43be225a2d49de81971d1114f38f7e3a94fd3729f3e1953c99f40c6cef7
+3132bba07d6308bf5fddc85863e3e25c67d4935f
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+3132bba07d6308bf5fddc85863e3e25c67d4935f
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+CoreAudit.lean.log: audited 15 declarations; only standard Lean axioms allowed
+Audit.lean.log: audited 53 declarations; only standard Lean axioms allowed
+AuditAnalytic.lean.log: audited 16 declarations; only standard Lean axioms allowed
+AuditChapter20Cauchy.lean.log: audited 107 declarations; only standard Lean axioms allowed
+AuditChapter20Fourier.lean.log: audited 163 declarations; only standard Lean axioms allowed
+AuditChapter20Gaussian.lean.log: audited 160 declarations; only standard Lean axioms allowed
+AuditChapter20Holomorphic.lean.log: audited 137 declarations; only standard Lean axioms allowed
+AuditChapter20Integral.lean.log: audited 53 declarations; only standard Lean axioms allowed
+AuditDensityDimensions.lean.log: audited 27 declarations; only standard Lean axioms allowed
+AuditDensityFaces.lean.log: audited 4 declarations; only standard Lean axioms allowed
+AuditDensityGeometry.lean.log: audited 34 declarations; only standard Lean axioms allowed
+AuditDensityUniqueness.lean.log: audited 15 declarations; only standard Lean axioms allowed
+AuditDirectional.lean.log: audited 11 declarations; only standard Lean axioms allowed
+AuditFiberClassification.lean.log: audited 23 declarations; only standard Lean axioms allowed
+AuditFiberGeometry.lean.log: audited 56 declarations; only standard Lean axioms allowed
+AuditFiberPlanes.lean.log: audited 9 declarations; only standard Lean axioms allowed
+AuditFiniteMeasurements.lean.log: audited 7 declarations; only standard Lean axioms allowed
+AuditImage.lean.log: audited 6 declarations; only standard Lean axioms allowed
+AuditMetricWitness.lean.log: audited 9 declarations; only standard Lean axioms allowed
+AuditMultiplicationGram.lean.log: audited 18 declarations; only standard Lean axioms allowed
+AuditQuantumSupport.lean.log: audited 12 declarations; only standard Lean axioms allowed
+AuditRank.lean.log: audited 10 declarations; only standard Lean axioms allowed
+AuditSpectra.lean.log: audited 13 declarations; only standard Lean axioms allowed
+AuditStability.lean.log: audited 14 declarations; only standard Lean axioms allowed
+AuditWitness.lean.log: audited 11 declarations; only standard Lean axioms allowed
+AuditWitnessKernels.lean.log: audited 23 declarations; only standard Lean axioms allowed
+AuditChapter20Fourier.lean: exactly 163 public declarations covered
+AuditChapter20Integral.lean: exactly 53 public declarations covered
+AuditChapter20Gaussian.lean: exactly 160 public declarations covered
+AuditChapter20Holomorphic.lean: exactly 137 public declarations covered
+AuditChapter20Cauchy.lean: exactly 107 public declarations covered
+Chapter 20 extension: 620 public declarations across 55 modules; no admissions or extra axioms
+SedenionicHopf/AnalyticDerivative.lean: OK
+SedenionicHopf/AntipodalQuotient.lean: OK
+SedenionicHopf/BallAverages.lean: OK
+SedenionicHopf/BallOverlap.lean: OK
+SedenionicHopf/BargmannCorrelation.lean: OK
+SedenionicHopf/BargmannIntegral.lean: OK
+SedenionicHopf/BargmannKernel.lean: OK
+SedenionicHopf/BargmannKernelBounds.lean: OK
+SedenionicHopf/BargmannLift.lean: OK
+SedenionicHopf/BargmannPairIntegral.lean: OK
+SedenionicHopf/BargmannSpectral.lean: OK
+SedenionicHopf/CauchyInteriorError.lean: OK
+SedenionicHopf/CauchyParameter.lean: OK
+SedenionicHopf/CauchyPolydisk.lean: OK
+SedenionicHopf/CauchyPolydiskAnalytic.lean: OK
+SedenionicHopf/CauchyProjection.lean: OK
+SedenionicHopf/CauchyProjectionError.lean: OK
+SedenionicHopf/Chapter20CauchyGauge.lean: OK
+SedenionicHopf/Chapter20ExponentialGauge.lean: OK
+SedenionicHopf/Chapter20GaussianCorrelation.lean: OK
+SedenionicHopf/Chapter20HolomorphicGauge.lean: OK
+SedenionicHopf/Chapter20PointwiseGauge.lean: OK
+SedenionicHopf/Completion.lean: OK
+SedenionicHopf/ComplexHarmonic.lean: OK
+SedenionicHopf/ComplexStructure.lean: OK
+SedenionicHopf/ControlledCovectorGauge.lean: OK
+SedenionicHopf/ControlledHolomorphicGauge.lean: OK
+SedenionicHopf/Core.lean: OK
+SedenionicHopf/CriticalGap.lean: OK
+SedenionicHopf/CriticalLocus.lean: OK
+SedenionicHopf/DensityCompression.lean: OK
+SedenionicHopf/DensityExposed.lean: OK
+SedenionicHopf/DensityFaceDimensions.lean: OK
+SedenionicHopf/DensityFaces.lean: OK
+SedenionicHopf/DensityGeometry.lean: OK
+SedenionicHopf/DensityUniqueness.lean: OK
+SedenionicHopf/DirectionalFubiniStudy.lean: OK
+SedenionicHopf/DirectionalKernel.lean: OK
+SedenionicHopf/EuclideanWirtinger.lean: OK
+SedenionicHopf/ExponentialAbsorption.lean: OK
+SedenionicHopf/ExponentialKernel.lean: OK
+SedenionicHopf/FiberObservation.lean: OK
+SedenionicHopf/FiberPlanes.lean: OK
+SedenionicHopf/FiberProjective.lean: OK
+SedenionicHopf/FiberTopology.lean: OK
+SedenionicHopf/Fibers.lean: OK
+SedenionicHopf/FiniteMeasurements.lean: OK
+SedenionicHopf/FourierParameterIntegral.lean: OK
+SedenionicHopf/FourierPositive.lean: OK
+SedenionicHopf/FourierProjector.lean: OK
+SedenionicHopf/FourierScaling.lean: OK
+SedenionicHopf/FourierTransfer.lean: OK
+SedenionicHopf/FubiniStudyHessian.lean: OK
+SedenionicHopf/FubiniStudyMetric.lean: OK
+SedenionicHopf/FubiniStudyPotential.lean: OK
+SedenionicHopf/Gaps.lean: OK
+SedenionicHopf/GaussianCorrelationConsequences.lean: OK
+SedenionicHopf/GaussianFourierCertificate.lean: OK
+SedenionicHopf/GaussianFourierTest.lean: OK
+SedenionicHopf/GaussianLinearSource.lean: OK
+SedenionicHopf/GaussianOverlap.lean: OK
+SedenionicHopf/GaussianSchwartz.lean: OK
+SedenionicHopf/HermitianTraceBound.lean: OK
+SedenionicHopf/HolomorphicGauge.lean: OK
+SedenionicHopf/HolomorphicPolarization.lean: OK
+SedenionicHopf/HolomorphicRadialGauge.lean: OK
+SedenionicHopf/ImageEquations.lean: OK
+SedenionicHopf/JacobianRank.lean: OK
+SedenionicHopf/KernelBallIntegral.lean: OK
+SedenionicHopf/KernelEmbedding.lean: OK
+SedenionicHopf/LaplacianCalculus.lean: OK
+SedenionicHopf/LocalFourierObstruction.lean: OK
+SedenionicHopf/MatrixBridge.lean: OK
+SedenionicHopf/MatrixSpectra.lean: OK
+SedenionicHopf/MatrixWitness.lean: OK
+SedenionicHopf/MetricWitness.lean: OK
+SedenionicHopf/MixedComplexHessian.lean: OK
+SedenionicHopf/MultiplicationGram.lean: OK
+SedenionicHopf/Octonion.lean: OK
+SedenionicHopf/PairPolynomial.lean: OK
+SedenionicHopf/ParsevalL1.lean: OK
+SedenionicHopf/ProjectedCovector.lean: OK
+SedenionicHopf/ProjectiveHolomorphic.lean: OK
+SedenionicHopf/ProjectiveProjector.lean: OK
+SedenionicHopf/QuantumSupport.lean: OK
+SedenionicHopf/Sharpness.lean: OK
+SedenionicHopf/SpectralBlocks.lean: OK
+SedenionicHopf/SubspaceSphere.lean: OK
+SedenionicHopf/SupportedDensity.lean: OK
+SedenionicHopf/TripleNormalForm.lean: OK
+SedenionicHopf/WirtingerCovector.lean: OK
+SedenionicHopf/Witness.lean: OK
+SedenionicHopf/WitnessKernels.lean: OK
+SedenionicHopf.lean: OK
+CoreAudit.lean: OK
+Audit.lean: OK
+AuditAnalytic.lean: OK
+AuditChapter20Cauchy.lean: OK
+AuditChapter20Fourier.lean: OK
+AuditChapter20Gaussian.lean: OK
+AuditChapter20Holomorphic.lean: OK
+AuditChapter20Integral.lean: OK
+AuditDensityDimensions.lean: OK
+AuditDensityFaces.lean: OK
+AuditDensityGeometry.lean: OK
+AuditDensityUniqueness.lean: OK
+AuditDirectional.lean: OK
+AuditFiberClassification.lean: OK
+AuditFiberGeometry.lean: OK
+AuditFiberPlanes.lean: OK
+AuditFiniteMeasurements.lean: OK
+AuditImage.lean: OK
+AuditMetricWitness.lean: OK
+AuditMultiplicationGram.lean: OK
+AuditQuantumSupport.lean: OK
+AuditRank.lean: OK
+AuditSpectra.lean: OK
+AuditStability.lean: OK
+AuditWitness.lean: OK
+AuditWitnessKernels.lean: OK
+lakefile.toml: OK
+lean-toolchain: OK
+lake-manifest.json: OK
+scripts/check_axioms.py: OK
+scripts/check_chapter20_coverage.py: OK
+scripts/check_multiplication_gram.py: OK
+scripts/verify.sh: OK
+
+EVENT: pull_request
+URL: https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48451188657/job/148827521175
+FULL LOG SHA256: ab9a7ba45dffdacb6604a40e4c172cd64d0da8e7f1fe58fe3d9b93b59a09d71e
+b926c82c984203ad53eb4890824e575622eb7f8f
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+b926c82c984203ad53eb4890824e575622eb7f8f
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+Build completed successfully.
+CoreAudit.lean.log: audited 15 declarations; only standard Lean axioms allowed
+Audit.lean.log: audited 53 declarations; only standard Lean axioms allowed
+AuditAnalytic.lean.log: audited 16 declarations; only standard Lean axioms allowed
+AuditChapter20Cauchy.lean.log: audited 107 declarations; only standard Lean axioms allowed
+AuditChapter20Fourier.lean.log: audited 163 declarations; only standard Lean axioms allowed
+AuditChapter20Gaussian.lean.log: audited 160 declarations; only standard Lean axioms allowed
+AuditChapter20Holomorphic.lean.log: audited 137 declarations; only standard Lean axioms allowed
+AuditChapter20Integral.lean.log: audited 53 declarations; only standard Lean axioms allowed
+AuditDensityDimensions.lean.log: audited 27 declarations; only standard Lean axioms allowed
+AuditDensityFaces.lean.log: audited 4 declarations; only standard Lean axioms allowed
+AuditDensityGeometry.lean.log: audited 34 declarations; only standard Lean axioms allowed
+AuditDensityUniqueness.lean.log: audited 15 declarations; only standard Lean axioms allowed
+AuditDirectional.lean.log: audited 11 declarations; only standard Lean axioms allowed
+AuditFiberClassification.lean.log: audited 23 declarations; only standard Lean axioms allowed
+AuditFiberGeometry.lean.log: audited 56 declarations; only standard Lean axioms allowed
+AuditFiberPlanes.lean.log: audited 9 declarations; only standard Lean axioms allowed
+AuditFiniteMeasurements.lean.log: audited 7 declarations; only standard Lean axioms allowed
+AuditImage.lean.log: audited 6 declarations; only standard Lean axioms allowed
+AuditMetricWitness.lean.log: audited 9 declarations; only standard Lean axioms allowed
+AuditMultiplicationGram.lean.log: audited 18 declarations; only standard Lean axioms allowed
+AuditQuantumSupport.lean.log: audited 12 declarations; only standard Lean axioms allowed
+AuditRank.lean.log: audited 10 declarations; only standard Lean axioms allowed
+AuditSpectra.lean.log: audited 13 declarations; only standard Lean axioms allowed
+AuditStability.lean.log: audited 14 declarations; only standard Lean axioms allowed
+AuditWitness.lean.log: audited 11 declarations; only standard Lean axioms allowed
+AuditWitnessKernels.lean.log: audited 23 declarations; only standard Lean axioms allowed
+AuditChapter20Fourier.lean: exactly 163 public declarations covered
+AuditChapter20Integral.lean: exactly 53 public declarations covered
+AuditChapter20Gaussian.lean: exactly 160 public declarations covered
+AuditChapter20Holomorphic.lean: exactly 137 public declarations covered
+AuditChapter20Cauchy.lean: exactly 107 public declarations covered
+Chapter 20 extension: 620 public declarations across 55 modules; no admissions or extra axioms
+SedenionicHopf/AnalyticDerivative.lean: OK
+SedenionicHopf/AntipodalQuotient.lean: OK
+SedenionicHopf/BallAverages.lean: OK
+SedenionicHopf/BallOverlap.lean: OK
+SedenionicHopf/BargmannCorrelation.lean: OK
+SedenionicHopf/BargmannIntegral.lean: OK
+SedenionicHopf/BargmannKernel.lean: OK
+SedenionicHopf/BargmannKernelBounds.lean: OK
+SedenionicHopf/BargmannLift.lean: OK
+SedenionicHopf/BargmannPairIntegral.lean: OK
+SedenionicHopf/BargmannSpectral.lean: OK
+SedenionicHopf/CauchyInteriorError.lean: OK
+SedenionicHopf/CauchyParameter.lean: OK
+SedenionicHopf/CauchyPolydisk.lean: OK
+SedenionicHopf/CauchyPolydiskAnalytic.lean: OK
+SedenionicHopf/CauchyProjection.lean: OK
+SedenionicHopf/CauchyProjectionError.lean: OK
+SedenionicHopf/Chapter20CauchyGauge.lean: OK
+SedenionicHopf/Chapter20ExponentialGauge.lean: OK
+SedenionicHopf/Chapter20GaussianCorrelation.lean: OK
+SedenionicHopf/Chapter20HolomorphicGauge.lean: OK
+SedenionicHopf/Chapter20PointwiseGauge.lean: OK
+SedenionicHopf/Completion.lean: OK
+SedenionicHopf/ComplexHarmonic.lean: OK
+SedenionicHopf/ComplexStructure.lean: OK
+SedenionicHopf/ControlledCovectorGauge.lean: OK
+SedenionicHopf/ControlledHolomorphicGauge.lean: OK
+SedenionicHopf/Core.lean: OK
+SedenionicHopf/CriticalGap.lean: OK
+SedenionicHopf/CriticalLocus.lean: OK
+SedenionicHopf/DensityCompression.lean: OK
+SedenionicHopf/DensityExposed.lean: OK
+SedenionicHopf/DensityFaceDimensions.lean: OK
+SedenionicHopf/DensityFaces.lean: OK
+SedenionicHopf/DensityGeometry.lean: OK
+SedenionicHopf/DensityUniqueness.lean: OK
+SedenionicHopf/DirectionalFubiniStudy.lean: OK
+SedenionicHopf/DirectionalKernel.lean: OK
+SedenionicHopf/EuclideanWirtinger.lean: OK
+SedenionicHopf/ExponentialAbsorption.lean: OK
+SedenionicHopf/ExponentialKernel.lean: OK
+SedenionicHopf/FiberObservation.lean: OK
+SedenionicHopf/FiberPlanes.lean: OK
+SedenionicHopf/FiberProjective.lean: OK
+SedenionicHopf/FiberTopology.lean: OK
+SedenionicHopf/Fibers.lean: OK
+SedenionicHopf/FiniteMeasurements.lean: OK
+SedenionicHopf/FourierParameterIntegral.lean: OK
+SedenionicHopf/FourierPositive.lean: OK
+SedenionicHopf/FourierProjector.lean: OK
+SedenionicHopf/FourierScaling.lean: OK
+SedenionicHopf/FourierTransfer.lean: OK
+SedenionicHopf/FubiniStudyHessian.lean: OK
+SedenionicHopf/FubiniStudyMetric.lean: OK
+SedenionicHopf/FubiniStudyPotential.lean: OK
+SedenionicHopf/Gaps.lean: OK
+SedenionicHopf/GaussianCorrelationConsequences.lean: OK
+SedenionicHopf/GaussianFourierCertificate.lean: OK
+SedenionicHopf/GaussianFourierTest.lean: OK
+SedenionicHopf/GaussianLinearSource.lean: OK
+SedenionicHopf/GaussianOverlap.lean: OK
+SedenionicHopf/GaussianSchwartz.lean: OK
+SedenionicHopf/HermitianTraceBound.lean: OK
+SedenionicHopf/HolomorphicGauge.lean: OK
+SedenionicHopf/HolomorphicPolarization.lean: OK
+SedenionicHopf/HolomorphicRadialGauge.lean: OK
+SedenionicHopf/ImageEquations.lean: OK
+SedenionicHopf/JacobianRank.lean: OK
+SedenionicHopf/KernelBallIntegral.lean: OK
+SedenionicHopf/KernelEmbedding.lean: OK
+SedenionicHopf/LaplacianCalculus.lean: OK
+SedenionicHopf/LocalFourierObstruction.lean: OK
+SedenionicHopf/MatrixBridge.lean: OK
+SedenionicHopf/MatrixSpectra.lean: OK
+SedenionicHopf/MatrixWitness.lean: OK
+SedenionicHopf/MetricWitness.lean: OK
+SedenionicHopf/MixedComplexHessian.lean: OK
+SedenionicHopf/MultiplicationGram.lean: OK
+SedenionicHopf/Octonion.lean: OK
+SedenionicHopf/PairPolynomial.lean: OK
+SedenionicHopf/ParsevalL1.lean: OK
+SedenionicHopf/ProjectedCovector.lean: OK
+SedenionicHopf/ProjectiveHolomorphic.lean: OK
+SedenionicHopf/ProjectiveProjector.lean: OK
+SedenionicHopf/QuantumSupport.lean: OK
+SedenionicHopf/Sharpness.lean: OK
+SedenionicHopf/SpectralBlocks.lean: OK
+SedenionicHopf/SubspaceSphere.lean: OK
+SedenionicHopf/SupportedDensity.lean: OK
+SedenionicHopf/TripleNormalForm.lean: OK
+SedenionicHopf/WirtingerCovector.lean: OK
+SedenionicHopf/Witness.lean: OK
+SedenionicHopf/WitnessKernels.lean: OK
+SedenionicHopf.lean: OK
+CoreAudit.lean: OK
+Audit.lean: OK
+AuditAnalytic.lean: OK
+AuditChapter20Cauchy.lean: OK
+AuditChapter20Fourier.lean: OK
+AuditChapter20Gaussian.lean: OK
+AuditChapter20Holomorphic.lean: OK
+AuditChapter20Integral.lean: OK
+AuditDensityDimensions.lean: OK
+AuditDensityFaces.lean: OK
+AuditDensityGeometry.lean: OK
+AuditDensityUniqueness.lean: OK
+AuditDirectional.lean: OK
+AuditFiberClassification.lean: OK
+AuditFiberGeometry.lean: OK
+AuditFiberPlanes.lean: OK
+AuditFiniteMeasurements.lean: OK
+AuditImage.lean: OK
+AuditMetricWitness.lean: OK
+AuditMultiplicationGram.lean: OK
+AuditQuantumSupport.lean: OK
+AuditRank.lean: OK
+AuditSpectra.lean: OK
+AuditStability.lean: OK
+AuditWitness.lean: OK
+AuditWitnessKernels.lean: OK
+lakefile.toml: OK
+lean-toolchain: OK
+lake-manifest.json: OK
+scripts/check_axioms.py: OK
+scripts/check_chapter20_coverage.py: OK
+scripts/check_multiplication_gram.py: OK
+scripts/verify.sh: OK

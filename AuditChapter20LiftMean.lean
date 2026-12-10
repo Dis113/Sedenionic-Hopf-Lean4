@@ -1,0 +1,345 @@
+import SedenionicHopf.Chapter20NearlyFlatLift
+
+-- Exact public-declaration coverage of the actual global lift, uniform mean
+-- estimate, and main conclusion of Lemma 20.3. Type abbreviations are excluded.
+
+-- UniformProjectiveChart: 10 public declarations.
+#print axioms SedenionicHopf.UniformProjectiveChart.lineProjection
+#print axioms SedenionicHopf.UniformProjectiveChart.lineProjection_mk_apply
+#print axioms SedenionicHopf.UniformProjectiveChart.lineProjection_apply_mem
+#print axioms SedenionicHopf.UniformProjectiveChart.lineProjection_apply_eq_self_iff
+#print axioms SedenionicHopf.UniformProjectiveChart.projectivization_lineProjection
+#print axioms SedenionicHopf.UniformProjectiveChart.norm_lineProjection_apply_le
+#print axioms SedenionicHopf.UniformProjectiveChart.norm_lineProjection_le
+#print axioms SedenionicHopf.UniformProjectiveChart.vectorProjection
+#print axioms SedenionicHopf.UniformProjectiveChart.vectorProjection_apply
+#print axioms SedenionicHopf.UniformProjectiveChart.lineProjection_mk
+
+-- UniformProjectiveDifferential: 10 public declarations.
+#print axioms SedenionicHopf.UniformProjectiveChart.horizontal
+#print axioms SedenionicHopf.UniformProjectiveChart.inner_horizontal
+#print axioms SedenionicHopf.UniformProjectiveChart.horizontal_gram
+#print axioms SedenionicHopf.UniformProjectiveChart.projectionDifferential
+#print axioms SedenionicHopf.UniformProjectiveChart.norm_projectionDifferential_le
+#print axioms SedenionicHopf.UniformProjectiveChart.differentiableAt_vectorProjection_apply
+#print axioms SedenionicHopf.UniformProjectiveChart.fderiv_vectorProjection_apply
+#print axioms SedenionicHopf.UniformProjectiveChart.horizontal_div_norm_le_of_metric
+#print axioms SedenionicHopf.UniformProjectiveChart.norm_projectionDifferential_le_of_metric
+#print axioms SedenionicHopf.UniformProjectiveChart.norm_fderiv_vectorProjection_apply_le
+
+-- UniformProjectiveLocal: 6 public declarations.
+#print axioms SedenionicHopf.UniformProjectiveChart.HasContractiveMetricAt
+#print axioms SedenionicHopf.UniformProjectiveChart.HasContractiveMetricAt.hasHolomorphicLiftAt
+#print axioms SedenionicHopf.UniformProjectiveChart.differentiableAt_lineProjection_apply
+#print axioms SedenionicHopf.UniformProjectiveChart.norm_fderiv_lineProjection_apply_le
+#print axioms SedenionicHopf.UniformProjectiveChart.norm_lineProjection_apply_sub_le
+#print axioms SedenionicHopf.UniformProjectiveChart.norm_lineProjection_sub_le
+
+-- UniformProjectiveRadius: 15 public declarations.
+#print axioms SedenionicHopf.UniformProjectiveChart.normalizedProjection
+#print axioms SedenionicHopf.UniformProjectiveChart.inner_normalizedProjection
+#print axioms SedenionicHopf.UniformProjectiveChart.normalizedProjection_ne_zero
+#print axioms SedenionicHopf.UniformProjectiveChart.projectivization_normalizedProjection
+#print axioms SedenionicHopf.UniformProjectiveChart.inner_ne_zero_of_projection
+#print axioms SedenionicHopf.UniformProjectiveChart.normalizedProjection_mk
+#print axioms SedenionicHopf.UniformProjectiveChart.inner_ne_zero_of_norm_sub_le
+#print axioms SedenionicHopf.UniformProjectiveChart.norm_normalizedProjection_sub_le
+#print axioms SedenionicHopf.UniformProjectiveChart.chartRadius
+#print axioms SedenionicHopf.UniformProjectiveChart.chartRadius_pos
+#print axioms SedenionicHopf.UniformProjectiveChart.norm_lineProjection_apply_sub_center_le
+#print axioms SedenionicHopf.UniformProjectiveChart.exists_unit_vector_in_line
+#print axioms SedenionicHopf.UniformProjectiveChart.differentiableOn_normalizedProjection
+#print axioms SedenionicHopf.UniformProjectiveChart.normalizedProjection_center
+#print axioms SedenionicHopf.UniformProjectiveChart.exists_uniform_affine_chart
+
+-- AnalyticMetricDeficitBasic: 6 public declarations.
+#print axioms SedenionicHopf.AnalyticMetricDeficit.norm_fderiv_apply_le_of_chart_bound
+#print axioms SedenionicHopf.AnalyticMetricDeficit.analyticAt_real_inner
+#print axioms SedenionicHopf.AnalyticMetricDeficit.analyticAt_norm_sq
+#print axioms SedenionicHopf.AnalyticMetricDeficit.analyticAt_complex_inner_norm_sq
+#print axioms SedenionicHopf.AnalyticMetricDeficit.analyticAt_directionalMetric
+#print axioms SedenionicHopf.AnalyticMetricDeficit.analyticAt_energyDeficit
+
+-- AnalyticMetricDeficitPolarization: 7 public declarations.
+#print axioms SedenionicHopf.AnalyticMetricDeficit.polarizedInner
+#print axioms SedenionicHopf.AnalyticMetricDeficit.polarizedMetric
+#print axioms SedenionicHopf.AnalyticMetricDeficit.polarizedMetric_real
+#print axioms SedenionicHopf.AnalyticMetricDeficit.norm_polarizedInner_affine_lower
+#print axioms SedenionicHopf.AnalyticMetricDeficit.norm_polarizedMetric_le
+#print axioms SedenionicHopf.AnalyticMetricDeficit.differentiableOn_polarizedInner
+#print axioms SedenionicHopf.AnalyticMetricDeficit.differentiableOn_polarizedMetric
+
+-- CauchyBoundaryOperator: 12 public declarations.
+#print axioms SedenionicHopf.CauchyBoundaryOperator.boundaryExtend
+#print axioms SedenionicHopf.CauchyBoundaryOperator.boundaryExtend_coe
+#print axioms SedenionicHopf.CauchyBoundaryOperator.continuousOn_boundaryExtend
+#print axioms SedenionicHopf.CauchyBoundaryOperator.contourLinear
+#print axioms SedenionicHopf.CauchyBoundaryOperator.norm_contourLinear_le
+#print axioms SedenionicHopf.CauchyBoundaryOperator.contour
+#print axioms SedenionicHopf.CauchyBoundaryOperator.contour_apply
+#print axioms SedenionicHopf.CauchyBoundaryOperator.contour_restrict
+#print axioms SedenionicHopf.CauchyBoundaryOperator.curryLinear
+#print axioms SedenionicHopf.CauchyBoundaryOperator.precomposeLinear
+#print axioms SedenionicHopf.CauchyBoundaryOperator.consMap
+#print axioms SedenionicHopf.CauchyBoundaryOperator.integrate
+
+-- CauchyPolydiskPowerSeries: 17 public declarations.
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.torusPoint
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.torusPoint_mem
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.boundaryData
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.constantLinear
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.boundaryCoordinate
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.denominator
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.denominator_apply
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.analyticAt_denominator
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.isUnit_denominator
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.inverse_denominator_apply
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.multiplyData
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.analyticProjection
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.analyticOnNhd_analyticProjection
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.boundarySlice
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.boundarySlice_apply
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.analyticProjection_eq_projection
+#print axioms SedenionicHopf.CauchyPolydiskPowerSeries.analyticOnNhd_projection
+
+-- FiniteDimensionalHolomorphic: 4 public declarations.
+#print axioms SedenionicHopf.FiniteDimensionalHolomorphic.projection_eq
+#print axioms SedenionicHopf.FiniteDimensionalHolomorphic.analyticOnNhd_polydisk
+#print axioms SedenionicHopf.FiniteDimensionalHolomorphic.analyticAt_of_differentiableOn
+#print axioms SedenionicHopf.FiniteDimensionalHolomorphic.analyticOnNhd_of_differentiableOn
+
+-- AnalyticMetricDeficitChart: 3 public declarations.
+#print axioms SedenionicHopf.AnalyticMetricDeficit.chartExtensionBound
+#print axioms SedenionicHopf.AnalyticMetricDeficit.chartExtensionBound_nonneg
+#print axioms SedenionicHopf.AnalyticMetricDeficit.exists_bounded_deficit_line_extension
+
+-- PolynomialMeanBound: 3 public declarations.
+#print axioms SedenionicHopf.PolynomialMeanBound.exists_integral_bound
+#print axioms SedenionicHopf.PolynomialMeanBound.evaluationMap
+#print axioms SedenionicHopf.PolynomialMeanBound.exists_polynomial_integral_bound
+
+-- AnalyticTaylorBound: 6 public declarations.
+#print axioms SedenionicHopf.AnalyticTaylorBound.finiteTaylorMap
+#print axioms SedenionicHopf.AnalyticTaylorBound.exists_partialSum_integral_bound
+#print axioms SedenionicHopf.AnalyticTaylorBound.exists_scaled_partialSum_integral_bound
+#print axioms SedenionicHopf.AnalyticTaylorBound.partialSum_zero
+#print axioms SedenionicHopf.AnalyticTaylorBound.exists_mean_remainder_bound
+#print axioms SedenionicHopf.AnalyticTaylorBound.norm_sub_partialSum_le_of_coeff_bound
+
+-- AnalyticMetricDeficitTaylor: 5 public declarations.
+#print axioms SedenionicHopf.AnalyticMetricDeficit.hasFPowerSeriesOnBall_precomp_contraction
+#print axioms SedenionicHopf.AnalyticMetricDeficit.norm_cauchyPowerSeries_le_of_bound
+#print axioms SedenionicHopf.AnalyticMetricDeficit.norm_sub_cauchy_partialSum_le
+#print axioms SedenionicHopf.AnalyticMetricDeficit.partialSum_eq_re_cauchy_of_real_extension
+#print axioms SedenionicHopf.AnalyticMetricDeficit.norm_sub_partialSum_le_of_bounded_line_extensions
+
+-- ProjectiveMetric: 14 public declarations.
+#print axioms SedenionicHopf.ProjectiveMetric.unitVector
+#print axioms SedenionicHopf.ProjectiveMetric.norm_unitVector
+#print axioms SedenionicHopf.ProjectiveMetric.unitVector_mem
+#print axioms SedenionicHopf.ProjectiveMetric.canonicalLift
+#print axioms SedenionicHopf.ProjectiveMetric.canonicalLift_center
+#print axioms SedenionicHopf.ProjectiveMetric.exists_canonicalLift_neighborhood
+#print axioms SedenionicHopf.ProjectiveMetric.projectiveDirectionalMetric
+#print axioms SedenionicHopf.ProjectiveMetric.projectiveDirectionalMetric_eq_of_lift
+#print axioms SedenionicHopf.ProjectiveMetric.hasContractiveMetricAt_iff_of_lift
+#print axioms SedenionicHopf.ProjectiveMetric.projectiveDeficit
+#print axioms SedenionicHopf.ProjectiveMetric.projectiveDeficit_eq_of_lift
+#print axioms SedenionicHopf.ProjectiveMetric.projectiveDeficit_nonneg
+#print axioms SedenionicHopf.ProjectiveMetric.analyticAt_projectiveDeficit
+#print axioms SedenionicHopf.ProjectiveMetric.continuous_projectiveDeficit
+
+-- ProjectiveDeficitTaylor: 5 public declarations.
+#print axioms SedenionicHopf.ProjectiveDeficitTaylor.deficitTaylorRadius
+#print axioms SedenionicHopf.ProjectiveDeficitTaylor.deficitTaylorConstant
+#print axioms SedenionicHopf.ProjectiveDeficitTaylor.deficitTaylorRadius_pos
+#print axioms SedenionicHopf.ProjectiveDeficitTaylor.deficitTaylorConstant_nonneg
+#print axioms SedenionicHopf.ProjectiveDeficitTaylor.exists_projectiveDeficit_powerSeries_bound
+
+-- PolynomialMeanBall: 10 public declarations.
+#print axioms SedenionicHopf.PolynomialMeanBall.unitBall_compactSpace
+#print axioms SedenionicHopf.PolynomialMeanBall.unitBallMeasure
+#print axioms SedenionicHopf.PolynomialMeanBall.unitBallMeasure_isFiniteMeasure
+#print axioms SedenionicHopf.PolynomialMeanBall.unitBallMeasure_isOpenPosMeasure
+#print axioms SedenionicHopf.PolynomialMeanBall.unitBallMeasure_real_univ
+#print axioms SedenionicHopf.PolynomialMeanBall.unitBallCoordinates
+#print axioms SedenionicHopf.PolynomialMeanBall.integral_closedBall_add
+#print axioms SedenionicHopf.PolynomialMeanBall.integral_unitBall_dilate
+#print axioms SedenionicHopf.PolynomialMeanBall.exists_closedBall_mean_remainder_bound
+#print axioms SedenionicHopf.PolynomialMeanBall.exists_largeBall_mean_remainder_bound
+
+-- PolynomialMeanDecay: 3 public declarations.
+#print axioms SedenionicHopf.PolynomialMeanDecay.exists_fixed_order_rates
+#print axioms SedenionicHopf.PolynomialMeanDecay.exists_uniform_mean_decay_threshold
+#print axioms SedenionicHopf.PolynomialMeanDecay.exists_uniform_dimension_mean_decay_threshold
+
+-- Chapter20MeanGeometry: 5 public declarations.
+#print axioms SedenionicHopf.Chapter20MeanGeometry.norm_le_sqrt_mul_of_mem_closedPolydisk
+#print axioms SedenionicHopf.Chapter20MeanGeometry.meanRadiusFactor
+#print axioms SedenionicHopf.Chapter20MeanGeometry.meanRadiusFactor_pos
+#print axioms SedenionicHopf.Chapter20MeanGeometry.norm_le_half_meanRadius_of_mem_closedPolydisk
+#print axioms SedenionicHopf.Chapter20MeanGeometry.norm_le_half_meanRadius_of_mem_two_mul
+
+-- Chapter20MeanDeficit: 3 public declarations.
+#print axioms SedenionicHopf.Chapter20MeanDeficit.meanDeficit
+#print axioms SedenionicHopf.Chapter20MeanDeficit.exists_uniform_dimension_threshold
+#print axioms SedenionicHopf.Chapter20MeanDeficit.exists_uniform_polydisk_threshold
+
+-- SmoothProjectiveFrame: 8 public declarations.
+#print axioms SedenionicHopf.SmoothProjectiveFrame.apply_ne_zero_of_close
+#print axioms SedenionicHopf.SmoothProjectiveFrame.finiteFrame
+#print axioms SedenionicHopf.SmoothProjectiveFrame.finiteFrame_zero
+#print axioms SedenionicHopf.SmoothProjectiveFrame.finiteFrame_succ
+#print axioms SedenionicHopf.SmoothProjectiveFrame.finiteFrame_fixed
+#print axioms SedenionicHopf.SmoothProjectiveFrame.finiteFrame_ne_zero
+#print axioms SedenionicHopf.SmoothProjectiveFrame.contDiff_finiteFrame
+#print axioms SedenionicHopf.SmoothProjectiveFrame.exists_smooth_fixed_frame
+
+-- GlobalProjectiveFrame: 7 public declarations.
+#print axioms SedenionicHopf.GlobalProjectiveFrame.HasSmoothLiftAt
+#print axioms SedenionicHopf.GlobalProjectiveFrame.hasSmoothLiftAt_of_hasHolomorphicLiftAt
+#print axioms SedenionicHopf.GlobalProjectiveFrame.contDiffAt_vectorProjection_apply
+#print axioms SedenionicHopf.GlobalProjectiveFrame.contDiffAt_lineProjection_apply
+#print axioms SedenionicHopf.GlobalProjectiveFrame.contDiff_realLineProjection
+#print axioms SedenionicHopf.GlobalProjectiveFrame.exists_smooth_lift_on_closedBall
+#print axioms SedenionicHopf.GlobalProjectiveFrame.exists_smooth_lift_on_closedBall_of_contracting
+
+-- DolbeaultDerivative: 13 public declarations.
+#print axioms SedenionicHopf.DolbeaultDerivative.dbarLinear
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_apply
+#print axioms SedenionicHopf.DolbeaultDerivative.hasFDerivAt_dbar
+#print axioms SedenionicHopf.DolbeaultDerivative.fderiv_dbar
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_comm
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_eq_zero_of_differentiableAt
+#print axioms SedenionicHopf.DolbeaultDerivative.barDerivative_affine_line
+#print axioms SedenionicHopf.DolbeaultDerivative.contDiffOn_dbar
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_congr_of_eventuallyEq
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_add
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_sub
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_smul
+
+-- DolbeaultCalculus: 6 public declarations.
+#print axioms SedenionicHopf.DolbeaultDerivative.differentiableAt_of_dbar_eq_zero
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_comp_hasDerivAt
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_const_smul
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_log
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_exp_neg
+#print axioms SedenionicHopf.DolbeaultDerivative.differentiableAt_exp_neg_smul
+
+-- DolbeaultDirections: 6 public declarations.
+#print axioms SedenionicHopf.DolbeaultDerivative.dbarDirection
+#print axioms SedenionicHopf.DolbeaultDerivative.dbarDirection_apply
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_I_direction
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_smul_direction
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_eq_zero_of_basis
+#print axioms SedenionicHopf.DolbeaultDerivative.differentiableAt_of_dbar_basis_eq_zero
+
+-- DolbeaultMaps: 4 public declarations.
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_comp_hasFDerivAt
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_affine_line_zero
+#print axioms SedenionicHopf.DolbeaultDerivative.dbar_eq_of_affine_line_eq
+#print axioms SedenionicHopf.DolbeaultDerivative.differentiableAt_exp_neg_smul_of_basis
+
+-- DolbeaultCoordinates: 17 public declarations.
+#print axioms SedenionicHopf.DolbeaultCoordinates.coordinateDirection
+#print axioms SedenionicHopf.DolbeaultCoordinates.coordinateDirection_apply
+#print axioms SedenionicHopf.DolbeaultCoordinates.coordinateDirection_apply_ne
+#print axioms SedenionicHopf.DolbeaultCoordinates.coordinateDirection_eq_basis
+#print axioms SedenionicHopf.DolbeaultCoordinates.updateCLM
+#print axioms SedenionicHopf.DolbeaultCoordinates.updateCLM_apply
+#print axioms SedenionicHopf.DolbeaultCoordinates.update_affine_line_same
+#print axioms SedenionicHopf.DolbeaultCoordinates.update_affine_line_ne
+#print axioms SedenionicHopf.DolbeaultCoordinates.mixedPolydisk
+#print axioms SedenionicHopf.DolbeaultCoordinates.isOpen_mixedPolydisk
+#print axioms SedenionicHopf.DolbeaultCoordinates.mixedPolydisk_zero
+#print axioms SedenionicHopf.DolbeaultCoordinates.mixedPolydisk_self
+#print axioms SedenionicHopf.DolbeaultCoordinates.mixedPolydisk_succ_subset
+#print axioms SedenionicHopf.DolbeaultCoordinates.closedPolydisk_subset_mixed
+#print axioms SedenionicHopf.DolbeaultCoordinates.update_mem_mixedPolydisk
+#print axioms SedenionicHopf.DolbeaultCoordinates.update_mem_previous_mixedPolydisk
+#print axioms SedenionicHopf.DolbeaultCoordinates.coordinate_mem_ball_of_mixed
+
+-- GlobalProjectiveLiftTransport: 2 public declarations.
+#print axioms SedenionicHopf.GlobalProjectiveLiftTransport.hasHolomorphicLiftAt_comp_equiv
+#print axioms SedenionicHopf.GlobalProjectiveLiftTransport.exists_smooth_lift_on_closedPolydisk_coordinates
+
+-- DolbeaultFiniteElimination: 1 public declarations.
+#print axioms SedenionicHopf.DolbeaultFiniteElimination.exists_potential_of_coordinate_steps
+
+-- CompactParameterIntegral: 5 public declarations.
+#print axioms SedenionicHopf.CompactParameterIntegral.partialFDeriv
+#print axioms SedenionicHopf.CompactParameterIntegral.continuousOn_intervalIntegral
+#print axioms SedenionicHopf.CompactParameterIntegral.hasFDerivAt_intervalIntegral
+#print axioms SedenionicHopf.CompactParameterIntegral.contDiffOn_intervalIntegral
+#print axioms SedenionicHopf.CompactParameterIntegral.contDiffOn_infty_intervalIntegral
+
+-- CompactDolbeaultIntegral: 1 public declarations.
+#print axioms SedenionicHopf.CompactDolbeaultIntegral.dbar_intervalIntegral
+
+-- CauchyGreenKernel: 10 public declarations.
+#print axioms SedenionicHopf.CauchyGreenKernel.sweep
+#print axioms SedenionicHopf.CauchyGreenKernel.kernelAt
+#print axioms SedenionicHopf.CauchyGreenKernel.kernel
+#print axioms SedenionicHopf.CauchyGreenKernel.circle_sub_ne_zero
+#print axioms SedenionicHopf.CauchyGreenKernel.sweep_mem_closedBall
+#print axioms SedenionicHopf.CauchyGreenKernel.contDiffOn_kernelAt
+#print axioms SedenionicHopf.CauchyGreenKernel.dbar_kernelAt
+#print axioms SedenionicHopf.CauchyGreenKernel.dbar_sweep
+#print axioms SedenionicHopf.CauchyGreenKernel.radial_tangential_identity
+#print axioms SedenionicHopf.CauchyGreenKernel.dbar_integrand
+
+-- CauchyGreenFTC: 1 public declarations.
+#print axioms SedenionicHopf.CauchyGreenFTC.integral_dbar_integrand
+
+-- CauchyGreenRegularity: 6 public declarations.
+#print axioms SedenionicHopf.CauchyGreenRegularity.inner
+#print axioms SedenionicHopf.CauchyGreenRegularity.primitive
+#print axioms SedenionicHopf.CauchyGreenRegularity.contDiffOn_inner_joint
+#print axioms SedenionicHopf.CauchyGreenRegularity.contDiffOn_primitive_joint
+#print axioms SedenionicHopf.CauchyGreenRegularity.contDiffOn_inner
+#print axioms SedenionicHopf.CauchyGreenRegularity.contDiffOn_primitive
+
+-- CauchyGreenInverse: 3 public declarations.
+#print axioms SedenionicHopf.CauchyGreenInverse.dbar_inner
+#print axioms SedenionicHopf.CauchyGreenInverse.dbar_primitive
+#print axioms SedenionicHopf.CauchyGreenInverse.barDerivative_primitive
+
+-- CauchyGreenParameter: 5 public declarations.
+#print axioms SedenionicHopf.CauchyGreenParameter.inner_congr
+#print axioms SedenionicHopf.CauchyGreenParameter.primitive_congr
+#print axioms SedenionicHopf.CauchyGreenParameter.primitive_zero
+#print axioms SedenionicHopf.CauchyGreenParameter.dbar_inner_parameter
+#print axioms SedenionicHopf.CauchyGreenParameter.dbar_primitive_parameter
+
+-- DolbeaultCoordinatePrimitive: 5 public declarations.
+#print axioms SedenionicHopf.DolbeaultCoordinatePrimitive.coordinatePrimitive
+#print axioms SedenionicHopf.DolbeaultCoordinatePrimitive.contDiffOn_coordinatePrimitive
+#print axioms SedenionicHopf.DolbeaultCoordinatePrimitive.dbar_coordinatePrimitive_same
+#print axioms SedenionicHopf.DolbeaultCoordinatePrimitive.dbar_coordinatePrimitive_ne
+#print axioms SedenionicHopf.DolbeaultCoordinatePrimitive.dbar_coordinatePrimitive_eq_zero
+
+-- DolbeaultPolydisk: 1 public declarations.
+#print axioms SedenionicHopf.DolbeaultPolydisk.exists_potential
+
+-- DolbeaultFrameForm: 9 public declarations.
+#print axioms SedenionicHopf.DolbeaultFrameForm.frameForm
+#print axioms SedenionicHopf.DolbeaultFrameForm.frameForm_eq_of_dbar_eq_smul
+#print axioms SedenionicHopf.DolbeaultFrameForm.eq_smul_of_projectivization_eq
+#print axioms SedenionicHopf.DolbeaultFrameForm.frameForm_eq_logarithmicDbar
+#print axioms SedenionicHopf.DolbeaultFrameForm.logarithmicDbar_closed
+#print axioms SedenionicHopf.DolbeaultFrameForm.contDiffOn_frameForm
+#print axioms SedenionicHopf.DolbeaultFrameForm.exists_local_logarithmic_frameForm
+#print axioms SedenionicHopf.DolbeaultFrameForm.dbar_eq_frameForm_smul
+#print axioms SedenionicHopf.DolbeaultFrameForm.frameForm_closed
+
+-- GlobalProjectiveLiftSpace: 1 public declarations.
+#print axioms SedenionicHopf.GlobalProjectiveLiftSpace.exists_analytic_lift_on_smaller_polydisk
+
+-- GlobalProjectiveLift: 2 public declarations.
+#print axioms SedenionicHopf.GlobalProjectiveLift.exists_analytic_lift_on_closed_coordinatePolydisk
+#print axioms SedenionicHopf.GlobalProjectiveLift.exists_analytic_lift_on_euclideanClosedPolydisk
+
+-- Chapter20NearlyFlatLift: 2 public declarations.
+#print axioms SedenionicHopf.Chapter20NearlyFlatLift.HasGaussianLift
+#print axioms SedenionicHopf.Chapter20NearlyFlatLift.lemma_20_3_main

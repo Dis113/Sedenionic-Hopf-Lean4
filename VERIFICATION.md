@@ -2,11 +2,64 @@
 
 ## Current status
 
-**953 distinct selected declarations have verification evidence: 846 in the successful complete holomorphic-gauge CI runs and 107 in the locally compiled and exhaustively axiom-audited Cauchy-gauge continuation.** The current audit sources contain **1006 printed records across 26 audit files**, covering selections from **93 source modules**. The 53 records in `Audit.lean` duplicate specialized audits. The [Cauchy-gauge manifest](verification/2026-12-10-cauchy-gauge/manifest.json) identifies the new source snapshot, every selected declaration, build/audit logs, compiled-module hashes and **127 source/configuration/script hashes**. The earlier [holomorphic-gauge](verification/2026-12-10-holomorphic-gauge/manifest.json), [Gaussian-correlation](verification/2026-12-10-gaussian-correlation/manifest.json), [Chapter 20 foundation](verification/2026-12-09-chapter20/manifest.json), [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), [density-face](verification/2026-12-09/manifest.json), and [baseline](verification/2026-12-04/manifest.json) evidence is retained.
+**The main conclusion of Lemma 20.3 is now formally proved from the original projective-map and mean-deficit hypotheses.** The initial analytic homogeneous lift and uniform mean-to-pointwise estimate are proved constructions. The additional exact-rate polynomial-loss sentence in 20.3 remains open. Lemma 20.9 is complete in all of its assertions; the other 41 numbered results remain open.
 
-The source-coverage count is not a count of manuscript theorems or a percentage of the manuscript formalized. Successful audits establish the declarations they print, including their transitive axiom dependencies. Full integration for each subsequent commit is reported by the repository's [verification workflow](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); local checks and completed parent runs are identified separately below.
+The current selection contains **1212 distinct declarations and 1265 printed records across 27 audits**, from **134 source modules**. The 53 duplicated records come from the historical combined `Audit.lean`. The new lift-and-mean audit covers **259 public declarations in 41 modules**; the complete Chapter 20 coverage is **879 declarations in 96 modules**. These are source coverage counts, not counts of manuscript theorems.
 
-## Pointwise metric deficit to controlled Gaussian lift checked on 10 December 2026 (Europe/Warsaw)
+The [new evidence package](verification/2026-12-10-lift-and-mean/manifest.json) records the exact source snapshot, combined-target build, exhaustive new audit, 41 compiled-module hashes, **169 source/configuration/script hashes**, and complete parent-CI receipts. Historical packages remain unchanged. The committed receipt is a prepublication snapshot; the complete workflows for the published continuation are recorded in its pull request after their full logs have been inspected.
+
+## Initial analytic lift and mean deficit checked on 10 December 2026 (Europe/Warsaw)
+
+`Chapter20NearlyFlatLift.lemma_20_3_main` has the manuscript's main quantifier order:
+
+```text
+for every n >= 1 and 0 < a < b,
+  there exists d0 >= 1 such that, for every d >= d0 and every f,
+    actual local holomorphicity and Fubini--Study contractivity,
+    and mean(1 - e_f) on B(0, 10*sqrt(n)*Q^2) <= exp(-b*Q),
+  imply a nonzero holomorphic lift G of f on B(0,Q^2) with
+    abs(log(norm(G(z))^2) - pi*norm(z)^2) <= exp(-a*Q),
+where Q = d^(1/n).
+```
+
+The source is the existing complex Euclidean space, with its Borel structure and canonical real Lebesgue measure. `ProjectiveMetric.projectiveDeficit` is defined from an actual local normalized projection before any global lift is available. Its equality with `1 - energyDensity F` in every local nonzero holomorphic representative is proved. `HasContractiveMetricAt` contains only the original local representative and its actual directional metric inequality. The final theorem does not assume a global lift, pointwise deficit, Taylor bound, solved Dolbeault equation, or output approximation.
+
+### Uniform mean-to-pointwise construction
+
+The actual orthogonal projector of the projective line has Lipschitz bound `2*sqrt(pi)` under contractivity. It supplies a centered affine chart `e+g` with `norm(g) <= 1/2` on the fixed radius `rho = 1/(16*sqrt(pi))`, independently of the target dimension. Actual Cauchy differentiation gives `norm(Dg) <= 2/rho` on the inner half ball. A reflected Hilbert pairing polarizes the actual rational Gram expression; its denominator stays above `3/4`. On complexified real lines of radius `rho/4`, the energy deficit has an actual holomorphic extension bounded by `M = 1 + 8*(2/rho)^2/pi`.
+
+Uniqueness of the restricted real power series identifies its Taylor polynomial with the Cauchy polynomial on each line. Thus the literal real Fréchet series has remainder
+
+```text
+norm(delta(x+h) - p.partialSum k h)
+  <= (2*M*(rho/4)^(-k))*norm(h)^k,   norm(h) <= rho/8.
+```
+
+Finite-dimensional polynomial norm equivalence, actual translation/dilation of Haar measure, and nonnegativity compare this remainder with the original mean. The proof chooses a single sufficiently high Taylor order `k` depending on the source dimension and the desired strict rate loss. A shrinking radius `exp(-beta*Q)` then yields `delta <= exp(-c*Q)` on the inner half of the mean ball, including the closed polydisk of coordinate radius `3*Q^2`, for every fixed `0 < c < b`. The natural dimension threshold is chosen before the map and its target dimension. No quantitative growth bound for the polynomial norm-equivalence constant is assumed.
+
+### Constructed initial analytic homogeneous lift
+
+A finite product of actual orthogonal projectors along radial sample points gives a smooth nonzero frame on a sufficiently large ball. Its explicit scalar form is `inner(S,dbar S)/norm(S)^2`. Comparison with genuine local holomorphic representatives proves both `dbar S = alpha*S` and closedness of `alpha`, using actual Hessian symmetry.
+
+The explicit radial Cauchy--Green operator is a pair of ordinary compact interval integrals. Differentiation under those integrals, radial and tangential fundamental theorems, and the actual circle normalization prove `dbar(T alpha) = alpha`. Joint smoothness and commutation in independent parameters are proved for this same literal operator. Finite elimination of the coordinate components solves the form on a smaller mixed polydisk. The exponential gauge `exp(-u)*S` is nonzero and complex differentiable.
+
+A separate multivariate Cauchy proof supplies the genuine finite-dimensional implication from complex differentiability to actual analytic Fréchet series. Consequently `GlobalProjectiveLift.exists_analytic_lift_on_euclideanClosedPolydisk` returns an analytic nonzero lift on an open neighborhood of any prescribed closed coordinate polydisk, directly from the original projective hypothesis. Coordinate transport preserves the original Euclidean metric assumptions.
+
+The final theorem chooses `c=(a+b)/2`, applies the proved mean estimate at `c`, constructs the initial lift around the closed polydisk of radius `2*Q^2`, and uses the preceding actual Gaussian gauge. Its remaining factor `16*pi*n^2*(2^n-1)*Q^4` is absorbed into `exp(-(c-a)*Q)` by the already proved exponential limit.
+
+### Scope and local verification
+
+**The main exponential conclusion for every `0<a<b` is complete.** The manuscript's extra bound `C_(n,b)*Q^(C_n)*exp(-b*Q)` retains the exact input rate and is stronger. This continuation does not prove that bound: it would require quantitative control of the polynomial estimate as its degree grows. The full-numbered count therefore remains **1 of 43**, with **the main assertion of 20.3 additionally complete**. No capacity, compactness, theta or later asymptotic statement is inferred from this result alone.
+
+The complete new import closure passes `lake build SedenionicHopf.Chapter20NearlyFlatLift` with exit 0 and no new warnings. The exhaustive `AuditChapter20LiftMean.lean` run and its exact-source checker both exited 0, accepting all 259 declarations. The new source-coverage gate handles shared namespaces explicitly and selects every public non-abbreviation declaration exactly once. Only `propext`, `Classical.choice`, and `Quot.sound` are permitted by the axiom checker; private proof dependencies are included transitively. No new axiom or admitted proof is used.
+
+### Complete parent integration
+
+The preceding Cauchy-gauge head is `3132bba07d6308bf5fddc85863e3e25c67d4935f`, with tree `73e53a5d57012e4130de11d46f6ef029d70785c4`. Its complete [push run 48451179001, job 148827487104](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48451179001/job/148827487104) and [PR run 48451188657, job 148827521175](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48451188657/job/148827521175) passed. Their full downloaded logs were checked against the exact declaration multisets and source hashes.
+
+Each parent job completed **94 successful builds (93 modules plus root), 26 audits, 1006 records, 953 distinct declarations and 127 source-hash checks**, with clean checkouts and the pinned Lean 4.19.0 / Mathlib revision. The PR merge-check commit `b926c82c984203ad53eb4890824e575622eb7f8f` has the same tree as the head. All **119 parent module and audit sources remain byte-identical**. The current workflow adds the new modules and audit to this complete gate; no new complete local rebuild of the historical spectral modules is claimed.
+
+## Earlier pointwise-gauge checkpoint checked on 10 December 2026 (Europe/Warsaw)
 
 `Chapter20PointwiseGauge.exists_controlled_lift_of_pointwise_deficit`
 constructs the controlled nonzero holomorphic lift from a supplied
@@ -65,12 +118,12 @@ compiled-module hashes, and the 127 source/configuration/script hashes.
 One local elaboration-heartbeat allowance for the finite analyticity
 induction changes compilation resources only.
 
-**The full Lemma 20.3 remains open at two prerequisites:** a uniform
-mean-to-pointwise deficit estimate and construction of the initial
-analytic nonzero homogeneous lift on the required large domain.
-The entire subsequent pointwise-deficit-to-controlled-lift implication,
-including the uniform dimension threshold, is now proved. **Lemma 20.9
-is still the only complete numbered result among the 43 results.**
+At this earlier checkpoint, the remaining prerequisites were the uniform
+mean-to-pointwise estimate and the initial analytic nonzero lift. The
+lift-and-mean continuation above now proves both prerequisites and the
+main conclusion of 20.3. The extra exact-rate polynomial-loss sentence
+remains unproved, so 20.9 is still the only numbered result complete in
+all of its assertions.
 The [complete result map](docs/CHAPTER20_FORMALIZATION.md) preserves
 the scope of all other numbered obligations.
 
@@ -157,14 +210,13 @@ contains the full new audit and combined-target build logs, all 13
 compiled-module hashes, and **111 source/configuration/script hashes**.
 The UTC timestamp and local Europe/Warsaw date are recorded separately.
 
-**The full quantitative Lemma 20.3 remains open, and Lemma 20.9 remains
-the only completed numbered result among the 43 results of Chapter 20.**
-The later Cauchy-gauge continuation closes the fixed-circle interior
-estimate, its finite polydisk iteration, the actual metric-to-Hessian
-bridge, construction of the holomorphic covector approximation and the
-uniform exponential normalization. The remaining 20.3 steps are the
-uniform mean-deficit-to-pointwise estimate and the initial global
-analytic lift on the required polydisk. The exact-flat obstruction does not by
+The later Cauchy-gauge and lift-and-mean continuations close the
+fixed-circle interior estimate, finite polydisk iteration, actual
+metric-to-Hessian bridge, holomorphic covector approximation, initial
+analytic lift and uniform mean-to-pointwise passage. The main conclusion
+of 20.3 is now proved; its additional exact-rate polynomial-loss sentence
+remains open. Lemma 20.9 remains the only numbered result complete in all
+of its assertions. The exact-flat obstruction does not by
 itself prove a uniform capacity gap, compactness, or attainment. The
 local-chart model is not a formalization of a global projective-manifold
 two-form API. See the [complete result map](docs/CHAPTER20_FORMALIZATION.md).
@@ -487,7 +539,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-Every selected declaration in the current 26 audit sources is covered by the unchanged complete parent evidence or the new local checks. The repository has 93 source modules. The full workflow remains the integration gate for each published commit; its status must be read for that commit.
+Every selected declaration in the current 27 audit sources is covered by the unchanged complete parent evidence or the new local checks. The repository has 134 source modules. The full workflow remains the integration gate for each published commit; its status must be read for that commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 

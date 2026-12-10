@@ -45,6 +45,36 @@ GROUPS = {
         "HermitianTraceBound", "Chapter20CauchyGauge", "Chapter20PointwiseGauge",
         "ExponentialAbsorption", "Chapter20ExponentialGauge",
     ],
+    "AuditChapter20LiftMean.lean": [
+        "UniformProjectiveChart", "UniformProjectiveDifferential", "UniformProjectiveLocal",
+        "UniformProjectiveRadius", "AnalyticMetricDeficitBasic", "AnalyticMetricDeficitPolarization",
+        "CauchyBoundaryOperator", "CauchyPolydiskPowerSeries", "FiniteDimensionalHolomorphic",
+        "AnalyticMetricDeficitChart", "PolynomialMeanBound", "AnalyticTaylorBound",
+        "AnalyticMetricDeficitTaylor", "ProjectiveMetric", "ProjectiveDeficitTaylor",
+        "PolynomialMeanBall", "PolynomialMeanDecay", "Chapter20MeanGeometry", "Chapter20MeanDeficit",
+        "SmoothProjectiveFrame", "GlobalProjectiveFrame", "DolbeaultDerivative", "DolbeaultCalculus",
+        "DolbeaultDirections", "DolbeaultMaps", "DolbeaultCoordinates", "GlobalProjectiveLiftTransport",
+        "DolbeaultFiniteElimination", "CompactParameterIntegral", "CompactDolbeaultIntegral",
+        "CauchyGreenKernel", "CauchyGreenFTC", "CauchyGreenRegularity", "CauchyGreenInverse",
+        "CauchyGreenParameter", "DolbeaultCoordinatePrimitive", "DolbeaultPolydisk",
+        "DolbeaultFrameForm", "GlobalProjectiveLiftSpace", "GlobalProjectiveLift",
+        "Chapter20NearlyFlatLift",
+    ],
+}
+
+# Some continuations share their mathematical namespace with an earlier
+# module. All other modules retain the filename-based namespace.
+NAMESPACE_OVERRIDES = {
+    "AnalyticMetricDeficitBasic": "SedenionicHopf.AnalyticMetricDeficit",
+    "AnalyticMetricDeficitChart": "SedenionicHopf.AnalyticMetricDeficit",
+    "AnalyticMetricDeficitPolarization": "SedenionicHopf.AnalyticMetricDeficit",
+    "AnalyticMetricDeficitTaylor": "SedenionicHopf.AnalyticMetricDeficit",
+    "DolbeaultCalculus": "SedenionicHopf.DolbeaultDerivative",
+    "DolbeaultDirections": "SedenionicHopf.DolbeaultDerivative",
+    "DolbeaultMaps": "SedenionicHopf.DolbeaultDerivative",
+    "UniformProjectiveDifferential": "SedenionicHopf.UniformProjectiveChart",
+    "UniformProjectiveLocal": "SedenionicHopf.UniformProjectiveChart",
+    "UniformProjectiveRadius": "SedenionicHopf.UniformProjectiveChart",
 }
 
 # These declarations belong to the structure interface, rather than to
@@ -119,8 +149,9 @@ def public_declarations(module: str) -> list[str]:
     source = without_comments((ROOT / "SedenionicHopf" / f"{module}.lean").read_text())
     if re.search(r"\b(?:sorry|admit|axiom)\b", source):
         raise ValueError(f"Admission or additional axiom in {module}")
+    namespace = NAMESPACE_OVERRIDES.get(module, f"SedenionicHopf.{module}")
     return STRUCTURE_INTERFACES.get(module, []) + [
-        f"SedenionicHopf.{module}.{name}" for name in DECLARATION.findall(source)
+        f"{namespace}.{name}" for name in DECLARATION.findall(source)
     ]
 
 

@@ -34,7 +34,19 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   Chapter20CauchyGauge Chapter20PointwiseGauge ExponentialAbsorption
   Chapter20ExponentialGauge MetricWitness
   MultiplicationGram Sharpness Gaps PairPolynomial SpectralBlocks MatrixSpectra
-  CriticalGap TripleNormalForm)
+  CriticalGap TripleNormalForm
+  UniformProjectiveChart UniformProjectiveDifferential UniformProjectiveLocal
+  UniformProjectiveRadius AnalyticMetricDeficitBasic AnalyticMetricDeficitPolarization
+  CauchyBoundaryOperator CauchyPolydiskPowerSeries FiniteDimensionalHolomorphic
+  AnalyticMetricDeficitChart PolynomialMeanBound AnalyticTaylorBound
+  AnalyticMetricDeficitTaylor ProjectiveMetric ProjectiveDeficitTaylor
+  PolynomialMeanBall PolynomialMeanDecay Chapter20MeanGeometry Chapter20MeanDeficit
+  SmoothProjectiveFrame GlobalProjectiveFrame DolbeaultDerivative DolbeaultCalculus
+  DolbeaultDirections DolbeaultMaps DolbeaultCoordinates GlobalProjectiveLiftTransport
+  DolbeaultFiniteElimination CompactParameterIntegral CompactDolbeaultIntegral
+  CauchyGreenKernel CauchyGreenFTC CauchyGreenRegularity CauchyGreenInverse
+  CauchyGreenParameter DolbeaultCoordinatePrimitive DolbeaultPolydisk
+  DolbeaultFrameForm GlobalProjectiveLiftSpace GlobalProjectiveLift Chapter20NearlyFlatLift)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log
