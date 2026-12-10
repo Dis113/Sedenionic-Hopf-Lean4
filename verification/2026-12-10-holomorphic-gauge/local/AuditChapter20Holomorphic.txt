@@ -1,0 +1,281 @@
+'SedenionicHopf.HolomorphicPolarization.hasDerivAt_conj_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicPolarization.differentiableOn_conj_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicPolarization.eq_zero_on_ball_of_real_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicPolarization.eq_zero_on_bidisk_of_real_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicPolarization.complexifiedDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicPolarization.rotatedDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicPolarization.polarized_kernel_eq_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicPolarization.not_finite_flat_holomorphic_lift_on_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicPolarization.not_finite_flat_holomorphic_lift_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.radialIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.radialIntegral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.radial_mem_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.continuousOn_integrand' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.integrable_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.differentiableOn_radialIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.differentiableOn_radialIntegral_of_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.abs_sub_re_radialIntegral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.eq_re_radialIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.exists_holomorphic_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.scalarForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.scalarForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.scalarRadialIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.scalarRadialIntegral_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.scalarRadialIntegral_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.differentiableOn_scalarRadialIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.analyticOnNhd_scalarRadialIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.abs_sub_re_scalarRadialIntegral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicRadialGauge.eq_re_scalarRadialIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ComplexHarmonic.laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexHarmonic.wirtinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexHarmonic.real_linear_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexHarmonic.fderiv_eq_two_re_wirtinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexHarmonic.hasDerivAt_wirtinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexHarmonic.differentiableOn_wirtinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexHarmonic.harmonicPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexHarmonic.harmonicPrimitive_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexHarmonic.differentiableOn_harmonicPrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ComplexHarmonic.eq_re_harmonicPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexHarmonic.exists_holomorphic_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicGauge.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicGauge.gauge_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicGauge.gauge_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicGauge.norm_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicGauge.norm_sq_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicGauge.log_norm_sq_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicGauge.projectivization_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicGauge.abs_log_norm_sq_gauge_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HolomorphicGauge.differentiableOn_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HolomorphicGauge.gauge_bound_and_projectivization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FubiniStudyPotential.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyPotential.potential_eq_log_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyPotential.fderiv_potential_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyPotential.contDiffAt_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyPotential.second_fderiv_potential_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FubiniStudyPotential.laplacian_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyPotential.gram_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyPotential.laplacian_potential_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FubiniStudyPotential.laplacian_log_sum_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.LaplacianCalculus.laplacian_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LaplacianCalculus.laplacian_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LaplacianCalculus.laplacian_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LaplacianCalculus.laplacian_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LaplacianCalculus.laplacian_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LaplacianCalculus.laplacian_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LaplacianCalculus.laplacian_cmul_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LaplacianCalculus.laplacian_sub_cmul_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LaplacianCalculus.laplacian_sub_pi_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LaplacianCalculus.laplacian_re_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyMetric.metricDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyMetric.metricDensity_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyMetric.potential_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyMetric.metricDensity_eq_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyMetric.metricDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyMetric.metricDensity_scalar_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FubiniStudyMetric.metricDensity_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyMetric.metricDensity_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyMetric.metricDensity_eq_of_projectivization_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DirectionalFubiniStudy.directionalMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DirectionalFubiniStudy.directionalMetric_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DirectionalFubiniStudy.directionalMetric_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DirectionalFubiniStudy.differentiableOn_affine_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DirectionalFubiniStudy.metricDensity_affine_line_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DirectionalFubiniStudy.metricDensity_line_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.DirectionalFubiniStudy.directionalMetric_eq_of_projectivization_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DirectionalFubiniStudy.directionalMetric_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.DirectionalFubiniStudy.directionalMetric_gauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveHolomorphic.ne_zero_of_linear_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveHolomorphic.HasHolomorphicLiftAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveHolomorphic.HasNormalizedHolomorphicLiftAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveHolomorphic.hasHolomorphicLiftAt_iff_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveHolomorphic.HasFlatMetricAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveHolomorphic.HasFlatMetricAt.hasHolomorphicLiftAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveHolomorphic.hasFlatMetricAt_iff_of_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ControlledHolomorphicGauge.potentialError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ControlledHolomorphicGauge.radialGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ControlledHolomorphicGauge.radialGauge_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ControlledHolomorphicGauge.projectivization_radialGauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ControlledHolomorphicGauge.potentialError_radialGauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ControlledHolomorphicGauge.differentiableOn_radialGauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ControlledHolomorphicGauge.contDiffOn_potentialError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ControlledHolomorphicGauge.abs_log_norm_sq_radialGauge_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ControlledHolomorphicGauge.exists_controlled_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjection.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyProjection.hasFPowerSeriesOnBall_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjection.analyticOnNhd_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyProjection.differentiableOn_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyProjection.analyticOnNhd_projection_of_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjection.differentiableOn_projection_of_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjection.norm_projection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyProjection.norm_projection_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyProjection.projection_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyProjection.projection_eq_of_differentiableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjectionError.barDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyProjectionError.projection_center_eq_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjectionError.projection_sub_projection_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjectionError.norm_projection_exp_sub_exp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjectionError.norm_projection_sub_projection_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjectionError.projection_center_sub_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjectionError.norm_projection_center_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjectionError.norm_projection_sub_center_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyProjectionError.norm_center_sub_projection_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.flatPotentialError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.normalizedLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.contDiffOn_flatPotentialError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.laplacian_flatPotentialError_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.differentiableOn_normalizedLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.log_norm_sq_normalizedLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.norm_sq_normalizedLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.projectivization_normalizedLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.exists_normalized_flat_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.no_flat_projective_potential_on_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.no_flat_fubiniStudy_metric_on_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.exists_nonflat_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.no_flat_projective_metric_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.exists_nonflat_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.no_flat_projective_map_on_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20HolomorphicGauge.exists_nonflat_projective_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

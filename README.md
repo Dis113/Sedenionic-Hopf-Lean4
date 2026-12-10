@@ -2,9 +2,9 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. A further extension proves concrete analytical foundations of **Chapter 20**, including its elementary admissible Schwartz test and the finite-radius Fourier integral comparison. **Lemma 20.9 is now fully formalized for the actual Bargmann integral, including both correlation identities and an explicit uniform bound for its final O-term. The other 42 numbered results remain open.** The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The **Chapter 20** formalization includes its elementary admissible Schwartz test, the finite-radius Fourier integral comparison, and the complete Gaussian correlation **Lemma 20.9** for the actual Bargmann integral. The latest continuation proves the **exact-flat Fubini--Study obstruction for actual projective maps**, expressed through local holomorphic lifts, together with a constructive harmonic gauge, holomorphic polarization, and quantitative radial-gauge and central Cauchy-projection estimates. **The full quantitative Lemma 20.3 and the other 41 numbered results besides 20.9 remain open.** The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
 
-**Current recorded evidence covers 709 distinct selected declarations: 549 in the successful complete Chapter 20 foundation CI run, plus 160 exhaustively audited declarations in the Gaussian-correlation continuation.** The [complete parent run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48416471554) passed at commit `ff65d4ae85450abc3eedee45e441733998abee6c`; its full log was inspected, as was the successful [PR integration run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48416909862). All 75 parent module and audit sources are unchanged. Exact source hashes, build/audit logs and the parent-CI receipt are in the [Gaussian-correlation evidence package](verification/2026-12-10-gaussian-correlation/manifest.json). The earlier [Chapter 20 foundations](verification/2026-12-09-chapter20/manifest.json), [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), and [density-face](verification/2026-12-09/manifest.json) evidence is retained. The complete repository selection is **65 modules, 24 audits and 762 printed records**. Full integration for each published commit is tracked by [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); [VERIFICATION.md](VERIFICATION.md) distinguishes local verification from that commit-specific gate.
+**Current recorded evidence covers 846 distinct selected declarations: 709 in the successful complete Gaussian-correlation CI run, plus 137 exhaustively audited declarations in the holomorphic-gauge continuation.** The [complete parent run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48431452845) passed at commit `cf8b418a33bb48fdf7fff40fd4f405ffa0505933`; its full log was inspected, as was the successful [PR integration run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48431464842). All 89 parent module and audit sources are unchanged. Exact source hashes, build/audit logs and the parent-CI receipt are in the [holomorphic-gauge evidence package](verification/2026-12-10-holomorphic-gauge/manifest.json). The earlier [Gaussian-correlation](verification/2026-12-10-gaussian-correlation/manifest.json), [Chapter 20 foundation](verification/2026-12-09-chapter20/manifest.json), [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), and [density-face](verification/2026-12-09/manifest.json) evidence is retained. The complete repository selection is **78 modules, 25 audits and 899 printed records**. Full integration for each published commit is tracked by [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); [VERIFICATION.md](VERIFICATION.md) distinguishes local verification from that commit-specific gate.
 
 ## Verified scope
 
@@ -27,6 +27,8 @@ The source coordinates are `(a, b, u₁, …, u₇, v₁, …, v₇)`, where `u,
 | Characteristic determinants | Full 16-dimensional factorizations on the aligned critical slice and the canonical triple source family. The aligned critical slice also has verified least-positive-characteristic-root statements, including the collinear endpoint. General orientation reduction remains outstanding. |
 | Chapter 20 analytical foundations | Infinite rank of the exponential kernel on any complex Euclidean ball; actual Fourier positivity and matrix-integral comparison; normalized homogeneous projectors; explicit first-moment boundary error; uniform averaging over all centers; and a complete elementary Gaussian Schwartz certificate. The finite-radius obstruction states its Gaussian-overlap hypothesis explicitly. |
 | Chapter 20, Lemma 20.9 | Both exact Gaussian correlation identities for the actual compactly supported Bargmann integral; actual spectral square integrability; the sharp total integral bound; and a quantitative, dimension-independent-in-the-target version of the contextual window bound. |
+| Chapter 20, exact-flat obstruction | No holomorphic map from a positive-radius ball in positive complex dimension to a finite-dimensional projective space has the Euclidean flat Fubini--Study metric throughout the ball. Holomorphicity and the metric are defined by actual local lifts, proved equivalent to normalized affine-chart lifts, and the metric is proved independent of the representative. |
+| Chapter 20, constructive gauge and Cauchy estimates | An actual harmonic conjugate and Gaussian norm normalization; polarization derived from the diagonal norm identity; a radial gauge with error at most `epsilon * norm(z)` from an explicit derivative defect; and the central Cauchy-projection error at most `2 * R * epsilon` from an actual bound on `barDerivative f`. |
 
 The rank strata above use `A = a² + b²`: the regular case has `A > 0`; the two critical cases have `A = 0`, distinguished by whether `u × v` is nonzero. Fiber and tangent-rank statements carry the normalization hypotheses stated in their Lean declarations.
 
@@ -45,6 +47,96 @@ $$
 For `r < 1`, the least positive characteristic roots of the actual witnesses `W₂` and `W₃` are `2 − (3r + √(4 − 3r²))/2` and `3(1 − r)`. At the collinear endpoint `k = 0`, their least positive roots are **1** and **3**. The closing root has joined the kernel there; its one-sided limit is distinct from the positive endpoint gap.
 
 `TripleNormalForm` proves the complete characteristic determinant of `W₃/3` for the unit source `(a + b e₁, c e₂)`, including degenerate parameter values. The passage from every source to this canonical family, or from every critical axis to `e₃`, has not been formalized. Polynomial factor multiplicities are retained, but a general identification with Mathlib eigenspace dimensions is a separate obligation.
+
+## Chapter 20: exact-flat projective obstruction and holomorphic gauge
+
+`Chapter20HolomorphicGauge.no_flat_projective_map_on_ball` proves the
+qualitative exact-flat obstruction for every `n >= 1`, finite target
+dimension `d`, and radius `R > 0`. Its target is the actual Mathlib type
+`Projectivization ℂ (EuclideanSpace ℂ (Fin d))`. The input is a map on the
+source space with local nonzero holomorphic representatives near every
+point of the ball. The conclusion excludes an everywhere Euclidean flat
+Fubini--Study metric on that ball.
+
+The local model is explicit: `ProjectiveHolomorphic.HasHolomorphicLiftAt`
+is proved equivalent to a representative normalized by a fixed complex
+linear functional `L(F) = 1`. The metric is constructed from the actual
+complex derivative, and two local representatives of the same projective
+map are proved to give the same metric. No global lift on the original
+ball is assumed. The proof chooses a local lift near the origin, shrinks
+to a smaller ball, and uses this independence to transfer flatness.
+
+For a nonzero holomorphic vector-valued function on a disk, the code
+derives the actual real Laplacian formula
+
+$$
+\Delta\log\|F\|^2
+=4\frac{\|F'\|^2\|F\|^2-|\langle F,F'\rangle|^2}{\|F\|^4}.
+$$
+
+Thus the metric density is `laplacian (potential F) / (4*pi)`.
+If this density were identically one, then
+`v(z) = log(norm(F(z))^2) - pi*norm(z)^2` would be harmonic.
+`ComplexHarmonic` constructs its holomorphic potential by the literal
+radial integral of its Wirtinger derivative and proves
+`v(z) = v(0) + 2*re(H(z))`. The nonzero scalar gauge
+
+$$
+G(z)=e^{-v(0)/2-H(z)}F(z)
+$$
+
+is holomorphic, represents the same projective point, and satisfies
+`norm(G(z))^2 = exp(pi*norm(z)^2)`.
+`HolomorphicPolarization` then derives
+
+$$
+\sum_j G_j(z)\overline{G_j(w)}=e^{\pi z\overline w}
+$$
+
+on a smaller disk from that diagonal identity and holomorphicity.
+The previously proved infinite-rank theorem for the exponential kernel
+gives the contradiction. Restriction to an actual unit coordinate line
+extends the obstruction to every positive source dimension. Neither the
+Gaussian normalization nor the off-diagonal kernel identity is an input
+assumption of the final obstruction theorem.
+
+Two quantitative components are also completed. For an actual
+holomorphic covector field `g`, `ControlledHolomorphicGauge` constructs
+the radial gauge from the derivative defect
+
+$$
+|D_{\mathbb R}v(x)[w]-2\Re(g(x)[w])|\le\varepsilon\|w\|
+$$
+
+and proves
+`abs(log(norm(G(z))^2) - pi*norm(z)^2) <= epsilon*norm(z)`.
+`CauchyProjection` constructs the literal circle-integral projection
+`P_R`, proves its holomorphicity and norm estimates, and proves that it
+reproduces holomorphic functions. `CauchyProjectionError` derives
+
+$$
+\|P_Rf(0)-f(0)\|\le2R\varepsilon
+$$
+
+for an actual `C^1` function near the closed disk with
+`norm(barDerivative f) <= epsilon`. The proof uses Green's formula on
+an annulus and the limit of the small-circle mean. This error theorem
+is at the center of the fixed projection circle.
+
+All **137 public declarations in 13 modules** are selected exactly once
+by `AuditChapter20Holomorphic.lean`. Their combined import-closure build
+and exhaustive axiom audit passed; only `propext`, `Classical.choice`,
+and `Quot.sound` occur. The exact source snapshot and logs are in the
+[evidence package](verification/2026-12-10-holomorphic-gauge/manifest.json).
+
+**The quantitative Lemma 20.3 remains open.** Its uniform
+mean-deficit-to-pointwise estimates, global holomorphic lift on the
+required polydisk, the fixed-circle error bound throughout the inner
+disk and its several-variable iteration, and construction of the
+approximating holomorphic gradient from a small mixed Hessian are not
+yet proved. The qualitative obstruction alone does not establish a
+uniform capacity gap or the compactness and attainment needed for it.
+The complete numbered-result count remains **1 of 43: Lemma 20.9**.
 
 ## Chapter 20: complete Gaussian correlation lemma 20.9
 
@@ -162,8 +254,9 @@ proves that the polarized flat kernel has no finite coordinate
 representation on any positive-radius complex Euclidean ball.
 
 These results do not yet prove the projective capacity bound in 20.5.
-The holomorphic gauge and polarization arguments in 20.3--20.4, their
-uniform quantitative estimates, and the final capacity construction
+The continuation above supplies the exact harmonic gauge, diagonal
+polarization, and local projective-metric obstruction. The uniform
+quantitative estimates in 20.3--20.4 and the final capacity construction
 remain to be formalized. The theta constructions, advanced moment
 bounds, and compact-source dependencies from Chapter 19 are also separate.
 The [complete 43-result scope and dependency map](docs/CHAPTER20_FORMALIZATION.md)
@@ -177,8 +270,9 @@ and rejects admission or additional-axiom commands in these modules.
 Both foundation audits passed, allowing only `propext`, `Classical.choice`, and
 `Quot.sound`; their complete published-commit integration subsequently passed.
 The Gaussian continuation adds `AuditChapter20Gaussian.lean` with 160
-declarations. The same coverage gate now enforces **376 declarations across
-27 Chapter 20 modules**.
+declarations, and the holomorphic-gauge continuation adds
+`AuditChapter20Holomorphic.lean` with 137. The same coverage gate now
+enforces **513 declarations across 40 Chapter 20 modules**.
 
 ## Fiber topology extension for v4.13
 
@@ -212,7 +306,7 @@ All six module builds and their exact-coverage axiom audits passed with Lean 4.1
 | `DensityFaces` | 4 | Each pair's 18 coordinate expectations defines the same complex density-matrix solution set as the full 27, for every unit source, including both critical strata. |
 | **Local total** | **76** | **117 historical + 76 local = 193 distinct selected declarations.** |
 
-The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension added another 79 declarations in two audits, reaching 333 declarations and 386 printed records. The Chapter 20 foundation extension added 216 public declarations in two audits, reaching 549 distinct declarations and 602 printed records across 23 files, with 52 source modules. The Gaussian-correlation continuation adds 160 declarations in one audit and 13 modules, bringing the current selection to **709 distinct declarations and 762 printed records across 24 files**, with **65 source modules**. These counts describe formal declarations, not the number or percentage of manuscript theorems.
+The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension added another 79 declarations in two audits, reaching 333 declarations and 386 printed records. The Chapter 20 foundation extension added 216 public declarations in two audits, reaching 549 distinct declarations and 602 printed records across 23 files, with 52 source modules. The Gaussian-correlation continuation added 160 declarations in one audit and 13 modules, reaching 709 distinct declarations and 762 printed records across 24 files, with 65 source modules. The holomorphic-gauge continuation adds 137 declarations in one audit and 13 modules, bringing the current selection to **846 distinct declarations and 899 printed records across 25 files**, with **78 source modules**. These counts describe formal declarations, not the number or percentage of manuscript theorems.
 
 The earlier `DensityFaces` module establishes equality of the finite-data solution sets. The new `DensityExposed` and `DensityFaceDimensions` modules complete the separate geometric face predicates and the affine dimensions **0, 35, 48**.
 

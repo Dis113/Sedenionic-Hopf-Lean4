@@ -2,9 +2,100 @@
 
 ## Current status
 
-**709 distinct selected declarations have verification evidence: 549 in the successful complete Chapter 20 foundation CI run and 160 in the locally compiled and exhaustively axiom-audited Gaussian-correlation continuation.** The current audit sources contain **762 printed records across 24 audit files**, covering selections from **65 source modules**. The 53 records in `Audit.lean` duplicate specialized audits. The [Gaussian-correlation manifest](verification/2026-12-10-gaussian-correlation/manifest.json) identifies the new source snapshot, every selected declaration, build/audit logs and compiled-module hashes. The earlier [Chapter 20 foundations](verification/2026-12-09-chapter20/manifest.json), [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), [density-face](verification/2026-12-09/manifest.json), and [baseline](verification/2026-12-04/manifest.json) evidence is retained.
+**846 distinct selected declarations have verification evidence: 709 in the successful complete Gaussian-correlation CI run and 137 in the locally compiled and exhaustively axiom-audited holomorphic-gauge continuation.** The current audit sources contain **899 printed records across 25 audit files**, covering selections from **78 source modules**. The 53 records in `Audit.lean` duplicate specialized audits. The [holomorphic-gauge manifest](verification/2026-12-10-holomorphic-gauge/manifest.json) identifies the new source snapshot, every selected declaration, build/audit logs and compiled-module hashes. The earlier [Gaussian-correlation](verification/2026-12-10-gaussian-correlation/manifest.json), [Chapter 20 foundation](verification/2026-12-09-chapter20/manifest.json), [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), [density-face](verification/2026-12-09/manifest.json), and [baseline](verification/2026-12-04/manifest.json) evidence is retained.
 
 The source-coverage count is not a count of manuscript theorems or a percentage of the manuscript formalized. Successful audits establish the declarations they print, including their transitive axiom dependencies. Full integration for each subsequent commit is reported by the repository's [verification workflow](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); local checks and completed parent runs are identified separately below.
+
+## Holomorphic gauge and exact-flat obstruction checked on 10 December 2026 (Europe/Warsaw)
+
+`Chapter20HolomorphicGauge.no_flat_projective_map_on_ball` excludes an
+everywhere Euclidean flat Fubini--Study metric for an actual map from
+any positive-radius ball in `EuclideanSpace ℂ (Fin n)`, `n >= 1`, to
+`Projectivization ℂ (EuclideanSpace ℂ (Fin d))`, for finite `d`.
+Holomorphicity is expressed by nonzero local holomorphic lifts and is
+proved equivalent to a representative normalized by one fixed complex
+linear functional. The metric is constructed from actual derivatives
+and proved independent of the local representative. The final theorem
+uses only a lift near the origin and shrinks its domain; it does not
+assume a global lift on the source ball.
+
+The proof derives the actual Laplacian of `log(norm(F)^2)`, with the
+normalization `metricDensity = laplacian(potential F)/(4*pi)`. If the
+metric were flat, `log(norm(F)^2) - pi*norm(z)^2` would be harmonic on
+each source line. Its Wirtinger derivative is proved holomorphic using
+real second derivatives and the harmonic equation. A literal radial
+integral constructs `H` with `v = v(0) + 2*re(H)`. The explicit nonzero
+scalar `exp(-v(0)/2-H)` preserves the projective map and gives the
+Gaussian diagonal norm identity. Holomorphic polarization then derives
+the off-diagonal exponential kernel identity on a smaller disk. The
+previous infinite-rank theorem supplies the contradiction. The final
+corollary `exists_nonflat_projective_point` assumes local holomorphicity
+and produces an actual point of failure of flatness.
+
+The same continuation also proves a quantitative radial-gauge estimate
+from an explicit holomorphic covector field and a bound on the actual
+real derivative defect. The output log-norm error is at most
+`epsilon * norm(z)`. Separately, the literal circle-integral Cauchy
+projection is proved holomorphic, norm-bounded, and reproducing on
+holomorphic inputs. For an actual `C^1` input near the closed disk with
+`norm(barDerivative f) <= epsilon`, the central error is proved to be
+
+$$
+\|P_Rf(0)-f(0)\|\le 2R\varepsilon.
+$$
+
+This estimate is derived by Green's formula on an annulus and passage
+to the small-circle limit. It is a statement at the center of the
+fixed projection circle, not a bound at every point of the inner disk.
+
+All **13 new modules** and their import closure passed
+`lake build SedenionicHopf.Chapter20HolomorphicGauge`, without warnings.
+`AuditChapter20Holomorphic.lean` prints exactly **137 public declarations**;
+its exhaustive audit passed `scripts/check_axioms.py --source` with
+only `propext`, `Classical.choice`, and `Quot.sound` allowed. Every
+explicitly written public definition and theorem is selected exactly
+once, including the dotted local-chart method name. Private proof
+dependencies are covered transitively. No admitted proof or additional
+axiom is used. One local elaboration-heartbeat allowance in the Green
+identity proof affects compilation resources only.
+
+The four Chapter 20 audits now cover **513 declarations in 40 modules**:
+163 Fourier, 53 integral, 160 Gaussian, and 137 holomorphic. The
+[new evidence package](verification/2026-12-10-holomorphic-gauge/manifest.json)
+contains the full new audit and combined-target build logs, all 13
+compiled-module hashes, and **111 source/configuration/script hashes**.
+The UTC timestamp and local Europe/Warsaw date are recorded separately.
+
+**The full quantitative Lemma 20.3 remains open, and Lemma 20.9 remains
+the only completed numbered result among the 43 results of Chapter 20.**
+Missing steps include the uniform mean-deficit-to-pointwise estimates,
+the global holomorphic lift on the required polydisk, the fixed-circle
+Cauchy error throughout the inner disk and its several-variable
+iteration, and construction of the holomorphic covector approximation
+from a small mixed Hessian. The exact-flat obstruction does not by
+itself prove a uniform capacity gap, compactness, or attainment. The
+local-chart model is not a formalization of a global projective-manifold
+two-form API. See the [complete result map](docs/CHAPTER20_FORMALIZATION.md).
+
+### Complete parent integration for the holomorphic continuation
+
+[Run 48431452845, job 148758858913](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48431452845/job/148758858913)
+passed for commit `cf8b418a33bb48fdf7fff40fd4f405ffa0505933`. Its inspected
+full log records **66 successful build stages (65 modules plus the root),
+24 audits, 762 records, 709 distinct selected declarations, and 97
+source-hash checks**. The corresponding
+[PR run 48431464842, job 148758898845](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48431464842/job/148758898845)
+also passed. Its tested merge commit
+`135f4811e46c885601c7c6a5dc59a9704580eb1f` had the same tree
+`a4967a2b3cf07170db9b44600e71b9167197309d` as the branch head.
+
+All **65 parent module sources and 24 parent audit sources are unchanged**.
+The [parent receipt](verification/2026-12-10-holomorphic-gauge/parent-ci.json)
+and [log excerpt](verification/2026-12-10-holomorphic-gauge/parent-ci-excerpt.txt)
+preserve that evidence. No fresh complete local rebuild of the expensive
+older spectral modules is claimed. Full integration for the new published
+commit is the separate GitHub Actions gate; its result is recorded in
+the continuation PR after the complete workflow finishes.
 
 ## Complete Lemma 20.9 checked on 10 December 2026 (Europe/Warsaw)
 
@@ -55,7 +146,7 @@ complex-structure type, constructor, and its two projections. Private
 proof dependencies are checked transitively. No admitted proof or
 additional axiom is used.
 
-The Chapter 20 coverage gate now checks **376 declarations in 27 modules**:
+At that checkpoint, the Chapter 20 coverage gate checked **376 declarations in 27 modules**:
 163 in the Fourier audit, 53 in the integral audit, and 160 in the new
 Gaussian audit. The new [evidence package](verification/2026-12-10-gaussian-correlation/manifest.json)
 contains the complete new audit log, combined-target build log, all 13
@@ -83,9 +174,9 @@ All **52 parent module sources and 23 parent audit sources are unchanged**.
 The [parent receipt](verification/2026-12-10-gaussian-correlation/parent-ci.json)
 and [log excerpt](verification/2026-12-10-gaussian-correlation/parent-ci-excerpt.txt)
 preserve that evidence. No fresh complete local rebuild of the expensive
-older spectral modules is claimed. Full integration for the new published
-commit is the separate GitHub Actions gate; its result is recorded in
-the continuation PR after the complete workflow finishes.
+older spectral modules was claimed at that checkpoint. The Gaussian
+continuation subsequently passed the complete branch and PR workflows
+recorded in the preceding section, covering all 709 selected declarations.
 
 ## Chapter 20 foundations checked on 9 December 2026
 
@@ -304,7 +395,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-Every selected declaration in the current 24 audit sources is covered by the unchanged complete parent evidence or the new local checks. The repository has 65 source modules. The full workflow remains the integration gate for each published commit; its status must be read for that commit.
+Every selected declaration in the current 25 audit sources is covered by the unchanged complete parent evidence or the new local checks. The repository has 78 source modules. The full workflow remains the integration gate for each published commit; its status must be read for that commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
@@ -330,7 +421,7 @@ The verification script performs these gates:
 4. Reject `sorryAx` and admitted-proof warnings in the build log.
 5. Run `CoreAudit.lean` and every `Audit*.lean`. For each log, `scripts/check_axioms.py --source` requires exactly the declaration names and repetition counts requested by that audit source. Empty, incomplete, extra, or unexpected-axiom audit results fail the check.
 6. Require every audited axiom dependency to be one of `propext`, `Classical.choice`, or `Quot.sound`.
-7. Check that the three Chapter 20 audits cover every explicitly written public definition and theorem in its 27 modules exactly once, together with the complex-structure interface, with no admission or additional-axiom commands.
+7. Check that the four Chapter 20 audits cover every explicitly written public definition and theorem in its 40 modules exactly once, together with the complex-structure interface, with no admission or additional-axiom commands.
 8. Recheck the source hashes so concurrent source changes invalidate the run.
 
 CI uses this same script with a 180-minute job allowance for the initial full build. It checks that dependency updating leaves the tracked manifest unchanged, and caches only the project build directory `.lake/build` under keys containing the toolchain, manifest, and commit. A cache restore does not skip normal Lake rebuilding or any audit. Diagnostics are uploaded on success or failure. Newer runs on the same ref cancel obsolete in-progress runs.
@@ -357,7 +448,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 42 numbered Chapter 20 statements other than the completed Lemma 20.9: the holomorphic gauge and polarization bridges, local metric reduction, capacity definitions and uniform asymptotics, theta constructions, advanced moment and optimization arguments, and the compact-source dependencies from Chapter 19. The Gaussian correlation lemma, earlier analytical foundations and elementary Schwartz certificate are completed at the scopes recorded above.
+- The 42 numbered Chapter 20 statements other than the completed Lemma 20.9: the uniform quantitative holomorphic-gauge and polarization estimates, global lift construction, local metric reduction, capacity definitions and uniform asymptotics, theta constructions, advanced moment and optimization arguments, and the compact-source dependencies from Chapter 19. The exact harmonic gauge, qualitative polarization and local projective-map obstruction, conditional quantitative radial gauge, central Cauchy error bound, Gaussian correlation lemma, earlier analytical foundations, and elementary Schwartz certificate are completed at the scopes recorded above.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

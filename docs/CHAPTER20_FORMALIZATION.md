@@ -8,6 +8,12 @@ the finite-radius Fourier inequality used in 20.5 and an elementary
 admissible Schwartz test. These results do not yet prove the manuscript's
 holomorphic capacity theorems.
 
+The unnumbered qualitative obstruction to an exactly flat projective
+metric is now complete for actual `Projectivization` values in an explicit
+local affine-chart model. Quantitative ingredients for 20.3 have also been
+added, but **Lemma 20.3 remains open**. This progress does not increase the
+count of completed numbered results.
+
 ## Verification snapshots
 
 The historical Fourier-transfer foundation consists of **14 modules and
@@ -27,11 +33,26 @@ passed, and `AuditChapter20Gaussian.lean` covered all 160 declarations,
 again using only the three standard axioms above. The
 [Gaussian-correlation verification package](../verification/2026-12-10-gaussian-correlation/manifest.json)
 records this local verification, completed on 10 December 2026 in the
-Europe/Warsaw timezone. Together the two extensions comprise **27 modules
-and 376 audited public declarations**. Full remote CI for the new published
-extension is a separate integration gate; this document does not claim
-that it has already passed. The [verification ledger](../VERIFICATION.md)
-tracks the publication and CI evidence separately from the completed local checks.
+Europe/Warsaw timezone. Its published commit is
+`cf8b418a33bb48fdf7fff40fd4f405ffa0505933`. Both the
+[branch full CI](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48431452845/job/148758858913)
+and the
+[pull-request full CI](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48431464842/job/148758898845)
+passed. The two historical extensions together comprise **27 modules
+and 376 audited public declarations**.
+
+The holomorphic-gauge extension adds **13 modules and 137 public
+declarations**, bringing the Chapter 20 coverage to **40 modules and
+513 audited public declarations**. The final combined local build passed
+without warnings, and `AuditChapter20Holomorphic.lean` exhaustively
+checked all 137 declarations with only `propext`, `Classical.choice`, and
+`Quot.sound`. The
+[holomorphic-gauge verification package](../verification/2026-12-10-holomorphic-gauge/manifest.json)
+records these results, 111 file hashes, and the unchanged 89 parent
+sources. Full remote CI for this new extension is a separate publication
+gate; it is not covered by the successful historical Gaussian-correlation
+jobs. The [verification ledger](../VERIFICATION.md) tracks these evidence
+snapshots separately.
 
 The integral version of v4.13 contains **43 numbered results, 20.1--20.43**.
 The last result is Corollary 20.43, not an unnumbered consequence of
@@ -114,10 +135,11 @@ on the whole disk. This proves the kernel-rank obstruction used in the
 opening paragraph of Chapter 20. The declaration
 `not_finite_flat_kernel_on_ball` restricts a positive-dimensional complex
 Euclidean ball to one coordinate line and gives the same obstruction in
-every positive complex source dimension. The separate holomorphic polarization
-argument connecting an exactly flat projective metric to this kernel
-remains open, as do the compactness and averaging arguments for the
-capacity defined below.
+every positive complex source dimension. The holomorphic polarization,
+harmonic gauge construction, and local projective-map argument connecting
+an exactly flat metric to this kernel are now proved in the
+holomorphic-gauge extension described below. The compactness and averaging
+arguments for the capacity defined below remain open.
 
 ### Fourier-positive kernels
 
@@ -501,6 +523,244 @@ inputs to subsequent results. The window corollary assumes the uniform
 weighted bound on the actual input `G`, exactly where the manuscript's
 context supplies it; it does not assume the desired bound on `D`.
 
+## Holomorphic gauges and the qualitative flat-metric obstruction
+
+This extension addresses the opening unnumbered flatness argument at R:62
+and concrete parts of the gauge mechanism in 20.3, R:159. Its complete
+qualitative application is `Chapter20HolomorphicGauge.no_flat_projective_map_on_ball`;
+`exists_nonflat_projective_point` is the corresponding pointwise corollary.
+It uses the actual projectivization, an explicit local affine-chart model,
+and the existing complex Euclidean norms. It does not declare a global
+complex-manifold structure or a differential two-form on projective space.
+
+### Public module boundary
+
+| New module | Public declarations | Mathematical content |
+|---|---:|---|
+| `HolomorphicPolarization` | 9 | Conjugate reflection and identity theorems; the exact Gaussian diagonal determines its polarized kernel and is impossible for a finite holomorphic coordinate family. |
+| `HolomorphicRadialGauge` | 19 | The actual radial integral of a complex linear form; holomorphicity and the quantitative real-potential estimate from the real derivative defect. |
+| `ComplexHarmonic` | 11 | The real Laplacian and Wirtinger derivative; a real `C²` harmonic function has a constructed holomorphic real-part primitive on a disk. |
+| `HolomorphicGauge` | 10 | The explicit exponential change of homogeneous coordinates, its norm and logarithmic norm, nonvanishing, and equality in the actual projectivization. |
+| `FubiniStudyPotential` | 9 | First and second real derivatives of `log ‖F‖²`; cancellation of the complex second derivative in the Laplacian and the resulting Gram formula. |
+| `LaplacianCalculus` | 10 | Locality and linearity of the actual Laplacian, `Δ ‖z‖² = 4`, the flat-potential subtraction formula, and harmonicity of a holomorphic scalar function's real part. |
+| `FubiniStudyMetric` | 9 | The actual normalized Laplacian density, its Gram formula and positivity, and invariance under holomorphic scale and equality of projective values. |
+| `DirectionalFubiniStudy` | 9 | The directional Gram expression is the actual normalized Laplacian on an affine complex line and is independent of the chosen local holomorphic lift. |
+| `ProjectiveHolomorphic` | 7 | Local homogeneous lifts, their equivalence to normalized affine-chart lifts, and independence of intrinsic pointwise flatness from the lift. |
+| `ControlledHolomorphicGauge` | 9 | The explicit final radial gauge, with logarithmic-norm error at most `ε ‖z‖` from a given actual derivative-defect estimate. |
+| `CauchyProjection` | 10 | The actual boundary Cauchy projection, analyticity for circle-integrable input, interior operator bounds, and reproduction of holomorphic input. |
+| `CauchyProjectionError` | 9 | A central Cauchy--Pompeiu estimate for actual real `C¹` input, with error at most `2 R ε` at the center. |
+| `Chapter20HolomorphicGauge` | 16 | Construction of the exactly normalized lift from a flat actual metric, its finite-dimensional contradiction, and the final statements for locally holomorphic projective maps. |
+| **Total** | **137** | **13 modules; the declarations include definitions as well as theorems.** |
+
+### Actual local projective maps and their metric
+
+`ProjectiveHolomorphic.HasHolomorphicLiftAt f x` means that on an actual
+open neighborhood of `x`, the values of
+
+\[
+ f:\mathbb C^n\longrightarrow
+       \operatorname{Projectivization}_{\mathbb C}(\mathbb C^d)
+\]
+
+are represented by a nonzero complex-differentiable homogeneous vector
+`F`. The theorem `hasHolomorphicLiftAt_iff_normalized` proves equivalence
+to the affine-chart formulation `L(F(y)) = 1`, with one fixed complex
+continuous linear functional `L`. The forward implication constructs
+`L` and divides the lift by `L(F)` on a smaller neighborhood where this
+denominator is nonzero. No global homogeneous lift is assumed or chosen.
+
+For `ψ = log ‖F‖²`, the planar definitions and proved formula are
+
+\[
+ \Delta\psi=D_{\mathbb R}^{\,2}\psi[1,1]
+                 +D_{\mathbb R}^{\,2}\psi[i,i],\qquad
+ m_F=\frac{\Delta\psi}{4\pi}
+     =\frac{\|F'\|^2\|F\|^2-|\langle F,F'\rangle|^2}
+            {\pi\|F\|^4}.
+\]
+
+The Laplacian is defined by the real second Fréchet derivative. The Gram
+formula is a consequence of differentiating the actual logarithmic norm;
+it is not a definition of those derivatives. In higher source dimension,
+`directionalMetric F x u` uses `DF(x)[u]` in the same Gram expression.
+`metricDensity_affine_line_eq` proves that this is precisely the planar
+density of `ζ ↦ F(x + ζ u)`. In the source normalization,
+
+\[
+ \Delta_\zeta\bigl(\pi\|x+\zeta u\|^2\bigr)=4\pi\|u\|^2,
+\]
+
+so directional flatness is `directionalMetric F x u = ‖u‖²`.
+All final finite-dimensional source and target norms are the existing
+`EuclideanSpace ℂ (Fin n)` and `EuclideanSpace ℂ (Fin d)` norms.
+
+Metric invariance under two lifts of the same actual projective map is
+proved by constructing a local holomorphic scale as a quotient of a
+fixed functional applied to the two lifts. `HasFlatMetricAt f x` can
+therefore be checked in any local holomorphic lift, by
+`hasFlatMetricAt_iff_of_lift`. This is an explicit affine-chart
+presentation of the metric, not an asserted identification with an
+independently formalized global manifold two-form.
+
+### Completed qualitative contradiction
+
+On a disk, the hypothesis `m_F = 1` makes the actual function
+
+\[
+ v(z)=\log\|F(z)\|^2-\pi|z|^2
+\]
+
+real `C²` and harmonic. `ComplexHarmonic` constructs its Wirtinger
+derivative from the actual real derivative, proves it holomorphic, and
+integrates it radially to obtain `H`, with `H(0) = 0` and
+`v(z) = v(0) + 2 Re H(z)`. The explicitly constructed gauge
+
+\[
+ G(z)=e^{-v(0)/2-H(z)}F(z)
+\]
+
+is holomorphic, nonzero, represents the same projective values, and has
+`‖G(z)‖² = exp(π |z|²)`. Thus the Gaussian normalization is a conclusion,
+not an input to the final no-flat-metric theorem. Separate identity
+theorems then give the actual polarized kernel on a smaller disk,
+
+\[
+ \sum_jG_j(z)\overline{G_j(w)}=e^{\pi z\bar w}.
+\]
+
+The previously proved exponential-kernel rank obstruction gives the
+contradiction. Restriction to one actual unit coordinate line handles
+every positive complex source dimension.
+
+The final `no_flat_projective_map_on_ball` states that, for `n >= 1`,
+`R > 0`, and any finite `d`, there is no actual projective-valued map
+whose `HasFlatMetricAt` property holds throughout `B_R(0)`. Its proof
+selects one local lift near zero, shrinks to a ball, and uses the proved
+independence from the lift to transfer all pointwise flatness statements
+to that one lift. It never assumes a lift on the original large ball.
+
+For a map satisfying `HasHolomorphicLiftAt` at every point of the ball,
+`exists_nonflat_projective_point` supplies a point with a local
+holomorphic lift at which `HasFlatMetricAt` fails. The holomorphicity
+hypothesis ensures that this is genuine metric nonflatness, rather than
+merely the absence of a local lift. These results prove no uniform size
+of the discrepancy. In particular, the compactness, attainment, and
+averaging arguments needed to conclude a strict capacity gap remain
+separate obligations.
+
+### The actual Cauchy projection and its central error
+
+`CauchyProjection.projection` is the literal operator
+
+\[
+ P_Rh(z)=\frac1{2\pi i}\oint_{|\zeta|=R}
+                    (\zeta-z)^{-1}h(\zeta)\,d\zeta.
+\]
+
+For circle-integrable input in a complete complex normed space, the
+operator is analytic on `B_R(0)`. If `‖h‖ <= M` on the circle, then
+
+\[
+ \|P_Rh(z)\|\le\frac{R}{R-r}M
+ \quad(\|z\|\le r<R).
+\]
+
+In particular, the projection on radius `2 R` has operator bound `2`
+when evaluated at distance at most `R`. It reproduces a holomorphic
+input that is continuous on the closed disk.
+
+The error module defines the actual antiholomorphic derivative by
+
+\[
+ \bar\partial h(z)=\frac12\bigl(D_{\mathbb R}h(z)[1]
+                                      +iD_{\mathbb R}h(z)[i]\bigr).
+\]
+
+Suppose `R > 0`, `ε >= 0`, `h` is real `C¹` on an open neighborhood of
+the closed disk, and `‖barDerivative h z‖ <= ε` throughout that closed
+disk. The theorems `norm_projection_sub_center_le` and
+`norm_center_sub_projection_le` prove
+
+\[
+ \|P_Rh(0)-h(0)\|=\|h(0)-P_Rh(0)\|\le2R\varepsilon.
+\]
+
+The proof uses the real Green formula on a logarithmic rectangle to
+compare two concentric boundary projections, then shrinks the inner
+circle using continuity at zero. The relevant integrability follows
+from the real `C¹` input; a projection-error identity is not assumed.
+**This is a central estimate, at `z = 0`.** It does not yet bound
+`h(z) - P_R h(z)` at every interior point for the same fixed boundary
+operator, and it does not carry out the polydisk iteration required in
+20.3.
+
+### The completed final quantitative radial step
+
+`ControlledHolomorphicGauge` works with a finite-dimensional complex
+inner-product source and a complete complex inner-product target. Let
+`F` be analytic and nonzero on the ball, and let `g` be an analytic
+function with values in complex continuous linear forms. For the actual
+potential error
+
+\[
+ v_F(x)=\log\|F(x)\|^2-\pi\|x\|^2,
+\]
+
+assume the real derivative-defect bound
+
+\[
+ |D_{\mathbb R}v_F(x)[w]-2\Re(g(x)(w))|
+     \le\varepsilon\|w\|
+ \quad\text{for every }x\in B_R(0)\text{ and every }w.
+\]
+
+The regularity of `v_F` is derived from `F`; it is not an additional
+assumed potential. The functions
+
+\[
+ H(z)=\int_0^1g(tz)(z)\,dt,\qquad
+ G(z)=e^{-v_F(0)/2-H(z)}F(z)
+\]
+
+are actual definitions. The bundle `exists_controlled_lift` proves that
+`G` is holomorphic, nonzero, has exactly the same projective values as
+`F`, and satisfies
+
+\[
+ \left|\log\|G(z)\|^2-\pi\|z\|^2\right|
+     \le\varepsilon\|z\|.
+\]
+
+No closedness of the input form `g` is required. The form `g` and its
+derivative-defect estimate are inputs to this final radial step; neither
+a correcting holomorphic function `H` nor the normalized output is
+assumed. Constructing that input form from a small mixed Hessian is
+still part of the unfinished quantitative argument.
+
+### Why Lemma 20.3 is still open
+
+The new results do not prove the uniform conclusion
+`C(n,b) Q^C(n) exp(-b Q)` from the manuscript's mean-deficit hypothesis.
+Three substantial steps remain:
+
+1. **Uniform deficit control:** derive dimension-uniform local analytic
+   bounds from contraction and convert the small mean deficit to a
+   pointwise metric/Hessian bound by the Taylor and Markov estimates.
+2. **A lift on the required large domain:** construct a global nonzero
+   holomorphic homogeneous lift on the large polydisk. The local
+   affine-chart equivalence used in the qualitative contradiction does
+   not construct this global frame.
+3. **Interior projection and iteration:** prove the full interior
+   Cauchy--Pompeiu estimate for a fixed boundary projection and carry out
+   the coordinate projections on the polydisk, producing `g` and its
+   derivative-defect estimate from the mixed complex Hessian. The
+   central `2 R ε` estimate and the final radial `ε ‖z‖` estimate do not
+   supply this missing construction.
+
+The exact-flat obstruction is therefore a completed unnumbered argument,
+and the quantitative projection and radial results are completed
+ingredients. **The only completed numbered statement remains 20.9.**
+
 ## The manuscript's main Fourier bound
 
 The source fixes real Lebesgue measure on `C^n = R^(2n)`, the Fourier
@@ -542,9 +802,12 @@ Its stronger local assertion is a mean-deficit lower bound on **every**
 ball of radius `10 sqrt(n) Q^2`, for **every** admissible map. Constants
 are uniform in the map and target dimension. The main open steps are:
 
-1. **Lemma 20.3:** uniform affine charts, analytic continuation of the
-   metric coefficients, Taylor/Markov estimates, a local holomorphic lift,
-   and removal of the pluriharmonic part by Cauchy--Pompeiu.
+1. **Lemma 20.3:** uniform analytic bounds for the metric coefficients
+   and Taylor/Markov estimates, a global holomorphic lift on the required
+   large polydisk, and the full interior Cauchy--Pompeiu estimate with
+   coordinate iteration. The exact harmonic gauge, local affine-chart
+   model, central projection error, and final quantitative radial step
+   are now available; they do not prove this uniform small-deficit lemma.
 2. **Lemma 20.4:** the rectangle/subharmonic maximum-principle argument
    that turns a diagonal norm estimate into a two-point overlap estimate
    at separations of order `sqrt Q`.
@@ -580,7 +843,7 @@ conclusions of those remaining rows.
 |---|---|---|---|
 | 20.1 | `thm:exactpack32` | R:70 | Exact energy-gap exponents `pi/sqrt(3)`, `pi`, and `2 pi` in complex dimensions 1, 4, and 12. |
 | 20.2 | `thm:rms33` | R:106 | Optimal quadratic flatness, including the leading constant `pi mu sqrt(K)`. |
-| 20.3 | `lem:lift32` | R:159 | A uniformly controlled holomorphic gauge on a nearly flat ball. |
+| 20.3 | `lem:lift32` | R:159 | **Open:** a uniformly controlled holomorphic gauge on a nearly flat ball. The exact-flat obstruction and specified quantitative ingredients are proved separately. |
 | 20.4 | `lem:strip32` | R:251 | Polarization and overlap control up to a growing separation. |
 | 20.5 | `thm:transfer32` | R:324 | Transfer from an admissible Fourier test to the projective density gap. |
 | 20.6 | `prop:eight32` | R:397 | Periodic lower examples from polarized lattices, including E8 and Leech. |
@@ -628,7 +891,7 @@ conclusions of those remaining rows.
 |---|---|
 | 20.1 | 20.3--20.5; theta constructions 20.6--20.7; sharp Fourier certificates in real dimensions 2, 8, 24. |
 | 20.2, 20.12 | Local reduction 20.8, Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
-| 20.3--20.5 | Genuine projective maps and pullback metrics; uniform complex-analytic estimates; Fourier positivity; overlap-volume bounds; Fubini and asymptotic optimization. |
+| 20.3--20.5 | The local affine-chart model and intrinsic directional metric are available. Uniform complex-analytic estimates, a global lift on the large domain, full interior projection and iteration, growing-separation overlap control, and asymptotic optimization remain; Fourier positivity, overlap-volume bounds, and the numerical integral comparison are proved ingredients. |
 | 20.6--20.7 | Polarized lattices and theta sections; reproducing kernels; exact dimension `q^n`; periodic averaging and contraction by rescaling. |
 | 20.8--20.11 | 20.9 is proved. The remaining results require harmonic-map monotonicity for unrestricted maps, local gauges, approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
@@ -774,6 +1037,13 @@ certificate neither verifies the degree-167 construction in 20.21 nor
 supplies the sharp Fourier inputs required by 20.1.
 
 ## Remaining analytic and geometric targets
+
+The qualitative exact-flat obstruction is complete in the explicit local
+projective-chart model. The next quantitative gauge target is still
+20.3: uniform mean-to-pointwise control, the holomorphic lift on the
+required large polydisk, and full interior projection with coordinate
+iteration. The central Cauchy estimate and the final radial estimate
+proved above cover only their stated portions of this chain.
 
 With Lemma 20.9 complete, the adjacent unresolved analytic inputs are
 the metric reduction in 20.8 and the shell estimate in 20.10, followed by
