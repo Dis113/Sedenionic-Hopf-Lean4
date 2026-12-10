@@ -15,6 +15,16 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Concentration.lean": [
+        "ConcentrationAlgebra", "ConcentrationMultiplier", "ConcentrationDensity",
+        "ConcentrationIntegral", "ConcentrationLower", "ConcentrationUpper",
+        "ConcentrationBand", "Chapter20Concentration", "Chapter20ConcentrationExamples",
+    ],
+    "AuditChapter20Kissing.lean": [
+        "KissingBoxes", "KissingSlope", "LatticeShift", "LatticeKissing",
+        "TriangularShell", "E8ShellCount", "E8Shell", "Chapter20QuadraticLower",
+        "Chapter20LeechLower",
+    ],
     "AuditChapter20WindowDerivative.lean": [
         "WindowNorm", "WindowMatrix", "WindowSymbol", "WindowDerivatives",
         "WindowPhysical", "WindowStep", "WindowIteration", "WindowCommutator",

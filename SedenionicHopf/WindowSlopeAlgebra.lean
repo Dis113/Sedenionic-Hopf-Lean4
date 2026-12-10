@@ -68,7 +68,8 @@ private theorem error_factor (hL : 0 ≤ L) (hH : 0 ≤ H) (hQ : 1 ≤ Q) :
     _ = 1 + (L + H + L * (H / Q)) / Q := by ring
     _ ≤ _ := by gcongr
 
-private theorem metric (hL : 0 ≤ L) (hH : 0 ≤ H) (hQ : 1 ≤ Q)
+/-- Cancel the Gaussian volume and combine the centering and window losses. -/
+theorem metric (hL : 0 ≤ L) (hH : 0 ≤ H) (hQ : 1 ≤ Q)
     (hE : 0 ≤ E) (hV : 0 < V) (hm : M ≤ (1 + H / Q) * V * E ^ 2)
     (hw : π * Real.sqrt V * Real.sqrt X ≤
       (1 + L / (Q * Real.sqrt Q)) * Real.sqrt M +
