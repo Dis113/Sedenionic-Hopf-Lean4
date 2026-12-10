@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-10",
+  "version": "4.15",
+  "parent": "61c12196e6a021333131b5f73108e919023afb7b",
+  "parent_pr": 14,
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "scope": "All Chapter 20 targets, the individual audit of the new modules, source coverage, joint axiom traversal, and independent integer checks. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [
+    "20.11"
+  ],
+  "complete_chapter_results": 10,
+  "chapter_build": {
+    "module_targets": 241,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "WindowNorm",
+      "WindowMatrix",
+      "WindowSymbol",
+      "WindowDerivatives",
+      "WindowPhysical",
+      "WindowStep",
+      "WindowIteration",
+      "WindowCommutator",
+      "WindowTail",
+      "WindowBand",
+      "WindowTailBound",
+      "Chapter20WindowDerivative",
+      "WindowSlopeAlgebra",
+      "Chapter20LocalSlope",
+      "QuadraticBall",
+      "QuadraticAverage",
+      "Chapter20Slope"
+    ],
+    "reused_parent_targets": 224,
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20WindowDerivative.lean": {
+      "output": "WindowDerivative.txt",
+      "count": 51,
+      "check_axioms_exit": 0
+    }
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "chapter_coverage": {
+    "public_declarations": 1574,
+    "modules": 241,
+    "audits": 19,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 279,
+    "audits": 40,
+    "records": 1960,
+    "distinct": 1907
+  },
+  "source_files": 327,
+  "log_and_hash_file_sha256": {
+    "WindowDerivative.txt": "692ab16a8d2be54f77efbe241770f4afd18de0591030e5075802b53e0f8ecc95",
+    "build.txt": "79ef1e4bf5360fd07148171b560d96128a6fbfd9ac2a9dccc41049468cbe3237",
+    "coverage.txt": "b80a2d2b280fc3d115882e0d717c9e21abfe9315485395aee3a469f2048c8464",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "d161ca12b182e6007ebce878d785a70e4b047162ef052d2f498c0ec7d969acf7",
+    "local-olean-sha256.txt": "1c4ea3ad4b825fda1a0c747622f34a89081590cc5a968fdd994c1ab89d07490f",
+    "source-sha256.txt": "ad78847d6100af919ac1a0066503ee47028bd8368e93029acb718444cda9f748"
+  }
+}

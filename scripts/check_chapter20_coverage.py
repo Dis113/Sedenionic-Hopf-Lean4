@@ -15,6 +15,12 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20WindowDerivative.lean": [
+        "WindowNorm", "WindowMatrix", "WindowSymbol", "WindowDerivatives",
+        "WindowPhysical", "WindowStep", "WindowIteration", "WindowCommutator",
+        "WindowTail", "WindowBand", "WindowTailBound", "Chapter20WindowDerivative",
+        "WindowSlopeAlgebra", "Chapter20LocalSlope", "QuadraticBall", "QuadraticAverage", "Chapter20Slope",
+    ],
     "AuditChapter20ShellCost.lean": [
         "ShellMatrixScalar", "ShellMatrixFubini", "ShellMatrixTest",
         "ShellScalarMultiplier", "ShellScalarComparison", "ShellScalarWindow",

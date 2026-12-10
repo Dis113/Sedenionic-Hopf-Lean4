@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Nine results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
+**Ten results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -13,8 +13,9 @@
 | Lemma 20.9 | [`Chapter20GaussianCorrelation.lemma_20_9_complex`](../SedenionicHopf/Chapter20GaussianCorrelation.lean) and `window_deconvolved_norm_sq_integral_le` | Both Gaussian identities, integrability, total mass and window estimate |
 | Corollary 20.9a | [`Chapter20MatrixMass.corollary_20_9a_complex`](../SedenionicHopf/Chapter20MatrixMass.lean) | Matrix mass, equality cases, a sharper rank bound and the improved window estimate |
 | Lemma 20.10 | [`Chapter20Shell.lemma_20_10`](../SedenionicHopf/Chapter20Shell.lean) and `projective` | Frequency cost at the sign change, for the actual trace density and each input of 20.8 |
+| Theorem 20.11 | [`Chapter20Slope.theorem_20_11`](../SedenionicHopf/Chapter20Slope.lean) | Sharp slope coefficient in the local estimate on every open ball and the global lower limit for the quadratic cost |
 
-The other 38 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 37 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -193,7 +194,7 @@ as shell weight. This form does not require radial symmetry. The radial
 statement applies to an admissible radial test directly and requires no
 construction of a rotational average.
 
-## The spectral part of Theorem 20.11
+## Theorem 20.11 and the quadratic error
 
 Suppose $r(1)=0$ and $r'(1)<0$. Set $t=1/\pi$.
 [SlopeTaylor](../SedenionicHopf/SlopeTaylor.lean) derives the required
@@ -217,9 +218,71 @@ whose squared Hilbert–Schmidt error is integrable there and whose normalized
 quadratic error obeys $E\le A Q e^{-BQ}$.
 For each prescribed order $j$, one center and lift realize the weighted
 metric upper bound, linearization to order $j$ and the spectral lower
-bound above. **Theorem 20.11 remains partial.** The weighted derivative
-estimate `eq:windowder33`, the passage to the sharp local metric inequality
-and the final averaging argument for the global lower limit are still open.
+bound above.
+
+### Weighted derivative estimate at R:1000–1034
+
+Write $U=W\theta$ and $v$ for the lift potential. For $Q\ge1$,
+[WindowDerivatives.uniform](../SedenionicHopf/WindowDerivatives.lean)
+bounds every derivative of order $i\le k$ along real directions of norm
+at most one by $C_k Q^{-i} W$. Indeed, in $U(x+Qy)/W(x)$ the variables
+$x/Q^2$ and $1/Q$ stay in a fixed compact set on the support at $y=0$.
+The rescaled profile has bounded derivatives there.
+
+[WindowSymbol.bound](../SedenionicHopf/WindowSymbol.lean) uses integration
+by parts on compactly supported products. For each mixed Hessian entry
+the main symbol has magnitude $\pi^2|\xi_j||\xi_k|$ before division by
+$\pi$. Contracting against $|\xi_j||\xi_k|$ and applying Cauchy–Schwarz
+retains coefficient one. [WindowPhysical.bound](../SedenionicHopf/WindowPhysical.lean)
+uses Parseval and the lift identity for the actual discrepancy form.
+Only the derivative terms pay the dimension factor from the coordinate
+sums in [WindowStep.step](../SedenionicHopf/WindowStep.lean).
+
+On the expanded annulus, the first commutation gains $Q^{-1/2}$ from
+the inverse multiplier and $Q^{-1}$ from the window. The finite
+[iteration](../SedenionicHopf/WindowCommutator.lean) keeps the first
+gain in full and needs just $Q^{-1}$ per subsequent step. For input
+$|v|\le C Q^p e^{-BQ}$ and a prescribed $j$, the proof takes
+$m=p+2+j$ inner steps and controls derivatives through order $2(m+1)$.
+[WindowTail.negligible](../SedenionicHopf/WindowTail.lean) controls
+the Gaussian and linearization remainder on the same annulus.
+For fixed $t\ge0$, $R^2=\mu Q+t$ with $\mu>0$, and
+$0<B<\pi/(32\kappa^2)$, the result is
+
+$$
+\pi\left(\int_{\mathcal A}\lVert\xi\rVert^4 |\widehat b(\xi)|^2\,d\xi\right)^{1/2}
+\le \left(1+\frac{L}{Q\sqrt Q}\right)
+\left(\int_{B_T}W^2\lVert M_f-I\rVert_{\rm HS}^2\right)^{1/2}
++K\sqrt V Q^{-j}e^{-BQ}.
+$$
+
+[Chapter20WindowDerivative.uniform](../SedenionicHopf/Chapter20WindowDerivative.lean)
+proves this for every fixed $j$. Its specialization `windowder33` takes
+$j=1$. The energy used in Lean is the integral on the left divided by $V$
+before taking the square root.
+
+### Local and global conclusions
+
+[Chapter20LocalSlope.local_lower](../SedenionicHopf/Chapter20LocalSlope.lean)
+chooses $\kappa=\sqrt{\pi/(64B)}$ and compares the two inequalities at
+the same center. With $L_*=\pi\mu\sqrt{2n r(0)/(-r'(1))}$ it gives
+$E\ge(L_*-F/Q)Qe^{-BQ}$ with a single $F$ for all sufficiently large
+dimensions and all maps. [QuadraticBall.lower](../SedenionicHopf/QuadraticBall.lean)
+transfers this to every center, including infinite quadratic integrals
+at the boundary of an open ball.
+
+[QuadraticAverage.finite_radius](../SedenionicHopf/QuadraticAverage.lean)
+transfers a uniform bound $\delta$ at radius $r$ to
+$\delta(1-r/T)^n$ at every larger radius $T$. The loss vanishes uniformly
+in the center. The proof takes the infimum over centers, then the lower
+limit in $T$, then the infimum over entire holomorphic maps. Extended
+nonnegative reals permit infinite individual lower limits. A constant
+map proves finiteness of the optimal cost for $d>0$.
+[Chapter20Slope.theorem_20_11](../SedenionicHopf/Chapter20Slope.lean)
+combines the local statement with
+$\liminf_{d\to\infty}\mathcal E_{n,d}/(Qe^{-BQ})\ge L_*$.
+The [verification record](../verification/2026-12-10-slope/manifest.json)
+covers both conclusions.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -1791,7 +1854,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.9 | `lem:gauss33` | R:806 | **Complete.** Both exact correlation identities for the actual Bargmann integral, spectral integrability, the sharp total integral estimate, and the explicit contextual window bound. |
 | 20.9a | `ext:mass415` | R:889 | **Complete.** Matrix mass identity, both equality cases, the window constant 32^n and a rank refinement. |
 | 20.10 | `lem:shell33` | R:950 | **Complete.** The actual radial shell bound and the application to all three inputs of 20.8. |
-| 20.11 | `thm:slope33` | R:1036 | **Partial.** Spectral lower bound on the expanded annulus at the Gaussian center. The metric and global implications remain open. |
+| 20.11 | `thm:slope33` | R:1036 | **Complete.** The local bound holds on every radius-Q³ ball. The global lower limit has the same sharp slope coefficient. |
 | 20.12 | `cor:concentrate33` | R:1131 | Quantitative spectral concentration for nearly optimal maps. |
 | 20.13 | `thm:mean33` | R:1175 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. |
 | 20.14 | `thm:restrict33` | R:1290 | Intermediate planar bound of order `d^(3/4) exp(-Bd)`. |
@@ -1833,10 +1896,10 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | Results | Essential dependencies |
 |---|---|
 | 20.1 | 20.3–20.7 give all three lower rates and the conditional limits. Sharp Fourier witnesses in real dimensions 2, 8 and 24 remain open. |
-| 20.2, 20.12 | Local reduction 20.8 (proved), Gaussian correlation 20.9 (proved), shell cost 20.10 (proved), slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
+| 20.2, 20.12 | Local reduction 20.8 (proved), Gaussian correlation 20.9 (proved), shell cost 20.10 (proved), slope bound 20.11 (proved), theta upper examples, Poisson summation, and shortest-shell counts. |
 | 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
 | 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
-| 20.8--20.11 | 20.8 through 20.10 and localization are proved. The weighted derivative estimate and the metric implications of 20.11 remain. |
+| 20.8--20.11 | Proved, including Gaussian localization, the commutator estimate and global averaging. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
@@ -1983,12 +2046,12 @@ supplies the sharp Fourier inputs required by 20.1.
 
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
-The next analytic target is the weighted window derivative estimate in
-the proof of 20.11. The shell result and the centered spectral estimate
-above give the other side of that comparison.
+The next quadratic targets are the Poisson summation and slope identity
+for sharp lattice tests in 20.2 and the quantitative concentration estimate
+of 20.12. The slope lower bound alone does not give matching upper examples.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
-20.8--20.20 still requires the derivative, restriction,
+20.13--20.20 still requires the first-moment, restriction,
 packet, and damping estimates, and their combination with the proved
 Gaussian correlation lemma. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,

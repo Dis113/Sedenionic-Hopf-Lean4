@@ -1,0 +1,4 @@
+source SHA-256: f6e18846738c0de6db88f36118c91dc506ac8437ad08b856b76082e376fea820
+PASS: 4096 exact integer left-action entries
+PASS: 34816 exact integer Gram entries at 136 quadratic interpolation points
+Independent recursive algebra check; not a Lean proof certificate.
