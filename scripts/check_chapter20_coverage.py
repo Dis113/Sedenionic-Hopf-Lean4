@@ -15,6 +15,17 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Polarization.lean": [
+        "RectangleMaximum", "PolarizationLine", "GrowingPolarization",
+        "PolarizationScale", "Chapter20Polarization",
+    ],
+    "AuditChapter20Transfer.lean": [
+        "ProjectiveTranslation", "ProjectiveCapacity", "CapacityMonotone",
+        "CapacityAllDimensions", "CapacityRate", "FourierMargin",
+        "FourierSeparation", "FourierTestMargin", "BallFourierBridge",
+        "Chapter20LocalGap", "Chapter20FourierTransfer", "Chapter20CapacityBounds",
+        "SharpRateReduction",
+    ],
     "AuditChapter20Mass.lean": [
         "BargmannMatrixMass", "MatrixMassSpectrum", "IntegratedMatrixOverlap",
         "BargmannWindowMass", "Chapter20MatrixMass",

@@ -1,0 +1,79 @@
+'SedenionicHopf.ProjectiveTranslation.directionalMetric_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveTranslation.translate_contractive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveTranslation.translate_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveTranslation.integral_ball_translate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveTranslation.translate_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.energy_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.meanDeficitAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.meanDeficitAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.maximalAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.maximalAverage_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.capacity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.limsup_maximalAverage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.capacity_le_of_mean_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.capacity_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectiveCapacity.capacity_le_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityMonotone.exists_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityMonotone.directionalMetric_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityMonotone.contractive_energy_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityMonotone.capacity_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityAllDimensions.deficit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityAllDimensions.capacity_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityAllDimensions.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityAllDimensions.all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityRate.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityRate.eventually_rate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityRate.rate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CapacityRate.rate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierMargin.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierMargin.radius_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierMargin.radius_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierMargin.eventually_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierSeparation.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierSeparation.shift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierSeparation.eventually_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTestMargin.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTestMargin.exponent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierTestMargin.eventually_test_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallFourierBridge.quantitative_fourier_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20LocalGap.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20LocalGap.bound_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20LocalGap.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20LocalGap.correction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20LocalGap.correction_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20LocalGap.eventually_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20LocalGap.eventually_local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20FourierTransfer.eventually_capacity_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20FourierTransfer.theorem_20_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20FourierTransfer.rate_le_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20FourierTransfer.elementaryExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20FourierTransfer.elementary_capacity_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20FourierTransfer.elementary_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20FourierTransfer.planar_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20CapacityBounds.fourier_bound_all_dimensions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20CapacityBounds.capacity_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20CapacityBounds.elementary_all_dimensions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20CapacityBounds.planar_all_dimensions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.SharpRateReduction.liminf_of_lattice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SharpRateReduction.limit_of_lattice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

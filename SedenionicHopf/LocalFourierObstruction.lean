@@ -9,9 +9,9 @@ For actual homogeneous coordinates on an actual Euclidean ball, the
 Fourier lower bound, the overlap-volume identity, the first-moment boundary
 estimate, and the Gaussian upper bound give an explicit numerical
 inequality. No asymptotic error term or auxiliary integral inequality is
-assumed. The Gaussian overlap estimate itself remains an input: deriving
-it from a contractive holomorphic map is the unfinished geometric part of
-the manuscript's Theorem 20.5.
+assumed. The Gaussian overlap estimate is an input to this integral argument.
+Chapter20LocalGap derives it from a small mean metric deficit and
+holomorphic contractivity in the proof of Theorem 20.5.
 -/
 
 namespace SedenionicHopf.LocalFourierObstruction

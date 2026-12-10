@@ -1,0 +1,75 @@
+'SedenionicHopf.BallAverages.ballIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallAverages.integrable_ballIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallAverages.integral_ballIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallAverages.ballIndicator_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallAverages.integrableOn_ball_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallAverages.integral_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallAverages.volume_real_ball_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallAverages.volume_real_ball_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallAverages.average_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallAverages.uniform_average_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallAverages.uniform_energy_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.ballOverlapRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.ballOverlapRatio_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.ballOverlapRatio_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.inner_ball_subset_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.ballOverlapRatio_loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.ballOverlapRatio_loss_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.overlapRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.overlapRatio_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.overlapRatio_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.overlapRatio_loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.measurable_ballOverlapRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.measurable_overlapRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.integrable_mul_overlapRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BallOverlap.weighted_overlap_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.KernelBallIntegral.kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.KernelBallIntegral.weighted_overlap_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.KernelBallIntegral.integral_kernel_eq_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.KernelBallIntegral.scaled_kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.KernelBallIntegral.scaled_weighted_overlap_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.KernelBallIntegral.integral_scaled_kernel_eq_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianOverlap.unitGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.unitGaussian_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.unitGaussian_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.integrable_unitGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.integral_unitGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.difference_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.difference_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.envelope_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.envelope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.envelope_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianOverlap.projector_integral_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.LocalFourierObstruction.ballMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LocalFourierObstruction.ballMeasure_isFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LocalFourierObstruction.ballMeasure_real_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.LocalFourierObstruction.ballMeasure_le_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.LocalFourierObstruction.firstMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LocalFourierObstruction.firstMoment_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.LocalFourierObstruction.firstMoment_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.LocalFourierObstruction.integral_real_eq_fourier_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.LocalFourierObstruction.scalar_integral_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.LocalFourierObstruction.quantitative_fourier_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

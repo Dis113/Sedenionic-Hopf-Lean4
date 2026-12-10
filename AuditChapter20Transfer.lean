@@ -1,0 +1,76 @@
+import SedenionicHopf.Chapter20CapacityBounds
+import SedenionicHopf.SharpRateReduction
+
+#print axioms SedenionicHopf.ProjectiveTranslation.directionalMetric_translate
+#print axioms SedenionicHopf.ProjectiveTranslation.translate_contractive
+#print axioms SedenionicHopf.ProjectiveTranslation.translate_deficit
+#print axioms SedenionicHopf.ProjectiveTranslation.integral_ball_translate
+#print axioms SedenionicHopf.ProjectiveTranslation.translate_mean
+
+#print axioms SedenionicHopf.ProjectiveCapacity.energy
+#print axioms SedenionicHopf.ProjectiveCapacity.energy_nonneg
+#print axioms SedenionicHopf.ProjectiveCapacity.energy_le_one
+#print axioms SedenionicHopf.ProjectiveCapacity.meanDeficitAt
+#print axioms SedenionicHopf.ProjectiveCapacity.meanDeficitAt_zero
+#print axioms SedenionicHopf.ProjectiveCapacity.maximalAverage
+#print axioms SedenionicHopf.ProjectiveCapacity.capacity
+#print axioms SedenionicHopf.ProjectiveCapacity.maximalAverage_nonneg
+#print axioms SedenionicHopf.ProjectiveCapacity.capacity_nonneg
+#print axioms SedenionicHopf.ProjectiveCapacity.limsup_maximalAverage_le
+#print axioms SedenionicHopf.ProjectiveCapacity.capacity_le_of_mean_deficit
+#print axioms SedenionicHopf.ProjectiveCapacity.capacity_le_one
+#print axioms SedenionicHopf.ProjectiveCapacity.capacity_le_of_local
+
+#print axioms SedenionicHopf.CapacityMonotone.exists_isometry
+#print axioms SedenionicHopf.CapacityMonotone.directionalMetric_isometry
+#print axioms SedenionicHopf.CapacityMonotone.contractive_energy_isometry
+#print axioms SedenionicHopf.CapacityMonotone.capacity_mono
+
+#print axioms SedenionicHopf.CapacityAllDimensions.deficit_one
+#print axioms SedenionicHopf.CapacityAllDimensions.capacity_one
+#print axioms SedenionicHopf.CapacityAllDimensions.gap_pos
+#print axioms SedenionicHopf.CapacityAllDimensions.all_dimensions
+
+#print axioms SedenionicHopf.CapacityRate.rate
+#print axioms SedenionicHopf.CapacityRate.eventually_rate_bounds
+#print axioms SedenionicHopf.CapacityRate.rate_nonneg
+#print axioms SedenionicHopf.CapacityRate.rate_le
+
+#print axioms SedenionicHopf.FourierMargin.radius
+#print axioms SedenionicHopf.FourierMargin.radius_pos
+#print axioms SedenionicHopf.FourierMargin.radius_sq
+#print axioms SedenionicHopf.FourierMargin.eventually_margin
+
+#print axioms SedenionicHopf.FourierSeparation.shift
+#print axioms SedenionicHopf.FourierSeparation.shift_pos
+#print axioms SedenionicHopf.FourierSeparation.eventually_overlap
+
+#print axioms SedenionicHopf.FourierTestMargin.exponent
+#print axioms SedenionicHopf.FourierTestMargin.exponent_pos
+#print axioms SedenionicHopf.FourierTestMargin.eventually_test_margin
+
+#print axioms SedenionicHopf.BallFourierBridge.quantitative_fourier_obstruction
+
+#print axioms SedenionicHopf.Chapter20LocalGap.bound
+#print axioms SedenionicHopf.Chapter20LocalGap.bound_pos
+#print axioms SedenionicHopf.Chapter20LocalGap.correction
+#print axioms SedenionicHopf.Chapter20LocalGap.correction_eq
+#print axioms SedenionicHopf.Chapter20LocalGap.correction_pos
+#print axioms SedenionicHopf.Chapter20LocalGap.eventually_field
+#print axioms SedenionicHopf.Chapter20LocalGap.eventually_local_gap
+
+#print axioms SedenionicHopf.Chapter20FourierTransfer.eventually_capacity_bound
+#print axioms SedenionicHopf.Chapter20FourierTransfer.theorem_20_5
+#print axioms SedenionicHopf.Chapter20FourierTransfer.rate_le_exponent
+#print axioms SedenionicHopf.Chapter20FourierTransfer.elementaryExponent
+#print axioms SedenionicHopf.Chapter20FourierTransfer.elementary_capacity_bound
+#print axioms SedenionicHopf.Chapter20FourierTransfer.elementary_rate
+#print axioms SedenionicHopf.Chapter20FourierTransfer.planar_rate
+
+#print axioms SedenionicHopf.Chapter20CapacityBounds.fourier_bound_all_dimensions
+#print axioms SedenionicHopf.Chapter20CapacityBounds.capacity_lt_one
+#print axioms SedenionicHopf.Chapter20CapacityBounds.elementary_all_dimensions
+#print axioms SedenionicHopf.Chapter20CapacityBounds.planar_all_dimensions
+
+#print axioms SedenionicHopf.SharpRateReduction.liminf_of_lattice_bound
+#print axioms SedenionicHopf.SharpRateReduction.limit_of_lattice_bound
