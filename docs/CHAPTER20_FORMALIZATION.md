@@ -9,10 +9,15 @@ admissible Schwartz test. These results do not yet prove the manuscript's
 holomorphic capacity theorems.
 
 The unnumbered qualitative obstruction to an exactly flat projective
-metric is now complete for actual `Projectivization` values in an explicit
-local affine-chart model. Quantitative ingredients for 20.3 have also been
-added, but **Lemma 20.3 remains open**. This progress does not increase the
-count of completed numbered results.
+metric is complete for actual `Projectivization` values in an explicit
+local affine-chart model. The quantitative construction now takes an
+actual pointwise metric-deficit bound and a supplied analytic nonzero
+homogeneous lift to an explicit controlled lift. Its exponential estimate
+has a target-dimension threshold uniform in the supplied lift. **Lemma
+20.3 remains open:** the uniform mean-to-pointwise estimate and the
+construction of the initial lift on the required large domain are still
+missing. This progress does not increase the count of completed numbered
+results; the other 41 statements besides 20.3 and 20.9 also remain open.
 
 ## Verification snapshots
 
@@ -41,18 +46,39 @@ and the
 passed. The two historical extensions together comprise **27 modules
 and 376 audited public declarations**.
 
-The holomorphic-gauge extension adds **13 modules and 137 public
-declarations**, bringing the Chapter 20 coverage to **40 modules and
-513 audited public declarations**. The final combined local build passed
+The historical holomorphic-gauge extension adds **13 modules and 137
+public declarations**, bringing that Chapter 20 snapshot to **40 modules
+and 513 audited public declarations**. The final combined local build passed
 without warnings, and `AuditChapter20Holomorphic.lean` exhaustively
 checked all 137 declarations with only `propext`, `Classical.choice`, and
 `Quot.sound`. The
 [holomorphic-gauge verification package](../verification/2026-12-10-holomorphic-gauge/manifest.json)
 records these results, 111 file hashes, and the unchanged 89 parent
-sources. Full remote CI for this new extension is a separate publication
-gate; it is not covered by the successful historical Gaussian-correlation
-jobs. The [verification ledger](../VERIFICATION.md) tracks these evidence
-snapshots separately.
+sources. Its published head is
+`baf6f7ce84f8290bf4a3f73349a42eda40e59f7c`. Both the
+[branch full CI](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48442714636/job/148798315328)
+and the
+[pull-request full CI](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48442728595/job/148798364641)
+passed, with their full logs checked. The merge commit is
+`85d145d9dda5080f573fdb1109dda60b1eacdf9c`; its tree
+`555c5717aff71f260327c87d82795d131c1e7290` is identical to the published
+head's tree.
+
+The Cauchy/gauge continuation adds **15 modules and 107 public
+declarations**, bringing the current Chapter 20 source coverage to **55
+modules and 620 audited public declarations**. The combined build through
+`Chapter20ExponentialGauge` passed cleanly, completing all 2,851 build
+stages. The exhaustive `AuditChapter20Cauchy.lean` run also passed with
+exit code zero; the checker accepted exactly 107 declarations, using only
+`propext`, `Classical.choice`, and `Quot.sound`. The current
+repository inventory is **93 modules and 26 audit files**, with **1,006
+audit records covering 953 distinct declarations**. The new
+[Cauchy/gauge verification package](../verification/2026-12-10-cauchy-gauge/manifest.json)
+records these results, 127 file hashes, and the check that all 103 parent
+module and audit files are unchanged. Publication and full remote CI for
+this continuation are separate gates. The
+[verification ledger](../VERIFICATION.md) tracks these snapshots
+separately.
 
 The integral version of v4.13 contains **43 numbered results, 20.1--20.43**.
 The last result is Corollary 20.43, not an unnumbered consequence of
@@ -689,10 +715,10 @@ The proof uses the real Green formula on a logarithmic rectangle to
 compare two concentric boundary projections, then shrinks the inner
 circle using continuity at zero. The relevant integrability follows
 from the real `C¹` input; a projection-error identity is not assumed.
-**This is a central estimate, at `z = 0`.** It does not yet bound
-`h(z) - P_R h(z)` at every interior point for the same fixed boundary
-operator, and it does not carry out the polydisk iteration required in
-20.3.
+These historical theorems record the center case. The Cauchy/gauge
+continuation below now proves the same bound at every interior point for
+the same fixed boundary operator and carries out the finite polydisk
+iteration required in 20.3.
 
 ### The completed final quantitative radial step
 
@@ -734,32 +760,247 @@ are actual definitions. The bundle `exists_controlled_lift` proves that
 No closedness of the input form `g` is required. The form `g` and its
 derivative-defect estimate are inputs to this final radial step; neither
 a correcting holomorphic function `H` nor the normalized output is
-assumed. Constructing that input form from a small mixed Hessian is
-still part of the unfinished quantitative argument.
+assumed. The continuation below constructs this input form from the
+actual mixed Hessian and derives that Hessian bound from the actual
+pointwise metric deficit.
+
+## Pointwise metric deficit to an explicit controlled lift
+
+The Cauchy/gauge continuation completes the latter part of the proof of
+20.3 at R:224--248. It includes the metric-to-Hessian calculation, full
+interior Cauchy error, finite coordinate iteration, joint holomorphic
+regularity, the radial normalization, and absorption of a polynomial
+factor into a slower exponential. The initial analytic nonzero lift and
+the pointwise deficit bound are explicit input hypotheses.
+
+### Public module boundary: 15 modules
+
+| New module | Public declarations | Mathematical content |
+|---|---:|---|
+| `CauchyInteriorError` | 4 | Error at every interior point for the same fixed boundary circle, obtained from the actual antiholomorphic derivative. |
+| `CauchyParameter` | 13 | Parametric continuity, differentiation under the actual circle integral, joint derivative formulas, and complex `C¹` regularity. |
+| `CauchyPolydisk` | 16 | Literal finite coordinate iteration, continuity, operator bound `2^n`, and error `4 R (2^n - 1) ε`. |
+| `CauchyPolydiskAnalytic` | 4 | Joint complex differentiability and complex `C¹` regularity of the iterated projection from continuous boundary data. |
+| `WirtingerCovector` | 10 | The actual complex covector `∂v` from the real Fréchet derivative, its norm, regularity, and real derivative identity. |
+| `MixedComplexHessian` | 6 | The actual mixed Hessian, its Hermitian symmetry, and its equality with the antiholomorphic derivative of the covector on affine complex lines. |
+| `EuclideanWirtinger` | 6 | Coordinate slices of the actual Euclidean covector and their antiholomorphic derivative estimates. |
+| `ProjectedCovector` | 7 | The actual projected covector field and its Euclidean operator-norm approximation from a mixed-Hessian bound. |
+| `ControlledCovectorGauge` | 3 | The holomorphic radial normalization and its norm error from a covector operator-norm approximation. |
+| `FubiniStudyHessian` | 7 | Exact identities between the actual mixed Hessian, affine-line Laplacian, and directional Fubini--Study metric. |
+| `HermitianTraceBound` | 6 | The actual normalized energy and trace deficit, positivity, and an explicit Euclidean covector bound from that trace. |
+| `Chapter20CauchyGauge` | 9 | The explicit Cauchy/radial gauge from an actual mixed-Hessian bound, with error `8 (2^n - 1) R² η`. |
+| `Chapter20PointwiseGauge` | 4 | The constructed lift from the actual pointwise metric deficit, with constant `16 π n² (2^n - 1)`. |
+| `ExponentialAbsorption` | 8 | Real-power/exponential limits and target-dimension thresholds uniform over families sharing a common error bound. |
+| `Chapter20ExponentialGauge` | 4 | Gaussian normalization with a dimension threshold chosen before the domain and actual lift. |
+| **Total** | **107** | **15 modules; definitions are included and abbreviations are excluded.** |
+
+### Actual input metric, covector, and Hessian
+
+Let `V = EuclideanSpace ℂ (Fin n)`, with `n >= 1`, and let `E` be a
+complete complex inner-product space. Suppose that `U` is an open
+neighborhood of the closed coordinate polydisk of radius `2 R`, where
+`R > 0`, and that `F : V → E` is analytic and nonzero throughout `U`.
+Write `e_j` for the standard unit coordinate vectors. The definitions
+`energyDensity` and `traceDeficit` use the actual directional metric:
+
+\[
+ e_F(x)=\frac1n\sum_{j=1}^n m_F(x;e_j),\qquad
+ \delta_F(x)=1-e_F(x),\qquad
+ \operatorname{traceDeficit}_F(x)=n\delta_F(x).
+\]
+
+Here `m_F(x;u)` is `DirectionalFubiniStudy.directionalMetric F x u`,
+computed from the actual complex Fréchet derivative of `F`. Its
+invariance under a change of nonzero holomorphic lift was proved in the
+preceding extension. The new input conditions, throughout the closed
+polydisk of radius `2 R`, are
+
+\[
+ m_F(x;u)\le\|u\|^2\quad\text{for every }u,\qquad
+ \delta_F(x)\le\varepsilon,\qquad \varepsilon\ge0.
+\]
+
+For `v = log ‖F‖² - π ‖x‖²`, real `C²` regularity follows from the
+analytic nonzero lift. `WirtingerCovector.covector` is the actual
+continuous complex-linear form
+
+\[
+ \alpha_v(x)(w)=\frac12\bigl(D_{\mathbb R}v(x)[w]
+                          -iD_{\mathbb R}v(x)[iw]\bigr),\qquad
+ D_{\mathbb R}v(x)[w]=2\Re\alpha_v(x)(w).
+\]
+
+The mixed Hessian is defined from the real second Fréchet derivative,
+with the factor `1/4` and the usual antiholomorphic first direction.
+The proved identity `barDerivative_affine_line_covector_apply` is
+
+\[
+ \bar\partial_\zeta\bigl(\alpha_v(x+\zeta u)\bigr)(w)
+       =H_v(x+\zeta u;u,w).
+\]
+
+The metric calculation gives the exact diagonal relation
+
+\[
+ H_v(x;u,u)=\pi\bigl(m_F(x;u)-\|u\|^2\bigr).
+\]
+
+Consequently, `-H_v` is a positive Hermitian form with actual trace
+`π n δ_F`. Elementary polarization and the Euclidean coordinate norm
+bound then prove
+
+\[
+ |H_v(x;e_j,w)|\le2\pi n^2\varepsilon\,\|w\|.
+\]
+
+This estimate is deliberately not the optimal trace-to-operator bound;
+its explicit constant depends only on the source dimension. The target
+dimension does not occur. The norm on the covector space is the actual
+operator norm on `V →L[ℂ] ℂ`. Passing through `Fin n → ℂ` to perform
+coordinate integrals changes the presentation of the source coordinates,
+not the Euclidean norm used for covector values.
+
+### Full interior projection and finite iteration
+
+`CauchyInteriorError.norm_projection_sub_le` proves that for actual real
+`C¹` data on a neighborhood of the closed disk, with
+`‖barDerivative h‖ <= η` there,
+
+\[
+ \|P_Lh(z)-h(z)\|\le2L\eta\qquad(\|z\|<L).
+\]
+
+The boundary circle remains fixed as `z` varies. The proof contracts
+that circle toward the evaluation point and uses the real fundamental
+theorem of calculus and Fubini; the tangential derivative integrates to
+zero by periodicity. The hypotheses provide the regularity and
+integrability used in these steps. No Cauchy--Pompeiu error identity is
+assumed.
+
+`CauchyPolydisk.projection` recursively applies the actual boundary
+Cauchy integrals, one coordinate at a time. On the inner closed
+polydisk of radius `R`, the radius-`2 R` projection has operator bound
+`2` in each coordinate. Its proved finite iteration estimate is
+
+\[
+ \|P_1\cdots P_n h(z)-h(z)\|
+       \le4R(2^n-1)\eta,
+\]
+
+assuming the actual coordinate antiholomorphic derivatives of `h` are
+bounded by `η` on the closed polydisk of radius `2 R`. The proof uses
+the appropriate intermediate domains, with preceding coordinates on
+their outer circles and the remaining evaluation coordinates in the
+inner polydisk.
+
+`CauchyParameter` proves joint differentiation and continuity for the
+actual parameter-dependent integrals.
+`CauchyPolydiskAnalytic.contDiffOn_projection` then proves complex `C¹`
+regularity on the open polydisk from continuous original data on the
+closed polydisk. In particular, holomorphicity of the output is proved;
+the original field need not be holomorphic. For the actual covector,
+
+\[
+ g=P_1\cdots P_n\alpha_v,\qquad
+ \|g(z)-\alpha_v(z)\|\le4R(2^n-1)\eta.
+\]
+
+### Constructed lift and explicit error
+
+`Chapter20CauchyGauge.cauchyGauge` uses this actual projected field in
+the radial definitions
+
+\[
+ H(z)=\int_0^1g(tz)(z)\,dt,\qquad
+ G(z)=e^{-v(0)/2-H(z)}F(z).
+\]
+
+The resulting `G` is complex differentiable and nonzero on the
+Euclidean ball `B_R(0)`, and its actual `Projectivization` equals that
+of `F` at every point of the ball. No closedness of `g` is required.
+The real derivative identity for `α_v` and the radial integral give
+
+\[
+ \left|\log\|G(z)\|^2-\pi\|z\|^2\right|
+   \le8(2^n-1)R^2\eta.
+\]
+
+Substituting the proved metric-to-Hessian bound
+`η = 2 π n² ε`,
+`Chapter20PointwiseGauge.exists_controlled_lift_of_pointwise_deficit`
+concludes
+
+\[
+ \boxed{\left|\log\|G(z)\|^2-\pi\|z\|^2\right|
+       \le C_nR^2\varepsilon,\qquad
+       C_n=16\pi n^2(2^n-1).}
+\]
+
+The direct mixed-Hessian theorem also handles `n = 0`, where the source
+is a singleton and the error is zero. The normalized energy statements
+require `n >= 1`, as their energy definition divides by `n`.
+
+### A uniform target-dimension threshold
+
+`ExponentialAbsorption.dimensionScale n d` is the literal real power
+`Q = d^(1/n)`. For positive `n`, this scale tends to positive infinity
+as the natural target dimension `d` increases. The actual asymptotic
+limit of `Q^s exp(-(b-a) Q)` proves absorption of every fixed real-power
+factor when `a < b`.
+
+The theorem
+`Chapter20ExponentialGauge.exists_uniform_dimension_threshold` fixes
+`n >= 1`, `C >= 0`, real `s`, and `a < b`, and chooses a natural
+`d₀ >= 1` before the domain `U` or lift `F`. For every `d >= d₀`, set
+
+\[
+ Q=d^{1/n},\qquad R=Q^2.
+\]
+
+For every analytic nonzero lift `F : ℂ^n → ℂ^d` on an open
+neighborhood of the closed polydisk of radius `2 R`, satisfying
+contractivity and the common pointwise bound
+
+\[
+ \delta_F(x)\le C Q^s e^{-bQ}
+\]
+
+on that polydisk, the constructed normalization satisfies
+
+\[
+ \left|\log\|G(z)\|^2-\pi\|z\|^2\right|
+ \le C_nC Q^{s+4}e^{-bQ}\le e^{-aQ}
+ \quad(z\in B_{Q^2}(0)).
+\]
+
+The threshold depends only on `n, C, s, a, b`. It is uniform in both
+the chosen domain and the lift; an eventual inequality is not an input
+hypothesis. The manuscript's range `0 < a < b` is a specialization of
+the proved condition `a < b`. This closes the final polynomial-factor
+absorption step once the common pointwise deficit bound is available.
 
 ### Why Lemma 20.3 is still open
 
-The new results do not prove the uniform conclusion
-`C(n,b) Q^C(n) exp(-b Q)` from the manuscript's mean-deficit hypothesis.
-Three substantial steps remain:
+The new results start from a supplied analytic nonzero lift and a
+pointwise metric-deficit estimate. Two steps are still needed to obtain
+the manuscript's conclusion from its mean-deficit hypothesis:
 
-1. **Uniform deficit control:** derive dimension-uniform local analytic
-   bounds from contraction and convert the small mean deficit to a
-   pointwise metric/Hessian bound by the Taylor and Markov estimates.
-2. **A lift on the required large domain:** construct a global nonzero
-   holomorphic homogeneous lift on the large polydisk. The local
+1. **Uniform mean-to-pointwise deficit control:** derive
+   target-dimension-uniform local analytic bounds from contraction and
+   convert the small mean deficit into a common bound
+   `C(n,b) Q^s(n) exp(-b Q)` using the Taylor and Markov estimates.
+2. **The initial lift on the required large domain:** construct a
+   nonzero analytic homogeneous lift on a neighborhood of the closed
+   polydisk of radius `2 R` from the projective map itself. The local
    affine-chart equivalence used in the qualitative contradiction does
-   not construct this global frame.
-3. **Interior projection and iteration:** prove the full interior
-   Cauchy--Pompeiu estimate for a fixed boundary projection and carry out
-   the coordinate projections on the polydisk, producing `g` and its
-   derivative-defect estimate from the mixed complex Hessian. The
-   central `2 R ε` estimate and the final radial `ε ‖z‖` estimate do not
-   supply this missing construction.
+   not construct this lift on the whole required domain.
 
-The exact-flat obstruction is therefore a completed unnumbered argument,
-and the quantitative projection and radial results are completed
-ingredients. **The only completed numbered statement remains 20.9.**
+The actual metric-to-Hessian identity, full interior projection,
+finite iteration, holomorphic projected field, radial gauge, and uniform
+exponential absorption are now supplied by the Lean declarations above.
+They do not supply these two earlier inputs. **The only completed
+numbered statement remains 20.9; 20.3 and the other 41 numbered results
+remain open.**
 
 ## The manuscript's main Fourier bound
 
@@ -803,11 +1044,12 @@ ball of radius `10 sqrt(n) Q^2`, for **every** admissible map. Constants
 are uniform in the map and target dimension. The main open steps are:
 
 1. **Lemma 20.3:** uniform analytic bounds for the metric coefficients
-   and Taylor/Markov estimates, a global holomorphic lift on the required
-   large polydisk, and the full interior Cauchy--Pompeiu estimate with
-   coordinate iteration. The exact harmonic gauge, local affine-chart
-   model, central projection error, and final quantitative radial step
-   are now available; they do not prove this uniform small-deficit lemma.
+   and Taylor/Markov estimates converting the mean deficit to a
+   pointwise bound, and an initial analytic nonzero lift on the required
+   large polydisk. The actual metric/Hessian bridge, full interior
+   Cauchy projection, coordinate iteration, holomorphic radial gauge,
+   and uniform target-dimension threshold are now proved from these
+   two inputs; obtaining the inputs from the projective map remains open.
 2. **Lemma 20.4:** the rectangle/subharmonic maximum-principle argument
    that turns a diagonal norm estimate into a two-point overlap estimate
    at separations of order `sqrt Q`.
@@ -843,7 +1085,7 @@ conclusions of those remaining rows.
 |---|---|---|---|
 | 20.1 | `thm:exactpack32` | R:70 | Exact energy-gap exponents `pi/sqrt(3)`, `pi`, and `2 pi` in complex dimensions 1, 4, and 12. |
 | 20.2 | `thm:rms33` | R:106 | Optimal quadratic flatness, including the leading constant `pi mu sqrt(K)`. |
-| 20.3 | `lem:lift32` | R:159 | **Open:** a uniformly controlled holomorphic gauge on a nearly flat ball. The exact-flat obstruction and specified quantitative ingredients are proved separately. |
+| 20.3 | `lem:lift32` | R:159 | **Open:** the mean-to-pointwise deficit estimate and initial analytic lift remain. From a supplied lift and pointwise deficit, the explicit controlled gauge and uniform dimension threshold are proved. |
 | 20.4 | `lem:strip32` | R:251 | Polarization and overlap control up to a growing separation. |
 | 20.5 | `thm:transfer32` | R:324 | Transfer from an admissible Fourier test to the projective density gap. |
 | 20.6 | `prop:eight32` | R:397 | Periodic lower examples from polarized lattices, including E8 and Leech. |
@@ -891,7 +1133,7 @@ conclusions of those remaining rows.
 |---|---|
 | 20.1 | 20.3--20.5; theta constructions 20.6--20.7; sharp Fourier certificates in real dimensions 2, 8, 24. |
 | 20.2, 20.12 | Local reduction 20.8, Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
-| 20.3--20.5 | The local affine-chart model and intrinsic directional metric are available. Uniform complex-analytic estimates, a global lift on the large domain, full interior projection and iteration, growing-separation overlap control, and asymptotic optimization remain; Fourier positivity, overlap-volume bounds, and the numerical integral comparison are proved ingredients. |
+| 20.3--20.5 | The local affine-chart model, actual directional metric/Hessian bridge, full Cauchy iteration, controlled radial lift, and uniform exponential threshold are available. Uniform mean-to-pointwise estimates, the initial analytic lift on the large domain, growing-separation overlap control, and capacity optimization remain; Fourier positivity, overlap-volume bounds, and the numerical integral comparison are also proved. |
 | 20.6--20.7 | Polarized lattices and theta sections; reproducing kernels; exact dimension `q^n`; periodic averaging and contraction by rescaling. |
 | 20.8--20.11 | 20.9 is proved. The remaining results require harmonic-map monotonicity for unrestricted maps, local gauges, approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
@@ -1039,11 +1281,11 @@ supplies the sharp Fourier inputs required by 20.1.
 ## Remaining analytic and geometric targets
 
 The qualitative exact-flat obstruction is complete in the explicit local
-projective-chart model. The next quantitative gauge target is still
-20.3: uniform mean-to-pointwise control, the holomorphic lift on the
-required large polydisk, and full interior projection with coordinate
-iteration. The central Cauchy estimate and the final radial estimate
-proved above cover only their stated portions of this chain.
+projective-chart model. For 20.3, the actual pointwise metric deficit now
+produces the explicit controlled gauge from a supplied analytic nonzero
+lift, including a dimension threshold uniform in that lift. The two
+remaining targets are uniform mean-to-pointwise deficit control and
+construction of the initial lift on the required large polydisk.
 
 With Lemma 20.9 complete, the adjacent unresolved analytic inputs are
 the metric reduction in 20.8 and the shell estimate in 20.10, followed by
