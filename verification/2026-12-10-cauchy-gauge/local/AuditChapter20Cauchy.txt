@@ -1,0 +1,203 @@
+'SedenionicHopf.CauchyInteriorError.norm_projection_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyInteriorError.norm_sub_projection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyInteriorError.norm_projection_two_mul_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyInteriorError.differentiableOn_projection_and_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyParameter.parameterDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyParameter.hasFDerivAt_circleIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyParameter.continuousOn_circleIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyParameter.continuousOn_projection_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyParameter.hasFDerivAt_projection_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyParameter.fderiv_projection_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyParameter.differentiableOn_projection_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyParameter.jointKernelDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyParameter.hasFDerivAt_projection_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyParameter.differentiableOn_projection_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyParameter.fderiv_projection_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyParameter.continuousOn_fderiv_projection_joint_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyParameter.contDiffOn_projection_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.closedPolydisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.polydisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.mem_closedPolydisk_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.mem_polydisk_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.closedPolydisk_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.polydisk_subset_closedPolydisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyPolydisk.tail_mem_closedPolydisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.tail_mem_polydisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.projection_zero_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.projection_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.norm_projection_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.continuousOn_projection_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.continuousOn_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydisk.norm_projection_two_mul_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyPolydisk.euclideanProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskAnalytic.isOpen_polydisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CauchyPolydiskAnalytic.projection_regular_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyPolydiskAnalytic.differentiableOn_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.CauchyPolydiskAnalytic.contDiffOn_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.WirtingerCovector.wirtingerLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.WirtingerCovector.wirtingerLinear_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.WirtingerCovector.norm_wirtingerLinear_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.WirtingerCovector.two_re_wirtingerLinear_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.WirtingerCovector.covector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.WirtingerCovector.covector_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.WirtingerCovector.fderiv_eq_two_re_covector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.WirtingerCovector.hasFDerivAt_covector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.WirtingerCovector.contDiffOn_covector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.WirtingerCovector.abs_fderiv_sub_two_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.MixedComplexHessian.mixedHessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.MixedComplexHessian.fderiv_covector_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.MixedComplexHessian.fderiv_covector_affine_line_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.MixedComplexHessian.barDerivative_affine_line_covector_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.MixedComplexHessian.norm_barDerivative_affine_line_covector_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.MixedComplexHessian.mixedHessian_conj_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.EuclideanWirtinger.coordinateCovector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.EuclideanWirtinger.equiv_symm_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.EuclideanWirtinger.contDiffOn_coordinateCovector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.EuclideanWirtinger.barDerivative_coordinateCovector_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.EuclideanWirtinger.norm_barDerivative_coordinateCovector_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.EuclideanWirtinger.norm_coordinate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectedCovector.euclideanClosedPolydisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectedCovector.equiv_symm_mem_closedPolydisk_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectedCovector.ball_subset_closedPolydisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectedCovector.euclideanClosedPolydisk_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectedCovector.projectedCovector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ProjectedCovector.norm_projectedCovector_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ProjectedCovector.norm_covector_sub_projectedCovector_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ControlledCovectorGauge.differentiableOn_radialGauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ControlledCovectorGauge.abs_log_norm_sq_radialGauge_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ControlledCovectorGauge.exists_controlled_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FubiniStudyHessian.laplacian_affine_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyHessian.mixedHessian_self_eq_laplacian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FubiniStudyHessian.laplacian_affine_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyHessian.contDiffOn_log_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyHessian.mixedHessian_log_norm_sq_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FubiniStudyHessian.contDiffOn_potentialError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FubiniStudyHessian.mixedHessian_potentialError_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HermitianTraceBound.norm_coordinate_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HermitianTraceBound.traceDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HermitianTraceBound.energyDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.HermitianTraceBound.traceDeficit_eq_mul_energyDeficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HermitianTraceBound.norm_mixedHessian_coordinate_le_of_trace_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.HermitianTraceBound.norm_mixedHessian_coordinate_le_of_energy_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20CauchyGauge.ball_subset_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20CauchyGauge.contDiffOn_projectedCovector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20CauchyGauge.contDiffOn_potentialError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20CauchyGauge.cauchyGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20CauchyGauge.cauchyGauge_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20CauchyGauge.projectivization_cauchyGauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20CauchyGauge.differentiableOn_cauchyGauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20CauchyGauge.abs_log_norm_sq_cauchyGauge_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20CauchyGauge.exists_controlled_lift_of_mixed_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20PointwiseGauge.gaugeConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20PointwiseGauge.gaugeConstant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20PointwiseGauge.abs_log_norm_sq_cauchyGauge_sub_le_of_pointwise_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20PointwiseGauge.exists_controlled_lift_of_pointwise_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ExponentialAbsorption.eventually_rpow_mul_exp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ExponentialAbsorption.eventually_pow_mul_exp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ExponentialAbsorption.exists_rpow_exp_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ExponentialAbsorption.dimensionScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ExponentialAbsorption.dimensionScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ExponentialAbsorption.tendsto_dimensionScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ExponentialAbsorption.exists_dimension_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ExponentialAbsorption.exists_uniform_family_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20ExponentialGauge.HasGaussianNormalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20ExponentialGauge.hasGaussianNormalization_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20ExponentialGauge.hasGaussianNormalization_of_pointwise_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20ExponentialGauge.exists_uniform_dimension_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

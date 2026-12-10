@@ -1,0 +1,538 @@
+{
+  "checked_on": "2026-12-10",
+  "checked_timezone": "Europe/Warsaw",
+  "recorded_at_utc": "2026-12-10T01:43:40.892931+00:00",
+  "base_commit": "baf6f7ce84f8290bf4a3f73349a42eda40e59f7c",
+  "base_tree": "555c5717aff71f260327c87d82795d131c1e7290",
+  "snapshot_identification": "Working tree with new files; exact checked Lean/configuration/script bytes are identified by source-sha256.txt, not by the base commit alone.",
+  "compiler": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "dependency_configuration_unchanged": true,
+  "manuscript": {
+    "version": "4.13",
+    "target": "The complete conditional pointwise-deficit-to-controlled-Gaussian-lift construction: the actual uniform interior Cauchy error, finite Cauchy coordinate iteration, constructed holomorphic covector, actual mixed Hessian and Fubini--Study trace bridge, and the final quantitative radial gauge. A threshold uniform over the input lift for polynomial-exponential pointwise deficit bounds is included.",
+    "completed_numbered_results": [
+      "20.9"
+    ],
+    "new_completed_numbered_results": [],
+    "quantitative_constants": {
+      "interior_cauchy_error": "2 * R * epsilon throughout the actual open disk",
+      "coordinate_mixed_hessian_bound": "2 * pi * n^2 * epsilon",
+      "pointwise_deficit_gauge_error": "16 * pi * n^2 * (2^n - 1) * R^2 * epsilon",
+      "independent_of_target_dimension": true
+    },
+    "scope_limit": "Full Lemma 20.3 remains open. The construction assumes a provided nonvanishing analytic homogeneous lift on the required domain and an actual pointwise metric-deficit bound. Construction of a global homogeneous lift from the projective map and the uniform mean-deficit-to-pointwise estimates remain unproved. The exponential threshold is conditional on polynomial-exponential pointwise input. Lemma 20.9 remains the only complete numbered Chapter 20 result; the other 42 numbered results remain open.",
+    "source_sha256": {
+      "Sedenionic_Hopf_Geometry_v4_13.tex": "56e66912330f19b1aaaa2ee47765f479ae7e26bedc49a60afbde1d75ee1a3044",
+      "Sedenionic_Hopf_Geometry_v4_13_integral.tex": "134df7daa30204c4a994d8fef2662242ec677cbbf9eb002cfba54e9444ba48fb",
+      "Fourier_results.tex": "6c9872c8b326bccc7d8781630514083cc4271b441444c7baf3753bce58cc4e78",
+      "Fourier_transfer.tex": "7de2a95f610887bc9e2e0d78477852a90b2832ad2314b0a1fb4e69d96f5f3adb",
+      "checks/verify_lp33.py": "d3c182cf0e62a9053cb30c7eae1dfd247fd9a54cc00bda21d7eb10e818b9a5e8"
+    }
+  },
+  "new_modules": [
+    "CauchyInteriorError",
+    "CauchyParameter",
+    "CauchyPolydisk",
+    "CauchyPolydiskAnalytic",
+    "WirtingerCovector",
+    "MixedComplexHessian",
+    "EuclideanWirtinger",
+    "ProjectedCovector",
+    "ControlledCovectorGauge",
+    "FubiniStudyHessian",
+    "HermitianTraceBound",
+    "Chapter20CauchyGauge",
+    "Chapter20PointwiseGauge",
+    "ExponentialAbsorption",
+    "Chapter20ExponentialGauge"
+  ],
+  "new_public_declarations_including_structure_interface": 107,
+  "audited_structure_interface": [],
+  "selected_new_declarations": [
+    "SedenionicHopf.CauchyInteriorError.norm_projection_sub_le",
+    "SedenionicHopf.CauchyInteriorError.norm_sub_projection_le",
+    "SedenionicHopf.CauchyInteriorError.norm_projection_two_mul_sub_le",
+    "SedenionicHopf.CauchyInteriorError.differentiableOn_projection_and_bound",
+    "SedenionicHopf.CauchyParameter.parameterDerivative",
+    "SedenionicHopf.CauchyParameter.hasFDerivAt_circleIntegral",
+    "SedenionicHopf.CauchyParameter.continuousOn_circleIntegral",
+    "SedenionicHopf.CauchyParameter.continuousOn_projection_joint",
+    "SedenionicHopf.CauchyParameter.hasFDerivAt_projection_parameter",
+    "SedenionicHopf.CauchyParameter.fderiv_projection_parameter",
+    "SedenionicHopf.CauchyParameter.differentiableOn_projection_parameter",
+    "SedenionicHopf.CauchyParameter.jointKernelDerivative",
+    "SedenionicHopf.CauchyParameter.hasFDerivAt_projection_joint",
+    "SedenionicHopf.CauchyParameter.differentiableOn_projection_joint",
+    "SedenionicHopf.CauchyParameter.fderiv_projection_joint",
+    "SedenionicHopf.CauchyParameter.continuousOn_fderiv_projection_joint_family",
+    "SedenionicHopf.CauchyParameter.contDiffOn_projection_joint",
+    "SedenionicHopf.CauchyPolydisk.closedPolydisk",
+    "SedenionicHopf.CauchyPolydisk.polydisk",
+    "SedenionicHopf.CauchyPolydisk.mem_closedPolydisk_cons",
+    "SedenionicHopf.CauchyPolydisk.mem_polydisk_cons",
+    "SedenionicHopf.CauchyPolydisk.closedPolydisk_mono",
+    "SedenionicHopf.CauchyPolydisk.polydisk_subset_closedPolydisk",
+    "SedenionicHopf.CauchyPolydisk.tail_mem_closedPolydisk",
+    "SedenionicHopf.CauchyPolydisk.tail_mem_polydisk",
+    "SedenionicHopf.CauchyPolydisk.projection",
+    "SedenionicHopf.CauchyPolydisk.projection_zero_dim",
+    "SedenionicHopf.CauchyPolydisk.projection_succ",
+    "SedenionicHopf.CauchyPolydisk.norm_projection_two_mul_le",
+    "SedenionicHopf.CauchyPolydisk.continuousOn_projection_joint",
+    "SedenionicHopf.CauchyPolydisk.continuousOn_projection",
+    "SedenionicHopf.CauchyPolydisk.norm_projection_two_mul_sub_le",
+    "SedenionicHopf.CauchyPolydisk.euclideanProjection",
+    "SedenionicHopf.CauchyPolydiskAnalytic.isOpen_polydisk",
+    "SedenionicHopf.CauchyPolydiskAnalytic.projection_regular_family",
+    "SedenionicHopf.CauchyPolydiskAnalytic.differentiableOn_projection",
+    "SedenionicHopf.CauchyPolydiskAnalytic.contDiffOn_projection",
+    "SedenionicHopf.WirtingerCovector.wirtingerLinear",
+    "SedenionicHopf.WirtingerCovector.wirtingerLinear_apply",
+    "SedenionicHopf.WirtingerCovector.norm_wirtingerLinear_apply",
+    "SedenionicHopf.WirtingerCovector.two_re_wirtingerLinear_apply",
+    "SedenionicHopf.WirtingerCovector.covector",
+    "SedenionicHopf.WirtingerCovector.covector_apply",
+    "SedenionicHopf.WirtingerCovector.fderiv_eq_two_re_covector",
+    "SedenionicHopf.WirtingerCovector.hasFDerivAt_covector",
+    "SedenionicHopf.WirtingerCovector.contDiffOn_covector",
+    "SedenionicHopf.WirtingerCovector.abs_fderiv_sub_two_re_le",
+    "SedenionicHopf.MixedComplexHessian.mixedHessian",
+    "SedenionicHopf.MixedComplexHessian.fderiv_covector_apply",
+    "SedenionicHopf.MixedComplexHessian.fderiv_covector_affine_line_apply",
+    "SedenionicHopf.MixedComplexHessian.barDerivative_affine_line_covector_apply",
+    "SedenionicHopf.MixedComplexHessian.norm_barDerivative_affine_line_covector_le",
+    "SedenionicHopf.MixedComplexHessian.mixedHessian_conj_symm",
+    "SedenionicHopf.EuclideanWirtinger.coordinateCovector",
+    "SedenionicHopf.EuclideanWirtinger.equiv_symm_update",
+    "SedenionicHopf.EuclideanWirtinger.contDiffOn_coordinateCovector",
+    "SedenionicHopf.EuclideanWirtinger.barDerivative_coordinateCovector_apply",
+    "SedenionicHopf.EuclideanWirtinger.norm_barDerivative_coordinateCovector_le",
+    "SedenionicHopf.EuclideanWirtinger.norm_coordinate_le",
+    "SedenionicHopf.ProjectedCovector.euclideanClosedPolydisk",
+    "SedenionicHopf.ProjectedCovector.equiv_symm_mem_closedPolydisk_iff",
+    "SedenionicHopf.ProjectedCovector.ball_subset_closedPolydisk",
+    "SedenionicHopf.ProjectedCovector.euclideanClosedPolydisk_mono",
+    "SedenionicHopf.ProjectedCovector.projectedCovector",
+    "SedenionicHopf.ProjectedCovector.norm_projectedCovector_sub_le",
+    "SedenionicHopf.ProjectedCovector.norm_covector_sub_projectedCovector_le",
+    "SedenionicHopf.ControlledCovectorGauge.differentiableOn_radialGauge",
+    "SedenionicHopf.ControlledCovectorGauge.abs_log_norm_sq_radialGauge_sub_le",
+    "SedenionicHopf.ControlledCovectorGauge.exists_controlled_lift",
+    "SedenionicHopf.FubiniStudyHessian.laplacian_affine_line",
+    "SedenionicHopf.FubiniStudyHessian.mixedHessian_self_eq_laplacian",
+    "SedenionicHopf.FubiniStudyHessian.laplacian_affine_norm_sq",
+    "SedenionicHopf.FubiniStudyHessian.contDiffOn_log_norm_sq",
+    "SedenionicHopf.FubiniStudyHessian.mixedHessian_log_norm_sq_self",
+    "SedenionicHopf.FubiniStudyHessian.contDiffOn_potentialError",
+    "SedenionicHopf.FubiniStudyHessian.mixedHessian_potentialError_self",
+    "SedenionicHopf.HermitianTraceBound.norm_coordinate_apply_le",
+    "SedenionicHopf.HermitianTraceBound.traceDeficit",
+    "SedenionicHopf.HermitianTraceBound.energyDensity",
+    "SedenionicHopf.HermitianTraceBound.traceDeficit_eq_mul_energyDeficit",
+    "SedenionicHopf.HermitianTraceBound.norm_mixedHessian_coordinate_le_of_trace_deficit",
+    "SedenionicHopf.HermitianTraceBound.norm_mixedHessian_coordinate_le_of_energy_deficit",
+    "SedenionicHopf.Chapter20CauchyGauge.ball_subset_domain",
+    "SedenionicHopf.Chapter20CauchyGauge.contDiffOn_projectedCovector",
+    "SedenionicHopf.Chapter20CauchyGauge.contDiffOn_potentialError",
+    "SedenionicHopf.Chapter20CauchyGauge.cauchyGauge",
+    "SedenionicHopf.Chapter20CauchyGauge.cauchyGauge_ne_zero",
+    "SedenionicHopf.Chapter20CauchyGauge.projectivization_cauchyGauge",
+    "SedenionicHopf.Chapter20CauchyGauge.differentiableOn_cauchyGauge",
+    "SedenionicHopf.Chapter20CauchyGauge.abs_log_norm_sq_cauchyGauge_sub_le",
+    "SedenionicHopf.Chapter20CauchyGauge.exists_controlled_lift_of_mixed_hessian",
+    "SedenionicHopf.Chapter20PointwiseGauge.gaugeConstant",
+    "SedenionicHopf.Chapter20PointwiseGauge.gaugeConstant_nonneg",
+    "SedenionicHopf.Chapter20PointwiseGauge.abs_log_norm_sq_cauchyGauge_sub_le_of_pointwise_deficit",
+    "SedenionicHopf.Chapter20PointwiseGauge.exists_controlled_lift_of_pointwise_deficit",
+    "SedenionicHopf.ExponentialAbsorption.eventually_rpow_mul_exp_le",
+    "SedenionicHopf.ExponentialAbsorption.eventually_pow_mul_exp_le",
+    "SedenionicHopf.ExponentialAbsorption.exists_rpow_exp_threshold",
+    "SedenionicHopf.ExponentialAbsorption.dimensionScale",
+    "SedenionicHopf.ExponentialAbsorption.dimensionScale_pos",
+    "SedenionicHopf.ExponentialAbsorption.tendsto_dimensionScale",
+    "SedenionicHopf.ExponentialAbsorption.exists_dimension_threshold",
+    "SedenionicHopf.ExponentialAbsorption.exists_uniform_family_threshold",
+    "SedenionicHopf.Chapter20ExponentialGauge.HasGaussianNormalization",
+    "SedenionicHopf.Chapter20ExponentialGauge.hasGaussianNormalization_mono",
+    "SedenionicHopf.Chapter20ExponentialGauge.hasGaussianNormalization_of_pointwise_deficit",
+    "SedenionicHopf.Chapter20ExponentialGauge.exists_uniform_dimension_threshold"
+  ],
+  "module_declarations": {
+    "CauchyInteriorError": [
+      "SedenionicHopf.CauchyInteriorError.norm_projection_sub_le",
+      "SedenionicHopf.CauchyInteriorError.norm_sub_projection_le",
+      "SedenionicHopf.CauchyInteriorError.norm_projection_two_mul_sub_le",
+      "SedenionicHopf.CauchyInteriorError.differentiableOn_projection_and_bound"
+    ],
+    "CauchyParameter": [
+      "SedenionicHopf.CauchyParameter.parameterDerivative",
+      "SedenionicHopf.CauchyParameter.hasFDerivAt_circleIntegral",
+      "SedenionicHopf.CauchyParameter.continuousOn_circleIntegral",
+      "SedenionicHopf.CauchyParameter.continuousOn_projection_joint",
+      "SedenionicHopf.CauchyParameter.hasFDerivAt_projection_parameter",
+      "SedenionicHopf.CauchyParameter.fderiv_projection_parameter",
+      "SedenionicHopf.CauchyParameter.differentiableOn_projection_parameter",
+      "SedenionicHopf.CauchyParameter.jointKernelDerivative",
+      "SedenionicHopf.CauchyParameter.hasFDerivAt_projection_joint",
+      "SedenionicHopf.CauchyParameter.differentiableOn_projection_joint",
+      "SedenionicHopf.CauchyParameter.fderiv_projection_joint",
+      "SedenionicHopf.CauchyParameter.continuousOn_fderiv_projection_joint_family",
+      "SedenionicHopf.CauchyParameter.contDiffOn_projection_joint"
+    ],
+    "CauchyPolydisk": [
+      "SedenionicHopf.CauchyPolydisk.closedPolydisk",
+      "SedenionicHopf.CauchyPolydisk.polydisk",
+      "SedenionicHopf.CauchyPolydisk.mem_closedPolydisk_cons",
+      "SedenionicHopf.CauchyPolydisk.mem_polydisk_cons",
+      "SedenionicHopf.CauchyPolydisk.closedPolydisk_mono",
+      "SedenionicHopf.CauchyPolydisk.polydisk_subset_closedPolydisk",
+      "SedenionicHopf.CauchyPolydisk.tail_mem_closedPolydisk",
+      "SedenionicHopf.CauchyPolydisk.tail_mem_polydisk",
+      "SedenionicHopf.CauchyPolydisk.projection",
+      "SedenionicHopf.CauchyPolydisk.projection_zero_dim",
+      "SedenionicHopf.CauchyPolydisk.projection_succ",
+      "SedenionicHopf.CauchyPolydisk.norm_projection_two_mul_le",
+      "SedenionicHopf.CauchyPolydisk.continuousOn_projection_joint",
+      "SedenionicHopf.CauchyPolydisk.continuousOn_projection",
+      "SedenionicHopf.CauchyPolydisk.norm_projection_two_mul_sub_le",
+      "SedenionicHopf.CauchyPolydisk.euclideanProjection"
+    ],
+    "CauchyPolydiskAnalytic": [
+      "SedenionicHopf.CauchyPolydiskAnalytic.isOpen_polydisk",
+      "SedenionicHopf.CauchyPolydiskAnalytic.projection_regular_family",
+      "SedenionicHopf.CauchyPolydiskAnalytic.differentiableOn_projection",
+      "SedenionicHopf.CauchyPolydiskAnalytic.contDiffOn_projection"
+    ],
+    "WirtingerCovector": [
+      "SedenionicHopf.WirtingerCovector.wirtingerLinear",
+      "SedenionicHopf.WirtingerCovector.wirtingerLinear_apply",
+      "SedenionicHopf.WirtingerCovector.norm_wirtingerLinear_apply",
+      "SedenionicHopf.WirtingerCovector.two_re_wirtingerLinear_apply",
+      "SedenionicHopf.WirtingerCovector.covector",
+      "SedenionicHopf.WirtingerCovector.covector_apply",
+      "SedenionicHopf.WirtingerCovector.fderiv_eq_two_re_covector",
+      "SedenionicHopf.WirtingerCovector.hasFDerivAt_covector",
+      "SedenionicHopf.WirtingerCovector.contDiffOn_covector",
+      "SedenionicHopf.WirtingerCovector.abs_fderiv_sub_two_re_le"
+    ],
+    "MixedComplexHessian": [
+      "SedenionicHopf.MixedComplexHessian.mixedHessian",
+      "SedenionicHopf.MixedComplexHessian.fderiv_covector_apply",
+      "SedenionicHopf.MixedComplexHessian.fderiv_covector_affine_line_apply",
+      "SedenionicHopf.MixedComplexHessian.barDerivative_affine_line_covector_apply",
+      "SedenionicHopf.MixedComplexHessian.norm_barDerivative_affine_line_covector_le",
+      "SedenionicHopf.MixedComplexHessian.mixedHessian_conj_symm"
+    ],
+    "EuclideanWirtinger": [
+      "SedenionicHopf.EuclideanWirtinger.coordinateCovector",
+      "SedenionicHopf.EuclideanWirtinger.equiv_symm_update",
+      "SedenionicHopf.EuclideanWirtinger.contDiffOn_coordinateCovector",
+      "SedenionicHopf.EuclideanWirtinger.barDerivative_coordinateCovector_apply",
+      "SedenionicHopf.EuclideanWirtinger.norm_barDerivative_coordinateCovector_le",
+      "SedenionicHopf.EuclideanWirtinger.norm_coordinate_le"
+    ],
+    "ProjectedCovector": [
+      "SedenionicHopf.ProjectedCovector.euclideanClosedPolydisk",
+      "SedenionicHopf.ProjectedCovector.equiv_symm_mem_closedPolydisk_iff",
+      "SedenionicHopf.ProjectedCovector.ball_subset_closedPolydisk",
+      "SedenionicHopf.ProjectedCovector.euclideanClosedPolydisk_mono",
+      "SedenionicHopf.ProjectedCovector.projectedCovector",
+      "SedenionicHopf.ProjectedCovector.norm_projectedCovector_sub_le",
+      "SedenionicHopf.ProjectedCovector.norm_covector_sub_projectedCovector_le"
+    ],
+    "ControlledCovectorGauge": [
+      "SedenionicHopf.ControlledCovectorGauge.differentiableOn_radialGauge",
+      "SedenionicHopf.ControlledCovectorGauge.abs_log_norm_sq_radialGauge_sub_le",
+      "SedenionicHopf.ControlledCovectorGauge.exists_controlled_lift"
+    ],
+    "FubiniStudyHessian": [
+      "SedenionicHopf.FubiniStudyHessian.laplacian_affine_line",
+      "SedenionicHopf.FubiniStudyHessian.mixedHessian_self_eq_laplacian",
+      "SedenionicHopf.FubiniStudyHessian.laplacian_affine_norm_sq",
+      "SedenionicHopf.FubiniStudyHessian.contDiffOn_log_norm_sq",
+      "SedenionicHopf.FubiniStudyHessian.mixedHessian_log_norm_sq_self",
+      "SedenionicHopf.FubiniStudyHessian.contDiffOn_potentialError",
+      "SedenionicHopf.FubiniStudyHessian.mixedHessian_potentialError_self"
+    ],
+    "HermitianTraceBound": [
+      "SedenionicHopf.HermitianTraceBound.norm_coordinate_apply_le",
+      "SedenionicHopf.HermitianTraceBound.traceDeficit",
+      "SedenionicHopf.HermitianTraceBound.energyDensity",
+      "SedenionicHopf.HermitianTraceBound.traceDeficit_eq_mul_energyDeficit",
+      "SedenionicHopf.HermitianTraceBound.norm_mixedHessian_coordinate_le_of_trace_deficit",
+      "SedenionicHopf.HermitianTraceBound.norm_mixedHessian_coordinate_le_of_energy_deficit"
+    ],
+    "Chapter20CauchyGauge": [
+      "SedenionicHopf.Chapter20CauchyGauge.ball_subset_domain",
+      "SedenionicHopf.Chapter20CauchyGauge.contDiffOn_projectedCovector",
+      "SedenionicHopf.Chapter20CauchyGauge.contDiffOn_potentialError",
+      "SedenionicHopf.Chapter20CauchyGauge.cauchyGauge",
+      "SedenionicHopf.Chapter20CauchyGauge.cauchyGauge_ne_zero",
+      "SedenionicHopf.Chapter20CauchyGauge.projectivization_cauchyGauge",
+      "SedenionicHopf.Chapter20CauchyGauge.differentiableOn_cauchyGauge",
+      "SedenionicHopf.Chapter20CauchyGauge.abs_log_norm_sq_cauchyGauge_sub_le",
+      "SedenionicHopf.Chapter20CauchyGauge.exists_controlled_lift_of_mixed_hessian"
+    ],
+    "Chapter20PointwiseGauge": [
+      "SedenionicHopf.Chapter20PointwiseGauge.gaugeConstant",
+      "SedenionicHopf.Chapter20PointwiseGauge.gaugeConstant_nonneg",
+      "SedenionicHopf.Chapter20PointwiseGauge.abs_log_norm_sq_cauchyGauge_sub_le_of_pointwise_deficit",
+      "SedenionicHopf.Chapter20PointwiseGauge.exists_controlled_lift_of_pointwise_deficit"
+    ],
+    "ExponentialAbsorption": [
+      "SedenionicHopf.ExponentialAbsorption.eventually_rpow_mul_exp_le",
+      "SedenionicHopf.ExponentialAbsorption.eventually_pow_mul_exp_le",
+      "SedenionicHopf.ExponentialAbsorption.exists_rpow_exp_threshold",
+      "SedenionicHopf.ExponentialAbsorption.dimensionScale",
+      "SedenionicHopf.ExponentialAbsorption.dimensionScale_pos",
+      "SedenionicHopf.ExponentialAbsorption.tendsto_dimensionScale",
+      "SedenionicHopf.ExponentialAbsorption.exists_dimension_threshold",
+      "SedenionicHopf.ExponentialAbsorption.exists_uniform_family_threshold"
+    ],
+    "Chapter20ExponentialGauge": [
+      "SedenionicHopf.Chapter20ExponentialGauge.HasGaussianNormalization",
+      "SedenionicHopf.Chapter20ExponentialGauge.hasGaussianNormalization_mono",
+      "SedenionicHopf.Chapter20ExponentialGauge.hasGaussianNormalization_of_pointwise_deficit",
+      "SedenionicHopf.Chapter20ExponentialGauge.exists_uniform_dimension_threshold"
+    ]
+  },
+  "new_audits": [
+    {
+      "source": "AuditChapter20Cauchy.lean",
+      "declarations": 107,
+      "exit_code": 0,
+      "exact_selected_multiset_checked": true,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "log": "local/AuditChapter20Cauchy.txt"
+    }
+  ],
+  "compiled_modules": {
+    "CauchyInteriorError": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/CauchyInteriorError.olean",
+      "sha256": "bf8cee22832c34c4fd95ef5166b8435ceed91943faf3328c23cfead9b73bce8f",
+      "bytes": 716976,
+      "source_sha256": "1d723f578027846ba6857c59e298ca4e9584f09a22da871924a76e56acdb8485",
+      "source_mtime_ns": 1796865366243585179,
+      "source_mtime_utc": "2026-12-10T01:16:06.243585+00:00",
+      "compiled_mtime_ns": 1796865376603098205,
+      "compiled_mtime_utc": "2026-12-10T01:16:16.603098+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "CauchyParameter": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/CauchyParameter.olean",
+      "sha256": "40dd303d8e67d647eec791478dc4d850260707ee0621b9e65f6f4745ac1d9cbc",
+      "bytes": 910720,
+      "source_sha256": "f0e3a8bc4c3c469011c2b039deb6d757326f1ce21d744d5f2ae3271018825dfa",
+      "source_mtime_ns": 1796865824694696085,
+      "source_mtime_utc": "2026-12-10T01:23:44.694696+00:00",
+      "compiled_mtime_ns": 1796865838890064524,
+      "compiled_mtime_utc": "2026-12-10T01:23:58.890065+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "CauchyPolydisk": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/CauchyPolydisk.olean",
+      "sha256": "dcc772099a90b9658bad4c8fae6766f5b4f7834f782f2e5de167956e68242d2f",
+      "bytes": 504944,
+      "source_sha256": "4b5014f6c90253c128b23c6ae296ff6779fb1e95546d4243e38e574a4a9f1a18",
+      "source_mtime_ns": 1796865726082494071,
+      "source_mtime_utc": "2026-12-10T01:22:06.082494+00:00",
+      "compiled_mtime_ns": 1796866053923072488,
+      "compiled_mtime_utc": "2026-12-10T01:27:33.923073+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "CauchyPolydiskAnalytic": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/CauchyPolydiskAnalytic.olean",
+      "sha256": "7022bd47376fff568501389a933f8258db555b949f20b4b9386f5aacd4044b0f",
+      "bytes": 418008,
+      "source_sha256": "c513c14e52bdb3e520bd3a6d4d9246a0bd4de72c01d72ebf7658ed2259807cf5",
+      "source_mtime_ns": 1796866003366744106,
+      "source_mtime_utc": "2026-12-10T01:26:43.366744+00:00",
+      "compiled_mtime_ns": 1796866558893867874,
+      "compiled_mtime_utc": "2026-12-10T01:35:58.893868+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "WirtingerCovector": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/WirtingerCovector.olean",
+      "sha256": "0607a9a14f84469672c923babb7a3be7c073e277c52ebe0517c3f57fcf0c5fca",
+      "bytes": 341952,
+      "source_sha256": "deee738672005eab4ca48422e4e63346ebe1aa21713152a34da7cf0218e893c5",
+      "source_mtime_ns": 1796865319645797703,
+      "source_mtime_utc": "2026-12-10T01:15:19.645798+00:00",
+      "compiled_mtime_ns": 1796865328561366740,
+      "compiled_mtime_utc": "2026-12-10T01:15:28.561367+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "MixedComplexHessian": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/MixedComplexHessian.olean",
+      "sha256": "713b5384c8418f7423eebfe004ccc5ccfa8d6de68e5052b59b97aa0f38673ccf",
+      "bytes": 430112,
+      "source_sha256": "218b545d90001c80f2800a43e63171e8a9ab41448d9a0bd770196dee29df10a2",
+      "source_mtime_ns": 1796865550239031854,
+      "source_mtime_utc": "2026-12-10T01:19:10.239032+00:00",
+      "compiled_mtime_ns": 1796865558730654457,
+      "compiled_mtime_utc": "2026-12-10T01:19:18.730654+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "EuclideanWirtinger": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/EuclideanWirtinger.olean",
+      "sha256": "c9a32af5d51be4f7a31a0f1da6f553b4981fa951b7b68171b428bcc25e2be116",
+      "bytes": 219824,
+      "source_sha256": "d45c5fd4b33843ac29c53455583863ff2992914747152200349602ccf2ea2d62",
+      "source_mtime_ns": 1796865606296498278,
+      "source_mtime_utc": "2026-12-10T01:20:06.296498+00:00",
+      "compiled_mtime_ns": 1796865613128188847,
+      "compiled_mtime_utc": "2026-12-10T01:20:13.128189+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "ProjectedCovector": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/ProjectedCovector.olean",
+      "sha256": "7359ef3a98a440f5362f9dd848110e580b902806ad691d28a814e82b3c689746",
+      "bytes": 196144,
+      "source_sha256": "47dc963f2585a7e50f1389631e80c335bc021602c9ef8370cb7e89a777e3c5fc",
+      "source_mtime_ns": 1796865861173076500,
+      "source_mtime_utc": "2026-12-10T01:24:21.173076+00:00",
+      "compiled_mtime_ns": 1796866558825871033,
+      "compiled_mtime_utc": "2026-12-10T01:35:58.825871+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "ControlledCovectorGauge": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/ControlledCovectorGauge.olean",
+      "sha256": "d00bcb2d5776b3e182c1475e791d704c68a8c6a210043ad511129ec36f9f0817",
+      "bytes": 139488,
+      "source_sha256": "3ac5d9697c0064e90efbc2cd8e4c2f229fd816edd23095570708025ed2c33ef0",
+      "source_mtime_ns": 1796865747998107717,
+      "source_mtime_utc": "2026-12-10T01:22:27.998108+00:00",
+      "compiled_mtime_ns": 1796865752193921738,
+      "compiled_mtime_utc": "2026-12-10T01:22:32.193922+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "FubiniStudyHessian": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/FubiniStudyHessian.olean",
+      "sha256": "954fe9cc94f35a349c97dc64b7881ff5b1391008e7d73324ff3781217b4ebec7",
+      "bytes": 595200,
+      "source_sha256": "22f1567c72b14f16835b01bc4d96f0dca70d8872a138c5d930051b84c2f2040a",
+      "source_mtime_ns": 1796865907441155275,
+      "source_mtime_utc": "2026-12-10T01:25:07.441155+00:00",
+      "compiled_mtime_ns": 1796865966204401324,
+      "compiled_mtime_utc": "2026-12-10T01:26:06.204401+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "HermitianTraceBound": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/HermitianTraceBound.olean",
+      "sha256": "1e8b00be51642dfc83471ff1ef9856c233337a969e1587def96c92a2ad46c9e5",
+      "bytes": 574472,
+      "source_sha256": "13704d9688474db55ddb3934c4bb4dfdd32a2811d4ca5a735f78b9189294b041",
+      "source_mtime_ns": 1796866150697742308,
+      "source_mtime_utc": "2026-12-10T01:29:10.697742+00:00",
+      "compiled_mtime_ns": 1796866205042924097,
+      "compiled_mtime_utc": "2026-12-10T01:30:05.042924+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "Chapter20CauchyGauge": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/Chapter20CauchyGauge.olean",
+      "sha256": "cb183e5933b609a082589afda2a38f2866a29bffbd473fa9ccb959ad217a6e91",
+      "bytes": 327336,
+      "source_sha256": "7bf7ffcf3ecfb0c2e6cb530ef6d8e3f16d92016a9986939914ac6f656631b6dd",
+      "source_mtime_ns": 1796866206370854245,
+      "source_mtime_utc": "2026-12-10T01:30:06.370854+00:00",
+      "compiled_mtime_ns": 1796866562909682236,
+      "compiled_mtime_utc": "2026-12-10T01:36:02.909682+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "Chapter20PointwiseGauge": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/Chapter20PointwiseGauge.olean",
+      "sha256": "151b10a01e85b67995cadd266a4db93c5dcab70462f8982ca63ea71a8af9c01c",
+      "bytes": 189000,
+      "source_sha256": "e7985f5d8bbee3991c57f24dc85cfe8d27f5db3200a78267d4bfcc4b5c329de6",
+      "source_mtime_ns": 1796866350567665862,
+      "source_mtime_utc": "2026-12-10T01:32:30.567666+00:00",
+      "compiled_mtime_ns": 1796866565365568864,
+      "compiled_mtime_utc": "2026-12-10T01:36:05.365569+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "ExponentialAbsorption": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/ExponentialAbsorption.olean",
+      "sha256": "51bc9bb24c3eb748d6b196a7957e3500131a3b44dfc7508a54b99dbe9dbb9e49",
+      "bytes": 157320,
+      "source_sha256": "fc77706a6b3ac8fe0e4f3a49364786e7052612110044b9d8927c67ecf793f3cd",
+      "source_mtime_ns": 1796866221977952411,
+      "source_mtime_utc": "2026-12-10T01:30:21.977952+00:00",
+      "compiled_mtime_ns": 1796866226141835238,
+      "compiled_mtime_utc": "2026-12-10T01:30:26.141835+00:00",
+      "compiled_not_older_than_source": true
+    },
+    "Chapter20ExponentialGauge": {
+      "path": ".lake/build/lib/lean/SedenionicHopf/Chapter20ExponentialGauge.olean",
+      "sha256": "4a7dce7dd811ab417d65ffae7788c46ecc88c31deccc6a3ea78cac2fb348db7a",
+      "bytes": 275464,
+      "source_sha256": "61621bca978be9a86f8cba26218f6826748aa2bc707863e79be9fffba949c26f",
+      "source_mtime_ns": 1796866689275928832,
+      "source_mtime_utc": "2026-12-10T01:38:09.275929+00:00",
+      "compiled_mtime_ns": 1796866693799723986,
+      "compiled_mtime_utc": "2026-12-10T01:38:13.799724+00:00",
+      "compiled_not_older_than_source": true
+    }
+  },
+  "new_targets_build": {
+    "command": "/home/agent/.elan/bin/lake build SedenionicHopf.Chapter20ExponentialGauge",
+    "cwd": "/workspace/scratch/cd4b9628cfba/sedenionic-hopf",
+    "exit_code": 0,
+    "log": "local/BuildChapter20Cauchy.txt",
+    "warnings": 0
+  },
+  "complete_local_root_build_performed": false,
+  "parent_complete_ci": "parent-ci.json",
+  "published_commit_integration_gate": {
+    "status": "pending",
+    "requirement": "GitHub Actions complete-library verification for the continuation commit",
+    "configured_module_builds": 93,
+    "configured_build_stages_including_root": 94,
+    "these_are_configured_counts_not_a_local_complete_build_claim": true
+  },
+  "current_audit_selection": {
+    "audit_files": 26,
+    "printed_records": 1006,
+    "distinct_declarations": 953,
+    "source_modules": 93
+  },
+  "chapter20_coverage": {
+    "public_declarations": 620,
+    "modules": 55,
+    "per_audit": {
+      "AuditChapter20Fourier.lean": 163,
+      "AuditChapter20Integral.lean": 53,
+      "AuditChapter20Gaussian.lean": 160,
+      "AuditChapter20Holomorphic.lean": 137,
+      "AuditChapter20Cauchy.lean": 107
+    },
+    "exact_public_declaration_coverage_checked": true
+  },
+  "source_hash_count": 127,
+  "evidence_files": {
+    "local/AuditChapter20Cauchy.txt": {
+      "sha256": "220060f3985009bfdc4f499fb4100377e1a2bf7ae1758058dee85765dfe281a0",
+      "bytes": 13128
+    },
+    "local/BuildChapter20Cauchy.txt": {
+      "sha256": "6bae96f87ff0bd838163421d408d43c85972ad54402a15fc0870da90d99b39c3",
+      "bytes": 93
+    },
+    "parent-ci-excerpt.txt": {
+      "sha256": "5d0dc74f6617aff75d969312dcfd6c2fcaf850e86a6f0a92bfdd4f68ee977f6b",
+      "bytes": 32528
+    },
+    "parent-ci.json": {
+      "sha256": "6b29581d2524ac4a45bea9cd8fde0f77f47f3162344f61476236abac310305e3",
+      "bytes": 15902
+    },
+    "source-sha256.txt": {
+      "sha256": "bc7ded1901d7750364a956560526fb1501c8b9b0c4cac6ed2c01ea0af246ad9b",
+      "bytes": 12664
+    }
+  }
+}

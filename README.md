@@ -2,9 +2,9 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The **Chapter 20** formalization includes its elementary admissible Schwartz test, the finite-radius Fourier integral comparison, and the complete Gaussian correlation **Lemma 20.9** for the actual Bargmann integral. The latest continuation proves the **exact-flat Fubini--Study obstruction for actual projective maps**, expressed through local holomorphic lifts, together with a constructive harmonic gauge, holomorphic polarization, and quantitative radial-gauge and central Cauchy-projection estimates. **The full quantitative Lemma 20.3 and the other 41 numbered results besides 20.9 remain open.** The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The **Chapter 20** formalization includes its elementary admissible Schwartz test, the finite-radius Fourier integral comparison, the complete Gaussian correlation **Lemma 20.9**, and the exact-flat Fubini--Study obstruction for actual projective maps. The latest continuation constructs a **controlled holomorphic Gaussian lift from a pointwise metric-deficit bound and a supplied nonzero analytic homogeneous lift**, with a target-dimension threshold uniform in the map. **The full quantitative Lemma 20.3 and the other 41 numbered results besides 20.9 remain open.** For 20.3, the remaining prerequisites are the uniform mean-to-pointwise deficit estimate and the initial analytic lift on the required large domain. The toolchain is **Lean 4.19.0**, with Mathlib and its dependencies locked by `lake-manifest.json`.
 
-**Current recorded evidence covers 846 distinct selected declarations: 709 in the successful complete Gaussian-correlation CI run, plus 137 exhaustively audited declarations in the holomorphic-gauge continuation.** The [complete parent run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48431452845) passed at commit `cf8b418a33bb48fdf7fff40fd4f405ffa0505933`; its full log was inspected, as was the successful [PR integration run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48431464842). All 89 parent module and audit sources are unchanged. Exact source hashes, build/audit logs and the parent-CI receipt are in the [holomorphic-gauge evidence package](verification/2026-12-10-holomorphic-gauge/manifest.json). The earlier [Gaussian-correlation](verification/2026-12-10-gaussian-correlation/manifest.json), [Chapter 20 foundation](verification/2026-12-09-chapter20/manifest.json), [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), and [density-face](verification/2026-12-09/manifest.json) evidence is retained. The complete repository selection is **78 modules, 25 audits and 899 printed records**. Full integration for each published commit is tracked by [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); [VERIFICATION.md](VERIFICATION.md) distinguishes local verification from that commit-specific gate.
+**Current recorded evidence covers 953 distinct selected declarations: 846 in the successful complete holomorphic-gauge CI runs, plus 107 exhaustively audited declarations in the Cauchy-gauge continuation.** The [complete parent run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48442714636/job/148798315328) passed at commit `baf6f7ce84f8290bf4a3f73349a42eda40e59f7c`; its full log was inspected, as was the successful [PR integration run](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48442728595/job/148798364641). All 103 parent module and audit sources are unchanged. The [Cauchy-gauge evidence package](verification/2026-12-10-cauchy-gauge/manifest.json) records the successful combined build, all 107 new audit records, 127 source/configuration/script hashes and the parent-CI receipt. Earlier [holomorphic-gauge](verification/2026-12-10-holomorphic-gauge/manifest.json), [Gaussian-correlation](verification/2026-12-10-gaussian-correlation/manifest.json), [Chapter 20 foundation](verification/2026-12-09-chapter20/manifest.json), [fiber-topology](verification/2026-12-09-fiber-topology/manifest.json), and [density-face](verification/2026-12-09/manifest.json) evidence is retained. The complete repository selection is **93 modules, 26 audits and 1006 printed records**. Full integration for each published commit is tracked by [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml); [VERIFICATION.md](VERIFICATION.md) distinguishes local verification from that commit-specific gate.
 
 ## Verified scope
 
@@ -28,7 +28,9 @@ The source coordinates are `(a, b, u₁, …, u₇, v₁, …, v₇)`, where `u,
 | Chapter 20 analytical foundations | Infinite rank of the exponential kernel on any complex Euclidean ball; actual Fourier positivity and matrix-integral comparison; normalized homogeneous projectors; explicit first-moment boundary error; uniform averaging over all centers; and a complete elementary Gaussian Schwartz certificate. The finite-radius obstruction states its Gaussian-overlap hypothesis explicitly. |
 | Chapter 20, Lemma 20.9 | Both exact Gaussian correlation identities for the actual compactly supported Bargmann integral; actual spectral square integrability; the sharp total integral bound; and a quantitative, dimension-independent-in-the-target version of the contextual window bound. |
 | Chapter 20, exact-flat obstruction | No holomorphic map from a positive-radius ball in positive complex dimension to a finite-dimensional projective space has the Euclidean flat Fubini--Study metric throughout the ball. Holomorphicity and the metric are defined by actual local lifts, proved equivalent to normalized affine-chart lifts, and the metric is proved independent of the representative. |
-| Chapter 20, constructive gauge and Cauchy estimates | An actual harmonic conjugate and Gaussian norm normalization; polarization derived from the diagonal norm identity; a radial gauge with error at most `epsilon * norm(z)` from an explicit derivative defect; and the central Cauchy-projection error at most `2 * R * epsilon` from an actual bound on `barDerivative f`. |
+| Chapter 20, constructive gauge and Cauchy estimates | The fixed-circle Cauchy error is at most `2 * R * epsilon` at every interior point. Finite polydisk iteration gives `4 * R * (2^n - 1) * eta`, with holomorphicity proved from continuous boundary data. The actual Wirtinger covector and mixed Hessian feed the constructed radial gauge. |
+| Chapter 20, pointwise metric deficit to Gaussian lift | Given a nonzero analytic lift on a neighborhood of the closed polydisk of radius `2*R`, a contractive Fubini--Study metric and normalized pointwise deficit at most `epsilon`, the constructed nonzero holomorphic lift represents the same projective map and has log-norm error at most `16*pi*n^2*(2^n-1)*R^2*epsilon` on the Euclidean ball of radius `R`. |
+| Chapter 20, uniform exponential threshold | For `Q = d^(1/n)`, `R = Q^2`, and deficit at most `C*Q^s*exp(-b*Q)`, the error is at most `exp(-a*Q)` for all sufficiently large `d`, whenever `a < b`. The threshold is chosen before the domain and lift; the preceding mean-to-pointwise estimate and initial global lift remain separate obligations. |
 
 The rank strata above use `A = a² + b²`: the regular case has `A > 0`; the two critical cases have `A = 0`, distinguished by whether `u × v` is nonzero. Fiber and tangent-rank statements carry the normalization hypotheses stated in their Lean declarations.
 
@@ -47,6 +49,72 @@ $$
 For `r < 1`, the least positive characteristic roots of the actual witnesses `W₂` and `W₃` are `2 − (3r + √(4 − 3r²))/2` and `3(1 − r)`. At the collinear endpoint `k = 0`, their least positive roots are **1** and **3**. The closing root has joined the kernel there; its one-sided limit is distinct from the positive endpoint gap.
 
 `TripleNormalForm` proves the complete characteristic determinant of `W₃/3` for the unit source `(a + b e₁, c e₂)`, including degenerate parameter values. The passage from every source to this canonical family, or from every critical axis to `e₃`, has not been formalized. Polynomial factor multiplicities are retained, but a general identification with Mathlib eigenspace dimensions is a separate obligation.
+
+## Chapter 20: controlled Gaussian lift from pointwise metric deficit
+
+`Chapter20PointwiseGauge.exists_controlled_lift_of_pointwise_deficit`
+completes the following conditional construction. Let `n >= 1`, `R > 0`,
+and `epsilon >= 0`. Let `F` be a nonzero analytic vector-valued lift on
+an open neighborhood of the closed coordinate polydisk of radius `2*R`
+in the actual complex Euclidean source space. Assume its actual
+Fubini--Study metric is contractive in every direction and its normalized
+energy deficit is at most `epsilon` at every point of that polydisk.
+Then the proof constructs a nonzero holomorphic `G` on the Euclidean
+ball of radius `R`, representing the same projective point as `F`, with
+
+$$
+\left|\log\|G(z)\|^2-\pi\|z\|^2\right|
+\le C_nR^2\varepsilon,
+\qquad C_n=16\pi n^2(2^n-1).
+$$
+
+The construction starts with the actual real derivative of
+`v(z) = log(norm(F(z))^2) - pi*norm(z)^2`. Its Wirtinger covector is
+`alpha_v(x)(w) = (Dv(x)[w] - i*Dv(x)[i*w])/2`.
+The actual Fubini--Study formula and Hermitian trace estimate imply
+`norm(H_v(x)(e_j,w)) <= 2*pi*n^2*epsilon*norm(w)` for the actual
+mixed Hessian. This is also the coordinate antiholomorphic derivative
+of `alpha_v`, as proved by the real second-derivative calculation.
+
+`CauchyInteriorError` proves the fixed-circle error
+`norm(P_R f(z)-f(z)) <= 2*R*epsilon` for every `norm(z) < R`.
+`CauchyPolydisk` then iterates the actual circle integrals, giving
+`norm(P_(2R) alpha_v - alpha_v) <= 4*R*(2^n-1)*eta` on the inner
+polydisk. The covectors retain the operator norm of the original
+Euclidean source. `CauchyPolydiskAnalytic` proves complex `C^1`
+regularity of this actual projection from continuous boundary data.
+The radial gauge built from the projected field gives
+`8*(2^n-1)*R^2*eta`; inserting `eta = 2*pi*n^2*epsilon` gives the
+displayed constant. Neither an approximating holomorphic field nor
+closedness of that field is assumed by the final construction.
+
+`Chapter20ExponentialGauge.exists_uniform_dimension_threshold` supplies
+the final asymptotic step. Set `Q = d^(1/n)` and `R = Q^2`. For
+`C >= 0`, real `s`, and `a < b`, it chooses `d0` using only
+`n, C, s, a, b`. For every `d >= d0`, every eligible open domain and
+every supplied analytic nonzero lift into `EuclideanSpace ℂ (Fin d)`,
+the pointwise deficit bound `C*Q^s*exp(-b*Q)` yields
+
+$$
+\left|\log\|G(z)\|^2-\pi\|z\|^2\right|\le e^{-aQ}
+\quad(\|z\|<Q^2).
+$$
+
+The polynomial factor `C_n*C*Q^(s+4)` is absorbed by the actual
+exponential limit. The threshold is independent of the chosen lift.
+
+All **107 public declarations in 15 modules** are selected exactly once
+by `AuditChapter20Cauchy.lean`. Their combined import-closure build and
+exhaustive axiom audit passed; only `propext`, `Classical.choice`, and
+`Quot.sound` occur. See the [evidence package](verification/2026-12-10-cauchy-gauge/manifest.json)
+and the [complete result map](docs/CHAPTER20_FORMALIZATION.md).
+
+**The full Lemma 20.3 still requires the uniform mean-to-pointwise
+estimate and construction of the initial nonzero analytic homogeneous
+lift on the large polydisk.** Its entire subsequent pointwise-deficit
+to controlled-Gaussian-lift implication, including the uniform
+dimension threshold, is now proved. The completed numbered-result
+count remains **1 of 43: Lemma 20.9**.
 
 ## Chapter 20: exact-flat projective obstruction and holomorphic gauge
 
@@ -129,14 +197,15 @@ and exhaustive axiom audit passed; only `propext`, `Classical.choice`,
 and `Quot.sound` occur. The exact source snapshot and logs are in the
 [evidence package](verification/2026-12-10-holomorphic-gauge/manifest.json).
 
-**The quantitative Lemma 20.3 remains open.** Its uniform
-mean-deficit-to-pointwise estimates, global holomorphic lift on the
-required polydisk, the fixed-circle error bound throughout the inner
-disk and its several-variable iteration, and construction of the
-approximating holomorphic gradient from a small mixed Hessian are not
-yet proved. The qualitative obstruction alone does not establish a
-uniform capacity gap or the compactness and attainment needed for it.
-The complete numbered-result count remains **1 of 43: Lemma 20.9**.
+The later Cauchy-gauge continuation above extends the fixed-circle
+estimate to every interior point, proves its finite polydisk iteration,
+and constructs the holomorphic covector approximation from the actual
+mixed Hessian and pointwise metric deficit. **The quantitative Lemma
+20.3 remains open** at the mean-to-pointwise estimate and the initial
+global analytic lift. The qualitative obstruction alone does not
+establish a uniform capacity gap or the compactness and attainment
+needed for it. The complete numbered-result count remains **1 of 43:
+Lemma 20.9**.
 
 ## Chapter 20: complete Gaussian correlation lemma 20.9
 
@@ -271,8 +340,11 @@ Both foundation audits passed, allowing only `propext`, `Classical.choice`, and
 `Quot.sound`; their complete published-commit integration subsequently passed.
 The Gaussian continuation adds `AuditChapter20Gaussian.lean` with 160
 declarations, and the holomorphic-gauge continuation adds
-`AuditChapter20Holomorphic.lean` with 137. The same coverage gate now
-enforces **513 declarations across 40 Chapter 20 modules**.
+`AuditChapter20Holomorphic.lean` with 137. The same coverage gate
+enforced **513 declarations across 40 Chapter 20 modules** at that
+checkpoint. The Cauchy-gauge continuation adds `AuditChapter20Cauchy.lean`
+with 107 declarations in 15 modules. The five audits now enforce
+**620 declarations across 55 Chapter 20 modules**.
 
 ## Fiber topology extension for v4.13
 
@@ -306,7 +378,7 @@ All six module builds and their exact-coverage axiom audits passed with Lean 4.1
 | `DensityFaces` | 4 | Each pair's 18 coordinate expectations defines the same complex density-matrix solution set as the full 27, for every unit source, including both critical strata. |
 | **Local total** | **76** | **117 historical + 76 local = 193 distinct selected declarations.** |
 
-The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension added another 79 declarations in two audits, reaching 333 declarations and 386 printed records. The Chapter 20 foundation extension added 216 public declarations in two audits, reaching 549 distinct declarations and 602 printed records across 23 files, with 52 source modules. The Gaussian-correlation continuation added 160 declarations in one audit and 13 modules, reaching 709 distinct declarations and 762 printed records across 24 files, with 65 source modules. The holomorphic-gauge continuation adds 137 declarations in one audit and 13 modules, bringing the current selection to **846 distinct declarations and 899 printed records across 25 files**, with **78 source modules**. These counts describe formal declarations, not the number or percentage of manuscript theorems.
+The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension added another 79 declarations in two audits, reaching 333 declarations and 386 printed records. The Chapter 20 foundation extension added 216 public declarations in two audits, reaching 549 distinct declarations and 602 printed records across 23 files, with 52 source modules. The Gaussian-correlation continuation added 160 declarations in one audit and 13 modules, reaching 709 distinct declarations and 762 printed records across 24 files, with 65 source modules. The holomorphic-gauge continuation added 137 declarations in one audit and 13 modules, reaching 846 distinct declarations and 899 printed records across 25 files, with 78 source modules. The Cauchy-gauge continuation adds 107 declarations in one audit and 15 modules, bringing the current selection to **953 distinct declarations and 1006 printed records across 26 files**, with **93 source modules**. These counts describe formal declarations, not the number or percentage of manuscript theorems.
 
 The earlier `DensityFaces` module establishes equality of the finite-data solution sets. The new `DensityExposed` and `DensityFaceDimensions` modules complete the separate geometric face predicates and the affine dimensions **0, 35, 48**.
 
@@ -345,4 +417,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20, the 42 full numbered results other than the completed Lemma 20.9 remain open. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20, the 42 full numbered results other than the completed Lemma 20.9 remain open. For Lemma 20.3, the remaining prerequisites are the uniform mean-to-pointwise deficit estimate and construction of the initial nonzero analytic lift on the required large domain. The subsequent pointwise-deficit-to-Gaussian-normalization construction and its uniform target-dimension threshold are proved above. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

@@ -38,6 +38,13 @@ GROUPS = {
         "ControlledHolomorphicGauge", "CauchyProjection", "CauchyProjectionError",
         "Chapter20HolomorphicGauge",
     ],
+    "AuditChapter20Cauchy.lean": [
+        "CauchyInteriorError", "CauchyParameter", "CauchyPolydisk", "CauchyPolydiskAnalytic",
+        "WirtingerCovector", "MixedComplexHessian", "EuclideanWirtinger",
+        "ProjectedCovector", "ControlledCovectorGauge", "FubiniStudyHessian",
+        "HermitianTraceBound", "Chapter20CauchyGauge", "Chapter20PointwiseGauge",
+        "ExponentialAbsorption", "Chapter20ExponentialGauge",
+    ],
 }
 
 # These declarations belong to the structure interface, rather than to

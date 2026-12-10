@@ -28,7 +28,11 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   ComplexHarmonic HolomorphicGauge FubiniStudyPotential LaplacianCalculus
   FubiniStudyMetric DirectionalFubiniStudy ProjectiveHolomorphic
   ControlledHolomorphicGauge CauchyProjection CauchyProjectionError
-  Chapter20HolomorphicGauge MetricWitness
+  Chapter20HolomorphicGauge CauchyInteriorError CauchyParameter CauchyPolydisk
+  CauchyPolydiskAnalytic WirtingerCovector MixedComplexHessian EuclideanWirtinger
+  ProjectedCovector ControlledCovectorGauge FubiniStudyHessian HermitianTraceBound
+  Chapter20CauchyGauge Chapter20PointwiseGauge ExponentialAbsorption
+  Chapter20ExponentialGauge MetricWitness
   MultiplicationGram Sharpness Gaps PairPolynomial SpectralBlocks MatrixSpectra
   CriticalGap TripleNormalForm)
 : > build.log

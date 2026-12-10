@@ -48,3 +48,4 @@ import SedenionicHopf.GaussianFourierCertificate
 import SedenionicHopf.LocalFourierObstruction
 import SedenionicHopf.Chapter20GaussianCorrelation
 import SedenionicHopf.Chapter20HolomorphicGauge
+import SedenionicHopf.Chapter20ExponentialGauge

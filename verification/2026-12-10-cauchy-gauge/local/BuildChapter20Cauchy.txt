@@ -1,0 +1,2 @@
+✔ [2851/2851] Built SedenionicHopf.Chapter20ExponentialGauge
+Build completed successfully.
