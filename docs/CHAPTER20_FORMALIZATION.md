@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Eight results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
+**Nine results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -12,8 +12,9 @@
 | Lemma 20.8 | [`Chapter20LocalReduction.lemma_20_8`](../SedenionicHopf/Chapter20LocalReduction.lean) and `uniform` | All three local hypotheses, including the noncontractive quadratic and planar cases, with explicit polynomial losses |
 | Lemma 20.9 | [`Chapter20GaussianCorrelation.lemma_20_9_complex`](../SedenionicHopf/Chapter20GaussianCorrelation.lean) and `window_deconvolved_norm_sq_integral_le` | Both Gaussian identities, integrability, total mass and window estimate |
 | Corollary 20.9a | [`Chapter20MatrixMass.corollary_20_9a_complex`](../SedenionicHopf/Chapter20MatrixMass.lean) | Matrix mass, equality cases, a sharper rank bound and the improved window estimate |
+| Lemma 20.10 | [`Chapter20Shell.lemma_20_10`](../SedenionicHopf/Chapter20Shell.lean) and `projective` | Frequency cost at the sign change, for the actual trace density and each input of 20.8 |
 
-The other 39 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 38 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -87,7 +88,7 @@ for every fixed $j$ and all sufficiently large $Q$. The manuscript assumption
 $2B+1<\pi/(16\kappa^2)$ implies this rate condition. The weaker condition suffices
 for localization and for the low-frequency mass estimate below.
 
-### Proved parts of Lemma 20.10
+### Fourier estimates used in Lemma 20.10
 
 Let $\lambda=1+S^{-2}$, $R>0$, $R^2=\mu Q+t$, $\mu>0$, $B=\pi\mu/2$ and
 $s=\lVert\xi\rVert^2/\lambda^2$.
@@ -100,7 +101,7 @@ $s=\lVert\xi\rVert^2/\lambda^2$.
   proves the uniform convolution error with an explicit Fourier moment.
   [GaussianCorrectionMass.weighted_bargmann_quadratic](../SedenionicHopf/GaussianCorrectionMass.lean)
   bounds its absolute integral against $|D|^2/V$ by $C/Q^2$ for $Q,S\ge1$,
-  $t\ge0$ and $k\ge3n+1$. This order suffices for the convolution error alone.
+  $t\ge0$ and $k\ge3n+1$. The full shell proof below uses $k=3n+1$.
 - [GaussianWindowFourier](../SedenionicHopf/GaussianWindowFourier.lean) gives mass one
   and second moment $n/(2\pi S^2)$ for $|\widehat W|^2/V$.
   [GaussianWindowFourierTilt](../SedenionicHopf/GaussianWindowFourierTilt.lean)
@@ -117,11 +118,108 @@ V^{-1}\int_{s\le R^2/2} e^{\pi\lambda s}|\widehat b(\xi)|^2\,d\xi
 \le 1+\frac{2^n+1}{\kappa^2Q^3}.
 $$
 
-The last estimate concerns the mass before multiplication by the radial test.
-The remaining work includes testing the actual matrix correlation with the
-corrected function, estimating the scalar Fourier term at zero to relative
-order $Q^{-2}$, and combining the sign decomposition with the radius expansion
-to obtain the required lower bound on the shell. **Lemma 20.10 remains open.**
+## Frequency cost at the sign change, Lemma 20.10
+
+[Chapter20Shell.lemma_20_10](../SedenionicHopf/Chapter20Shell.lean)
+proves `eq:shell33` at R:950–995. Let $a$ be a real Schwartz test on
+$\mathbb C^n$ with nonnegative Fourier transform, $\widehat a(0)>0$
+and $a(x)\le0$ for $\lVert x\rVert\ge1$. Write $a(x)=r(\lVert x\rVert)$
+for the radial case. The theorem uses the literal quantities
+
+$$
+\mu=(a(0)/\widehat a(0))^{1/n},\qquad B=\pi\mu/2,\qquad
+Q=d^{1/n},\qquad R^2=\mu Q+t,\qquad t>0 .
+$$
+
+Suppose $\kappa>0$ and $B<\pi/(32\kappa^2)$. There is $L\ge0$ such that
+for every $C\ge0$ and natural $p$, all sufficiently large $d$ and every
+holomorphic nonvanishing $G$ on $B_{Q^2}$ with $|v|\le C Q^p e^{-BQ}$,
+
+$$
+\frac{n r(0)t-L/Q}{R^2}
+\le V^{-1}\int_{R^2/2\le s\le R^2}
+\max\{r(\sqrt s/R),0\}\,e^{\pi\lambda s}|\widehat b(\xi)|^2\,d\xi .
+$$
+
+Here $R>0$. The [radial identity](../SedenionicHopf/ShellRadial.lean)
+uses the norm of the orthogonal quarter-turn $J$. The theorem
+`Chapter20Shell.projective` starts directly from the three alternatives
+in 20.8 with the manuscript condition $2B+1<\pi/(16\kappa^2)$.
+It gives the metric estimate and a lift of the original projective
+map satisfying the shell inequality. The dimension threshold may depend
+on the prescribed polynomial error. The constant $L$ is chosen first.
+
+### Scalar part of the matrix test
+
+[ShellMatrixScalar.scalar](../SedenionicHopf/ShellMatrixScalar.lean)
+subtracts $bI_d/d$ from the unnormalized matrix $p$. In particular the
+argument still applies at a zero of $b$. Fourier positivity gives a
+nonnegative contribution from each entry of this centered matrix.
+[ShellMatrixTest.test](../SedenionicHopf/ShellMatrixTest.lean)
+passes to midpoint and displacement, applies the correlation identity
+of 20.9, and interchanges the integrals with a proof of absolute integrability.
+[ShellTestedMass.transfer](../SedenionicHopf/ShellTestedMass.lean)
+uses the corrected test $\varphi$ of order $k=3n+1$ and yields
+
+$$
+\frac1{dV}\int \widehat\varphi\,|\widehat b|^2
+\le \frac{\lambda^{-n}}V
+\int a(-J\xi/(\lambda R)) |D(\xi)|^2\,d\xi+\frac{L_1}{Q^2}.
+$$
+
+For the required lower estimate the Taylor multiplier is at least one.
+[ShellScalarMultiplier](../SedenionicHopf/ShellScalarMultiplier.lean)
+bounds the original transform from below using $1-\cos u\le u^2/2$.
+The estimate uses the absolute second moment of $a$.
+[ShellScalarWindow.bound](../SedenionicHopf/ShellScalarWindow.lean)
+compares $\widehat b$ to $\widehat W$ and, for any $\eta>0$, gives
+
+$$
+V^{-1}\int \widehat\varphi\,|\widehat b|^2
+\ge R^{2n}\left[\widehat a(0)-K\left(\eta+\frac{R^2}{S^2}
++\frac{(H+\varepsilon)^2}{\eta}\right)\right].
+$$
+
+Here $H$ is the linearization bound above. Taking $\eta=Q^{-2}$ makes the
+loss in brackets at most $K(5+(\mu+t)/\kappa^2)/Q^2$ for large $Q$.
+[ShellSplit.upper](../SedenionicHopf/ShellSplit.lean) uses the
+low-frequency bound, takes the positive part on the shell and discards
+the nonpositive high-frequency contribution. Bernoulli's inequality
+then gives the first-order gain from $(1+t/(\mu Q))^n$.
+
+[ShellCost.uniform](../SedenionicHopf/ShellCost.lean) proves the stronger
+intermediate lower bound $n a(0)t/(\mu Q)-L_2/Q^2$ with $a_+(-J\xi/(\lambda R))$
+as shell weight. This form does not require radial symmetry. The radial
+statement applies to an admissible radial test directly and requires no
+construction of a rotational average.
+
+## The spectral part of Theorem 20.11
+
+Suppose $r(1)=0$ and $r'(1)<0$. Set $t=1/\pi$.
+[SlopeTaylor](../SedenionicHopf/SlopeTaylor.lean) derives the required
+regularity of the profile by restriction to a ray and bounds the Taylor
+remainder of its positive part on the entire shell.
+[SlopeMultiplier.upper](../SedenionicHopf/SlopeMultiplier.lean) uses
+$u e^{1-\pi u}\le1/\pi$ with equality at $u=1/\pi$ to bound the weighted
+multiplier from above. Combining this with Lemma 20.10 gives
+[Chapter20SlopeEnergy.energy_lower](../SedenionicHopf/Chapter20SlopeEnergy.lean).
+For $\mathcal A=\{\xi:R^2/3\le s\le 2R^2\}$ and sufficiently large $d$,
+
+$$
+\frac1V\int_{\mathcal A}\lVert\xi\rVert^4 |\widehat b(\xi)|^2\,d\xi
+\ge \left(\frac{2n r(0)}{-r'(1)}-\frac{D_0}{Q}\right)
+R^4 e^{-2BQ}.
+$$
+
+[Chapter20CenteredEnergy.centered](../SedenionicHopf/Chapter20CenteredEnergy.lean)
+applies this inequality to a holomorphic projective map on $B_{Q^3}$
+whose squared Hilbert–Schmidt error is integrable there and whose normalized
+quadratic error obeys $E\le A Q e^{-BQ}$.
+For each prescribed order $j$, one center and lift realize the weighted
+metric upper bound, linearization to order $j$ and the spectral lower
+bound above. **Theorem 20.11 remains partial.** The weighted derivative
+estimate `eq:windowder33`, the passage to the sharp local metric inequality
+and the final averaging argument for the global lower limit are still open.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -1692,8 +1790,8 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.8 | `lem:local33` | R:709 | **Complete.** All three local inputs imply a controlled lift and a pointwise Hilbert–Schmidt error bound. |
 | 20.9 | `lem:gauss33` | R:806 | **Complete.** Both exact correlation identities for the actual Bargmann integral, spectral integrability, the sharp total integral estimate, and the explicit contextual window bound. |
 | 20.9a | `ext:mass415` | R:889 | **Complete.** Matrix mass identity, both equality cases, the window constant 32^n and a rank refinement. |
-| 20.10 | `lem:shell33` | R:950 | **Partial.** Corrected test, convolution cost, transform comparison and low-frequency mass proved. The shell lower bound remains open. |
-| 20.11 | `thm:slope33` | R:1036 | Sharp lower bound for quadratic error from the Fourier slope. |
+| 20.10 | `lem:shell33` | R:950 | **Complete.** The actual radial shell bound and the application to all three inputs of 20.8. |
+| 20.11 | `thm:slope33` | R:1036 | **Partial.** Spectral lower bound on the expanded annulus at the Gaussian center. The metric and global implications remain open. |
 | 20.12 | `cor:concentrate33` | R:1131 | Quantitative spectral concentration for nearly optimal maps. |
 | 20.13 | `thm:mean33` | R:1175 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. |
 | 20.14 | `thm:restrict33` | R:1290 | Intermediate planar bound of order `d^(3/4) exp(-Bd)`. |
@@ -1735,10 +1833,10 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | Results | Essential dependencies |
 |---|---|
 | 20.1 | 20.3–20.7 give all three lower rates and the conditional limits. Sharp Fourier witnesses in real dimensions 2, 8 and 24 remain open. |
-| 20.2, 20.12 | Local reduction 20.8 (proved), Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
+| 20.2, 20.12 | Local reduction 20.8 (proved), Gaussian correlation 20.9 (proved), shell cost 20.10 (proved), slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
 | 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
 | 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
-| 20.8--20.11 | 20.8, 20.9 and 20.9a are proved. Localization is proved. The scalar Fourier lower bound, shell argument and weighted derivative estimates remain. |
+| 20.8--20.11 | 20.8 through 20.10 and localization are proved. The weighted derivative estimate and the metric implications of 20.11 remain. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
@@ -1885,12 +1983,12 @@ supplies the sharp Fourier inputs required by 20.1.
 
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
-The next numbered analytic targets are the shell estimate in 20.10
-and the slope argument in 20.11. The Bargmann extension, linearization,
-convolution error and low-frequency mass estimate are available for these proofs.
+The next analytic target is the weighted window derivative estimate in
+the proof of 20.11. The shell result and the centered spectral estimate
+above give the other side of that comparison.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
-20.8--20.20 still requires the shell, restriction,
+20.8--20.20 still requires the derivative, restriction,
 packet, and damping estimates, and their combination with the proved
 Gaussian correlation lemma. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,

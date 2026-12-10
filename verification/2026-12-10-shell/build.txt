@@ -1,0 +1,3 @@
+✔ [3206/3207] Built SedenionicHopf.Chapter20SlopeEnergy
+✔ [3207/3207] Built SedenionicHopf.Chapter20CenteredEnergy
+Build completed successfully.

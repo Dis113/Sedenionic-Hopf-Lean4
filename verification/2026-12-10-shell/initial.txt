@@ -1,0 +1,12 @@
+✔ [2955/2964] Built SedenionicHopf.ShellMatrixFubini
+✔ [2960/2964] Built SedenionicHopf.ShellScalarMultiplier
+✔ [2961/2998] Built SedenionicHopf.ShellMatrixScalar
+✔ [2962/2998] Built SedenionicHopf.ShellScalarComparison
+✔ [3096/3108] Built SedenionicHopf.ShellMatrixTest
+✔ [3101/3111] Built SedenionicHopf.ShellScalarWindow
+✔ [3107/3111] Built SedenionicHopf.ShellScales
+✔ [3108/3111] Built SedenionicHopf.ShellSplit
+✔ [3109/3111] Built SedenionicHopf.ShellExpansion
+✔ [3110/3111] Built SedenionicHopf.ShellCorrection
+✔ [3111/3111] Built SedenionicHopf.ShellRadial
+Build completed successfully.

@@ -15,6 +15,16 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20ShellCost.lean": [
+        "ShellMatrixScalar", "ShellMatrixFubini", "ShellMatrixTest",
+        "ShellScalarMultiplier", "ShellScalarComparison", "ShellScalarWindow",
+        "ShellSplit", "ShellRadial", "ShellScales", "ShellExpansion",
+        "ShellCorrection", "ShellTestedMass", "ShellCost", "Chapter20Shell",
+    ],
+    "AuditChapter20Slope.lean": [
+        "SlopeTaylor", "SlopeMultiplier", "SlopeIntegral",
+        "Chapter20SlopeEnergy", "Chapter20CenteredEnergy",
+    ],
     "AuditChapter20Window.lean": [
         "WindowAveraging", "WindowVolumeRatio", "GaussianWindowNorms", "GaussianWindowCenter",
         "Chapter20WindowLift", "GaussianCutoff", "BargmannLocalMean", "BargmannApproximation",
