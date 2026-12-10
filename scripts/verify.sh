@@ -46,7 +46,10 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   DolbeaultFiniteElimination CompactParameterIntegral CompactDolbeaultIntegral
   CauchyGreenKernel CauchyGreenFTC CauchyGreenRegularity CauchyGreenInverse
   CauchyGreenParameter DolbeaultCoordinatePrimitive DolbeaultPolydisk
-  DolbeaultFrameForm GlobalProjectiveLiftSpace GlobalProjectiveLift Chapter20NearlyFlatLift)
+  DolbeaultFrameForm GlobalProjectiveLiftSpace GlobalProjectiveLift Chapter20NearlyFlatLift
+  BargmannMatrixMass MatrixMassSpectrum IntegratedMatrixOverlap BargmannWindowMass Chapter20MatrixMass
+  IntegralEvaluationPoint PolynomialEvaluationPoint PolynomialCenterBound ExactMeanBall
+  Chapter20ExactDeficit Chapter20ExactLift)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log

@@ -1,0 +1,271 @@
+'SedenionicHopf.ComplexStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.J_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.norm_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.inner_J_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.inner_J_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.inner_J_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.inner_self_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_add_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_sub_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_smul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_smul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_conj_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_J_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_J_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.continuous_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.ofComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.ofComplex_J_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.canonical_J_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ComplexStructure.hermitian_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLinearSource.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLinearSource.continuous_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLinearSource.norm_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLinearSource.integrable_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLinearSource.integral_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLinearSource.integral_kernel_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLinearSource.quadratic_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLinearSource.exp_neg_sq_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianLinearSource.integrable_exp_neg_sq_add_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.ParsevalL1.integral_norm_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ParsevalL1.integrable_fourier_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.ParsevalL1.integrable_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierParameterIntegral.integrable_integral_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierParameterIntegral.integrable_fourier_parameter_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierParameterIntegral.fourier_integral_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierParameterIntegral.integrable_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.FourierParameterIntegral.integrable_fourier_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.FourierParameterIntegral.fourier_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.continuous_coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.norm_coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.norm_coherent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.integrable_coherent_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.norm_scalar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.continuous_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.continuous_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannIntegral.scalar_product_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannKernel.pairKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannKernel.continuous_pairKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannKernel.norm_pairKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannKernel.pairKernel_zero_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannKernel.integrable_pairKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannKernel.fourier_pairKernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannKernel.fourier_pairKernel_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannPairIntegral.inputPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannPairIntegral.integratedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannPairIntegral.integratedPair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannPairIntegral.continuous_integratedPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannPairIntegral.norm_pairKernel_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannPairIntegral.integrable_inputPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannPairIntegral.integrable_pair_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannPairIntegral.integrable_integratedPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannPairIntegral.fourier_integratedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannPairIntegral.fourier_integratedPair_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannKernelBounds.spectralBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannKernelBounds.spectralBound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannKernelBounds.spectralBound_mul_exp_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannKernelBounds.norm_fourier_pairKernel_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannKernelBounds.norm_fourier_pairKernel_zero_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannKernelBounds.integrable_spectralBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannKernelBounds.integrable_spectralBound_mul_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannKernelBounds.integrable_sq_spectralBound_mul_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannSpectral.weightedFourierPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannSpectral.norm_fourier_integratedPair_zero_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannSpectral.integrable_fourier_integratedPair_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannSpectral.norm_weightedFourierPair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannSpectral.continuous_weightedFourierPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannSpectral.integrable_weightedFourierPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannSpectral.integrable_norm_sq_weightedFourierPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannSpectral.integrable_shifted_spectralBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannSpectral.integrable_fourier_integratedPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.matrixField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.deconvolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.traceOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.trace_matrixField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.density_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.density_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.traceOverlap_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.trace_matrixField_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.traceOverlap_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.traceOverlap_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.traceOverlap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.correlation_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.rotated_shift_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.correlation_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.continuous_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.correlation_integral_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.continuous_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.continuous_traceOverlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.integrable_traceOverlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.integral_midpoint_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.integral_traceOverlap_midpoint_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.integral_gaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.spectral_total_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.GaussianCorrelationConsequences.deconvolved_norm_sq_integral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannLift.ballMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.weightedInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.toEuclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.toEuclidean_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.ae_norm_le_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.integrable_weightedInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.integrable_toEuclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.continuous_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.toEuclidean_lift_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.weighted_integrand_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.integrable_halfGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.integral_halfGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.weighted_norm_lift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.density_lift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.integrable_density_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.integral_density_lift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.window_density_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannLift.window_squared_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannCorrelation.correlation_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannCorrelation.integrable_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannCorrelation.integrable_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannCorrelation.fourier_correlation_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannCorrelation.fourier_correlation_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannCorrelation.fourier_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannCorrelation.deconvolved_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannCorrelation.deconvolved_eq_sum_weighted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannCorrelation.integrable_fourier_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannCorrelation.integrable_deconvolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannCorrelation.integrable_norm_sq_deconvolved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannCorrelation.correlation_integral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannCorrelation.deconvolved_norm_sq_integral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.integrable_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.fourier_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.integrable_norm_sq_deconvolved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.correlation_integral_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.complex_trace_integral_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.deconvolved_norm_sq_integral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.lemma_20_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.lemma_20_9_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.window_deconvolved_norm_sq_integral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

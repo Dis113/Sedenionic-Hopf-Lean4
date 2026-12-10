@@ -240,7 +240,8 @@ theorem integrable_traceOverlap (lam : ℝ) {F : V → Fin d → ℂ}
   rw [Real.norm_eq_abs, abs_of_nonneg (traceOverlap_nonneg lam F p.1 p.2)]
   exact traceOverlap_le lam F p.1 p.2
 
-private theorem integral_midpoint_eq {q : V → V → ℝ}
+/-- The center and displacement change of variables preserves the double integral. -/
+theorem integral_midpoint_eq {q : V → V → ℝ}
     (hq : Integrable (fun p : V × V => q p.1 p.2)
       ((volume : Measure V).prod volume)) :
     (∫ h, ∫ x, q (x + (1 / 2 : ℝ) • h) (x - (1 / 2 : ℝ) • h)) =

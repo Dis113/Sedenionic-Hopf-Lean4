@@ -50,3 +50,5 @@ import SedenionicHopf.Chapter20GaussianCorrelation
 import SedenionicHopf.Chapter20HolomorphicGauge
 import SedenionicHopf.Chapter20ExponentialGauge
 import SedenionicHopf.Chapter20NearlyFlatLift
+import SedenionicHopf.Chapter20MatrixMass
+import SedenionicHopf.Chapter20ExactLift

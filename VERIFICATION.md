@@ -2,11 +2,35 @@
 
 ## Current status
 
-**The main conclusion of Lemma 20.3 is now formally proved from the original projective-map and mean-deficit hypotheses.** The initial analytic homogeneous lift and uniform mean-to-pointwise estimate are proved constructions. The additional exact-rate polynomial-loss sentence in 20.3 remains open. Lemma 20.9 is complete in all of its assertions; the other 41 numbered results remain open.
+**Chapter 20 in version 4.15 has three fully formalized results.** Lemma 20.3 includes the exact exponent and uniformity for every $0<b\le B$, Lemma 20.9 gives the Gaussian identities, and Corollary 20.9a gives matrix mass, both equality cases and the improved window constant. The [result map](docs/CHAPTER20_FORMALIZATION.md) tracks all 47 results.
 
-The current selection contains **1212 distinct declarations and 1265 printed records across 27 audits**, from **134 source modules**. The 53 duplicated records come from the historical combined `Audit.lean`. The new lift-and-mean audit covers **259 public declarations in 41 modules**; the complete Chapter 20 coverage is **879 declarations in 96 modules**. These are source coverage counts, not counts of manuscript theorems.
+## Exact lift and matrix mass checked on 10 December 2026
 
-The [new evidence package](verification/2026-12-10-lift-and-mean/manifest.json) records the exact source snapshot, combined-target build, exhaustive new audit, 41 compiled-module hashes, **169 source/configuration/script hashes**, and complete parent-CI receipts. Historical packages remain unchanged. The committed receipt is a prepublication snapshot; the complete workflows for the published continuation are recorded in its pull request after their full logs have been inspected.
+The extension of [PR 8](https://github.com/Dis113/Sedenionic-Hopf-Lean4/pull/8) adds 11 modules. The existing midpoint change of variables is now public and included in the Gaussian audit. The source selection totals **1,251 distinct declarations and 1,304 printed records across 29 audits**, from **145 source modules**. The historical combined `Audit.lean` accounts for 53 repeated records.
+
+| Check | Local result |
+|---|---|
+| Chapter 20 build | All 107 chapter targets, including a fresh build of the 11 new modules |
+| `AuditChapter20Exact.lean` | 13 declarations, including `lemma_20_3_exact` and `lemma_20_3` |
+| `AuditChapter20Mass.lean` | 25 declarations, including `corollary_20_9a_complex` |
+| `AuditChapter20Gaussian.lean` | 161 declarations, including the midpoint identity |
+| Chapter 20 source coverage | 918 public declarations in 107 modules, each selected once |
+| Independent multiplication check | Passed |
+
+The three local Lean audits checked 199 records against their exact source lists. All dependencies were within `propext`, `Classical.choice` and `Quot.sound`. The [evidence package](verification/2026-12-10-chapter20-v415/manifest.json) records the scope, hashes and logs. The full repository build and all 29 audits are separate checks in [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml).
+
+To repeat the targeted checks after fetching the pinned dependencies and Mathlib cache, run
+
+```bash
+lake build SedenionicHopf.Chapter20ExactLift SedenionicHopf.Chapter20MatrixMass
+for name in Exact Mass Gaussian; do
+  file="AuditChapter20$name.lean"
+  lake env lean "$file" > "$file.log" && python3 scripts/check_axioms.py --source "$file" "$file.log" || exit 1
+done
+python3 scripts/check_chapter20_coverage.py
+```
+
+The remaining entries record earlier snapshots. The [lift-and-mean package](verification/2026-12-10-lift-and-mean/manifest.json) retains the initial analytic lift, fixed-order interpolation proof and parent verification records.
 
 ## Initial analytic lift and mean deficit checked on 10 December 2026 (Europe/Warsaw)
 
@@ -49,7 +73,7 @@ The final theorem chooses `c=(a+b)/2`, applies the proved mean estimate at `c`, 
 
 ### Scope and local verification
 
-**The main exponential conclusion for every `0<a<b` is complete.** The manuscript's extra bound `C_(n,b)*Q^(C_n)*exp(-b*Q)` retains the exact input rate and is stronger. This continuation does not prove that bound: it would require quantitative control of the polynomial estimate as its degree grows. The full-numbered count therefore remains **1 of 43**, with **the main assertion of 20.3 additionally complete**. No capacity, compactness, theta or later asymptotic statement is inferred from this result alone.
+The fixed-order argument gave the main exponential conclusion for every `0<a<b`. The degree-dependent proof above completes the additional estimate in 20.3. The capacity, compactness and theta statements remain separate.
 
 The complete new import closure passes `lake build SedenionicHopf.Chapter20NearlyFlatLift` with exit 0 and no new warnings. The exhaustive `AuditChapter20LiftMean.lean` run and its exact-source checker both exited 0, accepting all 259 declarations. The new source-coverage gate handles shared namespaces explicitly and selects every public non-abbreviation declaration exactly once. Only `propext`, `Classical.choice`, and `Quot.sound` are permitted by the axiom checker; private proof dependencies are included transitively. No new axiom or admitted proof is used.
 
@@ -121,9 +145,7 @@ induction changes compilation resources only.
 At this earlier checkpoint, the remaining prerequisites were the uniform
 mean-to-pointwise estimate and the initial analytic nonzero lift. The
 lift-and-mean continuation above now proves both prerequisites and the
-main conclusion of 20.3. The extra exact-rate polynomial-loss sentence
-remains unproved, so 20.9 is still the only numbered result complete in
-all of its assertions.
+main conclusion of 20.3. The later quantitative argument also preserves the input exponential rate.
 The [complete result map](docs/CHAPTER20_FORMALIZATION.md) preserves
 the scope of all other numbered obligations.
 
@@ -214,9 +236,7 @@ The later Cauchy-gauge and lift-and-mean continuations close the
 fixed-circle interior estimate, finite polydisk iteration, actual
 metric-to-Hessian bridge, holomorphic covector approximation, initial
 analytic lift and uniform mean-to-pointwise passage. The main conclusion
-of 20.3 is now proved; its additional exact-rate polynomial-loss sentence
-remains open. Lemma 20.9 remains the only numbered result complete in all
-of its assertions. The exact-flat obstruction does not by
+of 20.3 was proved at that stage. The exact-rate argument is recorded above. The exact-flat obstruction does not by
 itself prove a uniform capacity gap, compactness, or attainment. The
 local-chart model is not a formalization of a global projective-manifold
 two-form API. See the [complete result map](docs/CHAPTER20_FORMALIZATION.md).
@@ -298,7 +318,7 @@ compiled-module hashes, and **97 exact source/configuration/script hashes**.
 The local check date is 10 December in Europe/Warsaw; the UTC timestamp
 is recorded separately in the manifest.
 
-**Lemma 20.9 is complete; the other 42 numbered results remain open.**
+At the Gaussian-correlation checkpoint, Lemma 20.9 was the first complete result.
 This does not prove the preceding local metric reduction in 20.8, the
 approximation of `G` by `F`, or the window linearization. Nor does it close
 the projective capacity, theta, advanced moment, or compact-source
@@ -370,7 +390,7 @@ formula, signs, values at zero, and exact exponent
 `B = (n+1)^(1+1/n)/2`. This completes the unnumbered elementary-test
 calculation following 20.5. This foundation snapshot alone did not close a
 full numbered Chapter 20 result. The Gaussian continuation above now closes
-20.9; the other 42 remain open. See the [full scope and dependency map](docs/CHAPTER20_FORMALIZATION.md).
+20.9. See the [full scope and dependency map](docs/CHAPTER20_FORMALIZATION.md).
 
 ### Complete parent integration confirmed
 
@@ -539,7 +559,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-Every selected declaration in the current 27 audit sources is covered by the unchanged complete parent evidence or the new local checks. The repository has 134 source modules. The full workflow remains the integration gate for each published commit; its status must be read for that commit.
+The 29 audit sources cover 1,251 distinct selections across the 145-module project. The complete workflow remains the integration gate for each published commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
@@ -565,7 +585,7 @@ The verification script performs these gates:
 4. Reject `sorryAx` and admitted-proof warnings in the build log.
 5. Run `CoreAudit.lean` and every `Audit*.lean`. For each log, `scripts/check_axioms.py --source` requires exactly the declaration names and repetition counts requested by that audit source. Empty, incomplete, extra, or unexpected-axiom audit results fail the check.
 6. Require every audited axiom dependency to be one of `propext`, `Classical.choice`, or `Quot.sound`.
-7. Check that the five Chapter 20 audits cover all 620 explicitly written public definitions and theorems in the 55 modules exactly once, together with the complex-structure interface, with no admission or additional-axiom commands.
+7. Check all eight Chapter 20 audits for exhaustive coverage of the 918 public declarations in 107 modules, including the complex-structure interface, with no admission or additional-axiom commands.
 8. Recheck the source hashes so concurrent source changes invalidate the run.
 
 CI uses this same script with a 180-minute job allowance for the initial full build. It checks that dependency updating leaves the tracked manifest unchanged, and caches only the project build directory `.lake/build` under keys containing the toolchain, manifest, and commit. A cache restore does not skip normal Lake rebuilding or any audit. Diagnostics are uploaded on success or failure. Newer runs on the same ref cancel obsolete in-progress runs.
@@ -592,7 +612,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 42 numbered Chapter 20 statements other than the completed Lemma 20.9: for 20.3, the uniform mean-to-pointwise metric-deficit estimate and the initial analytic nonzero lift on the large polydisk; for the other results, the remaining quantitative polarization and local metric reduction, capacity definitions and uniform asymptotics, theta constructions, advanced moment and optimization arguments, and the compact-source dependencies from Chapter 19. The actual pointwise-deficit-to-controlled-Gaussian-lift implication, its uniform target-dimension threshold, full interior Cauchy estimate and finite iteration are completed, alongside the exact harmonic gauge, qualitative polarization and local projective-map obstruction, Gaussian correlation lemma, earlier analytical foundations, and elementary Schwartz certificate.
+- The 44 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include growing-separation polarization, the local metric reduction, capacity and uniform asymptotics, theta constructions, moment and optimization arguments, and compact-source dependencies on Chapter 19. Lemmas 20.3 and 20.9 and Corollary 20.9a are complete.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

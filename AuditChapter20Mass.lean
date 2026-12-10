@@ -1,0 +1,33 @@
+import SedenionicHopf.Chapter20MatrixMass
+
+/- Exhaustive audit of the matrix mass and window estimates in Chapter 20. -/
+
+#print axioms SedenionicHopf.BargmannMatrixMass.massMatrix
+#print axioms SedenionicHopf.BargmannMatrixMass.massMatrix_apply
+#print axioms SedenionicHopf.BargmannMatrixMass.norm_entry_le_density
+#print axioms SedenionicHopf.BargmannMatrixMass.posSemidef_matrixField
+#print axioms SedenionicHopf.BargmannMatrixMass.integrable_entry
+#print axioms SedenionicHopf.BargmannMatrixMass.trace_massMatrix
+#print axioms SedenionicHopf.BargmannMatrixMass.quadratic_massMatrix
+#print axioms SedenionicHopf.BargmannMatrixMass.posSemidef_massMatrix
+
+#print axioms SedenionicHopf.MatrixMassSpectrum.trace_lower
+#print axioms SedenionicHopf.MatrixMassSpectrum.trace_lower_eq_iff
+#print axioms SedenionicHopf.MatrixMassSpectrum.trace_upper
+#print axioms SedenionicHopf.MatrixMassSpectrum.trace_upper_eq_iff
+#print axioms SedenionicHopf.MatrixMassSpectrum.trace_rank_lower
+#print axioms SedenionicHopf.MatrixMassSpectrum.trace_rank_lower_eq_iff
+
+#print axioms SedenionicHopf.IntegratedMatrixOverlap.integral_trace_mul
+#print axioms SedenionicHopf.IntegratedMatrixOverlap.integral_traceOverlap_midpoint_eq
+#print axioms SedenionicHopf.IntegratedMatrixOverlap.deconvolved_norm_sq_integral_eq
+
+#print axioms SedenionicHopf.BargmannWindowMass.scaled_kernel_zero
+#print axioms SedenionicHopf.BargmannWindowMass.scaled_mass_eq
+#print axioms SedenionicHopf.BargmannWindowMass.integral_density_le_of_input_bound
+#print axioms SedenionicHopf.BargmannWindowMass.integral_density_le
+#print axioms SedenionicHopf.BargmannWindowMass.window_deconvolved_norm_sq_integral_le
+
+#print axioms SedenionicHopf.Chapter20MatrixMass.MatrixMassConclusions
+#print axioms SedenionicHopf.Chapter20MatrixMass.corollary_20_9a
+#print axioms SedenionicHopf.Chapter20MatrixMass.corollary_20_9a_complex

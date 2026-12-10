@@ -1,27 +1,52 @@
 # Chapter 20: formalization scope and dependencies
 
-**Lemma 20.9 is fully complete for the manuscript's actual Bargmann
-integral, including both identities, the sharp total integral estimate,
-and an explicit form of the contextual `O(Vwindow²)` bound. The main
-conclusion of Lemma 20.3 is now complete from its original mean-deficit
-hypothesis and actual holomorphic contractivity.** Its additional
-exact-exponent estimate `C_(n,b) Q^(C_n) exp(-b Q)` remains open, as do the
-other 41 numbered results. Thus the count of fully completed numbered
-statements remains **one of 43**, with this separate main-conclusion
-milestone for 20.3.
+**Three results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
 
-The verified foundation also includes the finite-radius Fourier
-inequality used in 20.5, an elementary admissible Schwartz test, and the
-qualitative obstruction to an exactly flat metric for actual
-`Projectivization` values. The new construction proves both the initial
-analytic nonzero homogeneous lift and uniform mean-to-pointwise deficit
-control with every strict loss in exponential rate. It then applies the
-previously completed explicit Cauchy/radial gauge. No initial global
-lift, pointwise deficit bound, or scalar Dolbeault solution is assumed in
-`Chapter20NearlyFlatLift.lemma_20_3_main`. These results do not yet prove
-the manuscript's holomorphic capacity theorems.
+| Result | Declaration on the original domain | Scope |
+|---|---|---|
+| Lemma 20.3 | [`Chapter20ExactLift.lemma_20_3_exact`](../SedenionicHopf/Chapter20ExactLift.lean) and `lemma_20_3` | Exact exponential rate with polynomial factor, uniformity and both bounds for a single lift |
+| Lemma 20.9 | [`Chapter20GaussianCorrelation.lemma_20_9_complex`](../SedenionicHopf/Chapter20GaussianCorrelation.lean) and `window_deconvolved_norm_sq_integral_le` | Both Gaussian identities, integrability, total mass and window estimate |
+| Corollary 20.9a | [`Chapter20MatrixMass.corollary_20_9a_complex`](../SedenionicHopf/Chapter20MatrixMass.lean) | Matrix mass, equality cases, a sharper rank bound and the improved window estimate |
+
+The other 44 results still have open obligations. The main analytic steps ahead are the growing-separation estimate in 20.4 and capacity transfer in 20.5. Several ingredients are proved separately, including the finite-radius Fourier comparison, an elementary admissible Schwartz test and the obstruction to an exactly flat projective metric.
+
+## Matrix mass and energy
+
+Write $C=\int p$, $m=\int b$, $I=\int |D|^2$ and $r=\operatorname{rank}C$.
+`BargmannMatrixMass` proves entrywise integrability from the trace bound, then
+positivity of $C$ and $\operatorname{Tr}C=m$. `IntegratedMatrixOverlap`
+uses the midpoint identity and Fubini on each matrix entry, retaining the
+complex trace. `MatrixMassSpectrum` computes the two spectral moments. For
+$\lambda>0$ and $d>0$ these give
+
+$$
+ \frac{\lambda^n}{d}m^2\le I=\lambda^n\operatorname{Tr}(C^2)
+ \le\lambda^n m^2,\qquad \lambda^n m^2\le rI .
+$$
+
+The lower endpoint with $d$ is attained exactly for $C=(m/d)\mathrm{Id}$.
+For $m>0$ the upper endpoint is attained exactly at rank one. For $r>0$
+the stronger lower endpoint is attained exactly when $C^2=(m/r)C$,
+since the nonzero eigenvalues must coincide. The rank inequality in Lean
+is cross-multiplied, so it also covers the zero matrix.
+
+`BargmannWindowMass.scaled_mass_eq` integrates the coherent pair kernel at
+zero displacement and frequency. The resulting inner product pairs the
+weighted input with the lift evaluated at $w/\lambda$. Cauchy–Schwarz,
+the quadratic Young inequality and dilation give
+$m\le\lambda^n M^2(\lambda-1)^{-n}$ for $\lambda>1$ under the weighted
+input bound. With $S\ge1$, $\lambda=1+S^{-2}$ and $V=(S^2/2)^n$ this yields
+
+$$
+ I\le(4\lambda^3)^n M^4V^2\le32^nM^4V^2 .
+$$
+
+This proof uses the existing Gaussian kernel identities. It requires no
+separate formalization of the monomial basis of the Fock space.
 
 ## Verification snapshots
+
+The version 4.15 continuation adds **38 public declarations in 11 new modules** and makes the midpoint identity public. The [local evidence](../verification/2026-12-10-chapter20-v415/manifest.json) records the chapter build, all three affected audits and the coverage check for 918 declarations. The totals below refer to the historical snapshots at which they were measured.
 
 The historical Fourier-transfer foundation consists of **14 modules and
 216 public non-abbreviation declarations**. Its two exhaustive audits
@@ -105,9 +130,7 @@ and parent-CI receipts. All
 construction theorems for the smooth frame, actual Dolbeault potential
 and initial analytic lift have also been checked with `#print axioms`,
 which reports only `propext`, `Classical.choice`, and `Quot.sound`.
-Publication and full remote CI of the new snapshot remain separate
-integration gates. The [verification ledger](../VERIFICATION.md) tracks
-these snapshots separately.
+The [verification ledger](../VERIFICATION.md) separates the snapshots.
 
 The integral version of v4.13 contains **43 numbered results, 20.1--20.43**.
 The last result is Corollary 20.43, not an unnumbered consequence of
@@ -115,13 +138,13 @@ Theorem 20.42. Both the supplied integral PDF and the TeX agree on this
 numbering. The two Chapter 20 input files contain no uses of the preamble's
 `\resulthead` macro and hence no additional lettered results.
 
-## Source snapshot
+## Source snapshots
 
 The integral wrapper defines `FullFourier` and inputs the main manuscript.
 The main file introduces Section 20 at line 18294 and inputs
 `Fourier_results.tex` followed by `Fourier_transfer.tex`. The compact
 version instead inputs `Compact_readouts.tex`; it is not the source of the
-43-result map below.
+original 43-result map.
 
 These are SHA-256 hashes of the files actually read from the uploaded v4.13
 source bundle on 9 December 2026:
@@ -134,10 +157,12 @@ source bundle on 9 December 2026:
 | `Fourier_transfer.tex` | `7de2a95f610887bc9e2e0d78477852a90b2832ad2314b0a1fb4e69d96f5f3adb` |
 | `checks/verify_lp33.py` | `d3c182cf0e62a9053cb30c7eae1dfd247fd9a54cc00bda21d7eb10e818b9a5e8` |
 
-Source locations below refer to this snapshot. `R` means
-`Fourier_results.tex`, and `T` means `Fourier_transfer.tex`; the number is
-the first line of the numbered result. The source bundle is separate from
-this Lean repository.
+The historical proof notes use the v4.13 line numbers. The numbered-result table below uses **v4.15**. `R` denotes `Fourier_results.tex` and `T` denotes `Fourier_transfer.tex`. Each location points to the first line of its statement. The additional results use the manuscript's `\resulthead` macro.
+
+| v4.15 input | SHA-256 |
+|---|---|
+| `Fourier_results.tex` | `607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1` |
+| `Fourier_transfer.tex` | `2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9` |
 
 ## Fourier-transfer foundation: 14 modules
 
@@ -1234,18 +1259,39 @@ pointwise gauge yields
 for all sufficiently large `d`. Taking the maximum of the two uniform
 thresholds completes the main conclusion from the original hypotheses.
 
-**The final sentence of the manuscript's Lemma 20.3, at R:170, is still
-open:** it claims `C_(n,b) Q^(C_n) exp(-bQ)` without any loss of the
-exponent `b`. A fixed order `k` does not prove that bound. The paper's
-route uses an order growing with `Q` and an explicit polynomial-in-order
-Markov estimate. The current fixed-degree norm-equivalence theorem
-places no such growth bound on its constant. The exact-rate claim is
-therefore neither inferred nor asserted by `lemma_20_3_main`.
+### A degree-dependent estimate for the exact rate in 20.3
 
-The two formerly missing inputs are complete for the main assertion.
-The count of **fully** completed numbered results remains **one of 43,
-Lemma 20.9**; **20.3 has its main assertion proved and its exact-rate
-bonus open**. The other 41 numbered results remain open.
+The fixed-order argument above loses a small amount of exponential rate.
+The new proof lets the order grow. The following steps are formalized
+for the actual integrals and the actual projective map.
+
+1. `IntegralEvaluationPoint` chooses a basis maximizing the absolute
+   determinant among tuples with each vector in the unit $L^1$ ball.
+   Replacing one basis vector bounds each coordinate of $p$ by $\|p\|_1$.
+   Averaging the sum of the absolute values of the basis functions then
+   gives one point $x$ with
+   $|p(x)|\le(\dim V/\mu(K))\int_K |p|$ for every $p$ in the subspace $V$.
+2. `PolynomialEvaluationPoint` bounds the dimension for degree at most
+   $k-1$ by $k^m$ in real dimension $m$. `PolynomialCenterBound`
+   applies the common point estimate to $q(y)=p((y-x)/2)$ on the unit
+   ball. This sends $x$ to the center, with the smaller ball contained
+   in the unit ball. The Haar change of variables costs $2^m$. Thus
+   a Taylor sum of order $k$ has center value bounded in absolute
+   value by $(2k)^m$ times the mean of its absolute value.
+3. `ExactMeanBall.largeBall_mean_remainder_bound` uses the convenient
+   upper bound $(2(k+1))^m$ for the same factor and controls the
+   Taylor remainder on a fixed small ball. For $0<b\le B$,
+   `Chapter20ExactDeficit` takes $k=\lceil BQ/\log 2\rceil$.
+   At the fixed radius the remainder decays as $2^{-k}\le e^{-bQ}$.
+   The dimension factor contributes $Q^{2n}$ and the ratio of volumes
+   contributes $Q^{4n}$. The resulting pointwise deficit bound is
+   $C_{n,B} Q^{6n}e^{-bQ}$ throughout the inner half-ball.
+4. `Chapter20ExactLift.lemma_20_3_exact` constructs the initial lift
+   and applies the pointwise gauge, costing another $Q^4$. The final
+   bound $C'_{n,B} Q^{6n+4}e^{-bQ}$ holds for **every** $d\ge1$,
+   uniformly for $0<b\le B$. For fixed $0<a<b$, `lemma_20_3` gives
+   one lift whose error is bounded by the minimum of this estimate and
+   $e^{-aQ}$ once $d$ is sufficiently large.
 
 ## The manuscript's main Fourier bound
 
@@ -1290,17 +1336,10 @@ Its stronger local assertion is a mean-deficit lower bound on **every**
 ball of radius `10 sqrt(n) Q^2`, for **every** admissible map. Constants
 are uniform in the map and target dimension. The main open steps are:
 
-1. **Lemma 20.3, exact-rate bonus:** the main controlled-lift conclusion
-   from the original mean condition is proved, including the initial
-   analytic lift and uniform strict-rate mean-to-pointwise control.
-   The additional `C_(n,b) Q^(C_n) exp(-bQ)` estimate still needs a
-   quantitative polynomial-in-order interpolation bound or another
-   argument preserving the exact exponent. The main transfer mechanism
-   may use the already proved conclusion at every fixed `a < b`.
-2. **Lemma 20.4:** the rectangle/subharmonic maximum-principle argument
+1. **Lemma 20.4** uses the rectangle/subharmonic maximum-principle argument
    that turns a diagonal norm estimate into a two-point overlap estimate
    at separations of order `sqrt Q`.
-3. **Theorem 20.5:** connect the actual holomorphic metric and its deficit
+2. **Theorem 20.5** must connect the actual holomorphic metric and its deficit
    to a local nonvanishing homogeneous field satisfying the overlap
    hypothesis; choose the scales and error uniformly in the map and
    target dimension; derive the local contradiction and the stated
@@ -1323,57 +1362,57 @@ quantifiers.
 
 ## Complete numbered-result map
 
-**Lemma 20.9 is fully complete. Lemma 20.3 has its main conclusion
-complete from the original hypotheses, while its additional exact-rate
-polynomial-loss assertion remains open. The other 41 numbered results
-remain open.** The Fourier-transfer foundation supplies further
-ingredients without establishing their full conclusions.
+The following 47 entries use the v4.15 source positions. Entries without a completion mark still require proof of at least one assertion.
 
 | Result | Source label | Location | Full mathematical target |
 |---|---|---|---|
-| 20.1 | `thm:exactpack32` | R:70 | Exact energy-gap exponents `pi/sqrt(3)`, `pi`, and `2 pi` in complex dimensions 1, 4, and 12. |
-| 20.2 | `thm:rms33` | R:106 | Optimal quadratic flatness, including the leading constant `pi mu sqrt(K)`. |
-| 20.3 | `lem:lift32` | R:159 | **Main conclusion complete:** actual contractivity and the original mean deficit yield the constructed holomorphic Gaussian lift with error `exp(-aQ)` for every fixed `0 < a < b`, uniformly in the map. **Open:** the additional exact-`b` bound with only a polynomial loss. |
-| 20.4 | `lem:strip32` | R:251 | Polarization and overlap control up to a growing separation. |
-| 20.5 | `thm:transfer32` | R:324 | Transfer from an admissible Fourier test to the projective density gap. |
-| 20.6 | `prop:eight32` | R:397 | Periodic lower examples from polarized lattices, including E8 and Leech. |
-| 20.7 | `prop:hex32` | R:494 | Hexagonal theta curves in every target dimension, with parity-dependent prefactors. |
-| 20.8 | `lem:local33` | R:600 | Local reduction of small integrated metric error to a controlled lift and pointwise error. |
-| 20.9 | `lem:gauss33` | R:694 | **Complete:** both exact correlation identities for the actual Bargmann integral, spectral integrability, the sharp total integral estimate, and the explicit contextual window bound. |
-| 20.10 | `lem:shell33` | R:730 | Frequency cost at the sign change of the Fourier test. |
-| 20.11 | `thm:slope33` | R:816 | Sharp lower bound for quadratic error from the Fourier slope. |
-| 20.12 | `cor:concentrate33` | R:911 | Quantitative spectral concentration for nearly optimal maps. |
-| 20.13 | `thm:mean33` | R:955 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. |
-| 20.14 | `thm:restrict33` | R:1070 | Intermediate planar bound of order `d^(3/4) exp(-Bd)`. |
-| 20.15 | `cor:restrict33` | R:1260 | Higher-dimensional slicing bound of order `Q^(7/4-n) exp(-BQ)`. |
-| 20.16 | `lem:square34` | R:1322 | Fourth-moment estimates for frequency packets on a thin annulus. |
-| 20.17 | `thm:damp34` | R:1438 | Planar first-moment bound up to logarithmic factors and the second logarithmic term. |
-| 20.18 | `lem:outer34` | R:1461 | Directional testing and damping on a thin annulus. |
-| 20.19 | `thm:hopfdamp39` | R:1688 | Higher-dimensional first-moment bound of order `Q^(2-n) exp(-BQ)`. |
-| 20.20 | `cor:moment34` | R:1844 | All error moments and the inverse dimension law. |
-| 20.21 | `lem:lp32` | R:1930 | A radial planar Fourier certificate whose exponent differs from `pi/sqrt(3)` by less than `10^-100`. |
-| 20.22 | `cor:meanbrody32` | R:2044 | The approach to full mean dimension for spaces of Brody curves. |
-| 20.23 | `thm:thetaopt33` | R:2106 | Optimal periodic prefactor, localization of near minimizers, and the cost of one missing coordinate. |
-| 20.24 | `thm:hexexact33` | R:2378 | Eventual uniqueness of the complete hexagonal optimizer. |
-| 20.25 | `thm:rmsperiod34` | R:2549 | Simultaneous minimization of peak and variance, with asymptotic expansion and stability. |
-| 20.26 | `thm:singular34` | R:2709 | Sharp quadratic constants for one missing coordinate. |
-| 20.27 | `thm:parity34` | R:2885 | Fixed-degree rank thresholds and the parity obstruction. |
-| 20.28 | `thm:plateau34` | R:3140 | Uniform leading constant at positive fractions of lost coordinates. |
-| 20.29 | `thm:half34` | R:3252 | Exact half-rank reduction, attainment, strict rank monotonicity, and sparse-rank bounds. |
-| 20.30 | `cor:gain34` | R:3463 | Quantitative gain from one additional coordinate. |
-| 20.31 | `lem:compactSol35` | R:3633 | Compactness and linearization at an exponential scale. |
-| 20.32 | `thm:goldenSol35` | R:3685 | Two rank thresholds for one application of the monodromy. |
-| 20.33 | `cor:returnSol35` | R:3839 | Exact return after three monodromy applications. |
-| 20.34 | `thm:gapSol35` | R:3878 | Explicit bounds for excluded ranks and degrees. |
-| 20.35 | `thm:exactGold35` | R:3979 | Exact five-class reduction and the optimal second harmonic. |
-| 20.36 | `thm:moment36` | R:4179 | Recovery of branch and coefficient from one determinant reading, with sharp range separation. |
-| 20.37 | `cor:gain36` | R:4280 | Normalized metric gain inferred from one scalar reading. |
-| 20.38 | `thm:robustSol35` | R:4361 | Stability of the thresholds under approximate monodromy. |
-| 20.39 | `thm:squareSol35` | R:4479 | Two iterations, seventh roots of unity, and their rank thresholds. |
-| 20.40 | `thm:grid35` | R:4764 | Exact theta-density quadrature and the sharp half-rank detection threshold. |
-| 20.41 | `thm:back32` | T:12 | Fourier obstruction on compact sources with exponent at most `2 B(a)`. |
-| 20.42 | `thm:torus32` | T:133 | Exact connection-preserving readout exponent on polarized tori. |
-| 20.43 | `cor:threshold32` | T:211 | Necessary and attainable coordinate thresholds for bounded absolute error. |
+| 20.1 | `thm:exactpack32` | R:89 | Exact energy-gap exponents `pi/sqrt(3)`, `pi`, and `2 pi` in complex dimensions 1, 4, and 12. |
+| 20.2 | `thm:rms33` | R:125 | Optimal quadratic flatness, including the leading constant `pi mu sqrt(K)`. |
+| 20.3 | `lem:lift32` | R:178 | **Complete.** The exact rate with polynomial factor `Q^(6n+4)` is uniform over `0 < b ≤ B` and all positive target dimensions. The same lift satisfies the strict-rate conclusion for sufficiently large dimensions. |
+| 20.4 | `lem:strip32` | R:331 | Polarization and overlap control up to a growing separation. |
+| 20.5 | `thm:transfer32` | R:415 | Transfer from an admissible Fourier test to the projective density gap. |
+| 20.6 | `prop:eight32` | R:506 | Periodic lower examples from polarized lattices, including E8 and Leech. |
+| 20.7 | `prop:hex32` | R:603 | Hexagonal theta curves in every target dimension, with parity-dependent prefactors. |
+| 20.8 | `lem:local33` | R:709 | Local reduction of small integrated metric error to a controlled lift and pointwise error. |
+| 20.9 | `lem:gauss33` | R:806 | **Complete.** Both exact correlation identities for the actual Bargmann integral, spectral integrability, the sharp total integral estimate, and the explicit contextual window bound. |
+| 20.9a | `ext:mass415` | R:889 | **Complete.** Matrix mass identity, both equality cases, the window constant 32^n and a rank refinement. |
+| 20.10 | `lem:shell33` | R:950 | Frequency cost at the sign change of the Fourier test. |
+| 20.11 | `thm:slope33` | R:1036 | Sharp lower bound for quadratic error from the Fourier slope. |
+| 20.12 | `cor:concentrate33` | R:1131 | Quantitative spectral concentration for nearly optimal maps. |
+| 20.13 | `thm:mean33` | R:1175 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. |
+| 20.14 | `thm:restrict33` | R:1290 | Intermediate planar bound of order `d^(3/4) exp(-Bd)`. |
+| 20.15 | `cor:restrict33` | R:1489 | Higher-dimensional slicing bound of order `Q^(7/4-n) exp(-BQ)`. |
+| 20.16 | `lem:square34` | R:1551 | Fourth-moment estimates for frequency packets on a thin annulus. |
+| 20.17 | `thm:damp34` | R:1667 | Planar first-moment bound up to logarithmic factors and the second logarithmic term. |
+| 20.18 | `lem:outer34` | R:1690 | Directional testing and damping on a thin annulus. |
+| 20.19 | `thm:hopfdamp39` | R:1917 | Higher-dimensional first-moment bound of order `Q^(2-n) exp(-BQ)`. |
+| 20.20 | `cor:moment34` | R:2073 | All error moments and the inverse dimension law. |
+| 20.21 | `lem:lp32` | R:2159 | A radial planar Fourier certificate whose exponent differs from `pi/sqrt(3)` by less than `10^-100`. |
+| 20.21a | `ext:width415` | R:2255 | Integer width of the degree-167 rational certificate and the improved numerical tolerance. |
+| 20.22 | `cor:meanbrody32` | R:2311 | The approach to full mean dimension for spaces of Brody curves. |
+| 20.23 | `thm:thetaopt33` | R:2373 | Optimal periodic prefactor, localization of near minimizers, and the cost of one missing coordinate. |
+| 20.24 | `thm:hexexact33` | R:2645 | Eventual uniqueness of the complete hexagonal optimizer. |
+| 20.25 | `thm:rmsperiod34` | R:2816 | Simultaneous minimization of peak and variance, with asymptotic expansion and stability. |
+| 20.26 | `thm:singular34` | R:2976 | Sharp quadratic constants for one missing coordinate. |
+| 20.26a | `ext:shifts415` | R:3145 | Maximizing shifts for both parities, curvature, limiting constants and rigidity. |
+| 20.26b | `ext:stability415` | R:3238 | Quantitative quadratic loss away from the optimal limiting shifts. |
+| 20.27 | `thm:parity34` | R:3274 | Fixed-degree rank thresholds and the parity obstruction. |
+| 20.28 | `thm:plateau34` | R:3529 | Uniform leading constant at positive fractions of lost coordinates. |
+| 20.29 | `thm:half34` | R:3641 | Exact half-rank reduction, attainment, strict rank monotonicity, and sparse-rank bounds. |
+| 20.30 | `cor:gain34` | R:3852 | Quantitative gain from one additional coordinate. |
+| 20.31 | `lem:compactSol35` | R:4022 | Compactness and linearization at an exponential scale. |
+| 20.32 | `thm:goldenSol35` | R:4074 | Two rank thresholds for one application of the monodromy. |
+| 20.33 | `cor:returnSol35` | R:4228 | Exact return after three monodromy applications. |
+| 20.34 | `thm:gapSol35` | R:4267 | Explicit bounds for excluded ranks and degrees. |
+| 20.35 | `thm:exactGold35` | R:4368 | Exact five-class reduction and the optimal second harmonic. |
+| 20.36 | `thm:moment36` | R:4568 | Recovery of branch and coefficient from one determinant reading, with sharp range separation. |
+| 20.37 | `cor:gain36` | R:4669 | Normalized metric gain inferred from one scalar reading. |
+| 20.38 | `thm:robustSol35` | R:4750 | Stability of the thresholds under approximate monodromy. |
+| 20.39 | `thm:squareSol35` | R:4868 | Two iterations, seventh roots of unity, and their rank thresholds. |
+| 20.40 | `thm:grid35` | R:5153 | Exact theta-density quadrature and the sharp half-rank detection threshold. |
+| 20.41 | `thm:back32` | T:13 | Fourier obstruction on compact sources with exponent at most `2 B(a)`. |
+| 20.42 | `thm:torus32` | T:136 | Exact connection-preserving readout exponent on polarized tori. |
+| 20.43 | `cor:threshold32` | T:214 | Necessary and attainable coordinate thresholds for bounded absolute error. |
 
 ## Dependency map
 
@@ -1381,9 +1420,9 @@ ingredients without establishing their full conclusions.
 |---|---|
 | 20.1 | 20.3--20.5; theta constructions 20.6--20.7; sharp Fourier certificates in real dimensions 2, 8, 24. |
 | 20.2, 20.12 | Local reduction 20.8, Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
-| 20.3--20.5 | The main 20.3 lift conclusion, uniform strict-rate mean estimate, initial analytic lift, actual metric/Hessian bridge, full Cauchy iteration, and uniform threshold are proved. The exact-rate bonus in 20.3, growing-separation overlap control in 20.4, and capacity transfer in 20.5 remain. Fourier positivity, overlap-volume bounds, and the numerical integral comparison are also proved. |
+| 20.3--20.5 | Lemma 20.3 is complete, including the exact exponential rate. The growing-separation estimate 20.4 and capacity transfer 20.5 remain. The Fourier positivity and integral comparison ingredients are proved. |
 | 20.6--20.7 | Polarized lattices and theta sections; reproducing kernels; exact dimension `q^n`; periodic averaging and contraction by rescaling. |
-| 20.8--20.11 | 20.9 is proved. The remaining results require harmonic-map monotonicity for unrestricted maps, local gauges, approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
+| 20.8--20.11 | 20.9 and 20.9a are proved. The remaining results require harmonic-map monotonicity for unrestricted maps, local gauges, approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
@@ -1529,12 +1568,7 @@ supplies the sharp Fourier inputs required by 20.1.
 ## Remaining analytic and geometric targets
 
 The qualitative exact-flat obstruction is complete in the explicit local
-projective-chart model. The main conclusion of 20.3 is also complete from
-actual holomorphic contractivity and the original mean-deficit condition:
-the initial analytic lift and uniform strict-rate mean-to-pointwise
-estimate are proved constructions. The remaining assertion within 20.3
-is the exact-`b` exponential estimate with only a polynomial loss. The
-next unresolved steps of the main Fourier mechanism are the
+projective-chart model. Lemma 20.3 is complete from the original hypotheses. The next unresolved steps are the
 growing-separation overlap estimate in 20.4 and capacity transfer in 20.5.
 
 With Lemma 20.9 complete, the adjacent unresolved analytic inputs are
@@ -1559,5 +1593,4 @@ The mathematical review found no contradiction in the selected
 20.3--20.5 mechanism or the 20.21 construction. The remaining unformalized
 arguments have not all been independently validated. Completion claims
 continue to refer to precise Lean declarations and their verified
-mathematical domains; the fully completed numbered-result count is one
-of 43, with the main assertion of 20.3 additionally complete.
+mathematical domains.

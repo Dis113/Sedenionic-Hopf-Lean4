@@ -1,0 +1,33 @@
+'SedenionicHopf.BargmannMatrixMass.massMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannMatrixMass.massMatrix_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannMatrixMass.norm_entry_le_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannMatrixMass.posSemidef_matrixField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannMatrixMass.integrable_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannMatrixMass.trace_massMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannMatrixMass.quadratic_massMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannMatrixMass.posSemidef_massMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.MatrixMassSpectrum.trace_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.MatrixMassSpectrum.trace_lower_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.MatrixMassSpectrum.trace_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.MatrixMassSpectrum.trace_upper_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.MatrixMassSpectrum.trace_rank_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.MatrixMassSpectrum.trace_rank_lower_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.IntegratedMatrixOverlap.integral_trace_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.IntegratedMatrixOverlap.integral_traceOverlap_midpoint_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.IntegratedMatrixOverlap.deconvolved_norm_sq_integral_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannWindowMass.scaled_kernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannWindowMass.scaled_mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannWindowMass.integral_density_le_of_input_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.BargmannWindowMass.integral_density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.BargmannWindowMass.window_deconvolved_norm_sq_integral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20MatrixMass.MatrixMassConclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20MatrixMass.corollary_20_9a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20MatrixMass.corollary_20_9a_complex' depends on axioms: [propext, Classical.choice, Quot.sound]

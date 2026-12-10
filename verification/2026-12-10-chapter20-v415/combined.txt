@@ -1,0 +1,6 @@
+'SedenionicHopf.Chapter20ExactLift.lemma_20_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20ExactLift.lemma_20_3_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.lemma_20_9_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20MatrixMass.corollary_20_9a_complex' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -122,6 +122,7 @@ interface. The coverage checker independently enforces this selection.
 #print axioms SedenionicHopf.GaussianCorrelationConsequences.continuous_density
 #print axioms SedenionicHopf.GaussianCorrelationConsequences.continuous_traceOverlap
 #print axioms SedenionicHopf.GaussianCorrelationConsequences.integrable_traceOverlap
+#print axioms SedenionicHopf.GaussianCorrelationConsequences.integral_midpoint_eq
 #print axioms SedenionicHopf.GaussianCorrelationConsequences.integral_traceOverlap_midpoint_le
 #print axioms SedenionicHopf.GaussianCorrelationConsequences.integral_gaussian
 #print axioms SedenionicHopf.GaussianCorrelationConsequences.spectral_total_integral
