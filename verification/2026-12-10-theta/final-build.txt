@@ -1,0 +1,2 @@
+✔ [3134/3134] Built SedenionicHopf.Chapter20SharpRates
+Build completed successfully.

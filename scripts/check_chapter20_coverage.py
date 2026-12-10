@@ -15,6 +15,25 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Theta.lean": [
+        "BallDerivative", "PeriodicPotential", "PeriodicCapacity",
+        "EllipticThetaSections", "EllipticPeriods", "HexagonalShell", "HexagonalTail",
+        "HexagonalNormalization", "HexagonalMoments", "HexagonalEnergy", "EllipticThetaFourier",
+        "EllipticThetaMetric", "Chapter20Hexagonal",
+    ],
+    "AuditChapter20Lattice.lean": [
+        "PolarizedMultiplier", "PolarizedGaussian", "PolarizedSpan", "PolarizedKernel",
+        "PolarizedTrace", "PolarizedCell", "LogDiagonalBound", "PolarizedDiagonal",
+        "PolarizedDecomposition", "SignedCosineSeries", "PolarizedEstimates", "PolarizedRate",
+        "PolarizedReproduction", "PolarizedUnfolding", "PolarizedHolomorphic", "PolarizedSections",
+        "Chapter20Lattice", "PolarizedCompetitors",
+    ],
+    "AuditChapter20LatticeExamples.lean": [
+        "PolarizedCoordinates", "PolarizedE8Data", "PolarizedE8Basis", "PolarizedE8",
+        "PolarizedLeechData", "PolarizedLeechBasis", "PolarizedGolay", "PolarizedLeechGram",
+        "PolarizedLeechMinimum", "Chapter20SpecialLattices",
+        "Chapter20SharpRates",
+    ],
     "AuditChapter20Polarization.lean": [
         "RectangleMaximum", "PolarizationLine", "GrowingPolarization",
         "PolarizationScale", "Chapter20Polarization",

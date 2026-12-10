@@ -1,22 +1,95 @@
 # Chapter 20: formalization scope and dependencies
 
-**Five results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
+**Seven results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
 | Lemma 20.3 | [`Chapter20ExactLift.lemma_20_3_exact`](../SedenionicHopf/Chapter20ExactLift.lean) and `lemma_20_3` | Exact exponential rate with polynomial factor, uniformity and both bounds for a single lift |
 | Lemma 20.4 | [`Chapter20Polarization.lemma_20_4`](../SedenionicHopf/Chapter20Polarization.lean) and `polarization_bound` | Uniform separation-dependent estimate for the actual projector overlap |
 | Theorem 20.5 | [`Chapter20FourierTransfer.theorem_20_5`](../SedenionicHopf/Chapter20FourierTransfer.lean) | Transfer from a Fourier test to a local mean-deficit bound for every center and to a global capacity bound |
+| Proposition 20.6 | [`Chapter20SpecialLattices.proposition_20_6`](../SedenionicHopf/Chapter20SpecialLattices.lean) | General lattice gap for all positive target dimensions and the two lower rates from explicit bases |
+| Proposition 20.7 | [`Chapter20Hexagonal.proposition_20_7`](../SedenionicHopf/Chapter20Hexagonal.lean) and `all_degrees` | Actual periodic curves, the parity-dependent expansion and the one-sided capacity bound |
 | Lemma 20.9 | [`Chapter20GaussianCorrelation.lemma_20_9_complex`](../SedenionicHopf/Chapter20GaussianCorrelation.lean) and `window_deconvolved_norm_sq_integral_le` | Both Gaussian identities, integrability, total mass and window estimate |
 | Corollary 20.9a | [`Chapter20MatrixMass.corollary_20_9a_complex`](../SedenionicHopf/Chapter20MatrixMass.lean) | Matrix mass, equality cases, a sharper rank bound and the improved window estimate |
 
-The other 42 entries have open obligations. For 20.1, the available proof of convergence has two explicit inputs. The sharp Fourier tests and the periodic lower constructions still need formal proofs.
+The other 40 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+
+## Periodic competitors
+
+The [verification records](../verification/2026-12-10-theta/manifest.json)
+cover 42 new modules and 289 new declarations. The chapter has 1,293
+public declarations in 167 modules.
+
+### Mean energy
+
+`BallDerivative.integral_fderiv_le` differentiates an integral over a
+moving ball. The overlap estimate controls the difference quotient.
+If $v=\log\|F\|^2-\pi q\|x\|^2$ and $\|Dv\|\le M$,
+`PeriodicPotential.mean_bound` proves
+
+$$
+\left|\frac{1}{|B(c,R)|}\int_{B(c,R)} e_F-q\right|
+\le\frac{M\,\dim_{\mathbb R}V}{\pi R}.
+$$
+
+The constant is independent of the center. Periodicity gives the derivative
+bound via a compact cell. A dilation by $1/\sqrt L$ changes the limiting
+mean to $q/L$ and makes the projective metric contractive whenever the
+initial metric is bounded by $L$. The proof retains the original supremum
+over centers, and `CapacityMonotone` supplies padding in the target.
+
+### Polarized lattices, Proposition 20.6
+
+* `PolarizedSpan` identifies integer coordinates with the translation subgroup and obtains an attained positive minimum. `PolarizedMultiplier` and `PolarizedKernel` prove the sign relation, automorphy, Hermitian symmetry and the normalized diagonal formula.
+* `PolarizedGaussian`, `SignedCosineSeries` and `PolarizedEstimates` justify summation and the actual Hessian bound. The logarithmic correction has a nonpositive gradient-square term, so the upper metric bound needs only positivity and the bound on the second derivative.
+* `PolarizedReproduction` averages complex rotations using the Cauchy formula. `PolarizedUnfolding` transports the full Gaussian integral to the half-open fundamental domain. `PolarizedSections` applies the reproduction identity to the holomorphic kernel columns. Nonzero characters integrate to zero in `PolarizedTrace`.
+* `PolarizedDecomposition` subtracts a normalized column times its conjugate. The residual Hermitian kernel is still idempotent and its integrated trace drops by one. Starting from trace $q^n$ gives the finite lift and preserves the common translation law. This replaces the compactness argument in the manuscript. `PolarizedCompetitors.periodic_competitors` gives actual scaled periods, contractivity and the translated-ball mean limit.
+* `Chapter20Lattice.lattice_gap` gives the estimate at $q=\lfloor d^{1/n}\rfloor$ for every $d\ge1$. `proposition_20_6_lattice` also selects the actual shortest nonzero lattice vector.
+
+In complex dimension four the eight generators have determinant one.
+The 24-dimensional real witness uses a systematic binary Golay matrix.
+`PolarizedGolay.weight_zero_or_ge_eight` checks the minimum weight via
+one, two and three columns and the involution modulo two. The scaled
+integer Gram matrix forces the unscaled squared length to be divisible
+by 16. Parity and the code exclude 16 itself. Dividing all coordinates
+by $\sqrt8$ gives minimum squared length four, attained by a displayed
+generator. The determinant after scaling is $-1$. The imaginary pairings
+are integral in both constructions. These calculations suffice for the
+rates without a lattice classification theorem.
+
+### Hexagonal curves, Proposition 20.7
+
+`EllipticThetaSections` rewrites each residue-class sum using Jacobi theta.
+`EllipticThetaFourier` proves the diagonal expansion by a bijective
+reindexing and shifted Gaussian Poisson summation, including the factor
+$(-1)^{dpq}$. `HexagonalShell` identifies the six modes and the gap to
+the next shell. Their trigonometric minima are $-3/2$ in even degree
+and $-3$ in odd degree. The tail estimates and differentiation in
+`HexagonalMoments` and `HexagonalEnergy` control the logarithmic Laplacian.
+`EllipticThetaMetric` uses a common holomorphic factor to put the lift in
+the isotropic gauge and proves the two projective periods.
+
+For $r_d=\exp(-\pi d/\sqrt3)$ the actual mean differs from
+$1-c_d d r_d$ by at most $C d^2 r_d^2$. The capacity conclusion is
+one-sided. The theta construction works for all sufficiently large $d$.
+The separate uniform statement `all_degrees` permits constant maps in
+the finite initial range and enlarges the common remainder bound.
+
+### What remains in Theorem 20.1
+
+`Chapter20SharpRates.lower_limits` proves all three lower bounds without
+Fourier witnesses. The theorem `theorem_20_1_of_tests` takes real Schwartz
+functions with nonnegative Fourier transform, positive transform at zero,
+a prescribed origin ratio and a nonpositive tail. The pairs
+(radius, origin ratio) are $(1,2/\sqrt3)$, $(\sqrt2,1)$ and $(2,1)$.
+Rescaling the latter two tests is part of the proof. Their existence
+and the separate rational planar interval are still open.
 
 ## Growing separation and transfer
 
 The proof chain goes from `Chapter20ExactLift` through `Chapter20Polarization` and `Chapter20LocalGap` to `Chapter20FourierTransfer`. The capacity uses a supremum over entire holomorphic contractive maps, a limsup over radii and an inner supremum over centers, in that order. The construction of an optimizer remains a separate question.
 
-The [local verification records](../verification/2026-12-10-transfer/manifest.json) cover 18 new modules and 86 new declarations. The chapter now has 1,004 public declarations across 125 modules. The detailed argument appears below under [the main Fourier bound](#the-manuscripts-main-fourier-bound).
+The [local verification records](../verification/2026-12-10-transfer/manifest.json) cover 18 new modules and 86 new declarations. At that stage the chapter had 1,004 public declarations across 125 modules. The detailed argument appears below under [the main Fourier bound](#the-manuscripts-main-fourier-bound).
 
 ## Matrix mass and energy
 
@@ -1415,9 +1488,7 @@ capacity. The local mean bound uses the original threshold.
 most $B$. For $q=\lfloor Q\rfloor$, `SharpRateReduction.liminf_of_lattice_bound`
 shows that an eventual estimate $1-\rho_{n,d}\le C q e^{-Bq}$ implies
 a liminf at least $B$. With a matching test,
-`SharpRateReduction.limit_of_lattice_bound` proves convergence. The
-Fourier and lattice inputs for the three special dimensions in 20.1 are
-explicit hypotheses of this reduction.
+`SharpRateReduction.limit_of_lattice_bound` proves convergence. The lattice hypotheses of this reduction are now discharged in the three special dimensions. The sharp Fourier tests remain explicit inputs.
 
 ## Complete numbered-result map
 
@@ -1425,13 +1496,13 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 
 | Result | Source label | Location | Full mathematical target |
 |---|---|---|---|
-| 20.1 | `thm:exactpack32` | R:89 | Exact energy-gap exponents `pi/sqrt(3)`, `pi`, and `2 pi` in complex dimensions 1, 4, and 12. |
+| 20.1 | `thm:exactpack32` | R:89 | **Partial.** All three lower bounds are proved. Sharp Fourier witnesses remain for the exact energy-gap exponents `pi/sqrt(3)`, `pi`, and `2 pi` in complex dimensions 1, 4, and 12. |
 | 20.2 | `thm:rms33` | R:125 | Optimal quadratic flatness, including the leading constant `pi mu sqrt(K)`. |
 | 20.3 | `lem:lift32` | R:178 | **Complete.** The exact rate with polynomial factor `Q^(6n+4)` is uniform over `0 < b ≤ B` and all positive target dimensions. The same lift satisfies the strict-rate conclusion for sufficiently large dimensions. |
 | 20.4 | `lem:strip32` | R:331 | **Complete.** Projector overlap up to a growing separation with an explicit prefactor and only an upper bound on A/Q. |
 | 20.5 | `thm:transfer32` | R:415 | **Complete.** An explicit correction coefficient for all sufficiently large dimensions, every map and every center. The global bound extends to all positive target dimensions after enlarging the coefficient. |
-| 20.6 | `prop:eight32` | R:506 | Periodic lower examples from polarized lattices, including E8 and Leech. |
-| 20.7 | `prop:hex32` | R:603 | Hexagonal theta curves in every target dimension, with parity-dependent prefactors. |
+| 20.6 | `prop:eight32` | R:506 | **Complete.** General periodic estimate and explicit bases with squared minima 2 and 4. |
+| 20.7 | `prop:hex32` | R:603 | **Complete.** Hexagonal theta competitors with both parity constants and an explicit uniform remainder bound. |
 | 20.8 | `lem:local33` | R:709 | Local reduction of small integrated metric error to a controlled lift and pointwise error. |
 | 20.9 | `lem:gauss33` | R:806 | **Complete.** Both exact correlation identities for the actual Bargmann integral, spectral integrability, the sharp total integral estimate, and the explicit contextual window bound. |
 | 20.9a | `ext:mass415` | R:889 | **Complete.** Matrix mass identity, both equality cases, the window constant 32^n and a rank refinement. |
@@ -1477,10 +1548,10 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 
 | Results | Essential dependencies |
 |---|---|
-| 20.1 | 20.3–20.5 and the conditional limit argument are proved. Periodic lower bounds and matching sharp Fourier certificates in real dimensions 2, 8 and 24 remain open. |
+| 20.1 | 20.3–20.7 give all three lower rates and the conditional limits. Sharp Fourier witnesses in real dimensions 2, 8 and 24 remain open. |
 | 20.2, 20.12 | Local reduction 20.8, Gaussian correlation 20.9 (proved), shell cost 20.10, slope bound 20.11, theta upper examples, Poisson summation, and shortest-shell counts. |
 | 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
-| 20.6--20.7 | Polarized lattices and theta sections; reproducing kernels; exact dimension `q^n`; periodic averaging and contraction by rescaling. |
+| 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
 | 20.8--20.11 | 20.9 and 20.9a are proved. The remaining results require harmonic-map monotonicity for unrestricted maps, local gauges, approximation of the lift by its Bargmann extension, localization, and weighted derivative estimates. |
 | 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
@@ -1626,7 +1697,7 @@ supplies the sharp Fourier inputs required by 20.1.
 
 ## Remaining analytic and geometric targets
 
-The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The next steps toward 20.1 are matching Fourier tests and periodic examples. The compactness argument for attainment of the optimal centered average also remains open.
+The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
 With Lemma 20.9 complete, the adjacent unresolved analytic inputs are
 the metric reduction in 20.8 and the shell estimate in 20.10, followed by
@@ -1635,9 +1706,7 @@ correlation identities are available for their input data; the
 approximation and localization estimates needed to use them in those
 arguments still require proofs.
 
-The theta constructions and optimizer results in 20.6--20.7 and
-20.23--20.40 require actual theta sections, their Fourier/Weyl expansions,
-and the stated rank or modulus optimizations. The advanced moment chain
+The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
 20.8--20.20 still requires its metric reduction, shell, restriction,
 packet, and damping estimates, and their combination with the proved
 Gaussian correlation lemma. The compact-source

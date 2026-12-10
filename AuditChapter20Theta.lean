@@ -1,0 +1,153 @@
+import SedenionicHopf.Chapter20Hexagonal
+
+#print axioms SedenionicHopf.BallDerivative.integral_ball_reflect
+#print axioms SedenionicHopf.BallDerivative.hasDerivAt_integral_ball
+#print axioms SedenionicHopf.BallDerivative.integral_ball_sub_le
+#print axioms SedenionicHopf.BallDerivative.integral_fderiv_le
+
+#print axioms SedenionicHopf.PeriodicPotential.HasCompactCell
+#print axioms SedenionicHopf.PeriodicPotential.gradient_bound
+#print axioms SedenionicHopf.PeriodicPotential.error
+#print axioms SedenionicHopf.PeriodicPotential.smooth_error
+#print axioms SedenionicHopf.PeriodicPotential.lineTrace
+#print axioms SedenionicHopf.PeriodicPotential.lineTrace_error
+#print axioms SedenionicHopf.PeriodicPotential.lineTrace_bound
+#print axioms SedenionicHopf.PeriodicPotential.mean_bound
+#print axioms SedenionicHopf.PeriodicPotential.project
+#print axioms SedenionicHopf.PeriodicPotential.mean_limit
+
+#print axioms SedenionicHopf.PeriodicCapacity.metric_dilate
+#print axioms SedenionicHopf.PeriodicCapacity.cell_dilate
+#print axioms SedenionicHopf.PeriodicCapacity.limit_le_capacity
+#print axioms SedenionicHopf.PeriodicCapacity.normalized_competitor
+#print axioms SedenionicHopf.PeriodicCapacity.capacity_lower
+#print axioms SedenionicHopf.PeriodicCapacity.LatticeSections
+#print axioms SedenionicHopf.PeriodicCapacity.gap_of_sections
+#print axioms SedenionicHopf.PeriodicCapacity.rate_of_sections
+
+#print axioms SedenionicHopf.EllipticThetaSections.term
+#print axioms SedenionicHopf.EllipticThetaSections.theta
+#print axioms SedenionicHopf.EllipticThetaSections.multiplier
+#print axioms SedenionicHopf.EllipticThetaSections.diagonal
+#print axioms SedenionicHopf.EllipticThetaSections.theta_eq_jacobi
+#print axioms SedenionicHopf.EllipticThetaSections.summable_term
+#print axioms SedenionicHopf.EllipticThetaSections.differentiable_theta
+#print axioms SedenionicHopf.EllipticThetaSections.theta_add_one
+#print axioms SedenionicHopf.EllipticThetaSections.theta_add_tau
+#print axioms SedenionicHopf.EllipticThetaSections.multiplier_ne_zero
+#print axioms SedenionicHopf.EllipticThetaSections.norm_multiplier
+#print axioms SedenionicHopf.EllipticThetaSections.diagonal_add_one
+#print axioms SedenionicHopf.EllipticThetaSections.diagonal_add_tau
+#print axioms SedenionicHopf.EllipticThetaSections.exists_ne_zero_of_diagonal_pos
+
+#print axioms SedenionicHopf.EllipticPeriods.compact_cell
+
+#print axioms SedenionicHopf.HexagonalShell.normSq
+#print axioms SedenionicHopf.HexagonalShell.unitShell
+#print axioms SedenionicHopf.HexagonalShell.normSq_nonneg
+#print axioms SedenionicHopf.HexagonalShell.normSq_ge_three
+#print axioms SedenionicHopf.HexagonalShell.normSq_eq_one
+#print axioms SedenionicHopf.HexagonalShell.normSq_eq_zero
+#print axioms SedenionicHopf.HexagonalShell.mode
+#print axioms SedenionicHopf.HexagonalShell.abs_mode_le
+#print axioms SedenionicHopf.HexagonalShell.H
+#print axioms SedenionicHopf.HexagonalShell.abs_H_le
+#print axioms SedenionicHopf.HexagonalShell.sum_unitShell
+#print axioms SedenionicHopf.HexagonalShell.even_identity
+#print axioms SedenionicHopf.HexagonalShell.even_min
+#print axioms SedenionicHopf.HexagonalShell.even_value
+#print axioms SedenionicHopf.HexagonalShell.odd_min
+#print axioms SedenionicHopf.HexagonalShell.odd_value
+#print axioms SedenionicHopf.HexagonalShell.t0
+#print axioms SedenionicHopf.HexagonalShell.t0_pos
+#print axioms SedenionicHopf.HexagonalShell.coefficient
+#print axioms SedenionicHopf.HexagonalShell.coefficient_pos
+#print axioms SedenionicHopf.HexagonalShell.coefficient_le
+#print axioms SedenionicHopf.HexagonalShell.sharp_le
+#print axioms SedenionicHopf.HexagonalShell.sharp_attained
+
+#print axioms SedenionicHopf.HexagonalTail.weight
+#print axioms SedenionicHopf.HexagonalTail.weight_nonneg
+#print axioms SedenionicHopf.HexagonalTail.summable_weight
+#print axioms SedenionicHopf.HexagonalTail.series
+#print axioms SedenionicHopf.HexagonalTail.term
+#print axioms SedenionicHopf.HexagonalTail.term_zero_zero
+#print axioms SedenionicHopf.HexagonalTail.norm_term_le
+#print axioms SedenionicHopf.HexagonalTail.summable_term
+#print axioms SedenionicHopf.HexagonalTail.summable_series
+#print axioms SedenionicHopf.HexagonalTail.mainShell
+#print axioms SedenionicHopf.HexagonalTail.sum_mainShell
+#print axioms SedenionicHopf.HexagonalTail.remainder
+#print axioms SedenionicHopf.HexagonalTail.remainder_zero_zero
+#print axioms SedenionicHopf.HexagonalTail.tailConst
+#print axioms SedenionicHopf.HexagonalTail.tailConst_nonneg
+#print axioms SedenionicHopf.HexagonalTail.tail_weight_le
+#print axioms SedenionicHopf.HexagonalTail.remainder_le
+#print axioms SedenionicHopf.HexagonalTail.series_sub_le
+
+#print axioms SedenionicHopf.HexagonalNormalization.r
+#print axioms SedenionicHopf.HexagonalNormalization.r_pos
+#print axioms SedenionicHopf.HexagonalNormalization.r_tendsto_zero
+#print axioms SedenionicHopf.HexagonalNormalization.dr_tendsto_zero
+#print axioms SedenionicHopf.HexagonalNormalization.log_error_bound
+#print axioms SedenionicHopf.HexagonalNormalization.sup_error
+#print axioms SedenionicHopf.HexagonalNormalization.eventually_normalized_error
+
+#print axioms SedenionicHopf.HexagonalMoments.moment
+#print axioms SedenionicHopf.HexagonalMoments.moment_zero_zero
+#print axioms SedenionicHopf.HexagonalMoments.moment_split
+#print axioms SedenionicHopf.HexagonalMoments.moment_deriv
+#print axioms SedenionicHopf.HexagonalMoments.moment_le
+#print axioms SedenionicHopf.HexagonalMoments.moment_trace_le
+#print axioms SedenionicHopf.HexagonalMoments.series_one_le
+
+#print axioms SedenionicHopf.HexagonalEnergy.phaseA
+#print axioms SedenionicHopf.HexagonalEnergy.phaseB
+#print axioms SedenionicHopf.HexagonalEnergy.diagonal
+#print axioms SedenionicHopf.HexagonalEnergy.energy
+#print axioms SedenionicHopf.HexagonalEnergy.phase_surjective
+#print axioms SedenionicHopf.HexagonalEnergy.eventually_diagonal
+#print axioms SedenionicHopf.HexagonalEnergy.energy_expansion
+#print axioms SedenionicHopf.HexagonalEnergy.eventually_bddAbove
+#print axioms SedenionicHopf.HexagonalEnergy.normalized_expansion
+
+#print axioms SedenionicHopf.EllipticThetaFourier.angleA
+#print axioms SedenionicHopf.EllipticThetaFourier.angleB
+#print axioms SedenionicHopf.EllipticThetaFourier.decay
+#print axioms SedenionicHopf.EllipticThetaFourier.diagonal_eq_fourier
+#print axioms SedenionicHopf.EllipticThetaFourier.exists_angles
+#print axioms SedenionicHopf.EllipticThetaFourier.hexTau
+#print axioms SedenionicHopf.EllipticThetaFourier.hexTau_re
+#print axioms SedenionicHopf.EllipticThetaFourier.hexTau_im
+#print axioms SedenionicHopf.EllipticThetaFourier.hexTau_im_pos
+#print axioms SedenionicHopf.EllipticThetaFourier.decay_hexTau
+#print axioms SedenionicHopf.EllipticThetaFourier.diagonal_eq_series
+#print axioms SedenionicHopf.EllipticThetaFourier.diagonal_shell_error
+
+#print axioms SedenionicHopf.EllipticThetaMetric.gauge
+#print axioms SedenionicHopf.EllipticThetaMetric.sections
+#print axioms SedenionicHopf.EllipticThetaMetric.lift
+#print axioms SedenionicHopf.EllipticThetaMetric.euclideanLift
+#print axioms SedenionicHopf.EllipticThetaMetric.differentiable_lift
+#print axioms SedenionicHopf.EllipticThetaMetric.gauge_ne_zero
+#print axioms SedenionicHopf.EllipticThetaMetric.lift_ne_zero
+#print axioms SedenionicHopf.EllipticThetaMetric.weighted_norm
+#print axioms SedenionicHopf.EllipticThetaMetric.log_diagonal
+#print axioms SedenionicHopf.EllipticThetaMetric.density
+#print axioms SedenionicHopf.EllipticThetaMetric.norm_coordinate
+#print axioms SedenionicHopf.EllipticThetaMetric.differentiable_euclideanLift
+#print axioms SedenionicHopf.EllipticThetaMetric.periodic_error
+#print axioms SedenionicHopf.EllipticThetaMetric.directional_eq
+#print axioms SedenionicHopf.EllipticThetaMetric.rescaled_period
+#print axioms SedenionicHopf.EllipticThetaMetric.periods
+
+#print axioms SedenionicHopf.Chapter20Hexagonal.Realized
+#print axioms SedenionicHopf.Chapter20Hexagonal.realized_le_capacity
+#print axioms SedenionicHopf.Chapter20Hexagonal.diagonal_identity
+#print axioms SedenionicHopf.Chapter20Hexagonal.peak
+#print axioms SedenionicHopf.Chapter20Hexagonal.realizes_reciprocal
+#print axioms SedenionicHopf.Chapter20Hexagonal.proposition_20_7
+#print axioms SedenionicHopf.Chapter20Hexagonal.all_degrees
+#print axioms SedenionicHopf.Chapter20Hexagonal.planar_gap
+#print axioms SedenionicHopf.Chapter20Hexagonal.planar_liminf
+#print axioms SedenionicHopf.Chapter20Hexagonal.planar_limit_of_test

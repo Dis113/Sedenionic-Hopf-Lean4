@@ -54,7 +54,20 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   Chapter20Polarization ProjectiveTranslation ProjectiveCapacity CapacityMonotone
   CapacityAllDimensions CapacityRate FourierMargin FourierSeparation FourierTestMargin
   BallFourierBridge Chapter20LocalGap Chapter20FourierTransfer Chapter20CapacityBounds
-  SharpRateReduction)
+  SharpRateReduction
+  BallDerivative PeriodicPotential PeriodicCapacity
+  EllipticThetaSections EllipticPeriods HexagonalShell HexagonalTail
+  HexagonalNormalization HexagonalMoments HexagonalEnergy EllipticThetaFourier
+  EllipticThetaMetric Chapter20Hexagonal
+  PolarizedMultiplier PolarizedGaussian PolarizedSpan PolarizedKernel
+  PolarizedTrace PolarizedCell LogDiagonalBound PolarizedDiagonal
+  PolarizedDecomposition SignedCosineSeries PolarizedEstimates PolarizedRate
+  PolarizedReproduction PolarizedUnfolding PolarizedHolomorphic PolarizedSections
+  Chapter20Lattice PolarizedCompetitors
+  PolarizedCoordinates PolarizedE8Data PolarizedE8Basis PolarizedE8
+  PolarizedLeechData PolarizedLeechBasis PolarizedGolay PolarizedLeechGram
+  PolarizedLeechMinimum Chapter20SpecialLattices
+  Chapter20SharpRates)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log
