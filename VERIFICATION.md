@@ -2,7 +2,47 @@
 
 ## Current status
 
-**Ten of the 47 results in Chapter 20 of version 4.15 have complete Lean proofs.** These are 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10 and 20.11. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 37 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+**Eleven of the 47 results in Chapter 20 of version 4.15 have complete Lean proofs.** These are 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11 and 20.12. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 36 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+
+## Corollary 20.12 and the lower bound in 20.2 checked on 11 December 2026
+
+The [local record](verification/2026-12-11-concentration/manifest.json)
+extends [PR 15](https://github.com/Dis113/Sedenionic-Hopf-Lean4/pull/15)
+at [b4a55710](https://github.com/Dis113/Sedenionic-Hopf-Lean4/commit/b4a5571006ed57e3d5c77d9d0176cc707517458b).
+The [full workflow on that parent](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/48650213565)
+passed. The new commit has a separate integration run.
+
+[Chapter20Concentration](SedenionicHopf/Chapter20Concentration.lean)
+proves the mass and moment estimate and the shrinking-band limit.
+The sequence of projective maps is indexed by positive target dimensions.
+[Chapter20QuadraticLower](SedenionicHopf/Chapter20QuadraticLower.lean)
+and [Chapter20LeechLower](SedenionicHopf/Chapter20LeechLower.lean)
+prove the local and global lower bounds in 20.2. Both results take the
+sharp Fourier tests as hypotheses. The upper estimate in 20.2 and
+the count of 196560 for the Leech shell remain open.
+
+| Local check | Scope |
+|---|---|
+| [Dependency build](verification/2026-12-11-concentration/prebuild.txt) and [chapter build](verification/2026-12-11-concentration/build.txt) | All 259 chapter targets, including 18 new modules. |
+| [Concentration](verification/2026-12-11-concentration/Concentration.txt) and [lattice](verification/2026-12-11-concentration/Kissing.txt) audits | 34 and 36 declarations respectively. |
+| [Slope](verification/2026-12-11-concentration/Slope.txt) and [window](verification/2026-12-11-concentration/WindowDerivative.txt) audits | 13 and 54 declarations including four additions. |
+| [Source coverage](verification/2026-12-11-concentration/coverage.txt) | All 1,648 chapter declarations occur exactly once across 21 audits. |
+| [Joint axiom check](verification/2026-12-11-concentration/joint.txt) | Only `propext`, `Classical.choice` and `Quot.sound`. |
+| [Integer multiplication and Gram checks](verification/2026-12-11-concentration/gram.txt) | Passed. |
+
+To repeat the chapter checks with the pinned dependencies, run
+
+```bash
+set -e
+lake build $(python3 -B -c 'import scripts.check_chapter20_coverage as c; print(*(f"SedenionicHopf.{m}" for ms in c.GROUPS.values() for m in ms))')
+python3 scripts/check_chapter20_coverage.py
+python3 verification/2026-12-10-local/check_joint.py
+for name in Concentration Kissing Slope WindowDerivative; do
+  lake env lean "AuditChapter20$name.lean" > "$name.log"
+  python3 scripts/check_axioms.py --source "AuditChapter20$name.lean" "$name.log"
+done
+python3 scripts/check_multiplication_gram.py
+```
 
 ## Theorem 20.11 checked on 10 December 2026
 
@@ -770,7 +810,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-The 40 audit sources cover 1,907 distinct selections across the 279-module project. The complete workflow remains the integration gate for each published commit.
+The 42 audit sources cover 1,981 distinct selections across the 297-module project. The complete workflow remains the integration gate for each published commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
@@ -796,7 +836,7 @@ The verification script performs these gates:
 4. Reject `sorryAx` and admitted-proof warnings in the build log.
 5. Run `CoreAudit.lean` and every `Audit*.lean`. For each log, `scripts/check_axioms.py --source` requires exactly the declaration names and repetition counts requested by that audit source. Empty, incomplete, extra, or unexpected-axiom audit results fail the check.
 6. Require every audited axiom dependency to be one of `propext`, `Classical.choice`, or `Quot.sound`.
-7. Check all 19 Chapter 20 audits for exhaustive coverage of the 1,574 public declarations in 241 modules, including the complex structure and window interfaces, with no admission or additional-axiom commands.
+7. Check all 21 Chapter 20 audits for exhaustive coverage of the 1,648 public declarations in 259 modules, including the complex structure and window interfaces, with no admission or additional-axiom commands.
 8. Recheck the source hashes so concurrent source changes invalidate the run.
 
 CI uses this same script with a 180-minute job allowance for the initial full build. It checks that dependency updating leaves the tracked manifest unchanged, and caches only the project build directory `.lake/build` under keys containing the toolchain, manifest, and commit. A cache restore does not skip normal Lake rebuilding or any audit. Diagnostics are uploaded on success or failure. Newer runs on the same ref cancel obsolete in-progress runs.
@@ -823,7 +863,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 37 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, quadratic flatness, the concentration estimate for 20.12, moment and optimization arguments, and compact-source dependencies on Chapter 19.
+- The 36 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the theta upper bound and numerical Leech count for 20.2, moment and optimization arguments, and compact-source dependencies on Chapter 19.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

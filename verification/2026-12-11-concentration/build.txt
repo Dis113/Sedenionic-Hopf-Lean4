@@ -1,0 +1,3 @@
+✔ [3175/3237] Built SedenionicHopf.Chapter20Concentration
+✔ [3229/3244] Built SedenionicHopf.Chapter20ConcentrationExamples
+Build completed successfully.

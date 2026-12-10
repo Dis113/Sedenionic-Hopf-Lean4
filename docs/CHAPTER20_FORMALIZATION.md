@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Ten results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
+**Eleven results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -14,8 +14,9 @@
 | Corollary 20.9a | [`Chapter20MatrixMass.corollary_20_9a_complex`](../SedenionicHopf/Chapter20MatrixMass.lean) | Matrix mass, equality cases, a sharper rank bound and the improved window estimate |
 | Lemma 20.10 | [`Chapter20Shell.lemma_20_10`](../SedenionicHopf/Chapter20Shell.lean) and `projective` | Frequency cost at the sign change, for the actual trace density and each input of 20.8 |
 | Theorem 20.11 | [`Chapter20Slope.theorem_20_11`](../SedenionicHopf/Chapter20Slope.lean) | Sharp slope coefficient in the local estimate on every open ball and the global lower limit for the quadratic cost |
+| Corollary 20.12 | [`Chapter20Concentration.corollary_20_12`](../SedenionicHopf/Chapter20Concentration.lean) and `shrinking_bands` | Quantitative mass and moment bounds, with one sequence of lifts for all admissible shrinking bands |
 
-The other 37 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 36 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -283,6 +284,79 @@ combines the local statement with
 $\liminf_{d\to\infty}\mathcal E_{n,d}/(Qe^{-BQ})\ge L_*$.
 The [verification record](../verification/2026-12-10-slope/manifest.json)
 covers both conclusions.
+
+## Shortest vectors and the lower bound in Theorem 20.2
+
+Let $b$ be a basis of a lattice of covolume one in real dimension $2n$,
+with squared minimum $\mu>0$ and $K$ vectors of squared length $\mu$.
+Use the radial Fourier test in unit-radius normalization, with
+$a(0)=\mu^n\widehat a(0)$.
+
+[The lattice comparison](../SedenionicHopf/LatticeKissing.lean) starts
+from a finite set of integer coordinates. Fourier positivity makes the
+sum over pairwise differences largest at zero shift. Integrating over
+a fundamental domain and exhausting the integer lattice by boxes gives
+$\widehat a(0)\le\sum_{i\in F}a(bi)$ whenever the omitted samples
+are nonpositive. The [box argument](../SedenionicHopf/KissingBoxes.lean)
+uses the limiting proportion of overlap with each fixed translate.
+For dilations close to one, all longer vectors can be omitted. The
+remaining finite comparison has equality at one. Differentiating it
+gives [equation `kissing33`](../SedenionicHopf/KissingSlope.lean)
+
+$$
+a(1)=0,\qquad K a'(1)=-2n a(0),\qquad a'(1)<0.
+$$
+
+[Chapter20QuadraticLower.lattice](../SedenionicHopf/Chapter20QuadraticLower.lean)
+now bounds both the global cost and the local error on every ball of
+radius $Q^3$ from below by $(\pi\mu\sqrt K-F/Q)Qe^{-\pi\mu Q/2}$.
+The threshold and $F$ are independent of the map and center.
+The theorem `perfect_powers` specializes the global estimate to $d=q^n$.
+
+| Complex dimension | Squared minimum | Shortest shell | Fourier hypothesis |
+|---|---|---|---|
+| 1 | $2/\sqrt3$ | [6 vectors](../SedenionicHopf/TriangularShell.lean) | Unit-radius sharp planar test |
+| 4 | $2$ | [240 vectors](../SedenionicHopf/E8Shell.lean) | Sharp test at radius $\sqrt2$ |
+| 12 | $4$ | [Finite, nonempty shell](../SedenionicHopf/Chapter20LeechLower.lean) | Sharp test at radius $2$ |
+
+The two natural-radius tests have equal values at the origin in the
+physical and Fourier domains. The theorem `rescale` converts them to
+unit radius. The numerical count $196560$ for the Leech lattice and the
+matching theta upper bound remain open. Existence of the three sharp
+tests remains a separate obligation for the unconditional limits in 20.1.
+
+## Corollary 20.12 and shrinking bands
+
+[Chapter20Concentration.corollary_20_12](../SedenionicHopf/Chapter20Concentration.lean)
+uses the same sharp Fourier hypotheses. Given the quadratic error bound
+$(1+\delta)E_*$ on any ball of radius $Q^3$, with $0\le\delta\le1$ and
+$E_*=\pi\mu\sqrt K Qe^{-\pi\mu Q/2}$, it produces a window center and
+a holomorphic lift of the translated map. The theorem
+`corollary_20_12_at_scale` allows any fixed admissible $\kappa$.
+The [three instances](../SedenionicHopf/Chapter20ConcentrationExamples.lean)
+use the shells in the table. The version `radial` replaces $K$ by
+$2na(0)/(-a'(1))$ for any admissible radial test with a simple zero.
+
+For $R^2=\mu Q+1/\pi$, the [density](../SedenionicHopf/ConcentrationDensity.lean)
+on the expanded annulus is $\pi^2\lVert\xi\rVert^4|\widehat b(\xi)|^2/(VE_*^2)$.
+The upper bound on the mass follows from the centered window estimate.
+The [multiplier proof](../SedenionicHopf/ConcentrationMultiplier.lean)
+uses $(1+x)e^{-x}\le 1-\min(1,x^2)/9$ for $x\ge-1$, then transfers
+the loss from $s$ to $\lVert\xi\rVert^2=\lambda^2s$.
+Retaining that loss in Lemma 20.10 yields equation `rigid39`
+
+$$
+|\nu(\mathcal A)-1|+
+\int_{\mathcal A}\min\{1,(\lVert\xi\rVert^2-\mu Q)^2\}\,d\nu
+\le J(\delta+Q^{-1}).
+$$
+
+For every $0<\eta\le1$ the mass of the open band
+$|\lVert\xi\rVert^2-\mu Q|<\eta$ differs from one by at most
+$J(\delta+Q^{-1})/\eta^2$. The theorem `shrinking_bands` chooses one
+sequence of lifts for a family of maps indexed by positive target
+dimensions. The band mass tends to one for every sequence of widths
+with $\eta^2/(\delta+Q^{-1})\to\infty$.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -1844,7 +1918,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | Result | Source label | Location | Full mathematical target |
 |---|---|---|---|
 | 20.1 | `thm:exactpack32` | R:89 | **Partial.** All three lower bounds are proved. Sharp Fourier witnesses remain for the exact energy-gap exponents `pi/sqrt(3)`, `pi`, and `2 pi` in complex dimensions 1, 4, and 12. |
-| 20.2 | `thm:rms33` | R:125 | Optimal quadratic flatness, including the leading constant `pi mu sqrt(K)`. |
+| 20.2 | `thm:rms33` | R:125 | Lower bound with coefficient `pi mu sqrt(K)` proved under the sharp Fourier inputs. The matching upper bound and numerical Leech count remain open. |
 | 20.3 | `lem:lift32` | R:178 | **Complete.** The exact rate with polynomial factor `Q^(6n+4)` is uniform over `0 < b ≤ B` and all positive target dimensions. The same lift satisfies the strict-rate conclusion for sufficiently large dimensions. |
 | 20.4 | `lem:strip32` | R:331 | **Complete.** Projector overlap up to a growing separation with an explicit prefactor and only an upper bound on A/Q. |
 | 20.5 | `thm:transfer32` | R:415 | **Complete.** An explicit correction coefficient for all sufficiently large dimensions, every map and every center. The global bound extends to all positive target dimensions after enlarging the coefficient. |
@@ -1855,7 +1929,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.9a | `ext:mass415` | R:889 | **Complete.** Matrix mass identity, both equality cases, the window constant 32^n and a rank refinement. |
 | 20.10 | `lem:shell33` | R:950 | **Complete.** The actual radial shell bound and the application to all three inputs of 20.8. |
 | 20.11 | `thm:slope33` | R:1036 | **Complete.** The local bound holds on every radius-Q³ ball. The global lower limit has the same sharp slope coefficient. |
-| 20.12 | `cor:concentrate33` | R:1131 | Quantitative spectral concentration for nearly optimal maps. |
+| 20.12 | `cor:concentrate33` | R:1131 | **Complete.** Quantitative spectral concentration and the shrinking-band limit, with the Fourier hypotheses of 20.2. |
 | 20.13 | `thm:mean33` | R:1175 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. |
 | 20.14 | `thm:restrict33` | R:1290 | Intermediate planar bound of order `d^(3/4) exp(-Bd)`. |
 | 20.15 | `cor:restrict33` | R:1489 | Higher-dimensional slicing bound of order `Q^(7/4-n) exp(-BQ)`. |
@@ -1896,7 +1970,8 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | Results | Essential dependencies |
 |---|---|
 | 20.1 | 20.3–20.7 give all three lower rates and the conditional limits. Sharp Fourier witnesses in real dimensions 2, 8 and 24 remain open. |
-| 20.2, 20.12 | Local reduction 20.8 (proved), Gaussian correlation 20.9 (proved), shell cost 20.10 (proved), slope bound 20.11 (proved), theta upper examples, Poisson summation, and shortest-shell counts. |
+| 20.2 | The slope identity, lower bound and first two shell counts are proved. The theta upper bound and numerical Leech count remain. |
+| 20.12 | Proved from 20.10, the window estimates of 20.11, the slope identity and a quantitative multiplier bound. |
 | 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
 | 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
 | 20.8--20.11 | Proved, including Gaussian localization, the commutator estimate and global averaging. |
@@ -2046,9 +2121,11 @@ supplies the sharp Fourier inputs required by 20.1.
 
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
-The next quadratic targets are the Poisson summation and slope identity
-for sharp lattice tests in 20.2 and the quantitative concentration estimate
-of 20.12. The slope lower bound alone does not give matching upper examples.
+The next quadratic targets in 20.2 are to count the shortest vectors of the
+Leech lattice and prove the upper bound. This requires the leading
+theta modes, a bound on the Hessian of the remainder in the logarithm,
+orthogonality on a period cell, and transfer to balls and intermediate
+target dimensions.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
 20.13--20.20 still requires the first-moment, restriction,
