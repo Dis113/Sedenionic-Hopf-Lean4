@@ -1,0 +1,8 @@
+✔ [3090/3096] Built SedenionicHopf.PolarizedDiagonal
+✔ [3091/3096] Built SedenionicHopf.PolarizedRate
+✔ [3092/3096] Built SedenionicHopf.PolarizedDecomposition
+✔ [3093/3096] Built SedenionicHopf.PolarizedSections
+✔ [3094/3096] Built SedenionicHopf.Chapter20Lattice
+✔ [3095/3096] Built SedenionicHopf.Chapter20SpecialLattices
+✔ [3096/3096] Built SedenionicHopf.PolarizedCompetitors
+Build completed successfully.

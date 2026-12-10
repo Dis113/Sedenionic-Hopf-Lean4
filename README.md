@@ -2,11 +2,11 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4 and 20.9, Theorem 20.5 and Corollary 20.9a** of version 4.15. They connect the local metric deficit to a global bound on projective capacity. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4 and 20.9, Theorem 20.5, Propositions 20.6 and 20.7, and Corollary 20.9a** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
 
-The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Five of the 47 are fully proved.** The sharp limit in 20.1 is reduced to explicit Fourier and lattice hypotheses. The construction of those inputs is still open.
+The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Seven of the 47 are fully proved.** All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **1,337 distinct declarations in 163 source modules** with **1,390 records in 31 audits**. The Chapter 20 audits select **1,004 public declarations in 125 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-10-transfer/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **1,626 distinct declarations in 205 source modules** with **1,679 records in 34 audits**. The Chapter 20 audits select **1,293 public declarations in 167 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-10-theta/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -79,7 +79,28 @@ At those dimensions every contractive entire holomorphic map has mean deficit **
 
 [Chapter20CapacityBounds](SedenionicHopf/Chapter20CapacityBounds.lean) proves $\rho_{n,d}<1$ in all positive dimensions. The global estimate extends to all $d\ge1$ with a possibly larger correction constant. The elementary test bounds the normalized limsup by $(n+1)^{1+1/n}/2$, in particular by $2$ in the plane.
 
-[SharpRateReduction](SedenionicHopf/SharpRateReduction.lean) proves convergence when a matching Fourier test and a lattice estimate at $q=\lfloor Q\rfloor$ are supplied. The three sharp constants in Theorem 20.1 still require those inputs.
+[SharpRateReduction](SedenionicHopf/SharpRateReduction.lean) proves convergence when a matching Fourier test and a lattice estimate at $q=\lfloor Q\rfloor$ are supplied. The lattice estimates have now been proved.
+
+## Periodic competitors and sharp rates
+
+[Proposition 20.6](SedenionicHopf/Chapter20SpecialLattices.lean) proves
+$1-\rho_{n,d}\le C_\Lambda q\exp(-\pi\mu_\Lambda q/2)$
+for every positive target dimension, where $q=\lfloor d^{1/n}\rfloor$.
+The explicit real bases in dimensions eight and 24 have covolume one,
+integral imaginary pairings and attained squared minima two and four.
+
+[Proposition 20.7](SedenionicHopf/Chapter20Hexagonal.lean) constructs
+doubly periodic projective curves with mean energy
+$1-c_d d r_d+O(d^2 r_d^2)$ where $r_d=\exp(-\pi d/\sqrt3)$.
+The coefficient is $2\sqrt3\pi$ for even $d$ and $4\sqrt3\pi$ for odd $d$.
+The asymptotic equality concerns the exhibited curves. The capacity gap
+satisfies the resulting upper bound.
+
+[Chapter20SharpRates](SedenionicHopf/Chapter20SharpRates.lean) proves
+the lower bounds $\pi/\sqrt3$, $\pi$, and $2\pi$ on the liminf in complex dimensions 1, 4 and 12.
+The three limit equalities remain conditional on the corresponding Fourier
+tests. The existence of those tests and the independent rational planar
+interval remain open in Lean.
 
 ## Exact lift and matrix mass in Chapter 20
 
@@ -477,7 +498,7 @@ All six module builds and their exact-coverage axiom audits passed with Lean 4.1
 | `DensityFaces` | 4 | Each pair's 18 coordinate expectations defines the same complex density-matrix solution set as the full 27, for every unit source, including both critical strata. |
 | **Local total** | **76** | **117 historical + 76 local = 193 distinct selected declarations.** |
 
-The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension added another 79 declarations in two audits, reaching 333 declarations and 386 printed records. The Chapter 20 foundation extension added 216 public declarations in two audits, reaching 549 distinct declarations and 602 printed records across 23 files, with 52 source modules. The Gaussian-correlation continuation added 160 declarations in one audit and 13 modules, reaching 709 distinct declarations and 762 printed records across 24 files, with 65 source modules. The holomorphic-gauge continuation added 137 declarations in one audit and 13 modules, reaching 846 distinct declarations and 899 printed records across 25 files, with 78 source modules. The Cauchy-gauge continuation added 107 declarations in one audit and 15 modules, reaching **953 distinct declarations and 1006 printed records across 26 files**, with **93 source modules**. The lift-and-mean continuation adds 259 declarations in one audit and 41 modules, bringing that selection to **1,212 distinct declarations and 1,265 printed records across 27 audits**, with **134 source modules**. The exact lift and matrix mass add 39 public declarations across 11 new modules and one existing module, for 1,251 distinct declarations and 1,304 printed records across 29 audits. At that stage the repository contained 145 source modules. Polarization and transfer add a further 18 modules, 86 declarations and two audits.
+The baseline audit sources name 193 distinct declarations, represented by 246 printed records across 17 audit files; the 53 records of `Audit.lean` duplicate specialized audits. The density-face extension added 61 distinct declarations in two audit files, reaching 254 declarations and 307 printed records. The fiber-topology extension added another 79 declarations in two audits, reaching 333 declarations and 386 printed records. The Chapter 20 foundation extension added 216 public declarations in two audits, reaching 549 distinct declarations and 602 printed records across 23 files, with 52 source modules. The Gaussian-correlation continuation added 160 declarations in one audit and 13 modules, reaching 709 distinct declarations and 762 printed records across 24 files, with 65 source modules. The holomorphic-gauge continuation added 137 declarations in one audit and 13 modules, reaching 846 distinct declarations and 899 printed records across 25 files, with 78 source modules. The Cauchy-gauge continuation added 107 declarations in one audit and 15 modules, reaching **953 distinct declarations and 1006 printed records across 26 files**, with **93 source modules**. The lift-and-mean continuation adds 259 declarations in one audit and 41 modules, bringing that selection to **1,212 distinct declarations and 1,265 printed records across 27 audits**, with **134 source modules**. The exact lift and matrix mass add 39 public declarations across 11 new modules and one existing module, for 1,251 distinct declarations and 1,304 printed records across 29 audits. At that stage the repository contained 145 source modules. Polarization and transfer add a further 18 modules, 86 declarations and two audits. The theta constructions add 42 modules, 289 declarations and three audits.
 
 The earlier `DensityFaces` module establishes equality of the finite-data solution sets. The new `DensityExposed` and `DensityFaceDimensions` modules complete the separate geometric face predicates and the affine dimensions **0, 35, 48**.
 
@@ -516,4 +537,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include the periodic constructions in 20.6 and 20.7, sharp test certificates for 20.1, local metric reduction in 20.8 and the shell estimate in 20.10. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1, local metric reduction in 20.8 and the shell estimate in 20.10. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

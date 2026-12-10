@@ -1,0 +1,121 @@
+import SedenionicHopf.PolarizedCompetitors
+
+#print axioms SedenionicHopf.PolarizedMultiplier.upper
+#print axioms SedenionicHopf.PolarizedMultiplier.pairing
+#print axioms SedenionicHopf.PolarizedMultiplier.chi
+#print axioms SedenionicHopf.PolarizedMultiplier.pairing_eq
+#print axioms SedenionicHopf.PolarizedMultiplier.norm_chi
+#print axioms SedenionicHopf.PolarizedMultiplier.chi_add
+#print axioms SedenionicHopf.PolarizedMultiplier.point
+#print axioms SedenionicHopf.PolarizedMultiplier.point_add
+#print axioms SedenionicHopf.PolarizedMultiplier.pairing_im
+#print axioms SedenionicHopf.PolarizedMultiplier.chi_add_im
+#print axioms SedenionicHopf.PolarizedMultiplier.multiplier
+#print axioms SedenionicHopf.PolarizedMultiplier.multiplier_add
+#print axioms SedenionicHopf.PolarizedMultiplier.norm_multiplier
+#print axioms SedenionicHopf.PolarizedMultiplier.density_periodic
+
+#print axioms SedenionicHopf.PolarizedGaussian.summable_weight
+#print axioms SedenionicHopf.PolarizedGaussian.summable_shift
+#print axioms SedenionicHopf.PolarizedGaussian.separation
+#print axioms SedenionicHopf.PolarizedGaussian.mode
+#print axioms SedenionicHopf.PolarizedGaussian.moment
+#print axioms SedenionicHopf.PolarizedGaussian.norm_mode_le
+#print axioms SedenionicHopf.PolarizedGaussian.summable_mode
+#print axioms SedenionicHopf.PolarizedGaussian.moment_deriv
+#print axioms SedenionicHopf.PolarizedGaussian.tailConst
+#print axioms SedenionicHopf.PolarizedGaussian.tailConst_nonneg
+#print axioms SedenionicHopf.PolarizedGaussian.mode_zero
+#print axioms SedenionicHopf.PolarizedGaussian.moment_le
+#print axioms SedenionicHopf.PolarizedGaussian.eventually_half
+
+#print axioms SedenionicHopf.PolarizedSpan.pointEquiv
+#print axioms SedenionicHopf.PolarizedSpan.coe_pointEquiv
+#print axioms SedenionicHopf.PolarizedSpan.point_surjective
+#print axioms SedenionicHopf.PolarizedSpan.countable_span
+#print axioms SedenionicHopf.PolarizedSpan.point_eq_zero
+#print axioms SedenionicHopf.PolarizedSpan.point_mem_span
+#print axioms SedenionicHopf.PolarizedSpan.fundamental_domain
+#print axioms SedenionicHopf.PolarizedSpan.exists_minimum
+
+#print axioms SedenionicHopf.PolarizedKernel.point_neg
+#print axioms SedenionicHopf.PolarizedKernel.chi_neg
+#print axioms SedenionicHopf.PolarizedKernel.conj_chi
+#print axioms SedenionicHopf.PolarizedKernel.kernelTerm
+#print axioms SedenionicHopf.PolarizedKernel.kernel
+#print axioms SedenionicHopf.PolarizedKernel.kernelTerm_eq
+#print axioms SedenionicHopf.PolarizedKernel.kernel_eq
+#print axioms SedenionicHopf.PolarizedKernel.kernelTerm_translate
+#print axioms SedenionicHopf.PolarizedKernel.kernel_translate
+#print axioms SedenionicHopf.PolarizedKernel.kernelTerm_hermitian
+#print axioms SedenionicHopf.PolarizedKernel.kernel_hermitian
+#print axioms SedenionicHopf.PolarizedKernel.norm_kernelTerm
+#print axioms SedenionicHopf.PolarizedKernel.diagonalTerm
+#print axioms SedenionicHopf.PolarizedKernel.weighted_diagonal
+#print axioms SedenionicHopf.PolarizedKernel.point_separated
+#print axioms SedenionicHopf.PolarizedKernel.summable_kernelTerm
+#print axioms SedenionicHopf.PolarizedKernel.norm_diagonalTerm
+#print axioms SedenionicHopf.PolarizedKernel.re_diagonalTerm
+#print axioms SedenionicHopf.PolarizedKernel.summable_diagonalTerm
+#print axioms SedenionicHopf.PolarizedKernel.normalizedDiagonal
+#print axioms SedenionicHopf.PolarizedKernel.normalizedDiagonal_eq
+#print axioms SedenionicHopf.PolarizedKernel.normalizedDiagonal_periodic
+#print axioms SedenionicHopf.PolarizedKernel.line_eq_moment
+#print axioms SedenionicHopf.PolarizedKernel.weighted_diagonal_re
+
+#print axioms SedenionicHopf.PolarizedTrace.integral_normalizedDiagonal
+#print axioms SedenionicHopf.PolarizedTrace.integral_weighted_kernel
+#print axioms SedenionicHopf.PolarizedTrace.card_of_diagonal
+
+#print axioms SedenionicHopf.PolarizedCell.compact_representatives
+#print axioms SedenionicHopf.PolarizedCell.compact_log
+
+#print axioms SedenionicHopf.LogDiagonalBound.log_second
+#print axioms SedenionicHopf.LogDiagonalBound.log_second_le
+#print axioms SedenionicHopf.LogDiagonalBound.lineTrace_le
+#print axioms SedenionicHopf.LogDiagonalBound.directionalMetric_le
+
+#print axioms SedenionicHopf.PolarizedDiagonal.HasDecomposition
+#print axioms SedenionicHopf.PolarizedDiagonal.count_sections
+#print axioms SedenionicHopf.PolarizedDiagonal.normalize
+#print axioms SedenionicHopf.PolarizedDiagonal.normalized_lift
+#print axioms SedenionicHopf.PolarizedDiagonal.sections_of_estimates
+
+#print axioms SedenionicHopf.PolarizedDecomposition.decomposition_of_trace
+#print axioms SedenionicHopf.PolarizedDecomposition.of_idempotent
+#print axioms SedenionicHopf.PolarizedDecomposition.automorphic_decomposition
+
+#print axioms SedenionicHopf.SignedCosineSeries.series
+#print axioms SedenionicHopf.SignedCosineSeries.smooth_hessian
+
+#print axioms SedenionicHopf.PolarizedEstimates.eventual_estimates
+
+#print axioms SedenionicHopf.PolarizedRate.sections_of_decomposition
+#print axioms SedenionicHopf.PolarizedRate.gap_of_decomposition
+#print axioms SedenionicHopf.PolarizedRate.liminf_of_decomposition
+
+#print axioms SedenionicHopf.PolarizedReproduction.mean_radial
+#print axioms SedenionicHopf.PolarizedReproduction.weighted_bound
+#print axioms SedenionicHopf.PolarizedReproduction.integrand
+#print axioms SedenionicHopf.PolarizedReproduction.integrable_integrand
+#print axioms SedenionicHopf.PolarizedReproduction.reproduce
+
+#print axioms SedenionicHopf.PolarizedUnfolding.translate_term
+#print axioms SedenionicHopf.PolarizedUnfolding.integral_periodization
+#print axioms SedenionicHopf.PolarizedUnfolding.unfold_kernel
+
+#print axioms SedenionicHopf.PolarizedHolomorphic.differentiable_kernel
+#print axioms SedenionicHopf.PolarizedHolomorphic.continuous_kernel
+
+#print axioms SedenionicHopf.PolarizedSections.reproduce
+#print axioms SedenionicHopf.PolarizedSections.entire_column
+#print axioms SedenionicHopf.PolarizedSections.idempotent
+#print axioms SedenionicHopf.PolarizedSections.decomposition
+
+#print axioms SedenionicHopf.Chapter20Lattice.lattice_gap
+#print axioms SedenionicHopf.Chapter20Lattice.lattice_liminf
+#print axioms SedenionicHopf.Chapter20Lattice.proposition_20_6_lattice
+#print axioms SedenionicHopf.Chapter20Lattice.limit_of_test
+
+#print axioms SedenionicHopf.PolarizedCompetitors.automorphic_lift
+#print axioms SedenionicHopf.PolarizedCompetitors.periodic_competitors

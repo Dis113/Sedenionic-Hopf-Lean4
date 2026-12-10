@@ -54,3 +54,5 @@ import SedenionicHopf.Chapter20MatrixMass
 import SedenionicHopf.Chapter20ExactLift
 import SedenionicHopf.Chapter20CapacityBounds
 import SedenionicHopf.SharpRateReduction
+import SedenionicHopf.PolarizedCompetitors
+import SedenionicHopf.Chapter20SharpRates

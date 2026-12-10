@@ -1,0 +1,17 @@
+'SedenionicHopf.Chapter20ExactLift.lemma_20_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Polarization.lemma_20_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20FourierTransfer.theorem_20_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20GaussianCorrelation.lemma_20_9_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.Chapter20MatrixMass.corollary_20_9a_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20CapacityBounds.fourier_bound_all_dimensions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SedenionicHopf.SharpRateReduction.limit_of_lattice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20SpecialLattices.proposition_20_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.PolarizedCompetitors.periodic_competitors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Hexagonal.proposition_20_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Hexagonal.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20SharpRates.lower_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20SharpRates.theorem_20_1_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
