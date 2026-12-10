@@ -61,3 +61,4 @@ import SedenionicHopf.Chapter20Localization
 import SedenionicHopf.GaussianCorrectionMass
 import SedenionicHopf.Chapter20LowFrequency
 import SedenionicHopf.Chapter20CenteredEnergy
+import SedenionicHopf.Chapter20Slope

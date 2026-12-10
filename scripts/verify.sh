@@ -83,7 +83,11 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   ShellSplit ShellRadial ShellScales ShellExpansion
   ShellCorrection ShellTestedMass ShellCost Chapter20Shell
   SlopeTaylor SlopeMultiplier SlopeIntegral
-  Chapter20SlopeEnergy Chapter20CenteredEnergy)
+  Chapter20SlopeEnergy Chapter20CenteredEnergy
+  WindowNorm WindowMatrix WindowSymbol WindowDerivatives
+  WindowPhysical WindowStep WindowIteration WindowCommutator
+  WindowTail WindowBand WindowTailBound Chapter20WindowDerivative
+  WindowSlopeAlgebra Chapter20LocalSlope QuadraticBall QuadraticAverage Chapter20Slope)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log
