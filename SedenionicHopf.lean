@@ -62,3 +62,4 @@ import SedenionicHopf.GaussianCorrectionMass
 import SedenionicHopf.Chapter20LowFrequency
 import SedenionicHopf.Chapter20CenteredEnergy
 import SedenionicHopf.Chapter20Slope
+import SedenionicHopf.Chapter20ConcentrationExamples

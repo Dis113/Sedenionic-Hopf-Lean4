@@ -6,6 +6,7 @@ import SedenionicHopf.Chapter20CenteredEnergy
 
 #print axioms SedenionicHopf.SlopeMultiplier.profile
 #print axioms SedenionicHopf.SlopeMultiplier.profile_at_offset
+#print axioms SedenionicHopf.SlopeMultiplier.upper_profile
 #print axioms SedenionicHopf.SlopeMultiplier.upper
 
 #print axioms SedenionicHopf.SlopeIntegral.energy

@@ -51,8 +51,11 @@ import SedenionicHopf.Chapter20Slope
 #print axioms SedenionicHopf.Chapter20WindowDerivative.uniform
 #print axioms SedenionicHopf.Chapter20WindowDerivative.windowder33
 
+#print axioms SedenionicHopf.WindowSlopeAlgebra.metric
 #print axioms SedenionicHopf.WindowSlopeAlgebra.local_lower
 
+#print axioms SedenionicHopf.Chapter20LocalSlope.choose_scale
+#print axioms SedenionicHopf.Chapter20LocalSlope.translated
 #print axioms SedenionicHopf.Chapter20LocalSlope.local_lower
 
 #print axioms SedenionicHopf.QuadraticBall.rms

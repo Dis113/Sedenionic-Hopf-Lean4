@@ -1,0 +1,118 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "b4a5571006ed57e3d5c77d9d0176cc707517458b",
+  "parent_pr": 15,
+  "code_commit": "6620a310b9c7bd4e24b117bccceac9942230c72c",
+  "scope": "Chapter 20 dependency and chapter builds, changed audits, exact chapter coverage, joint axiom traversal, and integer checks. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [
+    "20.12"
+  ],
+  "complete_chapter_results": 11,
+  "partial_results": {
+    "20.2": "Local and global lower bounds given sharp radial tests. The numerical Leech count and theta upper bound remain open."
+  },
+  "chapter_build": {
+    "module_targets": 259,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "KissingBoxes",
+      "KissingSlope",
+      "LatticeShift",
+      "LatticeKissing",
+      "TriangularShell",
+      "E8ShellCount",
+      "E8Shell",
+      "Chapter20QuadraticLower",
+      "Chapter20LeechLower",
+      "ConcentrationAlgebra",
+      "ConcentrationMultiplier",
+      "ConcentrationDensity",
+      "ConcentrationIntegral",
+      "ConcentrationLower",
+      "ConcentrationUpper",
+      "ConcentrationBand",
+      "Chapter20Concentration",
+      "Chapter20ConcentrationExamples"
+    ],
+    "rebuilt_parent_targets": [
+      "Chapter20CenteredEnergy",
+      "Chapter20LocalSlope",
+      "Chapter20Slope",
+      "Chapter20SlopeEnergy",
+      "SlopeMultiplier",
+      "WindowSlopeAlgebra"
+    ],
+    "reused_parent_targets": 235,
+    "dependency_log": "prebuild.txt",
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20Concentration.lean": {
+      "output": "Concentration.txt",
+      "count": 34,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20Kissing.lean": {
+      "output": "Kissing.txt",
+      "count": 36,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20WindowDerivative.lean": {
+      "output": "WindowDerivative.txt",
+      "count": 54,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20Slope.lean": {
+      "output": "Slope.txt",
+      "count": 13,
+      "check_axioms_exit": 0
+    }
+  },
+  "chapter_coverage": {
+    "public_declarations": 1648,
+    "modules": 259,
+    "audits": 21,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 297,
+    "audits": 42,
+    "records": 2034,
+    "distinct": 1981
+  },
+  "source_files": 347,
+  "log_and_hash_file_sha256": {
+    "Concentration.txt": "8c3dfe07e489c3668b7026313a44aede635b2c0123c0875c53c65b56032f4d36",
+    "Kissing.txt": "28566b41fc532ca2e7e1a98e171cb30fb59ef71e48de39fea2bf2dae3e2d9dad",
+    "Slope.txt": "07ecb0abec17b6b321c01560e34387543fb336595741fe88cec2816e6def58d0",
+    "WindowDerivative.txt": "5556246c2c5119ea95cf6b0bbaea8004f94de39cf8455945466467373c9d4fe4",
+    "build.txt": "b540f6f2647f832db82b696a055ab3eafb9d6ab083052879fad3fbe05426a0e6",
+    "coverage.txt": "3212b43f2c0e800769d5c8fc29295d8e1d1628edae7585ac0772843604121d7b",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "f086d98f70ed335983a43212e00bcdede9c4c5072588dcf09f85feeaed3b364a",
+    "local-olean-sha256.txt": "19faf16d43f5a9cf686010a20c5a256abc6719c5b1347560ea4240902535840d",
+    "prebuild.txt": "6be6d160a4df4ab60b42d529c376bee818aea2e1ec8425b8e768df8d97953e7b",
+    "source-sha256.txt": "71547ce1bd40fe9f5f4947b5f33cf2f6c343f2fc5e25955e7dda07bcdc8fbd82"
+  }
+}

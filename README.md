@@ -2,11 +2,11 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8, 20.9 and 20.10, Theorems 20.5 and 20.11, Propositions 20.6 and 20.7, and Corollary 20.9a** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8, 20.9 and 20.10, Theorems 20.5 and 20.11, Propositions 20.6 and 20.7, and Corollaries 20.9a and 20.12** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
 
-The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Ten of the 47 are fully proved.** All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
+The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Eleven of the 47 are fully proved.** All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **1,907 distinct declarations in 279 source modules** with **1,960 records in 40 audits**. The Chapter 20 audits select **1,574 public declarations in 241 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-10-slope/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **1,981 distinct declarations in 297 source modules** with **2,034 records in 42 audits**. The Chapter 20 audits select **1,648 public declarations in 259 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-concentration/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -165,6 +165,27 @@ $$
 The same proof gives $E\ge (L-F/Q)Qe^{-BQ}$ on every ball of radius
 $Q^3$ for sufficiently large $d$. The threshold and $F$ are uniform in
 the center and the holomorphic map. No contractivity is needed.
+
+## Spectral concentration and the shortest shell
+
+For a sharp radial Fourier test on a covolume-one lattice,
+[LatticeKissing.kissing33](SedenionicHopf/LatticeKissing.lean) proves
+$K a'(1)=-2n a(0)$ where $K$ counts the shortest nonzero vectors.
+The [lower bound in Theorem 20.2](SedenionicHopf/Chapter20QuadraticLower.lean)
+therefore has coefficient $\pi\mu\sqrt K$ for both the local and global
+quadratic errors. Lean verifies $K=6$ in the plane and $K=240$ for $E_8$.
+The [Leech bound](SedenionicHopf/Chapter20LeechLower.lean) uses the
+cardinality of the actual shortest shell. Its numerical value and the
+matching upper bound in 20.2 remain open.
+
+[Corollary 20.12](SedenionicHopf/Chapter20Concentration.lean) proves
+quantitative spectral concentration under the same Fourier hypotheses.
+If the quadratic error is at most $(1+\delta)\pi\mu\sqrt K Q e^{-BQ}$
+with $0\le\delta\le1$, a single centered lift works for all widths
+$0<\eta\le1$. The normalized mass of the band
+$|\lVert\xi\rVert^2-\mu Q|<\eta$ differs from one by at most
+$C(\delta+Q^{-1})/\eta^2$. The theorem `shrinking_bands` gives the
+corresponding limit for sequences of maps and widths.
 
 ## Periodic competitors and sharp rates
 
@@ -621,4 +642,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1, the lattice identities for 20.2 and spectral concentration in 20.12. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1, the theta upper bound and Leech shell count for 20.2, and the first-moment estimate in 20.13. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

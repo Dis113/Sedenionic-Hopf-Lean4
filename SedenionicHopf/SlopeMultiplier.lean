@@ -52,13 +52,13 @@ private def error (A K : ℝ) := (8 * A + 4 * K) * (2 * Real.exp 1 / π ^ 2)
 
 private theorem polynomial (hA : 0 ≤ A) (hK : 0 ≤ K) (hR : 0 < R) (hu : 0 ≤ u) :
     (A * (u / R ^ 2) + (8 * A + 4 * K) * (u / R ^ 2) ^ 2) * Real.exp (1 - π * u) ≤
-      (A / π + error A K / R ^ 2) / R ^ 2 := by
+      (A * (u * Real.exp (1 - π * u)) + error A K / R ^ 2) / R ^ 2 := by
   calc
     _ = A / R ^ 2 * (u * Real.exp (1 - π * u)) +
         (8 * A + 4 * K) / R ^ 4 * (u ^ 2 * Real.exp (1 - π * u)) := by
       field_simp; ring
-    _ ≤ A / R ^ 2 * (1 / π) + (8 * A + 4 * K) / R ^ 4 * (2 * Real.exp 1 / π ^ 2) :=
-      add_le_add (mul_le_mul_of_nonneg_left (profile u) (by positivity))
+    _ ≤ A / R ^ 2 * (u * Real.exp (1 - π * u)) + (8 * A + 4 * K) / R ^ 4 * (2 * Real.exp 1 / π ^ 2) :=
+      add_le_add le_rfl
         (mul_le_mul_of_nonneg_left (quadratic_profile hu) (by positivity))
     _ = _ := by unfold error; field_simp; ring
 
@@ -66,7 +66,7 @@ private theorem core {r : ℝ → ℝ} (hA : 0 ≤ A) (hK : 0 ≤ K)
     (htay : ∀ x ∈ Set.Icc (0 : ℝ) (1/2), max (r (Real.sqrt (1-x))) 0 ≤ A*x + K*x^2)
     (hR : 0 < R) (hs : R ^ 2 / 2 ≤ s) (hs' : s ≤ R ^ 2) :
     max (r (Real.sqrt s / R)) 0 * Real.exp (1 - π * (R ^ 2 - s)) ≤
-      (A / π + error A K / R ^ 2) / R ^ 6 * s ^ 2 := by
+      (A * ((R ^ 2 - s) * Real.exp (1 - π * (R ^ 2 - s))) + error A K / R ^ 2) / R ^ 6 * s ^ 2 := by
   let u := R ^ 2 - s
   have hu : 0 ≤ u := sub_nonneg.mpr hs'
   have hx : u / R ^ 2 ∈ Set.Icc (0 : ℝ) (1/2) := by
@@ -79,8 +79,9 @@ private theorem core {r : ℝ → ℝ} (hA : 0 ≤ A) (hK : 0 ≤ K)
   refine (mul_le_mul_of_nonneg_right h2 (Real.exp_pos (1 - π * u)).le).trans ?_
   rw [mul_right_comm]
   refine (mul_le_mul_of_nonneg_right (polynomial hA hK hR hu) (sq_nonneg _)).trans_eq ?_
+  unfold u
   field_simp
-  exact Or.inl (by ring)
+  first | ring1 | left; ring
 
 private def tilt (μ κ : ℝ) := π * (μ + 1 / π) / κ ^ 2
 
@@ -106,10 +107,10 @@ private theorem perturbation (hμ : 0 < μ) (hκ : 0 < κ) (hQ : 1 ≤ Q)
   change Real.exp y ≤ _
   linarith only [hx,h3,mul_le_of_le_one_right hy h2]
 
-private theorem coefficient {D H : ℝ} (hD : 0 ≤ D) (hH : 0 ≤ H)
+private theorem coefficient {D H P : ℝ} (hP : P ≤ A / π) (hD : 0 ≤ D) (hH : 0 ≤ H)
     (hμ : 0 < μ) (hQ : 1 ≤ Q) (hR : R ^ 2 = μ * Q + 1 / π) :
-    (A / π + D / R ^ 2) * (1 + 2 * H / Q) ≤
-      A / π + (D / μ + (A / π + D / μ) * (2 * H)) / Q := by
+    (P + D / R ^ 2) * (1 + 2 * H / Q) ≤
+      P + (D / μ + (A / π + D / μ) * (2 * H)) / Q := by
   have hp := zero_lt_one.trans_le hQ
   have h1 : D / R ^ 2 ≤ D / μ / Q := by
     rw [div_div]
@@ -119,21 +120,23 @@ private theorem coefficient {D H : ℝ} (hD : 0 ≤ D) (hH : 0 ≤ H)
   have h2 : D / R ^ 2 ≤ D / μ := h1.trans (div_le_self (by positivity) hQ)
   rw [mul_add, mul_one, add_div, ← add_assoc, mul_div_assoc (A / π + D / μ) (2 * H) Q]
   exact add_le_add (add_le_add (le_refl _) h1)
-    (mul_le_mul_of_nonneg_right (add_le_add (le_refl _) h2) (by positivity))
+    (mul_le_mul_of_nonneg_right (add_le_add hP h2) (by positivity))
 
 /-- The leading profile is attained at the offset used in the proof. -/
 theorem profile_at_offset : (1 / π) * Real.exp (1 - π * (1 / π)) = 1 / π := by
   rw [mul_one_div_cancel (Real.pi_ne_zero), sub_self, Real.exp_zero, mul_one]
 
-/-- Uniform pointwise upper estimate at offset 1/π. The Taylor
-coefficient A corresponds to −a'(1)/2. -/
-theorem upper {r : ℝ → ℝ} (hA : 0 ≤ A) (hK : 0 ≤ K) (hμ : 0 < μ) (hκ : 0 < κ)
+/-- Keep the full leading profile on the shell to quantify the
+loss away from its maximum in Corollary 20.12. -/
+theorem upper_profile {r : ℝ → ℝ} (hA : 0 ≤ A) (hK : 0 ≤ K) (hμ : 0 < μ) (hκ : 0 < κ)
     (htay : ∀ x ∈ Set.Icc (0 : ℝ) (1/2), max (r (Real.sqrt (1-x))) 0 ≤ A*x + K*x^2) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ Q : ℝ in atTop, ∀ R s : ℝ,
       0 < R → R ^ 2 = μ * Q + 1/π → R ^ 2 / 2 ≤ s → s ≤ R ^ 2 →
       let lam := 1 + (κ ^ 2 * Q ^ 3)⁻¹
       max (r (Real.sqrt s / R)) 0 * Real.exp (π * lam * s) ≤
-        (Real.exp (π * μ * Q) / R ^ 6 * (A / π + C / Q)) * (lam ^ 4 * s ^ 2) := by
+        (Real.exp (π * μ * Q) / R ^ 6 *
+          (A * ((R ^ 2 - s) * Real.exp (1 - π * (R ^ 2 - s))) + C / Q)) *
+            (lam ^ 4 * s ^ 2) := by
   let D := error A K
   let H := tilt μ κ
   let C := D / μ + (A / π + D / μ) * (2 * H)
@@ -146,7 +149,13 @@ theorem upper {r : ℝ → ℝ} (hA : 0 ≤ A) (hK : 0 ≤ K) (hμ : 0 < μ) (h�
   have hq := zero_lt_one.trans_le hQ
   have h0 : 0 ≤ s := (by positivity : 0 ≤ R ^ 2 / 2).trans hs
   have hpert := perturbation hμ hκ hQ hQ' h0 (hs'.trans_eq hR')
-  have hco := coefficient (A := A) hD hH hμ hQ hR'
+  let u := R ^ 2 - s
+  let P := A * (u * Real.exp (1 - π * u))
+  have hu : 0 ≤ u := sub_nonneg.mpr hs'
+  have hP : 0 ≤ P := by unfold P; positivity
+  have hP' : P ≤ A / π :=
+    (mul_le_mul_of_nonneg_left (profile u) hA).trans_eq (by ring)
+  have hco := coefficient hP' hD hH hμ hQ hR'
   have hmain := core hA hK htay hR hs hs'
   have h1 : 1 ≤ lam := le_add_of_nonneg_right (by positivity)
   have hid : π * lam * s = (1 - π * (R ^ 2 - s)) +
@@ -157,14 +166,33 @@ theorem upper {r : ℝ → ℝ} (hA : 0 ≤ A) (hK : 0 ≤ K) (hμ : 0 < μ) (h�
     ring
   rw [hid, Real.exp_add, Real.exp_add, ← mul_assoc, ← mul_assoc]
   calc
-    _ ≤ ((A / π + D / R ^ 2) / R ^ 6 * s ^ 2) * (1 + 2 * H / Q) * Real.exp (π * μ * Q) :=
+    _ ≤ ((P + D / R ^ 2) / R ^ 6 * s ^ 2) * (1 + 2 * H / Q) * Real.exp (π * μ * Q) :=
       mul_le_mul_of_nonneg_right (mul_le_mul hmain hpert (Real.exp_pos _).le
-        (by change 0 ≤ ((A / π + D / R ^ 2) / R ^ 6 * s ^ 2); positivity)) (Real.exp_pos _).le
+        (by change 0 ≤ ((P + D / R ^ 2) / R ^ 6 * s ^ 2); positivity)) (Real.exp_pos _).le
     _ = Real.exp (π * μ * Q) / R ^ 6 *
-        ((A / π + D / R ^ 2) * (1 + 2 * H / Q)) * s ^ 2 := by ring
+        ((P + D / R ^ 2) * (1 + 2 * H / Q)) * s ^ 2 := by ring
     _ ≤ _ := mul_le_mul (mul_le_mul_of_nonneg_left hco (by positivity))
       (le_mul_of_one_le_left (sq_nonneg s) (one_le_pow₀ h1)) (sq_nonneg _)
-      (by change 0 ≤ Real.exp (π * μ * Q) / R ^ 6 * (A / π + C / Q); positivity)
+      (by change 0 ≤ Real.exp (π * μ * Q) / R ^ 6 * (P + C / Q); positivity)
+
+/-- Uniform pointwise upper estimate at offset 1/π. The Taylor
+coefficient A corresponds to −a'(1)/2. -/
+theorem upper {r : ℝ → ℝ} (hA : 0 ≤ A) (hK : 0 ≤ K) (hμ : 0 < μ) (hκ : 0 < κ)
+    (htay : ∀ x ∈ Set.Icc (0 : ℝ) (1/2), max (r (Real.sqrt (1-x))) 0 ≤ A*x + K*x^2) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ Q : ℝ in atTop, ∀ R s : ℝ,
+      0 < R → R ^ 2 = μ * Q + 1/π → R ^ 2 / 2 ≤ s → s ≤ R ^ 2 →
+      let lam := 1 + (κ ^ 2 * Q ^ 3)⁻¹
+      max (r (Real.sqrt s / R)) 0 * Real.exp (π * lam * s) ≤
+        (Real.exp (π * μ * Q) / R ^ 6 * (A / π + C / Q)) * (lam ^ 4 * s ^ 2) := by
+  obtain ⟨C,hC,hbound⟩ := upper_profile hA hK hμ hκ htay
+  refine ⟨C,hC,?_⟩
+  filter_upwards [hbound] with Q h
+  intro R s hR hR' hs hs' lam
+  refine (h R s hR hR' hs hs').trans ?_
+  have hP := mul_le_mul_of_nonneg_left (profile (R ^ 2 - s)) hA
+  rw [← mul_div_assoc, mul_one] at hP
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (add_le_add hP le_rfl)
+    (by positivity)) (by positivity)
 
 end
 end SedenionicHopf.SlopeMultiplier

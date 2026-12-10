@@ -25,7 +25,7 @@ attribute [local instance] Chapter20MeanDeficit.complexEuclideanMeasurableSpace
 
 variable {n : ℕ} [NeZero n] {a : SchwartzMap (Source n) ℂ} {r : ℝ → ℝ}
 
-private theorem choose_scale {B : ℝ} (hB : 0 < B) :
+theorem choose_scale {B : ℝ} (hB : 0 < B) :
     ∃ κ : ℝ, 0 < κ ∧ B < π / (32 * κ ^ 2) := by
   refine ⟨Real.sqrt (π / (64 * B)),by positivity,?_⟩
   rw [Real.sq_sqrt (by positivity),show π / (32 * (π / (64 * B))) = 2 * B by
@@ -34,7 +34,8 @@ private theorem choose_scale {B : ℝ} (hB : 0 < B) :
     ring]
   linarith
 
-private theorem translated {d : ℕ} {Q S : ℝ} {z : Source n}
+/-- Pull the weighted integral back to the same translated map as the lift. -/
+theorem translated {d : ℕ} {Q S : ℝ} {z : Source n}
     {f : Source n → Projectivization ℂ (Source d)}
     (hf : ∀ x ∈ ball (0 : Source n) (Q ^ 3), HasHolomorphicLiftAt f x)
     (hz : Window (hs f) 2 Q S z) :
