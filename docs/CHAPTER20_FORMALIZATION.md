@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Twelve results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
+**Thirteen results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -16,8 +16,9 @@
 | Lemma 20.10 | [`Chapter20Shell.lemma_20_10`](../SedenionicHopf/Chapter20Shell.lean) and `projective` | Frequency cost at the sign change, for the actual trace density and each input of 20.8 |
 | Theorem 20.11 | [`Chapter20Slope.theorem_20_11`](../SedenionicHopf/Chapter20Slope.lean) | Sharp slope coefficient in the local estimate on every open ball and the global lower limit for the quadratic cost |
 | Corollary 20.12 | [`Chapter20Concentration.corollary_20_12`](../SedenionicHopf/Chapter20Concentration.lean) and `shrinking_bands` | Quantitative mass and moment bounds, with one sequence of lifts for all admissible shrinking bands |
+| Theorem 20.13 | [`Chapter20Mean.theorem_20_13`](../SedenionicHopf/Chapter20Mean.lean) | A first-moment lower bound on every ball of radius $Q^3$ and on the capacity gap, with a common constant for all sufficiently large target dimensions. |
 
-The other 35 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 34 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -415,7 +416,26 @@ sequence of lifts for a family of maps indexed by positive target
 dimensions. The band mass tends to one for every sequence of widths
 with $\eta^2/(\delta+Q^{-1})\to\infty$.
 
-## First-moment estimates in Theorem 20.13
+## Theorem 20.13. Refined transfer for the first moment
+
+[Chapter20Mean.theorem_20_13](../SedenionicHopf/Chapter20Mean.lean)
+takes a real-valued Schwartz test $a$ with real nonnegative Fourier
+transform, $\widehat a(0)>0$ and $a(x)\le0$ for $\lVert x\rVert\ge1$.
+For $n\ge1$ it provides $c_{a,n}>0$ such that, for every sufficiently
+large $d$ and $Q=d^{1/n}$,
+
+$$
+c_{a,n} Q^{3/2-n}e^{-B(a)Q}
+\le \min\left\{1-\rho_{n,d},
+\frac{1}{|B(z,Q^3)|}\int_{B(z,Q^3)}(1-e_f)\right\}.
+$$
+
+The threshold and the constant are independent of $z$ and $f$. The map
+$f$ must be holomorphic and contractive on the open ball $B(z,Q^3)$.
+The capacity in the statement uses the supremum over centers before
+the upper limit in the averaging radius.
+
+### Window and shell estimates
 
 Let $T=Q^2$, $S=\kappa Q^{3/2}$, $V=(S^2/2)^n$ and $B<\pi/(32\kappa^2)$.
 The [fixed multiplier](../SedenionicHopf/MeanCutoff.lean) $m$ is smooth,
@@ -545,9 +565,86 @@ within distance $R$, and its integral is a fixed multiple of the volume
 of a ball when $m$ exceeds the real dimension. Here $m=2M$ and the
 dimension is $4n$.
 
-The inverse kernel still needs the complementary weighted estimate of
-order $R^{2n-2}$. Reconstruction and weighted Cauchy–Schwarz then enter
-`dual33`. The pairing and transfer to global capacity also remain open.
+### The complementary weighted integral and reconstruction
+
+Let $u=R^2-\lVert\xi\rVert^2/\lambda^2$. The smooth nonnegative
+[cutoff](../SedenionicHopf/DualCutoff.lean) $\chi$ agrees with
+$(1+u^2)e^{-u}$ for $u\ge0$ and vanishes for $u\le-1$. Define
+
+$$
+G_h(\xi)=e^{-\pi\lVert\xi-\lambda Jh\rVert^2/(2\lambda)},\qquad
+L_h=\mathcal F^{-1}[\chi(u)G_h],\qquad
+\Psi=\mathcal F^{-1}[\chi(u)D].
+$$
+
+[Chapter20DualKernel.weighted](../SedenionicHopf/Chapter20DualKernel.lean)
+proves, for every natural $M$, $R\ge1$ and $1\le\lambda\le2$,
+
+$$
+\int_h\int_y |L_h(y)|^2
+\left(1+\frac{\lVert y\rVert+\lVert h\rVert}{R}\right)^{2M}\,dy\,dh
+\le C_M R^{2n-2}.
+$$
+
+The [Plancherel argument](../SedenionicHopf/DualPlancherel.lean)
+uses derivatives along a real orthonormal basis. The scaled
+[derivatives of the product](../SedenionicHopf/DualSymbol.lean)
+through order $M$ have a common squared bound after multiplication by
+$(1+\lVert h\rVert/R)^M$. Near each frequency, the change in $u$ on
+the scale $1/R$ is a quadratic polynomial with bounded coefficients.
+The cutoff derivatives retain a factor $e^{-|u|/2}$.
+[Gaussian decay](../SedenionicHopf/DualGaussian.lean) absorbs the
+polynomial weight in $h$ on the support of the multiplier. Integrating
+the [majorant](../SedenionicHopf/DualEnvelope.lean) in $h$ costs exactly
+$4^n$ times $e^{-|u|}$. The [radial estimate](../SedenionicHopf/DualRadial.lean)
+uses the scale $R(r-R)$ after dilation by $\lambda$. The radial
+Jacobian contributes $R^{2n-1}$ and the width contributes $R^{-1}$.
+
+[Fourier Fubini and Lemma 20.9](../SedenionicHopf/DualReconstruction.lean)
+give the exact reconstruction
+
+$$
+\Psi(z)=\lambda^n\int_h\int_x K(x,h)L_h(z-x)\,dx\,dh.
+$$
+
+Indeed, the second copy of $G_h$ gives
+$\int_h G_h(\xi)^2\,dh=\lambda^{-n}$. The correlation is
+[jointly continuous and square integrable](../SedenionicHopf/DualCorrelation.lean).
+The [weighted product estimate](../SedenionicHopf/DualPair.lean) applies
+$2ab\le a^2+b^2$ with reciprocal weights and an extra factor $R$ on
+the kernel. Taking $M=2n+1$ gives
+$2R\lambda^{-n}|\Psi(z)|\le A R^{2n}+R^2 D_0 R^{2n-2}$.
+This proves [equation `dual33`](../SedenionicHopf/Chapter20Dual.lean)
+uniformly in $z$ and the target dimension.
+
+### Pairing and transfer to capacity
+
+Write $P=\Re\int\widehat\Phi\,\overline{\chi(u) D}$ and
+$t=\pi\lVert\xi\rVert^2/(2\lambda)$. The
+[pointwise comparison](../SedenionicHopf/MeanPairPoint.lean) controls
+the cross term with the nonnegative square
+$|\widehat b-\widehat W|^2$. Thus
+
+$$
+2P+R^2\int m(\xi/R)\chi(u)e^t|\widehat W|^2
+\ge R^2 e^{-\pi\lambda R^2/2}
+\int_{R^2/2\le s\le R^2}(R^2-s)|D|^2.
+$$
+
+On the shell the band multiplier equals one for all sufficiently
+large $Q$. The [Gaussian error](../SedenionicHopf/MeanGaussianError.lean)
+before multiplication by $R^2$ is at most $\delta V e^{-BQ}$ for
+every fixed $\delta>0$ and sufficiently large $Q$. A shell lower bound
+$c V$ gives the [lower pairing estimate](../SedenionicHopf/MeanPairLower.lean)
+$P\ge (c e^{-\pi}/4) V R^2 e^{-BQ}$.
+
+[Fourier Fubini](../SedenionicHopf/MeanPairUpper.lean) bounds the same
+quantity by $\lVert\Phi\rVert_1\lVert\Psi\rVert_\infty$.
+Choosing the order $j=2n$ in the window estimate absorbs the remainder.
+The [scalar comparison and translation](../SedenionicHopf/MeanScalarTransfer.lean)
+use $R^2=\mu Q+1$ to convert $R^{3-2n}$ to the order $Q^{3/2-n}$.
+The previously proved averaging theorem for projective capacity
+transfers the common lower bound on balls to $1-\rho_{n,d}$.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -2121,7 +2218,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.10 | `lem:shell33` | R:950 | **Complete.** The actual radial shell bound and the application to all three inputs of 20.8. |
 | 20.11 | `thm:slope33` | R:1036 | **Complete.** The local bound holds on every radius-Q³ ball. The global lower limit has the same sharp slope coefficient. |
 | 20.12 | `cor:concentrate33` | R:1131 | **Complete.** Quantitative spectral concentration and the shrinking-band limit, with the Fourier hypotheses of 20.2. |
-| 20.13 | `thm:mean33` | R:1175 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. The centered L¹ estimate, shell moment, patch bounds and weighted correlation estimate are proved. The inverse kernel bound, reconstruction, pairing and global transfer remain open. |
+| 20.13 | `thm:mean33` | R:1175 | **Complete.** First-moment lower bound of order `Q^(3/2-n) exp(-BQ)` on every translated ball and on the capacity gap. |
 | 20.14 | `thm:restrict33` | R:1290 | Intermediate planar bound of order `d^(3/4) exp(-Bd)`. |
 | 20.15 | `cor:restrict33` | R:1489 | Higher-dimensional slicing bound of order `Q^(7/4-n) exp(-BQ)`. |
 | 20.16 | `lem:square34` | R:1551 | Fourth-moment estimates for frequency packets on a thin annulus. |
@@ -2166,7 +2263,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
 | 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
 | 20.8--20.11 | Proved, including Gaussian localization, the commutator estimate and global averaging. |
-| 20.13 | The common lift uses 20.8, 20.9, 20.10 and the window derivatives from 20.11. The patch bounds use polarization from 20.4. The weighted correlation estimate uses both endpoint coordinates. The inverse kernel bound is open. |
+| 20.13 | The common lift uses 20.8, 20.9, 20.10 and the window derivatives from 20.11. The patch bounds use polarization from 20.4. The two weighted estimates give the uniform inverse Fourier bound. Pairing with the localized trace and averaging give both conclusions. |
 | 20.14--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
@@ -2314,9 +2411,8 @@ supplies the sharp Fourier inputs required by 20.1.
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
-20.13--20.20 still requires the dual estimate for the first moment, restriction,
-packet, and damping estimates, and their combination with the proved
-Gaussian correlation lemma. The compact-source
+20.14--20.20 still requires restriction, packet and damping estimates
+and their combination with the proved Gaussian correlation lemma. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,
 including the polarized kernel, frame freezing, connection restoration,
 and dimension law. The elementary certificate and finite-radius

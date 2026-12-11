@@ -102,7 +102,12 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   MeanStep MeanIteration MeanRemainder Chapter20MeanWindow Chapter20FirstMoment
   PatchPolarization PatchVectors PatchMatrix PatchScale PatchDecay
   PatchSchur PatchCover PatchRows PatchIntegral Chapter20Patch
-  PatchWeight PatchAverage Chapter20WeightedCorrelation)
+  PatchWeight PatchAverage Chapter20WeightedCorrelation
+  DualCutoff DualGaussian DualRadial DualEnvelope DualSymbol
+  DualPlancherel Chapter20DualKernel DualCorrelation DualPair
+  DualReconstruction Chapter20Dual MeanGaussianTerm MeanGaussianError
+  MeanPairTerm MeanPairPoint MeanPairLower MeanPairUpper
+  MeanScalarTransfer Chapter20Mean)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log
