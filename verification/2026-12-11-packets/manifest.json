@@ -1,0 +1,83 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "fbdd85988027b9c784b161d36823e3d5c14f340b",
+  "parent_pr": 23,
+  "scope": "Lean elaboration in a shared environment, joint dependency traversal for all new declarations, chapter source coverage and integer checks. The local modular Lake build was stopped under memory pressure. GitHub Actions handles the independent module builds, root library and individual axiom audits.",
+  "new_complete_results": [
+    "20.16"
+  ],
+  "complete_chapter_results": 16,
+  "theorem": "SedenionicHopf.Chapter20Packet.lemma_20_16",
+  "local_check": {
+    "modules": [
+      "Packet",
+      "PacketPacking",
+      "PacketChart",
+      "PacketRescale",
+      "PacketKernelDecay",
+      "PacketKernelTilt",
+      "PacketKernel",
+      "PacketTubeLine",
+      "PacketTubeGeometry",
+      "PacketTube",
+      "PacketTubeOverlap",
+      "PacketKernelShift",
+      "PacketDyadic",
+      "PacketConvolution",
+      "PacketAverage",
+      "PacketEndpoint",
+      "PacketReconstruction",
+      "PacketShift",
+      "PacketSquare",
+      "PacketPairScalar",
+      "PacketPairGeometry",
+      "PacketPairFourier",
+      "PacketFourth",
+      "PacketSector",
+      "PacketMoments",
+      "Chapter20Packet"
+    ],
+    "standalone_inputs": [
+      "Packet",
+      "PacketPacking"
+    ],
+    "declarations": 86,
+    "grouping": "PacketTubeLine, PacketTubeGeometry, PacketTube and PacketTubeOverlap checked together before splitting. PacketShift checked in two parts. Explicit finite-dimensional complex import added to PacketKernelDecay after the dependency review.",
+    "audit_source": "AuditChapter20Packet.lean",
+    "union_log": "joint.txt",
+    "replay": "python3 -B verification/2026-12-11-packets/check_packets.py"
+  },
+  "chapter_coverage": {
+    "public_declarations": 2121,
+    "modules": 415,
+    "audits": 30,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 453,
+    "audits": 51,
+    "records": 2507,
+    "distinct": 2454
+  },
+  "source_files": 512,
+  "evidence_sha256": {
+    "check_packets.py": "f8939e55e124881df509a8f8b8146330143427e03ba0375b458936fc42c4ed5c",
+    "coverage.txt": "2943b64b2f276fa4a37020d342fd89430aa124d0ed7ec5a40f55b38538d1edce",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "6a08c817d7167cfbac90d6d155880fbf6a0595d0895771fe925e03e72f174283",
+    "source-sha256.txt": "2239dca71c0b53850abcff430e1f527cd4335707e23fff579ea15138967c8847"
+  }
+}

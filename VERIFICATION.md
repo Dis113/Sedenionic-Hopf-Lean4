@@ -2,7 +2,29 @@
 
 ## Current status
 
-**Fifteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14 and 20.15. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 32 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+**Sixteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15 and 20.16. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 31 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+
+## Lemma 20.16 checked on 11 December 2026
+
+[Chapter20Packet.lemma_20_16](SedenionicHopf/Chapter20Packet.lean) proves
+integrability and uniform estimates for the planar packets, including
+the square function with measurable nonnegative averaging kernels.
+The [proof guide](docs/CHAPTER20_FORMALIZATION.md) records the scale,
+cap, separation and regularity hypotheses. The next step in the
+manuscript is directional damping in Theorem 20.17.
+
+| Local check | Scope |
+|---|---|
+| [Single-session Lean check](verification/2026-12-11-packets/manifest.json) | Lean checked the proofs of the 26 packet source files in a shared environment. The four tube modules were checked together before splitting, and the shift module in two parts. |
+| [Packet dependencies](verification/2026-12-11-packets/joint.txt) | Lean traversed all 86 declarations in the [packet audit](AuditChapter20Packet.lean) with one shared visited set. |
+| [Source coverage](verification/2026-12-11-packets/coverage.txt) | 2,121 chapter declarations selected exactly once by 30 audits. |
+| [Integer check](verification/2026-12-11-packets/gram.txt) | Independent multiplication and Gram check. |
+
+The [replay script](verification/2026-12-11-packets/check_packets.py)
+reconstructs a single Lean program from the committed source bodies and
+checks their axiom union. The separate local Lake build was stopped
+because of memory pressure. The normal GitHub Actions workflow checks compilation of the
+individual modules, the root library and the per-declaration audit logs.
 
 ## Corollary 20.15 checked on 11 December 2026
 
@@ -1041,7 +1063,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-The 50 audit sources cover 2,368 distinct selections across the 427-module project. The complete workflow remains the integration gate for each published commit.
+The 51 audit sources cover 2,454 distinct selections across the 453-module project. The complete workflow remains the integration gate for each published commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
@@ -1067,7 +1089,7 @@ The verification script performs these gates:
 4. Reject `sorryAx` and admitted-proof warnings in the build log.
 5. Run `CoreAudit.lean` and every `Audit*.lean`. For each log, `scripts/check_axioms.py --source` requires exactly the declaration names and repetition counts requested by that audit source. Empty, incomplete, extra, or unexpected-axiom audit results fail the check.
 6. Require every audited axiom dependency to be one of `propext`, `Classical.choice`, or `Quot.sound`.
-7. Check all 29 Chapter 20 audits for exhaustive coverage of the 2,035 public declarations in 389 modules, including the complex structure, window and slice frame interfaces, with no admission or additional-axiom commands.
+7. Check all 30 Chapter 20 audits for exhaustive coverage of the 2,121 public declarations in 415 modules, including the complex structure, window and slice frame interfaces, with no admission or additional-axiom commands.
 8. Recheck the source hashes so concurrent source changes invalidate the run.
 
 CI uses this same script with a 180-minute job allowance for the initial full build. It checks that dependency updating leaves the tracked manifest unchanged, and caches only the project build directory `.lake/build` under keys containing the toolchain, manifest, and commit. A cache restore does not skip normal Lake rebuilding or any audit. Diagnostics are uploaded on success or failure. Newer runs on the same ref cancel obsolete in-progress runs.
@@ -1094,7 +1116,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 32 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the packet bounds in 20.16, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
+- The 31 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, directional damping in 20.17, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

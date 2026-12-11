@@ -71,3 +71,4 @@ import SedenionicHopf.Chapter20Mean
 import SedenionicHopf.Chapter20RestrictionTransfer
 import SedenionicHopf.Chapter20Planar
 import SedenionicHopf.Chapter20Slicing
+import SedenionicHopf.Chapter20Packet
