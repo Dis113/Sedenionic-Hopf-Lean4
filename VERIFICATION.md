@@ -2,7 +2,30 @@
 
 ## Current status
 
-**Nineteen of the 47 results in the Chapter 20 map have Lean proofs under their stated hypotheses.** The numbering follows version 4.15 and the proof of Theorem 20.19 follows version 4.17. These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17, 20.18 and 20.19. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 28 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+**Twenty of the 47 results in the Chapter 20 map have Lean proofs under their stated hypotheses.** The numbering follows version 4.15 and the proofs of Theorem 20.19 and Corollary 20.20 follow version 4.17. These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17, 20.18, 20.19 and 20.20. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 27 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+
+## Corollary 20.20, version 4.17, 11 December 2026
+
+[Chapter20Moments.corollary_20_20](SedenionicHopf/Chapter20Moments.lean)
+proves (20.45) for every $1\le p\le\infty$, the least positive
+dimension laws for both the moment error and the capacity gap, and
+the bounded remainder for $p\ge2$ in the moment problem. It uses the
+sharp planar test of 20.1. The exponent checks at $1,4/3,2,\infty$
+are in `Chapter20Moments.endpoints`. The lower bound for general tests
+and the unconditional Gaussian specialization are in
+[MomentLower](SedenionicHopf/MomentLower.lean).
+
+The [manifest](verification/2026-12-11-error-moments/manifest.json)
+records the pinned revisions and hashes. The import closure contains
+496 project modules. All 31 new modules compiled with their repository
+imports in Lean 4.19.0 with warnings treated as errors. GitHub Actions
+runs the full build and all audits separately.
+
+| Local report | Scope |
+|---|---|
+| [Axioms](verification/2026-12-11-error-moments/Chapter20Moments.txt) | All 99 new public declarations use at most `propext`, `Classical.choice` and `Quot.sound`. |
+| [Chapter coverage](verification/2026-12-11-error-moments/coverage.txt) | 2,786 public declarations in 596 modules selected exactly once by 40 audits. |
+| [Integer calculations](verification/2026-12-11-error-moments/gram.txt) | 4,096 left-action entries and 34,816 Gram entries. |
 
 ## Theorem 20.19, version 4.17, 11 December 2026
 
@@ -1250,7 +1273,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 28 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the interpolation estimate in 20.20, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
+- The 27 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the rational certificate and its width in 20.21 and 20.21a, optimization arguments, and compact-source dependencies on Chapter 19.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

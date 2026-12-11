@@ -179,7 +179,15 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   SphereRestriction SphereBand Chapter20SphereDamping
   SphereAlong SphereTransverse SphereReproduce SphereCompare
   SpherePair SphereRemove SphereRow SphereBalance SphereAnnulus Chapter20SphereAnnulus
-  SphereSumScalar SphereSum SphereTransfer Chapter20HopfDamping)
+  SphereSumScalar SphereSum SphereTransfer Chapter20HopfDamping
+  MomentNorm MomentTheta MomentCost MomentPower MomentAverage
+  MomentAlgebra MomentKernel MomentStep
+  MomentPhysical MomentIteration MomentRemainder MomentWindow MomentCenter
+  MomentSmall MomentMiddle MomentBandNorm MomentBandOverlap
+  MomentBandFourth MomentBandPair MomentBand MomentUniform
+  MomentSumScalar MomentSumScale MomentTransfer MomentLocal
+  MomentInverseBase MomentInverse MomentLaw MomentMinimum
+  MomentLower Chapter20Moments)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log

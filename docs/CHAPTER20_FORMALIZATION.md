@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Nineteen results have Lean proofs under their stated hypotheses.** The numbering follows version 4.15. The proof of Theorem 20.19 follows the integrated edition of version 4.17. The table below covers 43 integer-numbered results and four lettered additions.
+**Twenty results have Lean proofs under their stated hypotheses.** The numbering follows version 4.15. The proofs of Theorem 20.19 and Corollary 20.20 follow the integrated edition of version 4.17. The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -23,8 +23,9 @@
 | Theorem 20.17 | [Chapter20Damping.theorem_20_17](../SedenionicHopf/Chapter20Damping.lean) | Planar absolute mean and capacity gap. The second logarithmic term assumes the sharp planar Fourier input. |
 | Lemma 20.18 | [Chapter20Directional.lemma_20_18](../SedenionicHopf/Chapter20Directional.lean) | Two-term directional test on thin planar annuli, uniform for all $1\le p\le2$. |
 | Theorem 20.19 | [Chapter20HopfDamping.theorem_20_19](../SedenionicHopf/Chapter20HopfDamping.lean) | First moment on every ball of radius $Q^3$ and the capacity gap with a common lower bound $c Q^{2-n} e^{-B(a)Q}$ for $n\ge2$. |
+| Corollary 20.20 | [Chapter20Moments.corollary_20_20](../SedenionicHopf/Chapter20Moments.lean) | All normalized moments and both inverse dimension laws under the sharp planar Fourier test. |
 
-The other 28 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 27 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -1459,6 +1460,84 @@ claim follows directly. Finally `MeanScalarTransfer.global_transfer`
 translates the centered estimate and proves the capacity inequality
 for the same constant. The [three local audits](../verification/2026-12-11-hopf-damping/manifest.json)
 include both final declarations.
+
+## Corollary 20.20. All planar moments and the inverse dimension law
+
+[Chapter20Moments.corollary_20_20](../SedenionicHopf/Chapter20Moments.lean)
+follows p. 294 of version 4.17. Its only external hypothesis is
+`Chapter20SharpRates.Test 1 1 (2 / √3)`, the sharp planar Fourier
+certificate in 20.1. The argument works for nonradial tests.
+The quantitative estimates on tests do not construct this certificate.
+
+### From disks to the optimal error
+
+[MomentNorm](../SedenionicHopf/MomentNorm.lean) equips an open disk
+with normalized Lebesgue measure. On the complex line the scalar
+Hilbert–Schmidt discrepancy equals $|1-e_f|$. The exponent lives in
+the extended nonnegative reals, so $p=\infty$ is an actual parameter.
+Continuity and positivity of the measure of every open subdisk turn
+the essential supremum into the pointwise supremum.
+[MomentCost](../SedenionicHopf/MomentCost.lean) takes the infimum over
+centers first, then the lower limit as the radius grows, then the
+infimum over entire holomorphic maps. The maps need no contractivity
+assumption. At $p=2$ the cost agrees with the quadratic cost of 20.2.
+The real-valued sequence is extended constantly from $d=1$ to index
+zero. Both inverse problems minimize over positive integers.
+
+[MomentTheta.upper](../SedenionicHopf/MomentTheta.lean) gives one
+competitor in each sufficiently large dimension. Its pointwise bound
+yields a common upper constant for all moments. For a general admissible
+test $a$, [MomentLower.lower](../SedenionicHopf/MomentLower.lean) gives
+the lower estimate with $B(a)=\pi a(0)/(2\widehat a(0))$. At the sharp
+ratio $2/\sqrt{3}$ this proves (20.45) with $B=\pi/\sqrt{3}$. The
+elementary Gaussian gives $B(a)=2$ unconditionally and proves positivity
+of the optimal error in every finite dimension.
+
+### Two estimates on the same centered lift
+
+For $1\le p\le2$, [MomentCenter](../SedenionicHopf/MomentCenter.lean)
+selects one center controlling the lift and the integral with weight
+$W^p$. [MomentWindow.uniform](../SedenionicHopf/MomentWindow.lean)
+uses an integrable inverse Fourier witness with a quantitative
+$L^p$ bound. The localized commutator uses the original $L^1$ kernel
+constants. [MomentRemainder.between](../SedenionicHopf/MomentRemainder.lean)
+normalizes the linearization remainder by its target scale before
+using the first and second powers on either side of one.
+
+| Moment range | Annular argument | Upper bound on the loss exponent |
+|---|---|---|
+| $1\le p<4/3$ | [Balance the directional estimate](../SedenionicHopf/MomentSmall.lean) with power $p/(4-p)$. | $1/p+1/2$ |
+| $4/3\le p\le2$ | [Pair directly](../SedenionicHopf/MomentBandPair.lean) after interpolation between the second and fourth moments of the packets. | $1/p-1/2$ |
+| $2<p\le\infty$ | [Monotonicity](../SedenionicHopf/MomentCost.lean) of the normalized costs transfers the quadratic lower bound. | $0$ |
+
+[MomentUniform.bands](../SedenionicHopf/MomentUniform.lean) includes
+the Gaussian subtraction and the zero-norm case. The [weighted sum](../SedenionicHopf/MomentTransfer.lean)
+and [scale comparison](../SedenionicHopf/MomentSumScale.lean) preserve
+the logarithmic power. [MomentLocal.lower](../SedenionicHopf/MomentLocal.lean)
+gives the estimate on a disk of radius $d^3$.
+[MomentAverage.finite_radius](../SedenionicHopf/MomentAverage.lean)
+retains the factor $((1-r/T)^2)^{1/p}$ for $T>r$ before taking the
+lower limit. At $p=1,4/3,2,\infty$, the checked exponents are
+$3/2,1/4,0,0$, respectively.
+
+### Least dimension
+
+[MomentMinimum](../SedenionicHopf/MomentMinimum.lean) supplies both
+least positive integers for every $\varepsilon>0$ unconditionally.
+Under the sharp test and with $U=\log(1/\varepsilon)$,
+[Chapter20Moments.inverse_affine](../SedenionicHopf/Chapter20Moments.lean)
+bounds the absolute error in the inverse formula for $E_p$ by
+
+$$
+\left|d_{\min}-\frac{U+\log U}{B}\right|
+\le C_p+\frac{\gamma_p}{B}\log\log U.
+$$
+
+This implies a bounded remainder for $p\ge2$. For $1-\rho_{1,d}$,
+[MomentLaw.capacity](../SedenionicHopf/MomentLaw.lean) uses the direct
+logarithmic estimate of 20.17 and yields $O(\log\log U)$. The
+[axiom report](../verification/2026-12-11-error-moments/Chapter20Moments.txt)
+covers every new public declaration.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -3039,7 +3118,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.17 | `thm:damp34` | R:1667 | **Complete.** Absolute mean on every disk and the capacity gap. The second conclusion uses the stated sharp planar test. |
 | 20.18 | `lem:outer34` | R:1690 | **Complete.** Two-term directional testing on a thin annulus, including the projected correction. |
 | 20.19 | `thm:hopfdamp39` | R:1917 | **Complete.** Both estimates in (20.43) for every admissible test and every complex dimension at least two. The same constant works on every ball and for the capacity gap. |
-| 20.20 | `cor:moment34` | R:2073 | All error moments and the inverse dimension law. |
+| 20.20 | `cor:moment34` | R:2073 | **Complete under the stated sharp planar test.** Equation (20.45), both least-dimension laws and bounded remainder for the error at and above the quadratic endpoint. |
 | 20.21 | `lem:lp32` | R:2159 | A radial planar Fourier certificate whose exponent differs from `pi/sqrt(3)` by less than `10^-100`. |
 | 20.21a | `ext:width415` | R:2255 | Integer width of the degree-167 rational certificate and the improved numerical tolerance. |
 | 20.22 | `cor:meanbrody32` | R:2311 | The approach to full mean dimension for spaces of Brody curves. |
@@ -3227,7 +3306,7 @@ supplies the sharp Fourier inputs required by 20.1.
 
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
-The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The planar argument in 20.17 now uses the fourth moment in 20.16 and the directional estimate in 20.18. The higher-dimensional first moment in 20.19 is proved. The interpolation estimates in 20.20 remain open. The compact-source
+The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The planar argument in 20.17 now uses the fourth moment in 20.16 and the directional estimate in 20.18. The higher-dimensional first moment in 20.19 is proved. The moment bounds and inverse laws in 20.20 are proved under the sharp planar Fourier test. The independent rational certificate of 20.21 is still open. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,
 including the polarized kernel, frame freezing, connection restoration,
 and dimension law. The elementary certificate and finite-radius
