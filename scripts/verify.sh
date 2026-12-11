@@ -146,7 +146,15 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   OuterClip OuterClipped OuterProduct
   OuterPair OuterCorrection OuterAverage
   OuterTreeScalar OuterSector Chapter20Directional
-  Chapter20DampedTest)
+  Chapter20DampedTest
+  DampCoverNet DampCoverProfile DampCover
+  DampTailPacking DampTailCount DampTailBound
+  DampTail DampPlateau DampGaussian
+  DampWitness DampPackets DampSum
+  DampSumScalar DampSumScale Chapter20DampTransfer
+  DampTubes DampSharp DampSumCenter
+  DampSumLocal Chapter20DampAbsolute DampNormalized
+  DampBand DampUniform Chapter20Damping)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log

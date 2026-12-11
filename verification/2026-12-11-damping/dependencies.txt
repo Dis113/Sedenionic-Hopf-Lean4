@@ -1,0 +1,126 @@
+DampCoverNet
+06:08:05
+✔ [3109/3109] Built SedenionicHopf.DampCoverNet
+Build completed successfully.
+DampCoverProfile
+06:08:13
+✔ [3086/3086] Built SedenionicHopf.DampCoverProfile
+Build completed successfully.
+DampCover
+06:08:23
+✔ [3120/3120] Built SedenionicHopf.DampCover
+Build completed successfully.
+DampTailPacking
+06:08:27
+✔ [3081/3081] Built SedenionicHopf.DampTailPacking
+Build completed successfully.
+DampTailCount
+06:08:34
+✔ [3085/3085] Built SedenionicHopf.DampTailCount
+Build completed successfully.
+DampTailBound
+06:08:39
+✔ [3173/3173] Built SedenionicHopf.DampTailBound
+Build completed successfully.
+DampTail
+06:08:44
+✔ [3174/3174] Built SedenionicHopf.DampTail
+Build completed successfully.
+DampPlateau
+06:08:52
+ℹ [3297/3347] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3347/3347] Built SedenionicHopf.DampPlateau
+Build completed successfully.
+DampGaussian
+06:08:58
+ℹ [3297/3348] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3348/3348] Built SedenionicHopf.DampGaussian
+Build completed successfully.
+DampWitness
+06:09:06
+ℹ [3297/3348] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3348/3348] Built SedenionicHopf.DampWitness
+Build completed successfully.
+DampPackets
+06:09:17
+ℹ [3297/3350] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3350/3350] Built SedenionicHopf.DampPackets
+Build completed successfully.
+DampSum
+06:09:28
+ℹ [3166/3238] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3238/3238] Built SedenionicHopf.DampSum
+Build completed successfully.
+DampSumScalar
+06:09:34
+ℹ [3165/3213] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3239/3239] Built SedenionicHopf.DampSumScalar
+Build completed successfully.
+DampSumScale
+06:09:40
+ℹ [3166/3239] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3239/3239] Built SedenionicHopf.DampSumScale
+Build completed successfully.
+Chapter20DampTransfer
+06:09:46
+ℹ [3165/3212] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3241/3241] Built SedenionicHopf.Chapter20DampTransfer
+Build completed successfully.
+DampTubes
+06:09:53
+✔ [3200/3200] Built SedenionicHopf.DampTubes
+Build completed successfully.
+DampSharp
+06:10:00
+✔ [3081/3081] Built SedenionicHopf.DampSharp
+Build completed successfully.
+DampSumCenter
+06:10:04
+ℹ [3166/3239] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3239/3239] Built SedenionicHopf.DampSumCenter
+Build completed successfully.
+DampSumLocal
+06:10:09
+ℹ [3166/3243] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3243/3243] Built SedenionicHopf.DampSumLocal
+Build completed successfully.
+Chapter20DampAbsolute
+06:10:14
+ℹ [3166/3244] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3244/3244] Built SedenionicHopf.Chapter20DampAbsolute
+Build completed successfully.
+DampNormalized
+06:10:19
+ℹ [3297/3352] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3352/3352] Built SedenionicHopf.DampNormalized
+Build completed successfully.
+DampBand
+06:10:24
+ℹ [3297/3358] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3358/3358] Built SedenionicHopf.DampBand
+Build completed successfully.
+DampUniform
+06:12:21
+ℹ [3297/3362] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3362/3362] Built SedenionicHopf.DampUniform
+Build completed successfully.
+Chapter20Damping
+06:12:27
+ℹ [3297/3434] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3434/3434] Built SedenionicHopf.Chapter20Damping
+Build completed successfully.
