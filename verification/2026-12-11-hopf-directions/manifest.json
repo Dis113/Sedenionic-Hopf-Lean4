@@ -1,0 +1,98 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "20c8a558cd60a1573739ac31c477baf55ff77a39",
+  "parent_pr": 26,
+  "scope": "Chapter 20 build and audit of the direction sets, cap construction, tails and first packet energy estimate in Theorem 20.19, exact chapter coverage, joint axiom traversal, and integer checks. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [],
+  "complete_chapter_results": 18,
+  "partial_results": {
+    "20.19": [
+      "SedenionicHopf.Chapter20HopfDirections.geometry",
+      "SedenionicHopf.Chapter20HopfDirections.packets"
+    ]
+  },
+  "remaining": [
+    "shifted tube square function in hopfpack39",
+    "spherical damping and corrections",
+    "annular sum and capacity transfer"
+  ],
+  "chapter_build": {
+    "module_targets": 498,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "HopfPacking",
+      "HopfNetBase",
+      "HopfNet",
+      "HopfDirections",
+      "HopfCapChart",
+      "HopfCapBand",
+      "HopfCapProfile",
+      "HopfCap",
+      "HopfTailCount",
+      "HopfTailBound",
+      "HopfTail",
+      "HopfTailWitness",
+      "HopfTailCentered",
+      "HopfOverlap",
+      "HopfPairing",
+      "Chapter20HopfDirections"
+    ],
+    "rebuilt_parent_targets": [],
+    "reused_parent_targets": 482,
+    "dependency_logs": [
+      "dependencies.txt"
+    ],
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20HopfDirections.lean": {
+      "output": "HopfDirections.txt",
+      "count": 53,
+      "check_axioms_exit": 0
+    }
+  },
+  "chapter_coverage": {
+    "public_declarations": 2425,
+    "modules": 498,
+    "audits": 34,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 536,
+    "audits": 55,
+    "records": 2811,
+    "distinct": 2758
+  },
+  "source_files": 599,
+  "log_and_hash_file_sha256": {
+    "HopfDirections.txt": "d8fdd63fa88456297c41aac86a8e136cad579f601238a264370bb718c3b2b1e9",
+    "build.txt": "6190e06466dacea20a1ff5e6e575d35aabb7948b74a238e1dacaf5f01c89cd93",
+    "coverage.txt": "b935dcbde3c142dd1af1bb500cc331197ee6d184563ae3b434a657c042f26821",
+    "dependencies.txt": "eef7aafb5064217aed2ed3dfac3be46333c7c313cda90c69ef04abbf861d9537",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "0fd75d284b415a07d53eeecfda4124c9f7231328566bfcf228be3df1e0d3de5f",
+    "local-olean-sha256.txt": "8b213d09f82dbbfee3abd205b28f93d8adf0dad87394e8b4bb7da62f54e28003",
+    "source-sha256.txt": "d7d3770e0f4397123d1ce414ec99a54d6251ba844eeb076c8a5c4f7ba62a9cfb"
+  }
+}

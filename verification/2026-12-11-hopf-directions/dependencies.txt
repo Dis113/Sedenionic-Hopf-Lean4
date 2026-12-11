@@ -1,0 +1,72 @@
+HopfPacking
+06:55:07
+✔ [3071/3071] Built SedenionicHopf.HopfPacking
+Build completed successfully.
+HopfNetBase
+06:55:35
+✔ [2835/2835] Built SedenionicHopf.HopfNetBase
+Build completed successfully.
+HopfNet
+06:55:46
+✔ [2836/2836] Built SedenionicHopf.HopfNet
+Build completed successfully.
+HopfDirections
+06:55:58
+✔ [3074/3074] Built SedenionicHopf.HopfDirections
+Build completed successfully.
+HopfCapChart
+06:56:12
+✔ [3102/3102] Built SedenionicHopf.HopfCapChart
+Build completed successfully.
+HopfCapBand
+06:56:34
+✔ [3112/3112] Built SedenionicHopf.HopfCapBand
+Build completed successfully.
+HopfCapProfile
+06:56:41
+✔ [3103/3103] Built SedenionicHopf.HopfCapProfile
+Build completed successfully.
+HopfCap
+06:56:50
+✔ [3114/3114] Built SedenionicHopf.HopfCap
+Build completed successfully.
+HopfTailCount
+06:56:55
+✔ [3075/3075] Built SedenionicHopf.HopfTailCount
+Build completed successfully.
+HopfTailBound
+06:57:00
+✔ [3107/3107] Built SedenionicHopf.HopfTailBound
+Build completed successfully.
+HopfTail
+06:57:05
+✔ [3151/3151] Built SedenionicHopf.HopfTail
+Build completed successfully.
+HopfTailWitness
+06:57:14
+ℹ [3296/3333] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3350/3350] Built SedenionicHopf.HopfTailWitness
+Build completed successfully.
+HopfTailCentered
+06:57:30
+ℹ [3301/3333] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3362/3362] Built SedenionicHopf.HopfTailCentered
+Build completed successfully.
+HopfOverlap
+06:57:50
+✔ [3104/3104] Built SedenionicHopf.HopfOverlap
+Build completed successfully.
+HopfPairing
+06:58:03
+ℹ [3297/3356] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3356/3356] Built SedenionicHopf.HopfPairing
+Build completed successfully.
+Chapter20HopfDirections
+06:58:21
+ℹ [3307/3347] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3377/3377] Built SedenionicHopf.Chapter20HopfDirections
+Build completed successfully.
