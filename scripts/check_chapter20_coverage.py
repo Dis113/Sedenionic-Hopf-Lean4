@@ -15,6 +15,19 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20HopfDamping.lean": [
+        "SphereSumScalar", "SphereSum", "SphereTransfer", "Chapter20HopfDamping",
+    ],
+    "AuditChapter20SphereAnnulus.lean": [
+        "SphereAlong", "SphereTransverse", "SphereReproduce", "SphereCompare",
+        "SpherePair", "SphereRemove", "SphereRow", "SphereBalance", "SphereAnnulus", "Chapter20SphereAnnulus",
+    ],
+    "AuditChapter20SphereDamping.lean": [
+        "SphereWindow", "SphereHeight", "SphereLog", "SphereHeightContinuity",
+        "SphereClip", "SphereScale", "SphereBudget", "SphereContinuity", "SpherePairing",
+        "SphereIntegral", "SphereWeighted", "SphereCutoff", "SphereSupport",
+        "SphereRestriction", "SphereBand", "Chapter20SphereDamping",
+    ],
     "AuditChapter20SphereTree.lean": [
         "SphereGrid", "SpherePacking", "SphereCrossing", "SphereProjection",
         "SphereGroups", "SphereDamping", "SphereLevel", "SphereTree", "Chapter20SphereTree",

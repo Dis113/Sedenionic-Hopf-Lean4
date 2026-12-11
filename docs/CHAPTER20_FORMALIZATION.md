@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Eighteen results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
+**Nineteen results have Lean proofs under their stated hypotheses.** The numbering follows version 4.15. The proof of Theorem 20.19 follows the integrated edition of version 4.17. The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -22,8 +22,9 @@
 | Lemma 20.16 | [`Chapter20Packet.lemma_20_16`](../SedenionicHopf/Chapter20Packet.lean) | Packet energy, square function and fourth moment on a thin planar annulus, including the averaged estimate. |
 | Theorem 20.17 | [Chapter20Damping.theorem_20_17](../SedenionicHopf/Chapter20Damping.lean) | Planar absolute mean and capacity gap. The second logarithmic term assumes the sharp planar Fourier input. |
 | Lemma 20.18 | [Chapter20Directional.lemma_20_18](../SedenionicHopf/Chapter20Directional.lean) | Two-term directional test on thin planar annuli, uniform for all $1\le p\le2$. |
+| Theorem 20.19 | [Chapter20HopfDamping.theorem_20_19](../SedenionicHopf/Chapter20HopfDamping.lean) | First moment on every ball of radius $Q^3$ and the capacity gap with a common lower bound $c Q^{2-n} e^{-B(a)Q}$ for $n\ge2$. |
 
-The other 29 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 28 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -1150,7 +1151,25 @@ $$
 \le C\log\log d.
 $$
 
-## Theorem 20.19. Directions, packets and the spherical tree
+## Theorem 20.19. First moment in higher dimension
+
+[Chapter20HopfDamping.theorem_20_19](../SedenionicHopf/Chapter20HopfDamping.lean)
+proves both assertions of (20.43), p. 290 of version 4.17. Fix $n\ge 2$
+and a real Schwartz function $a$ on the complex source, with
+$\widehat a\ge0$, $\widehat a(0)>0$ and $a(x)\le0$ when $\|x\|\ge1$.
+The test may be nonradial. Set
+
+$$
+Q=d^{1/n},\qquad
+B(a)=\frac{\pi}{2}\left(\frac{a(0)}{\widehat a(0)}\right)^{1/n}.
+$$
+
+There is $c>0$ such that for all sufficiently large $d$ the deficit
+averaged over any ball of radius $Q^3$ is at least $cQ^{2-n}e^{-B(a)Q}$
+for every map satisfying `HasContractiveMetricAt` throughout that ball.
+The same constant works for $1-\rho_{n,d}$. The second declaration,
+`elementary`, supplies an explicit Gaussian test with exponent
+$(n+1)^{1+1/n}/2$.
 
 Write $m=2n$ with $n\ge2$ and $M=R^{m-2}$. The two declarations
 [geometry and packets](../SedenionicHopf/Chapter20HopfDirections.lean)
@@ -1347,10 +1366,99 @@ chooses a common depth $L$ for a `Sample` with $R\ge1$. Writing
 $h_j=4/2^j$, it proves $m h_L < 1/R$ and
 $\sum_{j<L} h_j^{-(n-1)}\le(2mR)^{n-1}$.
 
-Theorem 20.19 remains partial. The next step is to integrate the root
-and edge bounds over $x$ and $y$ with the translated cutoff and obtain
-the damped pairing cost $C V\sqrt{M A\epsilon_j}$. Removing the damping,
-summing over annuli and the capacity transfer remain open.
+### Integrated pairing, pp. 292–293
+
+[Chapter20SphereDamping.bands](../SedenionicHopf/Chapter20SphereDamping.lean)
+retains the witnesses of `hopfpack39`. A single real Schwartz function
+$\chi$ has $\int\chi^2=1$ and Fourier support in the unit ball.
+Write $\chi_y(x)=\chi((x-y)/R)$, $d\gamma(y)=dy/R^m$,
+$w=1+\|x-y\|/R$, $N=4m+20$, $D_0=2N+4m+10$ and
+$\epsilon_j=\|f_j\|_1/V$. For any threshold $A>0$ set
+$H_y=\log^+(w^{-D_0}|f_j|/A)$ and $w_{\nu,y}=P^+_{\theta_\nu}H_y$.
+Here $A$ denotes the inner threshold of `SphereBand.Estimates`, separate
+from the uniform derivative bound in `Covered`.
+
+[SphereLog.hy34](../SedenionicHopf/SphereLog.lean) controls the second
+and fourth logarithmic moments. The [inner integrals](../SedenionicHopf/SpherePairing.lean)
+are continuous in $y$ for both the complex and absolute integrands.
+The proof takes a common almost-everywhere convergent subsequence for
+the finitely many projected heights. With $D_{\nu,y}=e^{-2w_{\nu,y}}$,
+[SphereIntegral.damped](../SedenionicHopf/SphereIntegral.lean) gives
+
+$$
+\int\!\int \chi_y^2 |f_j|\left|\sum_\nu a_\nu D_{\nu,y}\right|\,dx\,d\gamma(y)
+\le C V\sqrt{M A\epsilon_j}.
+$$
+
+It also bounds the norm of the complex iterated integral.
+[SphereWeighted.normalized](../SedenionicHopf/SphereWeighted.lean)
+uses the second packet estimate and the fourth logarithmic moment to give
+
+$$
+\int\!\int w^N\Big(\sum_\nu B_\nu\Big) H_y^2\,dx\,d\gamma(y)
+\le C' V\sqrt{M\epsilon_j/A},\qquad B_\nu=P_\nu*|a_\nu|^2.
+$$
+
+### Removing the damping and optimizing the threshold
+
+[SphereReproduce.bound](../SedenionicHopf/SphereReproduce.lean)
+gives $|a_\nu|^2\le C B_\nu$ almost everywhere by a smooth reproducing
+multiplier. [SphereAlong.majorant](../SedenionicHopf/SphereAlong.lean)
+evaluates $B_\nu$ where the line through $x$ has the same longitudinal
+coordinate as $y$. Up to the fixed decay constant, this gives a bounded
+measurable weight $p$ with $\chi_y^2 B_\nu\le p\le L w^N B_\nu$.
+
+[SphereTransverse.split](../SedenionicHopf/SphereTransverse.lean)
+pushes the energy measure $|F|^2 dx$ to $\theta^\perp$. The pushforward
+is the sum of the corresponding measures of $P^+_\theta F$ and
+$F-P^+_\theta F$. This follows from orthogonality, commutation with
+transverse modulations and uniqueness of finite measures by their
+characters. It gives contraction against $p$ on integrating, without
+choosing coordinates or measurable suprema along the lines.
+
+[SphereAnnulus.correction](../SedenionicHopf/SphereAnnulus.lean)
+bounds the row integrals of $\sum_\nu\chi_y^2 |a_\nu|^2 |w_{\nu,y}|^2$
+by an integrable function of $y$ of total mass at most
+$C V\sqrt{M\epsilon_j/A}$. The two factors $\chi_y$ in the pairing cost
+$2/R$ in frequency. The [support and restriction lemmas](../SedenionicHopf/SphereRestriction.lean)
+therefore use precisely $\xi\cdot\theta_\nu\ge r-26/R$. Their summed
+windowed test energy is at most $DV$.
+
+[SpherePair.estimate](../SedenionicHopf/SpherePair.lean) first applies
+Cauchy–Schwarz at a fixed center. [SphereRemove.pairing](../SedenionicHopf/SphereRemove.lean)
+then averages the original finite sum. With the nonnegative cap cover,
+[Chapter20SphereAnnulus.bands](../SedenionicHopf/Chapter20SphereAnnulus.lean)
+proves the last bound on p. 293 before the return to the mean deficit,
+
+$$
+\operatorname{part}_j \le
+C\left(\sqrt{M A\epsilon_j}+(M\epsilon_j/A)^{1/4}\right)
+\le C'(M\epsilon_j)^{1/3}.
+$$
+
+The second inequality uses the [chosen threshold](../SedenionicHopf/SphereBalance.lean)
+$A=(M\epsilon_j)^{-1/3}$ for positive mass and $A=1$ for zero mass.
+
+### Transfer to every ball and the capacity gap
+
+[SphereSum.lower](../SedenionicHopf/SphereSum.lean) inserts this estimate
+in `SliceNeed.need33` for the same $\Phi$ at every index. The summable
+weights $(j+1)e^{-\pi j/6}$ give
+
+$$
+b R^2 e^{-\pi\lambda R^2/2}\le M\|\Phi\|_1/V.
+$$
+
+The [centered witness](../SedenionicHopf/MeanEnvelope.lean) supplies
+both the required shell mass and the physical estimate
+$\|\Phi\|_1\le A_0 V\epsilon+D Q^{-2n}e^{-B(a)Q}$.
+[SphereTransfer.lower](../SedenionicHopf/SphereTransfer.lean)
+absorbs this error and uses $R^2=\mu Q+1$ to obtain the factor
+$Q^{2-n}$. When the initial deficit exceeds $Q^2 e^{-B(a)Q}$ the
+claim follows directly. Finally `MeanScalarTransfer.global_transfer`
+translates the centered estimate and proves the capacity inequality
+for the same constant. The [three local audits](../verification/2026-12-11-hopf-damping/manifest.json)
+include both final declarations.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -2930,7 +3038,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.16 | `lem:square34` | R:1551 | **Complete.** Both square function estimates, the fourth moment and the averaged bound for thin-annulus packets. |
 | 20.17 | `thm:damp34` | R:1667 | **Complete.** Absolute mean on every disk and the capacity gap. The second conclusion uses the stated sharp planar test. |
 | 20.18 | `lem:outer34` | R:1690 | **Complete.** Two-term directional testing on a thin annulus, including the projected correction. |
-| 20.19 | `thm:hopfdamp39` | R:1917 | **Partial.** Sampled circles, caps, tails, both packet estimates, both level bounds, the pointwise telescope and the scale sum are proved. Integrated damping, corrections and transfer to `Q^(2-n) exp(-BQ)` remain open. |
+| 20.19 | `thm:hopfdamp39` | R:1917 | **Complete.** Both estimates in (20.43) for every admissible test and every complex dimension at least two. The same constant works on every ball and for the capacity gap. |
 | 20.20 | `cor:moment34` | R:2073 | All error moments and the inverse dimension law. |
 | 20.21 | `lem:lp32` | R:2159 | A radial planar Fourier certificate whose exponent differs from `pi/sqrt(3)` by less than `10^-100`. |
 | 20.21a | `ext:width415` | R:2255 | Integer width of the degree-167 rational certificate and the improved numerical tolerance. |
@@ -3119,7 +3227,7 @@ supplies the sharp Fourier inputs required by 20.1.
 
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
-The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The planar argument in 20.17 now uses the fourth moment in 20.16 and the directional estimate in 20.18. The higher-dimensional first moment in 20.19 and the interpolation estimates in 20.20 remain open. The compact-source
+The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The planar argument in 20.17 now uses the fourth moment in 20.16 and the directional estimate in 20.18. The higher-dimensional first moment in 20.19 is proved. The interpolation estimates in 20.20 remain open. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,
 including the polarized kernel, frame freezing, connection restoration,
 and dimension law. The elementary certificate and finite-radius
