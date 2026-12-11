@@ -72,3 +72,5 @@ import SedenionicHopf.Chapter20RestrictionTransfer
 import SedenionicHopf.Chapter20Planar
 import SedenionicHopf.Chapter20Slicing
 import SedenionicHopf.Chapter20Packet
+import SedenionicHopf.Chapter20Directional
+import SedenionicHopf.Chapter20DampedTest

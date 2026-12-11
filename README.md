@@ -2,11 +2,11 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8, 20.9, 20.10 and 20.16, Theorems 20.2, 20.5, 20.11, 20.13 and 20.14, Propositions 20.6 and 20.7, and Corollaries 20.9a, 20.12 and 20.15** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8, 20.9, 20.10, 20.16 and 20.18, Theorems 20.2, 20.5, 20.11, 20.13 and 20.14, Propositions 20.6 and 20.7, and Corollaries 20.9a, 20.12 and 20.15** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
 
-The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Fifteen of the 47 are proved under their stated hypotheses.** The two-sided estimate in 20.2 and the concentration estimate in 20.12 use sharp radial Fourier tests. All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
+The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Seventeen of the 47 are proved under their stated hypotheses.** The two-sided estimate in 20.2 and the concentration estimate in 20.12 use sharp radial Fourier tests. All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **2,454 distinct declarations in 453 source modules** with **2,507 records in 51 audits**. The Chapter 20 audits select **2,121 public declarations in 415 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-packets/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **2,651 distinct declarations in 496 source modules** with **2,704 records in 53 audits**. The Chapter 20 audits select **2,318 public declarations in 458 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-directional/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -323,6 +323,26 @@ The middle estimate also holds after [averaging each energy](SedenionicHopf/Pack
 against a nonnegative kernel dominated by a constant times its tube.
 The [proof guide](docs/CHAPTER20_FORMALIZATION.md) describes the displaced
 endpoints, angular summation and Fourier support argument.
+
+## Lemma 20.18 and directional testing
+
+[The directional estimate](SedenionicHopf/Chapter20Directional.lean)
+controls the pairing with a sum of planar packets. Write $L=\log(2R)$
+and $\eta=V^{-1/p}\|f\|_p$. Under the packet energy, tube and Fourier
+tail bounds in the [chapter map](docs/CHAPTER20_FORMALIZATION.md),
+for every $A>0$,
+
+$$
+\frac1V\left|\int f\,\overline{\sum_i a_i}\right|
+\le K\left(LA(\eta/A)^{p/2}+\left[L(\eta/A)^p\right]^{1/4}\right).
+$$
+
+The same constant works for $1\le p\le2$. The proof constructs the
+[directional projections](SedenionicHopf/OuterProjection.lean) on complex
+$L^2$ and proves the [Fourier support of the exponential correction](SedenionicHopf/OuterProjectionExp.lean).
+[The optimized annular test](SedenionicHopf/Chapter20DampedTest.lean)
+bounds the normalized mass of a covered band by $C\sqrt{L}\,\eta^{1/3}$
+at $p=1$. Its application to the centered tests in Theorem 20.17 remains open.
 
 ## Periodic competitors and sharp rates
 
@@ -779,4 +799,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the directional damping argument of 20.17. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the application of directional testing in 20.17. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

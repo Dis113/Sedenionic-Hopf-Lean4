@@ -131,7 +131,22 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   PacketKernelShift PacketDyadic PacketConvolution PacketAverage
   PacketEndpoint PacketReconstruction PacketShift PacketSquare
   PacketPairScalar PacketPairGeometry PacketPairFourier PacketFourth PacketSector
-  PacketMoments Chapter20Packet)
+  PacketMoments Chapter20Packet
+  OuterProjectionFourier OuterProjectionConj OuterProjection
+  OuterProjectionIntegral OuterCapModulation OuterProjectionSupport
+  OuterProjectionLimit OuterProjectionGaussian OuterWindow
+  OuterHeight OuterProjectionExp OuterCapWindow
+  OuterCapKernel OuterCap OuterCapLine
+  OuterCapIntegral OuterCapTransverse OuterCapProjection
+  OuterCauchy OuterLog OuterBudget
+  OuterTree OuterTreeLevels OuterTreePlancherel
+  OuterTests OuterTail OuterCapPacket
+  OuterTreeSector OuterTreeEnumeration OuterTreeCombine
+  OuterTreeOverlap OuterTreeTransfer OuterTreeGlobal
+  OuterClip OuterClipped OuterProduct
+  OuterPair OuterCorrection OuterAverage
+  OuterTreeScalar OuterSector Chapter20Directional
+  Chapter20DampedTest)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log

@@ -2,7 +2,30 @@
 
 ## Current status
 
-**Sixteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15 and 20.16. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 31 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+**Seventeen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16 and 20.18. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 30 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+
+## Lemma 20.18 and the annular test checked on 11 December 2026
+
+[Chapter20Directional.lemma_20_18](SedenionicHopf/Chapter20Directional.lean)
+proves the two-term inequality on the full interval $1\le p\le2$.
+[Chapter20DampedTest.annular](SedenionicHopf/Chapter20DampedTest.lean)
+specializes it to nonnegative covers and optimizes the threshold at $p=1$.
+The remaining applications to the actual centered bands in 20.17 are
+listed in the [chapter map](docs/CHAPTER20_FORMALIZATION.md).
+
+| Local check | Scope |
+|---|---|
+| [Chapter build](verification/2026-12-11-directional/build.txt) | All 458 targets after building the [43 new modules](verification/2026-12-11-directional/dependencies.txt) in dependency order. |
+| [Directional audit](verification/2026-12-11-directional/Directional.txt) | 194 declarations checked against [AuditChapter20Directional.lean](AuditChapter20Directional.lean). |
+| [Annular test audit](verification/2026-12-11-directional/DampedTest.txt) | 3 declarations checked against [AuditChapter20DampedTest.lean](AuditChapter20DampedTest.lean). |
+| [Source coverage](verification/2026-12-11-directional/coverage.txt) | All 2,318 public declarations selected exactly once by 32 chapter audits. |
+| [Joint traversal](verification/2026-12-11-directional/joint.txt) | The axiom union is limited to the three standard axioms of Lean. |
+| [Integer check](verification/2026-12-11-directional/gram.txt) | Independent multiplication and Gram check. |
+
+The [manifest](verification/2026-12-11-directional/manifest.json)
+identifies the parent commit, toolchain, source and build hashes and
+verification logs. GitHub Actions runs the full library build and the
+53 repository audits separately.
 
 ## Lemma 20.16 checked on 11 December 2026
 
@@ -10,8 +33,7 @@
 integrability and uniform estimates for the planar packets, including
 the square function with measurable nonnegative averaging kernels.
 The [proof guide](docs/CHAPTER20_FORMALIZATION.md) records the scale,
-cap, separation and regularity hypotheses. The next step in the
-manuscript is directional damping in Theorem 20.17.
+cap, separation and regularity hypotheses. This supplies the packet estimates used in the proof of Theorem 20.17.
 
 | Local check | Scope |
 |---|---|

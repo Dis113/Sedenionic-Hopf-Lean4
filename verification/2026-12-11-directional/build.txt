@@ -1,0 +1,3 @@
+ℹ [3304/3476] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+Build completed successfully.

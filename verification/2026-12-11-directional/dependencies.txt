@@ -1,0 +1,170 @@
+OuterProjectionFourier
+05:45:46
+✔ [2575/2575] Built SedenionicHopf.OuterProjectionFourier
+Build completed successfully.
+OuterProjectionConj
+05:45:52
+✔ [2576/2576] Built SedenionicHopf.OuterProjectionConj
+Build completed successfully.
+OuterProjection
+05:45:59
+✔ [2577/2577] Built SedenionicHopf.OuterProjection
+Build completed successfully.
+OuterProjectionIntegral
+05:46:06
+✔ [2576/2576] Built SedenionicHopf.OuterProjectionIntegral
+Build completed successfully.
+OuterCapModulation
+05:46:17
+✔ [2577/2577] Built SedenionicHopf.OuterCapModulation
+Build completed successfully.
+OuterProjectionSupport
+05:46:26
+✔ [2580/2580] Built SedenionicHopf.OuterProjectionSupport
+Build completed successfully.
+OuterProjectionLimit
+05:46:33
+✔ [2581/2581] Built SedenionicHopf.OuterProjectionLimit
+Build completed successfully.
+OuterProjectionGaussian
+05:46:37
+✔ [2583/2583] Built SedenionicHopf.OuterProjectionGaussian
+Build completed successfully.
+OuterWindow
+05:46:44
+✔ [3074/3074] Built SedenionicHopf.OuterWindow
+Build completed successfully.
+OuterHeight
+05:46:51
+✔ [3075/3075] Built SedenionicHopf.OuterHeight
+Build completed successfully.
+OuterProjectionExp
+05:46:55
+✔ [3126/3126] Built SedenionicHopf.OuterProjectionExp
+Build completed successfully.
+OuterCapWindow
+05:47:00
+✔ [3124/3124] Built SedenionicHopf.OuterCapWindow
+Build completed successfully.
+OuterCapKernel
+05:47:10
+✔ [3085/3085] Built SedenionicHopf.OuterCapKernel
+Build completed successfully.
+OuterCap
+05:47:15
+✔ [3088/3088] Built SedenionicHopf.OuterCap
+Build completed successfully.
+OuterCapLine
+05:47:22
+✔ [3090/3090] Built SedenionicHopf.OuterCapLine
+Build completed successfully.
+OuterCapIntegral
+05:47:29
+✔ [3092/3092] Built SedenionicHopf.OuterCapIntegral
+Build completed successfully.
+OuterCapTransverse
+05:47:35
+✔ [3132/3132] Built SedenionicHopf.OuterCapTransverse
+Build completed successfully.
+OuterCapProjection
+05:47:40
+✔ [3136/3136] Built SedenionicHopf.OuterCapProjection
+Build completed successfully.
+OuterCauchy
+05:47:47
+✔ [3075/3075] Built SedenionicHopf.OuterCauchy
+Build completed successfully.
+OuterLog
+05:47:51
+✔ [3076/3076] Built SedenionicHopf.OuterLog
+Build completed successfully.
+OuterBudget
+05:47:55
+✔ [3078/3078] Built SedenionicHopf.OuterBudget
+Build completed successfully.
+OuterTree
+05:48:01
+✔ [3071/3071] Built SedenionicHopf.OuterTree
+Build completed successfully.
+OuterTreeLevels
+05:48:05
+✔ [3074/3074] Built SedenionicHopf.OuterTreeLevels
+Build completed successfully.
+OuterTreePlancherel
+05:48:09
+✔ [3075/3075] Built SedenionicHopf.OuterTreePlancherel
+Build completed successfully.
+OuterTests
+05:48:15
+✔ [3128/3128] Built SedenionicHopf.OuterTests
+Build completed successfully.
+OuterTail
+05:48:21
+✔ [3136/3136] Built SedenionicHopf.OuterTail
+Build completed successfully.
+OuterCapPacket
+05:48:34
+✔ [3149/3149] Built SedenionicHopf.OuterCapPacket
+Build completed successfully.
+OuterTreeSector
+05:48:46
+✔ [3078/3078] Built SedenionicHopf.OuterTreeSector
+Build completed successfully.
+OuterTreeEnumeration
+05:48:51
+✔ [3079/3079] Built SedenionicHopf.OuterTreeEnumeration
+Build completed successfully.
+OuterTreeCombine
+05:48:57
+✔ [3080/3080] Built SedenionicHopf.OuterTreeCombine
+Build completed successfully.
+OuterTreeOverlap
+05:49:01
+✔ [3135/3135] Built SedenionicHopf.OuterTreeOverlap
+Build completed successfully.
+OuterTreeTransfer
+05:49:07
+✔ [3139/3139] Built SedenionicHopf.OuterTreeTransfer
+Build completed successfully.
+OuterTreeGlobal
+05:49:13
+✔ [3145/3145] Built SedenionicHopf.OuterTreeGlobal
+Build completed successfully.
+OuterClip
+05:49:19
+✔ [3129/3129] Built SedenionicHopf.OuterClip
+Build completed successfully.
+OuterClipped
+05:49:25
+✔ [3130/3130] Built SedenionicHopf.OuterClipped
+Build completed successfully.
+OuterProduct
+05:49:31
+✔ [3137/3137] Built SedenionicHopf.OuterProduct
+Build completed successfully.
+OuterPair
+05:49:38
+✔ [3140/3140] Built SedenionicHopf.OuterPair
+Build completed successfully.
+OuterCorrection
+05:49:46
+✔ [3154/3154] Built SedenionicHopf.OuterCorrection
+Build completed successfully.
+OuterAverage
+05:49:52
+✔ [3141/3141] Built SedenionicHopf.OuterAverage
+Build completed successfully.
+OuterTreeScalar
+05:49:58
+✔ [3131/3131] Built SedenionicHopf.OuterTreeScalar
+Build completed successfully.
+OuterSector
+05:50:04
+✔ [3163/3163] Built SedenionicHopf.OuterSector
+Build completed successfully.
+Chapter20Directional
+05:50:09
+✔ [3174/3174] Built SedenionicHopf.Chapter20Directional
+Build completed successfully.
+✔ [3175/3175] Built SedenionicHopf.Chapter20DampedTest
+Build completed successfully.
