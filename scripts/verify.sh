@@ -160,7 +160,17 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   HopfCapProfile HopfCap HopfTailCount
   HopfTailBound HopfTail HopfTailWitness
   HopfTailCentered HopfOverlap HopfPairing
-  Chapter20HopfDirections)
+  Chapter20HopfDirections
+  TubePlateau TubeGaussian Tube
+  TubeScale TubeKernelRescale TubeKernelDecay
+  TubeKernelTilt TubeKernel TubeKernelReconstruction
+  TubePackets TubeMass TubeSumConvolution
+  TubeStability TubeEndEnergy TubeEndKernelShift
+  TubeEndAverage TubeEndShift TubeGeometry
+  TubeCross TubeOverlap TubeSumScales
+  TubeSumDyadic TubeSumSquare TubeSumSector
+  TubeSum TubeEndMain TubeCentered
+  Chapter20ShiftedTubes)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log

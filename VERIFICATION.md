@@ -4,14 +4,39 @@
 
 **Eighteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17 and 20.18. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 29 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
 
+## Shifted tubes in Theorem 20.19 on 11 December 2026
+
+The Lean frontend checked 27 new source bodies through
+[TubeCentered.square](SedenionicHopf/TubeCentered.lean) using a shared
+environment with their combined imports. The [final wrapper](SedenionicHopf/Chapter20ShiftedTubes.lean)
+applies this estimate uniformly to the centered bands. Its local check
+and the combined rerun ran out of memory. Verification of the wrapper,
+module boundaries and [axiom reports](AuditChapter20ShiftedTubes.lean)
+remains pending.
+
+| Local check | Scope |
+|---|---|
+| [Shared session](verification/2026-12-11-shifted-tubes/session.txt) | 27 module bodies accepted with no errors or warnings. |
+| [Lake build](verification/2026-12-11-shifted-tubes/plateau.txt) | TubePlateau compiled separately. |
+| [Source coverage](verification/2026-12-11-shifted-tubes/coverage.txt) | All 2,518 public declarations selected exactly once by 35 chapter audits, including 93 new declarations. |
+| [Integer check](verification/2026-12-11-shifted-tubes/gram.txt) | Independent multiplication and Gram check. |
+
+The [manifest](verification/2026-12-11-shifted-tubes/manifest.json)
+records the scope and hashes. A combined check of all 28 sources and
+the axiom union can be run after building the parent modules.
+
+```sh
+python3 -B verification/2026-12-11-shifted-tubes/check_combined.py > /tmp/TubeCombined.lean
+lake env lean -j1 -DwarningAsError=true /tmp/TubeCombined.lean
+```
+
 ## First packet estimate in Theorem 20.19 checked on 11 December 2026
 
 [Chapter20HopfDirections.geometry and packets](SedenionicHopf/Chapter20HopfDirections.lean)
 construct one direction set for all thin bands and apply the multipliers
 to the centered spectrum. Lean verifies the summed half-space tails,
 the bound on the sum of squared packet norms and the reduction of
-`SliceNeed.part` to a physical pairing. The second estimate of
-`hopfpack39` and the rest of the proof of 20.19 remain open.
+`SliceNeed.part` to a physical pairing. The shifted tube estimate was still open at this stage.
 
 | Local check | Scope |
 |---|---|

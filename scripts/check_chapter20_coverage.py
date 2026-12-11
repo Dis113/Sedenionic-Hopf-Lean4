@@ -15,6 +15,18 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20ShiftedTubes.lean": [
+        "TubePlateau", "TubeGaussian", "Tube",
+        "TubeScale", "TubeKernelRescale", "TubeKernelDecay",
+        "TubeKernelTilt", "TubeKernel", "TubeKernelReconstruction",
+        "TubePackets", "TubeMass", "TubeSumConvolution",
+        "TubeStability", "TubeEndEnergy", "TubeEndKernelShift",
+        "TubeEndAverage", "TubeEndShift", "TubeGeometry",
+        "TubeCross", "TubeOverlap", "TubeSumScales",
+        "TubeSumDyadic", "TubeSumSquare", "TubeSumSector",
+        "TubeSum", "TubeEndMain", "TubeCentered",
+        "Chapter20ShiftedTubes",
+    ],
     "AuditChapter20HopfDirections.lean": [
         "HopfPacking", "HopfNetBase", "HopfNet",
         "HopfDirections", "HopfCapChart", "HopfCapBand",
@@ -262,9 +274,11 @@ NAMESPACE_OVERRIDES = {
     "UniformProjectiveRadius": "SedenionicHopf.UniformProjectiveChart",
 }
 
-# Track the two packet abbreviations and the structure interfaces explicitly.
+# Track the planar and higher-dimensional packet abbreviations and the structure interfaces explicitly.
 # Lean generates the constructors and projections from the source fields.
 STRUCTURE_INTERFACES = {
+    "Tube": ["SedenionicHopf.Tube.J"],
+    "TubeKernelTilt": ["SedenionicHopf.TubeKernelTilt.Params"],
     "Packet": ["SedenionicHopf.Packet.J"],
     "PacketKernelTilt": ["SedenionicHopf.PacketKernelTilt.Params"],
     "SliceFrames": [

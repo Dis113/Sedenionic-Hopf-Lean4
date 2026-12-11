@@ -6,7 +6,7 @@ This repository formalizes selected results from *Sedenionic Hopf Geometry*, usi
 
 The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Eighteen of the 47 are proved under their stated hypotheses.** The two-sided estimate in 20.2 and the concentration estimate in 20.12 use sharp radial Fourier tests. All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **2,758 distinct declarations in 536 source modules** with **2,811 records in 55 audits**. The Chapter 20 audits select **2,425 public declarations in 498 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-hopf-directions/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **2,851 distinct declarations in 564 source modules** with **2,904 records in 56 audits**. The Chapter 20 audits select **2,518 public declarations in 526 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-shifted-tubes/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -369,9 +369,18 @@ In complex dimension $n\ge2$, the
 use $O_n(R^{2n-2})$ complex lines. Each Hopf circle contributes
 between $R$ and $288R$ phases. The same directions cover all thin bands
 at the chosen scale. Lean proves bounded overlap of the caps and
-endpoint balls, the summed half-space estimate and the first packet
-bound $\sum_\nu\|a_\nu\|_2^2\le C V$. The [chapter map](docs/CHAPTER20_FORMALIZATION.md)
-lists the remaining tube and damping estimates.
+endpoint balls and the summed half-space estimate. The new
+[centered square estimate](SedenionicHopf/TubeCentered.lean) applies to
+the same packets. The [joint statement](SedenionicHopf/Chapter20ShiftedTubes.lean)
+awaits verification and collects both inequalities of `hopfpack39`,
+
+$$
+\sum_\nu\|a_\nu\|_2^2\le C V,\qquad
+\int\Big(\sum_\nu P_\nu*|a_\nu|^2\Big)^2\le C' R^{2n-2} V.
+$$
+
+The [chapter map](docs/CHAPTER20_FORMALIZATION.md) describes the
+remaining spherical damping, correction and transfer steps.
 
 ## Periodic competitors and sharp rates
 
@@ -828,4 +837,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the shifted tube estimate in 20.19. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and spherical damping in 20.19. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
