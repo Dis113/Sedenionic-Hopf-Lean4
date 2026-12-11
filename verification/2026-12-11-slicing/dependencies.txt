@@ -1,0 +1,24 @@
+✔ [3084/3112] Built SedenionicHopf.SliceRadius
+✔ [3095/3112] Built SedenionicHopf.SliceFrames
+✔ [3097/3112] Built SedenionicHopf.SliceTail
+✔ [3098/3112] Built SedenionicHopf.SliceRetention
+✔ [3099/3112] Built SedenionicHopf.SliceVolume
+✔ [3101/3112] Built SedenionicHopf.SlicePlane
+✔ [3102/3123] Built SedenionicHopf.SliceCover
+✔ [3117/3126] Built SedenionicHopf.SliceBands
+✔ [3120/3126] Built SedenionicHopf.SliceFubini
+✔ [3123/3148] Built SedenionicHopf.SliceEnergy
+✔ [3145/3185] Built SedenionicHopf.SliceOffset
+✔ [3175/3185] Built SedenionicHopf.SliceCutoff
+✔ [3180/3187] Built SedenionicHopf.SlicePartition
+✔ [3184/3218] Built SedenionicHopf.SliceCapBand
+✔ [3207/3218] Built SedenionicHopf.SliceGlobalSpectrum
+✔ [3209/3218] Built SedenionicHopf.SliceWindow
+ℹ [3214/3223] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3215/3223] Built SedenionicHopf.SliceNormalization
+✔ [3220/3223] Built SedenionicHopf.Chapter20SliceCaps
+✔ [3221/3223] Built SedenionicHopf.SliceMoment
+✔ [3222/3223] Built SedenionicHopf.SliceNeed
+✔ [3223/3223] Built SedenionicHopf.SliceScale
+Build completed successfully.

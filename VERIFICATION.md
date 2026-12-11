@@ -2,7 +2,47 @@
 
 ## Current status
 
-**Fourteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13 and 20.14. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 33 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+**Fifteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14 and 20.15. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 32 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+
+## Corollary 20.15 checked on 11 December 2026
+
+The [verification record](verification/2026-12-11-slicing/manifest.json)
+extends [PR 22](https://github.com/Dis113/Sedenionic-Hopf-Lean4/pull/22)
+at [751db7ed](https://github.com/Dis113/Sedenionic-Hopf-Lean4/commit/751db7ed064e34ccfe5db0eb9d03d3903194bd87).
+
+[Chapter20Slicing.corollary_20_15](SedenionicHopf/Chapter20Slicing.lean)
+proves the bound $c_{a,n} Q^{7/4-n} e^{-B(a)Q}$ for the capacity gap
+and the mean deficit on every ball of radius $Q^3$, where $Q=d^{1/n}$
+and $n\ge1$. Its hypotheses allow real, nonradial admissible tests.
+The declaration `elementary` supplies a Gaussian witness in each dimension.
+
+[The sliced Fourier estimate](SedenionicHopf/Chapter20SliceRestriction.lean)
+uses [affine planes](SedenionicHopf/SlicePlane.lean) and
+[averaging in the offset](SedenionicHopf/SliceFubini.lean). Its exterior
+coefficient is independent of the radius. [The cap estimates](SedenionicHopf/Chapter20SliceCaps.lean)
+and [summing the bands](SedenionicHopf/SliceSum.lean) yield the extra
+factor $Q^{1/4}$ over 20.13.
+
+| Local check | Scope |
+|---|---|
+| [Chapter build](verification/2026-12-11-slicing/build.txt) | All 389 targets after the [initial dependencies](verification/2026-12-11-slicing/dependencies.txt) and [transfer](verification/2026-12-11-slicing/transfer.txt) builds. These built all 25 new modules. |
+| [Slicing audit](verification/2026-12-11-slicing/Slicing.txt) | All 49 new public declarations. |
+| [Source coverage](verification/2026-12-11-slicing/coverage.txt) | All 2,035 public chapter declarations selected exactly once across 29 audits. |
+| [Joint axiom check](verification/2026-12-11-slicing/joint.txt) | Only `propext`, `Classical.choice` and `Quot.sound`. |
+| [Integer multiplication and Gram checks](verification/2026-12-11-slicing/gram.txt) | Passed. |
+
+GitHub Actions checks the entire library separately. The following
+commands reproduce the local build and audit from the repository root.
+
+```bash
+set -e
+lake build $(python3 -B -c 'import scripts.check_chapter20_coverage as c; print(*(f"SedenionicHopf.{m}" for ms in c.GROUPS.values() for m in ms))')
+python3 scripts/check_chapter20_coverage.py
+python3 verification/2026-12-10-local/check_joint.py
+lake env lean AuditChapter20Slicing.lean > Slicing.log
+python3 scripts/check_axioms.py --source AuditChapter20Slicing.lean Slicing.log
+python3 scripts/check_multiplication_gram.py
+```
 
 ## Theorem 20.14 checked on 11 December 2026
 
@@ -1001,7 +1041,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-The 49 audit sources cover 2,319 distinct selections across the 402-module project. The complete workflow remains the integration gate for each published commit.
+The 50 audit sources cover 2,368 distinct selections across the 427-module project. The complete workflow remains the integration gate for each published commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
@@ -1027,7 +1067,7 @@ The verification script performs these gates:
 4. Reject `sorryAx` and admitted-proof warnings in the build log.
 5. Run `CoreAudit.lean` and every `Audit*.lean`. For each log, `scripts/check_axioms.py --source` requires exactly the declaration names and repetition counts requested by that audit source. Empty, incomplete, extra, or unexpected-axiom audit results fail the check.
 6. Require every audited axiom dependency to be one of `propext`, `Classical.choice`, or `Quot.sound`.
-7. Check all 28 Chapter 20 audits for exhaustive coverage of the 1,986 public declarations in 364 modules, including the complex structure and window interfaces, with no admission or additional-axiom commands.
+7. Check all 29 Chapter 20 audits for exhaustive coverage of the 2,035 public declarations in 389 modules, including the complex structure, window and slice frame interfaces, with no admission or additional-axiom commands.
 8. Recheck the source hashes so concurrent source changes invalidate the run.
 
 CI uses this same script with a 180-minute job allowance for the initial full build. It checks that dependency updating leaves the tracked manifest unchanged, and caches only the project build directory `.lake/build` under keys containing the toolchain, manifest, and commit. A cache restore does not skip normal Lake rebuilding or any audit. Diagnostics are uploaded on success or failure. Newer runs on the same ref cancel obsolete in-progress runs.
@@ -1054,7 +1094,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 33 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, higher-dimensional slicing in 20.15, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
+- The 32 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the packet bounds in 20.16, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.
