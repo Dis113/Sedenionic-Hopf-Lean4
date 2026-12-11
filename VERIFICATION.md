@@ -4,31 +4,28 @@
 
 **Eighteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17 and 20.18. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 29 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
 
-## Shifted tubes in Theorem 20.19 on 11 December 2026
+## Shifted tubes in Theorem 20.19 checked on 11 December 2026
 
-The Lean frontend checked 27 new source bodies through
-[TubeCentered.square](SedenionicHopf/TubeCentered.lean) using a shared
-environment with their combined imports. The [final wrapper](SedenionicHopf/Chapter20ShiftedTubes.lean)
-applies this estimate uniformly to the centered bands. Its local check
-and the combined rerun ran out of memory. Verification of the wrapper,
-module boundaries and [axiom reports](AuditChapter20ShiftedTubes.lean)
-remains pending.
+[Chapter20ShiftedTubes.hopfpack39](SedenionicHopf/Chapter20ShiftedTubes.lean)
+proves the square bound for the sum of all centered tube averages.
+The earlier packet energy and outward tail estimates hold for the
+same witnesses. Spherical damping, corrections and the final transfer
+remain open.
 
 | Local check | Scope |
 |---|---|
-| [Shared session](verification/2026-12-11-shifted-tubes/session.txt) | 27 module bodies accepted with no errors or warnings. |
-| [Lake build](verification/2026-12-11-shifted-tubes/plateau.txt) | TubePlateau compiled separately. |
-| [Source coverage](verification/2026-12-11-shifted-tubes/coverage.txt) | All 2,518 public declarations selected exactly once by 35 chapter audits, including 93 new declarations. |
+| [Separate module checks](verification/2026-12-11-shifted-tubes/build.txt) | All 28 new modules compiled with Lean 4.19.0 and warnings treated as errors. |
+| [Individual axiom reports](verification/2026-12-11-shifted-tubes/ShiftedTubes.txt) | 93 declarations checked against [AuditChapter20ShiftedTubes.lean](AuditChapter20ShiftedTubes.lean). |
+| [Combined audit scope](verification/2026-12-11-shifted-tubes/composition.txt) | The 498 parent modules match the [prior traversal](verification/2026-12-11-hopf-directions/joint.txt) by source and compiled hashes. Its 2,425 declarations and the new 93 cover the chapter with only `propext`, `Quot.sound` and `Classical.choice`. |
+| [Source coverage](verification/2026-12-11-shifted-tubes/coverage.txt) | All 2,518 public declarations selected exactly once by 35 chapter audits. |
 | [Integer check](verification/2026-12-11-shifted-tubes/gram.txt) | Independent multiplication and Gram check. |
 
 The [manifest](verification/2026-12-11-shifted-tubes/manifest.json)
-records the scope and hashes. A combined check of all 28 sources and
-the axiom union can be run after building the parent modules.
-
-```sh
-python3 -B verification/2026-12-11-shifted-tubes/check_combined.py > /tmp/TubeCombined.lean
-lake env lean -j1 -DwarningAsError=true /tmp/TubeCombined.lean
-```
+records the source, compiler output and audit hashes. The earlier
+[shared session](verification/2026-12-11-shifted-tubes/session.txt)
+checked 27 module bodies. Individual compilation found a missing
+import for `Real.pi_gt_three` in `TubeGaussian`, which is now explicit.
+GitHub Actions checks the full repository separately.
 
 ## First packet estimate in Theorem 20.19 checked on 11 December 2026
 

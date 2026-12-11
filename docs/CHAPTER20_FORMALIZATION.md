@@ -1247,10 +1247,7 @@ The directions and multipliers are chosen before the centered witness.
 ### Shifted tubes and the square of the sum
 
 [Chapter20ShiftedTubes.hopfpack39](../SedenionicHopf/Chapter20ShiftedTubes.lean)
-collects both estimates for the same packets. This final wrapper awaits
-verification. The individual square bound was checked through
-[TubeCentered.square](../SedenionicHopf/TubeCentered.lean) in a shared
-Lean session. For $N=4m+20$ define
+uses the same packets for both estimates. For $N=4m+20$ define
 
 $$
 w_{R,H,\theta}(x)=1+\frac{|\langle x,\theta\rangle|}{R}
@@ -2883,7 +2880,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.16 | `lem:square34` | R:1551 | **Complete.** Both square function estimates, the fourth moment and the averaged bound for thin-annulus packets. |
 | 20.17 | `thm:damp34` | R:1667 | **Complete.** Absolute mean on every disk and the capacity gap. The second conclusion uses the stated sharp planar test. |
 | 20.18 | `lem:outer34` | R:1690 | **Complete.** Two-term directional testing on a thin annulus, including the projected correction. |
-| 20.19 | `thm:hopfdamp39` | R:1917 | **Partial.** Sampled Hopf circles, regular cap cover, overlap, half-space tails and the first packet estimate are proved. The second packet estimate passed a shared Lean session. Verification of the joint statement, spherical damping, corrections and transfer to `Q^(2-n) exp(-BQ)` remain open. |
+| 20.19 | `thm:hopfdamp39` | R:1917 | **Partial.** Sampled Hopf circles, regular cap cover, overlap, half-space tails and both packet estimates are proved. Spherical damping, corrections and transfer to `Q^(2-n) exp(-BQ)` remain open. |
 | 20.20 | `cor:moment34` | R:2073 | All error moments and the inverse dimension law. |
 | 20.21 | `lem:lp32` | R:2159 | A radial planar Fourier certificate whose exponent differs from `pi/sqrt(3)` by less than `10^-100`. |
 | 20.21a | `ext:width415` | R:2255 | Integer width of the degree-167 rational certificate and the improved numerical tolerance. |

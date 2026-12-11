@@ -369,10 +369,9 @@ In complex dimension $n\ge2$, the
 use $O_n(R^{2n-2})$ complex lines. Each Hopf circle contributes
 between $R$ and $288R$ phases. The same directions cover all thin bands
 at the chosen scale. Lean proves bounded overlap of the caps and
-endpoint balls and the summed half-space estimate. The new
-[centered square estimate](SedenionicHopf/TubeCentered.lean) applies to
-the same packets. The [joint statement](SedenionicHopf/Chapter20ShiftedTubes.lean)
-awaits verification and collects both inequalities of `hopfpack39`,
+endpoint balls and the summed half-space estimate. The
+[shifted tube theorem](SedenionicHopf/Chapter20ShiftedTubes.lean)
+proves both estimates in `hopfpack39` for the same centered packets,
 
 $$
 \sum_\nu\|a_\nu\|_2^2\le C V,\qquad

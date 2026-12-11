@@ -1,5 +1,6 @@
 import SedenionicHopf.TubePlateau
 import SedenionicHopf.GaussianWindowFourier
+import Mathlib.Data.Real.Pi.Bounds
 
 /-!
 # The subtracted Gaussian has uniformly small total packet energy
