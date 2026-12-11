@@ -4,6 +4,27 @@
 
 **Eighteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17 and 20.18. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 29 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
 
+## Spherical tree in Theorem 20.19, version 4.17, 11 December 2026
+
+[Chapter20SphereTree](SedenionicHopf/Chapter20SphereTree.lean) proves
+both level estimates, the dyadic weight sum and a pointwise damped
+telescope for a sampled family. The pairing integrated in the translation
+parameter and the removal of damping remain open.
+
+The [focused local check](verification/2026-12-11-sphere-tree/manifest.json)
+used Lean 4.19.0 with warnings treated as errors. Two new modules compiled
+with the original imports. Seven used a reduced set of imports containing
+the dependencies and their proofs. All nine module bodies match the
+repository sources after removing import lines. This check does not cover
+the complete repository import graph. GitHub Actions runs that build
+and the full audits separately.
+
+| Local check | Scope |
+|---|---|
+| [Axiom reports](verification/2026-12-11-sphere-tree/SphereTree.txt) | 54 new declarations and the two packing lemmas made public. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| [Source coverage](verification/2026-12-11-sphere-tree/coverage.txt) | 2,574 public declarations across 535 modules, covered exactly once by 36 chapter audits. |
+| [Integer check](verification/2026-12-11-sphere-tree/gram.txt) | Independent multiplication and Gram calculations. |
+
 ## Shifted tubes in Theorem 20.19 checked on 11 December 2026
 
 [Chapter20ShiftedTubes.hopfpack39](SedenionicHopf/Chapter20ShiftedTubes.lean)

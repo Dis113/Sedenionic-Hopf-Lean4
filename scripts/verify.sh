@@ -170,7 +170,9 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   TubeCross TubeOverlap TubeSumScales
   TubeSumDyadic TubeSumSquare TubeSumSector
   TubeSum TubeEndMain TubeCentered
-  Chapter20ShiftedTubes)
+  Chapter20ShiftedTubes
+  SphereGrid SpherePacking SphereCrossing SphereProjection
+  SphereGroups SphereDamping SphereLevel SphereTree Chapter20SphereTree)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log

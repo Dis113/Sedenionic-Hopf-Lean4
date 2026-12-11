@@ -1150,7 +1150,7 @@ $$
 \le C\log\log d.
 $$
 
-## Theorem 20.19. Directions and both packet estimates
+## Theorem 20.19. Directions, packets and the spherical tree
 
 Write $m=2n$ with $n\ge2$ and $M=R^{m-2}$. The two declarations
 [geometry and packets](../SedenionicHopf/Chapter20HopfDirections.lean)
@@ -1299,8 +1299,58 @@ $$
 \int\Big(\sum_\nu B_\nu\Big)^2\le C R^{m-2} V,\qquad V=(S^2/2)^n.
 $$
 
-Theorem 20.19 remains partial. Spherical damping, correction estimates,
-the final sum over annuli and the capacity transfer remain open.
+### Damping on a tree of spherical patches, version 4.17, p. 292
+
+The first estimate of `hopfpack39`, the multiplier identity and the
+cap multiplicity in `Covered` supply the packet inputs to
+[Chapter20SphereTree.level](../SedenionicHopf/Chapter20SphereTree.lean).
+Use $m=2n$, a child side $d$ and parent side $h=2d$. For the same set
+of occupied children the theorem gives integrability and both bounds
+
+$$
+\int F_h^2 \le P D V,\qquad
+\int S_{h,y}^2 \le C_n (1/h)^{2n-2}\int |H_y|^2 .
+$$
+
+Here $P$ is the cap multiplicity and $D V$ bounds the sum of individual
+packet energies. [SphereGroups.grouped](../SedenionicHopf/SphereGroups.lean)
+allows arbitrary disjoint groups. It uses Cauchy–Schwarz at each
+frequency on the active multipliers before summing the group energies.
+
+[SphereGrid](../SedenionicHopf/SphereGrid.lean) uses half-open
+orthonormal-coordinate cubes with origin shifted to $(-2,\ldots,-2)$.
+Integer division by two defines the parent. Cell parity gives $2^m$
+colors, and different cells of one color separate their points by at
+least $d$. [SphereLevel.rep](../SedenionicHopf/SphereLevel.lean)
+selects a direction in each occupied cell once, so that it is used
+consistently in the two adjacent differences.
+
+At a nonzero frequency $\xi$, [SphereCrossing.band](../SedenionicHopf/SphereCrossing.lean)
+puts the child representative within $mh$ of the equator whenever the
+two strict half-space indicators disagree. Use separation $r=d/2$
+and band parameter $4m$ even on the coarsest edge.
+[SpherePacking.band_count](../SedenionicHopf/SpherePacking.lean)
+gives an alternative to integrating the shell–slab volume in the paper.
+Dilate by $1/r$, stack $\lceil1/r\rceil$ radial layers and translate
+each layer along the band normal at fixed spacing. The expanded family
+stays separated in a ball of radius $O_m(1/r)$. Dividing the ambient
+count by both layer counts gives the exponent $m-2$.
+[SphereProjection.norm_edges_eq](../SedenionicHopf/SphereProjection.lean)
+integrates this crossing multiplicity against the spectral energy.
+The frequency zero contributes nothing.
+
+[SphereTree.damped](../SedenionicHopf/SphereTree.lean) telescopes
+the actual exponential multipliers for any fixed real $L^2$ input.
+The exceptional null set is independent of the packet coefficients.
+[Chapter20SphereTree.sampled](../SedenionicHopf/Chapter20SphereTree.lean)
+chooses a common depth $L$ for a `Sample` with $R\ge1$. Writing
+$h_j=4/2^j$, it proves $m h_L < 1/R$ and
+$\sum_{j<L} h_j^{-(n-1)}\le(2mR)^{n-1}$.
+
+Theorem 20.19 remains partial. The next step is to integrate the root
+and edge bounds over $x$ and $y$ with the translated cutoff and obtain
+the damped pairing cost $C V\sqrt{M A\epsilon_j}$. Removing the damping,
+summing over annuli and the capacity transfer remain open.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -2880,7 +2930,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.16 | `lem:square34` | R:1551 | **Complete.** Both square function estimates, the fourth moment and the averaged bound for thin-annulus packets. |
 | 20.17 | `thm:damp34` | R:1667 | **Complete.** Absolute mean on every disk and the capacity gap. The second conclusion uses the stated sharp planar test. |
 | 20.18 | `lem:outer34` | R:1690 | **Complete.** Two-term directional testing on a thin annulus, including the projected correction. |
-| 20.19 | `thm:hopfdamp39` | R:1917 | **Partial.** Sampled Hopf circles, regular cap cover, overlap, half-space tails and both packet estimates are proved. Spherical damping, corrections and transfer to `Q^(2-n) exp(-BQ)` remain open. |
+| 20.19 | `thm:hopfdamp39` | R:1917 | **Partial.** Sampled circles, caps, tails, both packet estimates, both level bounds, the pointwise telescope and the scale sum are proved. Integrated damping, corrections and transfer to `Q^(2-n) exp(-BQ)` remain open. |
 | 20.20 | `cor:moment34` | R:2073 | All error moments and the inverse dimension law. |
 | 20.21 | `lem:lp32` | R:2159 | A radial planar Fourier certificate whose exponent differs from `pi/sqrt(3)` by less than `10^-100`. |
 | 20.21a | `ext:width415` | R:2255 | Integer width of the degree-167 rational certificate and the improved numerical tolerance. |
