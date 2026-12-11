@@ -1150,7 +1150,7 @@ $$
 \le C\log\log d.
 $$
 
-## Theorem 20.19. Directions and the first packet estimate
+## Theorem 20.19. Directions and both packet estimates
 
 Write $m=2n$ with $n\ge2$ and $M=R^{m-2}$. The two declarations
 [geometry and packets](../SedenionicHopf/Chapter20HopfDirections.lean)
@@ -1244,10 +1244,63 @@ $$
 `SliceNeed.part` by $V^{-1}|\int f_j\,\overline{\sum_\nu a_\nu}|$.
 The directions and multipliers are chosen before the centered witness.
 
-The second estimate $\int(\sum_\nu B_\nu)^2\le C M V$ in
-`hopfpack39` remains open. The spherical damping argument, the
-correction estimate and the final summation and capacity transfer
-also remain to be formalized.
+### Shifted tubes and the square of the sum
+
+[Chapter20ShiftedTubes.hopfpack39](../SedenionicHopf/Chapter20ShiftedTubes.lean)
+uses the same packets for both estimates. For $N=4m+20$ define
+
+$$
+w_{R,H,\theta}(x)=1+\frac{|\langle x,\theta\rangle|}{R}
+  +\frac{\|\operatorname{proj}_{\theta^\perp}x\|}{H},
+\qquad P_\theta=R^{-1}w_{R,1,\theta}^{-N}.
+$$
+
+[TubeEndEnergy.endpoint34](../SedenionicHopf/TubeEndEnergy.lean) controls
+the sum of endpoint densities by a Gaussian of width $S$. The
+[normalized kernel](../SedenionicHopf/TubeKernel.lean) and
+[endpoint shift](../SedenionicHopf/TubeEndShift.lean) bound both the
+squared main term and its tube average by a convolution with the
+endpoint density, translated by $h_\theta/2$, where
+$h_\theta=-(r/\lambda)J\theta$.
+
+In a sector of chord diameter one, let
+$H\le1+R\|\theta-\varphi\|\le2H$ and
+$Y=y+(h_\theta-h_\varphi)/2$. Put
+$F(x)=w_{R,1,\theta}(x)w_{R,1,\varphi}(Y-x)$.
+[TubeGeometry.widen](../SedenionicHopf/TubeGeometry.lean) gives
+$w_{R,H,\theta}(y)\le12F(x)$. Choose $z$ with $F(z)\le 2\inf F$.
+The two transverse projections of $x-z$ are bounded by $3F(x)$.
+The angle estimate then gives the shorter tube
+$w_{R/H,1,\theta}(x-z)\le19F(x)$ in
+[TubeCross.short](../SedenionicHopf/TubeCross.lean).
+This also works when the directions coincide.
+
+The [rank-one determinant](../SedenionicHopf/TubeScale.lean) gives
+the [mass bound](../SedenionicHopf/TubeMass.lean) for every positive
+longitudinal radius. Integrating the shorter tube costs $O_n(R/H)$.
+[TubeOverlap.intersect34](../SedenionicHopf/TubeOverlap.lean) yields
+
+$$
+(P_\theta*P_\varphi)(Y)\le
+\frac{C_n}{R H}\,w_{R,H,\theta}(y)^{-m-2}.
+$$
+
+The right side is independent of $\varphi$ and has mass $O_n(H^{m-2})$.
+[TubeSum.bound](../SedenionicHopf/TubeSum.lean) sums the dyadic groups
+and the sectors. Since $m\ge4$, the dyadic sum costs $O_n(R^{m-2})$.
+[TubePackets.compare](../SedenionicHopf/TubePackets.lean) bounds the
+squared $L^2$ error of the Gaussian subtraction by $S^{-2}$ per cap.
+[TubeStability.stable](../SedenionicHopf/TubeStability.lean) uses the
+kernel mass and supremum, the cap count and $R\le S$ to absorb the
+sum of these errors. Thus [TubeCentered.square](../SedenionicHopf/TubeCentered.lean)
+proves integrability and the second estimate for $B_\nu=P_\nu*|a_\nu|^2$,
+
+$$
+\int\Big(\sum_\nu B_\nu\Big)^2\le C R^{m-2} V,\qquad V=(S^2/2)^n.
+$$
+
+Theorem 20.19 remains partial. Spherical damping, correction estimates,
+the final sum over annuli and the capacity transfer remain open.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -2827,7 +2880,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.16 | `lem:square34` | R:1551 | **Complete.** Both square function estimates, the fourth moment and the averaged bound for thin-annulus packets. |
 | 20.17 | `thm:damp34` | R:1667 | **Complete.** Absolute mean on every disk and the capacity gap. The second conclusion uses the stated sharp planar test. |
 | 20.18 | `lem:outer34` | R:1690 | **Complete.** Two-term directional testing on a thin annulus, including the projected correction. |
-| 20.19 | `thm:hopfdamp39` | R:1917 | **Partial.** Sampled Hopf circles, regular cap cover, overlap, half-space tails and the first packet estimate are proved. The tube square function, damping and transfer to `Q^(2-n) exp(-BQ)` remain open. |
+| 20.19 | `thm:hopfdamp39` | R:1917 | **Partial.** Sampled Hopf circles, regular cap cover, overlap, half-space tails and both packet estimates are proved. Spherical damping, corrections and transfer to `Q^(2-n) exp(-BQ)` remain open. |
 | 20.20 | `cor:moment34` | R:2073 | All error moments and the inverse dimension law. |
 | 20.21 | `lem:lp32` | R:2159 | A radial planar Fourier certificate whose exponent differs from `pi/sqrt(3)` by less than `10^-100`. |
 | 20.21a | `ext:width415` | R:2255 | Integer width of the degree-167 rational certificate and the improved numerical tolerance. |

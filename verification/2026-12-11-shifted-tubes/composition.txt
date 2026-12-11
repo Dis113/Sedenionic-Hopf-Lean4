@@ -1,0 +1,4 @@
+verification/2026-12-11-shifted-tubes/ShiftedTubes.txt: audited 93 declarations; only standard Lean axioms allowed
+Parent checksums verified for 498 Lean sources and compiled modules and 34 audit files.
+Parent joint traversal covered 2425 declarations. New individual reports cover 93 disjoint declarations in 28 modules.
+Combined scope: 2518 declarations in 526 modules. Axiom union = ['Classical.choice', 'Quot.sound', 'propext']

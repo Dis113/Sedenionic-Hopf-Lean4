@@ -1,0 +1,109 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "2603bc9b6cbf91301d9c0685c7ac1a257cc98433",
+  "parent_pr": 27,
+  "scope": "Separate Lean 4.19.0 compilation of all shifted tube modules with warnings treated as errors, individual axiom audit of the new declarations, chapter source coverage and independent integer check. Full library integration runs separately in GitHub Actions.",
+  "new_complete_results": [],
+  "complete_chapter_results": 18,
+  "partial_results": {
+    "20.19": [
+      "SedenionicHopf.Chapter20ShiftedTubes.hopfpack39"
+    ]
+  },
+  "remaining": [
+    "spherical damping and corrections",
+    "annular sum and capacity transfer"
+  ],
+  "chapter_coverage": {
+    "public_declarations": 2518,
+    "modules": 526,
+    "audits": 35,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 564,
+    "audits": 56,
+    "records": 2904,
+    "distinct": 2851
+  },
+  "chapter_build": {
+    "fresh_modules": [
+      "TubePlateau",
+      "TubeGaussian",
+      "Tube",
+      "TubeScale",
+      "TubeKernelRescale",
+      "TubeKernelDecay",
+      "TubeKernelTilt",
+      "TubeKernel",
+      "TubeKernelReconstruction",
+      "TubePackets",
+      "TubeMass",
+      "TubeSumConvolution",
+      "TubeStability",
+      "TubeEndEnergy",
+      "TubeEndKernelShift",
+      "TubeEndAverage",
+      "TubeEndShift",
+      "TubeGeometry",
+      "TubeCross",
+      "TubeOverlap",
+      "TubeSumScales",
+      "TubeSumDyadic",
+      "TubeSumSquare",
+      "TubeSumSector",
+      "TubeSum",
+      "TubeEndMain",
+      "TubeCentered",
+      "Chapter20ShiftedTubes"
+    ],
+    "compiler_flags": [
+      "-j1",
+      "-DwarningAsError=true"
+    ],
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0,
+    "log_format": "Modules recorded after successful individual compiler exits"
+  },
+  "audits": {
+    "AuditChapter20ShiftedTubes.lean": {
+      "output": "ShiftedTubes.txt",
+      "count": 93,
+      "check_axioms_exit": 0
+    }
+  },
+  "source_files": 629,
+  "log_and_hash_file_sha256": {
+    "ShiftedTubes.txt": "26e305935509b3ebaa5f850f78d35a8cb4cdd392ffd22cd1ae8b59f2f52c939c",
+    "build.txt": "433064bf8e22752e7dfe7287445177dce575385de444128acf19e5df72dd03b1",
+    "composition.txt": "07c40e68933b7adb91ab53257f97ae82bd15fef8fb102e91599c13e2d8f8f9e0",
+    "coverage.txt": "76b31d036124e8cc3b15d406608eff206b21c448f9e95c639925c3e9db1d35d9",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "local-olean-sha256.txt": "36956c5adc77a9f0c512c24c09ac09f15105bf4e4572eef5060bed1272f9a1a1",
+    "plateau.txt": "e7f22ecf08926257298e73daa0542a2f0c0caed9e41ea56ecdbc78135ba99483",
+    "session.txt": "06f5fd8897bb7697222977a2f1e312bdbdebfa06361eea4474bcae8b22c1aa3f",
+    "source-sha256.txt": "ef17d6ebb9a06148e3402239603ca8347b0e78364a2384e8a7e94e2496694fff"
+  },
+  "composition": {
+    "input_manifest": "verification/2026-12-11-hopf-directions/manifest.json",
+    "parent_declarations": 2425,
+    "new_declarations": 93,
+    "log": "composition.txt",
+    "verified_parent_source_and_olean_hashes": 498,
+    "verified_parent_audits": 34
+  }
+}
