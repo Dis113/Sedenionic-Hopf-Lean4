@@ -1,0 +1,15 @@
+✔ [3114/3162] Built SedenionicHopf.GlobalOverlap
+✔ [3163/3172] Built SedenionicHopf.GaussianCapture
+✔ [3165/3246] Built SedenionicHopf.GlobalSpectrum
+✔ [3166/3246] Built SedenionicHopf.Chapter20GlobalPatch
+ℹ [3191/3246] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3236/3247] Built SedenionicHopf.CapModulation
+✔ [3238/3248] Built SedenionicHopf.CapPhysical
+✔ [3243/3251] Built SedenionicHopf.CapSpectrum
+✔ [3245/3251] Built SedenionicHopf.CapCutoff
+✔ [3248/3251] Built SedenionicHopf.Chapter20GlobalMass
+✔ [3348/3350] Built SedenionicHopf.CapBand
+✔ [3349/3350] Built SedenionicHopf.Chapter20LocalCap
+✔ [3350/3350] Built SedenionicHopf.Chapter20Planar
+Build completed successfully.

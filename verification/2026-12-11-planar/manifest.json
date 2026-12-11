@@ -1,0 +1,84 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "4ca1fe88f448d7a21d61697d26fea4e9cac43abe",
+  "parent_pr": 21,
+  "scope": "Chapter 20 build and Theorem 20.14 audit, exact chapter coverage, joint axiom traversal, and integer checks. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [
+    "20.14"
+  ],
+  "complete_chapter_results": 14,
+  "theorem": "SedenionicHopf.Chapter20Planar.theorem_20_14",
+  "partial_results": {},
+  "chapter_build": {
+    "module_targets": 364,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "GaussianCapture",
+      "GlobalOverlap",
+      "GlobalSpectrum",
+      "Chapter20GlobalPatch",
+      "Chapter20GlobalMass",
+      "CapModulation",
+      "CapPhysical",
+      "CapCutoff",
+      "CapSpectrum",
+      "CapBand",
+      "Chapter20LocalCap",
+      "Chapter20Planar"
+    ],
+    "rebuilt_parent_targets": [],
+    "reused_parent_targets": 352,
+    "dependency_logs": [],
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20Planar.lean": {
+      "output": "Planar.txt",
+      "count": 20,
+      "check_axioms_exit": 0
+    }
+  },
+  "chapter_coverage": {
+    "public_declarations": 1986,
+    "modules": 364,
+    "audits": 28,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 402,
+    "audits": 49,
+    "records": 2372,
+    "distinct": 2319
+  },
+  "source_files": 459,
+  "log_and_hash_file_sha256": {
+    "Planar.txt": "f5e62ed4003134a6f1db6c046032debf3e0397797c6a994973b07ebdda6cea87",
+    "build.txt": "53ea45d41f1648c2d357acd11e67f6e6cadf01a67591461dcef4c425c8b5b7c4",
+    "coverage.txt": "1b419734c90bb8ddfa2e26398874958d26b542e20962c1a3b58b9659aee8a71e",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "b2005e7341f3eddc776675edf6772941a8a6e7ec83153d214372e45b4cfe2805",
+    "local-olean-sha256.txt": "a25e7cd6d34fcd0f6e3604beacc102a4a6a57886685728c6b0ba1f0cd5671eb3",
+    "source-sha256.txt": "f4b963a3801816bb6f7d6915b72e9b2c16ebd63bcdb6c6698a2250b0ab3e10a9"
+  }
+}
