@@ -1,0 +1,7 @@
+✔ [3224/3230] Built SedenionicHopf.Chapter20LeechLower
+✔ [3226/3234] Built SedenionicHopf.QuadraticUpper
+✔ [3236/3259] Built SedenionicHopf.Chapter20ConcentrationExamples
+✔ [3257/3259] Built SedenionicHopf.LeechCoordinates
+✔ [3258/3259] Built SedenionicHopf.LeechShell
+✔ [3259/3259] Built SedenionicHopf.Chapter20Quadratic
+Build completed successfully.

@@ -18,6 +18,8 @@ import SedenionicHopf.Chapter20LeechLower
 
 #print axioms SedenionicHopf.TriangularShell.basis
 #print axioms SedenionicHopf.TriangularShell.volume_basis
+#print axioms SedenionicHopf.TriangularShell.B
+#print axioms SedenionicHopf.TriangularShell.integral
 #print axioms SedenionicHopf.TriangularShell.norm_sq
 #print axioms SedenionicHopf.TriangularShell.minimum
 #print axioms SedenionicHopf.TriangularShell.shell
