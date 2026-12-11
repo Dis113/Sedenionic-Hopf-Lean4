@@ -61,7 +61,7 @@ private theorem inner_decompose (hθ : ‖θ‖ = 1) (t : ℝ) (y : Source n) :
 
 private theorem proj (hθ : ‖θ‖ = 1) (t : ℝ) (y : Source n) :
     transverse θ (t • θ + transverse θ y) = transverse θ y := by
-  rw [transverse θ (_ + _),inner_decompose hθ,add_sub_cancel_left]
+  rw [transverse,inner_decompose hθ,add_sub_cancel_left]
 
 theorem coords_point (hR : 0 < R) (hθ : ‖θ‖ = 1) (r : ℝ) (y : Source n) :
     coords R r θ (point R r θ y) = y := by

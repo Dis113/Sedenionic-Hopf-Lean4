@@ -42,7 +42,8 @@ theorem phase_count (hR : 0 < R) {t : Finset ℂ}
   have hv (z : ℂ) : volume.real (I z) = 2/R := by
     have hp : 0 < 1/R := by positivity
     have hlo : z.re - 1/R ≤ z.re + 1/R := by linarith only [hp]
-    rw [I,Real.volume_real_Icc_of_le hlo]
+    unfold I
+    rw [Real.volume_real_Icc_of_le hlo]
     ring
   have h := (measureReal_mono (μ := volume) hsub hfin.measure_lt_top.ne).trans
     (measureReal_biUnion_finset_le t I)
@@ -56,7 +57,7 @@ theorem phases (hR : 0 < R) :
       (∀ z ∈ t, ∀ w ∈ t, z ≠ w → 1/R ≤ ‖z-w‖) ∧
       ∀ z : ℂ, ‖z‖ = 1 → ∃ w ∈ t, ‖z-w‖ ≤ 1/R := by
   obtain ⟨t,ht,hs,hc⟩ := HopfNetBase.maximal hR (fun z w : ℂ => 1/R ≤ ‖z-w‖)
-    (fun z w h => by rw [norm_sub_rev]; exact h) (fun _ _ h => h)
+    (fun z w h => by change 1/R ≤ ‖w-z‖; rw [norm_sub_rev]; exact h) (fun _ _ h => h)
   have hcover : ∀ z : ℂ, ‖z‖ = 1 → ∃ w ∈ t, ‖z-w‖ ≤ 1/R := by
     intro z hz
     obtain ⟨w,hw,h⟩ := hc z hz

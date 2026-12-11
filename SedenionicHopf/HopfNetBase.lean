@@ -24,11 +24,12 @@ private theorem bound (hR : 0 < R) :
   intro s hs hsep
   have h : ∀ x ∈ s, ∃ w ∈ t, x ∈ ball w (1/R/2) := by
     intro x hx
-    exact Set.mem_iUnion₂.mp (ht (mem_sphere_zero_iff_norm.mpr (hs x hx)))
+    obtain ⟨w,hw,hb⟩ := Set.mem_iUnion₂.mp (ht (mem_sphere_zero_iff_norm.mpr (hs x hx)))
+    exact ⟨w,hw,hb⟩
   choose! f hf hf' using h
   refine Finset.card_le_card_of_injOn f hf ?_
   intro x hx y hy he
-  by_contra hxy
+  refine Classical.byContradiction (fun hxy => ?_)
   have ha := mem_ball.mp (hf' x hx)
   have hb := mem_ball.mp (hf' y hy)
   rw [he] at ha

@@ -1150,6 +1150,105 @@ $$
 \le C\log\log d.
 $$
 
+## Theorem 20.19. Directions and the first packet estimate
+
+Write $m=2n$ with $n\ge2$ and $M=R^{m-2}$. The two declarations
+[geometry and packets](../SedenionicHopf/Chapter20HopfDirections.lean)
+cover the choice of directions, the outward Fourier tails and the
+first inequality of `hopfpack39`. They also reduce the mass of each
+band in `need33` to a physical pairing.
+
+### Counting directions and Hopf circles
+
+[HopfPacking.sphere_count](../SedenionicHopf/HopfPacking.lean)
+works on a real inner product space of dimension $m>0$. Suppose that
+$R\ge1$, $r\ge R/2$ and the unit directions are $1/R$-separated.
+In any closed ball of radius $t\ge0$ the number of centers $r\theta$
+is at most
+
+$$
+12^m(1+t)^{m-1}.
+$$
+
+For each center in the ball take the points $(r+k)\theta$ for integers
+$0\le k<\lceil1+t\rceil$. At equal radii their separation is at least
+$1/2$. At distinct radii the reverse triangle inequality gives at
+least one. The disjoint open balls of radius $1/4$ around these points
+fit in the ball of radius $3(1+t)$ about the original center.
+Dividing the volume bound by the number of layers gives the estimate.
+
+[HopfNetBase.circles](../SedenionicHopf/HopfNetBase.lean) takes a
+maximal family of unit representatives with separation $1/R$ under
+every change of phase. [HopfNet.directions](../SedenionicHopf/HopfNet.lean)
+uses one maximal chordal net of phases for all of these representatives.
+Projection onto the real axis covers $[-1,1]$, so at least $R$ phases
+are needed. The resulting directions are $1/R$-separated and cover
+the sphere within $2/R$. Applying the sphere count in dimensions
+two and $m$ gives the [three cardinality bounds](../SedenionicHopf/HopfDirections.lean).
+
+| Family | Upper bound |
+|---|---|
+| Phases per circle | $288R$ |
+| Distinct Hopf circles | $C_n R^{2n-2}$ |
+| Sampled directions | $C_n R^{2n-1}$ |
+
+Here $C_n=12^{2n}2^{2n-1}$. The proof only uses separation and covering
+of the phases, so equal spacing is unnecessary.
+
+### Smooth caps and the centered spectrum
+
+For the centered spectrum, let $S=\kappa Q^{3/2}$,
+$R=\sqrt{\mu Q+1}$, $\lambda=1+S^{-2}$ and $V=(S^2/2)^n$.
+The statement assumes $B,\kappa,\mu>0$ and a lift $G$ satisfying
+`BargmannInput.Good` on the ball of radius $Q^2$ with error
+$C Q^p e^{-BQ}$. The integrable witness $\Phi$ has Fourier transform
+`MeanRemainder.spectrum` for these data. For all sufficiently large $Q$,
+choose the directions once for all bands $0\le j\le R^2/2$. With
+$r=\lambda\sqrt{R^2-j}$, [HopfCap.cover](../SedenionicHopf/HopfCap.lean)
+gives nonnegative multipliers bounded by one whose sum is at least one
+on the thin band. Their supports satisfy
+
+$$
+|\langle\xi,\theta\rangle-r|\le24/R,\qquad
+\|\xi-\langle\xi,\theta\rangle\theta\|\le24.
+$$
+
+The [rescaled symbols](../SedenionicHopf/HopfCapProfile.lean) have
+uniform derivative bounds through any prescribed finite order $N$,
+including $N=4m+20$, both before and after Gaussian reweighting.
+[HopfOverlap](../SedenionicHopf/HopfOverlap.lean) bounds the overlap
+of the caps and of the unit balls centered at $-(r/\lambda)J\theta$.
+
+At frequency $\xi$ the number of outward half-spaces through the
+relevant caps grows at most as a polynomial of degree $m-1$ in the
+square root of the positive radial excess. The
+[exponential weight](../SedenionicHopf/HopfTailCount.lean)
+absorbs this factor. For $f_j=R^{-2}\exp(\pi r^2/(2\lambda))\Phi$, the
+[global weighted mass](../SedenionicHopf/Chapter20SliceCaps.lean)
+then controls the sum of the Fourier tails,
+
+$$
+\sum_\nu\int_{\langle \xi,\theta_\nu\rangle\ge r-26/R}
+|\widehat f_j(\xi)|^2\,d\xi \le C' V.
+$$
+
+The
+[packet construction](../SedenionicHopf/HopfTailCentered.lean)
+gives $\widehat a_\nu=m_\nu\widehat f_j$ and
+
+$$
+\sum_\nu\|a_\nu\|_2^2\le C' V.
+$$
+
+[HopfPairing.part](../SedenionicHopf/HopfPairing.lean) bounds
+`SliceNeed.part` by $V^{-1}|\int f_j\,\overline{\sum_\nu a_\nu}|$.
+The directions and multipliers are chosen before the centered witness.
+
+The second estimate $\int(\sum_\nu B_\nu)^2\le C M V$ in
+`hopfpack39` remains open. The spherical damping argument, the
+correction estimate and the final summation and capacity transfer
+also remain to be formalized.
+
 ## Local metric reduction, Lemma 20.8
 
 Write $T=Q^2$, $U=B_{20\sqrt n T}$ and $E=AQ^p e^{-BQ}$ for $B>0$ and
@@ -2728,7 +2827,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.16 | `lem:square34` | R:1551 | **Complete.** Both square function estimates, the fourth moment and the averaged bound for thin-annulus packets. |
 | 20.17 | `thm:damp34` | R:1667 | **Complete.** Absolute mean on every disk and the capacity gap. The second conclusion uses the stated sharp planar test. |
 | 20.18 | `lem:outer34` | R:1690 | **Complete.** Two-term directional testing on a thin annulus, including the projected correction. |
-| 20.19 | `thm:hopfdamp39` | R:1917 | Higher-dimensional first-moment bound of order `Q^(2-n) exp(-BQ)`. |
+| 20.19 | `thm:hopfdamp39` | R:1917 | **Partial.** Sampled Hopf circles, regular cap cover, overlap, half-space tails and the first packet estimate are proved. The tube square function, damping and transfer to `Q^(2-n) exp(-BQ)` remain open. |
 | 20.20 | `cor:moment34` | R:2073 | All error moments and the inverse dimension law. |
 | 20.21 | `lem:lp32` | R:2159 | A radial planar Fourier certificate whose exponent differs from `pi/sqrt(3)` by less than `10^-100`. |
 | 20.21a | `ext:width415` | R:2255 | Integer width of the degree-167 rational certificate and the improved numerical tolerance. |

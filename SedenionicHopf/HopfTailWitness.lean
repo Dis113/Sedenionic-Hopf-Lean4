@@ -64,7 +64,7 @@ theorem lift {Φ : E → ℂ} (hi : Integrable Φ)
       change (∫ x, conj (g x : ℂ) * Φ x) = _
       simp only [Complex.conj_ofReal, Complex.real_smul]
 
-variable {R r l : ℝ} {Φ : E → ℂ}
+variable {R r l : ℝ} {Φ : Source n → ℂ}
 
 /-- Hilbert-space realization of the normalized test, preserving the
 physical first moment and the Fourier energy. -/

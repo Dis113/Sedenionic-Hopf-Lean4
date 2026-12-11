@@ -63,7 +63,7 @@ private theorem absorb (k : ℕ) (hM : 0 ≤ M) (hl : 1 ≤ l) (hl' : l ≤ 2)
     nlinarith only [ht,hu,Real.sq_sqrt hu,sq_nonneg (Real.sqrt (u+4*(M+2))-1)]
   have ht₀ : 0 ≤ t := le_trans (by positivity) hs
   have hb := (div_le_iff₀ (show 0 < (k.factorial : ℝ) by positivity)).mp
-    (Real.pow_div_factorial_le_exp ht₀ k)
+    (Real.pow_div_factorial_le_exp t ht₀ k)
   rw [mul_comm] at hb
   refine (mul_le_mul_of_nonneg_right ((pow_le_pow_left₀ (by positivity) hs k).trans hb)
     (Real.exp_pos _).le).trans ?_

@@ -127,7 +127,7 @@ theorem packets (hn : 2 ≤ n) {B κ μ : ℝ} (hB : 0 < B) (hκ : 0 < κ)
   refine ⟨m,hm,?_⟩
   obtain ⟨h₀,h₁,hc,hsup,_,_,hcov,_,_⟩ := hm
   obtain ⟨hr,hr'⟩ := DampCoverNet.radius hR hl hl' (Nat.cast_nonneg j) hj'
-  have hr₀ : R/2 ≤ r := by linarith only [hr]
+  have hr₀ : R/2 ≤ r := by rw [show R/2 = (1/2)*R by ring]; exact hr
   intro d G Φ hg hi hΦ
   obtain ⟨f,a,hf,hN,hF,ha,ht,he⟩ := hq hg hi hΦ (θ := θ) (m := m)
     hr₀ hr' hθ hsep (fun i h => (hc i h).continuous.measurable) h₀ h₁

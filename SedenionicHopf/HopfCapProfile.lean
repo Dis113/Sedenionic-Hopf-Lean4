@@ -30,7 +30,7 @@ theorem smooth (R r : ℝ) (θ : E) : ContDiff ℝ ∞ (multiplier R r θ) := by
   exact ((contDiff_const.mul (h.sub contDiff_const)).smul contDiff_const).add
     (contDiff_id.sub (h.smul contDiff_const))
 
-variable {R r : ℝ} {θ ξ : E}
+variable {R r : ℝ} {θ ξ : Source n}
 
 theorem one (hR : 0 < R) (hθ : ‖θ‖ = 1) (hξ : ξ ∈ cap R r 12 θ) :
     multiplier R r θ ξ = 1 := by
@@ -132,7 +132,7 @@ theorem regular (N : ℕ) :
         (((contDiff_const.mul (contDiff_const.sub (contDiff_id.norm_sq ℝ))).mul
           contDiff_const).div_const _)))
   · intro ξ hn
-    exact support hRp hθ (fun h => hn (by simp only [h,Complex.ofReal_zero,zero_mul]))
+    exact support (r := r) (ξ := ξ) hRp hθ (fun h => hn (by simp only [h,Complex.ofReal_zero,zero_mul]))
   · intro k hk z
     let p : P := (θ,r/R,R⁻¹,t)
     have hp : ‖p‖ ≤ 2 := by

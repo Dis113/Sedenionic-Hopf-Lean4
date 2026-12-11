@@ -45,6 +45,7 @@ private theorem ambient (ht : 0 ≤ t) (x : E) (y : ι → E)
   congr 1
   ring
 
+omit [FiniteDimensional ℝ E] [Nontrivial E] in
 private theorem radial {u v : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
     (hr : 0 ≤ r) {k l : ℕ} (hkl : k < l) :
     1/2 ≤ ‖(r+(k:ℝ)) • u - (r+(l:ℝ)) • v‖ := by

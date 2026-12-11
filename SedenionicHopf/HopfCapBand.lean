@@ -60,8 +60,8 @@ private theorem close {r : ℝ} {ξ u θ : E} (hR : 0 < R)
     rw [ht'] at ht''
     rw [hx,real_inner_smul_left,mul_smul,← smul_sub,norm_smul,Real.norm_of_nonneg (norm_nonneg _)]
     refine (mul_le_mul (ha.trans hr) ht'' (by positivity) (by positivity)).trans ?_
-    field_simp
-    linarith
+    rw [mul_assoc,mul_div_cancel₀ _ hR.ne']
+    norm_num
 
 theorem band [NeZero n] {ι : Type} (hR : 1 ≤ R) (hl : 1 ≤ l) (hu : l ≤ 2)
     (hj : 0 ≤ j) (ht : j ≤ R^2/2)
