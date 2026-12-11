@@ -15,16 +15,16 @@ manuscript is directional damping in Theorem 20.17.
 
 | Local check | Scope |
 |---|---|
-| [Single-session Lean check](verification/2026-12-11-packets/manifest.json) | Lean checked the proofs of the 26 packet source files in a shared environment. The four tube modules were checked together before splitting, and the shift module in two parts. |
-| [Packet dependencies](verification/2026-12-11-packets/joint.txt) | Lean traversed all 86 declarations in the [packet audit](AuditChapter20Packet.lean) with one shared visited set. |
+| [Chapter build](verification/2026-12-11-packets/build.txt) | All 415 targets after [building the 26 new modules](verification/2026-12-11-packets/dependencies.txt) in dependency order. |
+| [Packet audit](verification/2026-12-11-packets/Packet.txt) | All 86 new declarations checked against the [audit source](AuditChapter20Packet.lean). |
 | [Source coverage](verification/2026-12-11-packets/coverage.txt) | 2,121 chapter declarations selected exactly once by 30 audits. |
+| [Joint traversal](verification/2026-12-11-packets/joint.txt) | Axiom dependencies of the entire chapter selection. |
+| [Single-session replay](verification/2026-12-11-packets/replay.txt) | The [replay script](verification/2026-12-11-packets/check_packets.py) also checks the 26 packet sources and their axiom union together. |
 | [Integer check](verification/2026-12-11-packets/gram.txt) | Independent multiplication and Gram check. |
 
-The [replay script](verification/2026-12-11-packets/check_packets.py)
-reconstructs a single Lean program from the committed source bodies and
-checks their axiom union. The separate local Lake build was stopped
-because of memory pressure. The normal GitHub Actions workflow checks compilation of the
-individual modules, the root library and the per-declaration audit logs.
+The [manifest](verification/2026-12-11-packets/manifest.json) records the
+proof commit, source and build hashes, checks and scope. GitHub Actions
+checks the root library and all repository audits separately.
 
 ## Corollary 20.15 checked on 11 December 2026
 

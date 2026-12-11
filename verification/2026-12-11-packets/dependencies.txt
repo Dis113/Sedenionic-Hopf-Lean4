@@ -1,0 +1,102 @@
+✔ [3072/3072] Built SedenionicHopf.Packet
+Build completed successfully.
+05:21:39
+PacketPacking
+✔ [3071/3071] Built SedenionicHopf.PacketPacking
+Build completed successfully.
+05:21:43
+PacketChart
+✔ [3073/3073] Built SedenionicHopf.PacketChart
+Build completed successfully.
+05:21:48
+PacketRescale
+✔ [3074/3074] Built SedenionicHopf.PacketRescale
+Build completed successfully.
+05:21:53
+PacketKernelDecay
+✔ [2528/2528] Built SedenionicHopf.PacketKernelDecay
+Build completed successfully.
+05:21:58
+PacketKernelTilt
+✔ [3073/3073] Built SedenionicHopf.PacketKernelTilt
+Build completed successfully.
+05:22:04
+PacketKernel
+✔ [3077/3077] Built SedenionicHopf.PacketKernel
+Build completed successfully.
+05:22:09
+PacketTubeLine
+✔ [2822/2822] Built SedenionicHopf.PacketTubeLine
+Build completed successfully.
+05:22:14
+PacketTubeGeometry
+✔ [3074/3074] Built SedenionicHopf.PacketTubeGeometry
+Build completed successfully.
+05:22:19
+PacketTube
+✔ [3076/3076] Built SedenionicHopf.PacketTube
+Build completed successfully.
+05:22:25
+PacketTubeOverlap
+✔ [3078/3078] Built SedenionicHopf.PacketTubeOverlap
+Build completed successfully.
+05:22:31
+PacketKernelShift
+✔ [3077/3077] Built SedenionicHopf.PacketKernelShift
+Build completed successfully.
+05:22:35
+PacketDyadic
+✔ [3079/3079] Built SedenionicHopf.PacketDyadic
+Build completed successfully.
+05:22:40
+PacketConvolution
+✔ [3073/3073] Built SedenionicHopf.PacketConvolution
+Build completed successfully.
+05:22:45
+PacketAverage
+✔ [3079/3079] Built SedenionicHopf.PacketAverage
+Build completed successfully.
+05:22:50
+PacketEndpoint
+✔ [3114/3114] Built SedenionicHopf.PacketEndpoint
+Build completed successfully.
+05:22:55
+PacketReconstruction
+✔ [3073/3073] Built SedenionicHopf.PacketReconstruction
+Build completed successfully.
+05:23:01
+PacketShift
+✔ [3126/3126] Built SedenionicHopf.PacketShift
+Build completed successfully.
+05:23:10
+PacketSquare
+✔ [3130/3130] Built SedenionicHopf.PacketSquare
+Build completed successfully.
+05:23:15
+PacketPairScalar
+✔ [3071/3071] Built SedenionicHopf.PacketPairScalar
+Build completed successfully.
+05:23:21
+PacketPairGeometry
+✔ [3075/3075] Built SedenionicHopf.PacketPairGeometry
+Build completed successfully.
+05:23:27
+PacketPairFourier
+✔ [3076/3076] Built SedenionicHopf.PacketPairFourier
+Build completed successfully.
+05:23:35
+PacketFourth
+✔ [3085/3085] Built SedenionicHopf.PacketFourth
+Build completed successfully.
+05:23:40
+PacketSector
+✔ [3073/3073] Built SedenionicHopf.PacketSector
+Build completed successfully.
+05:23:45
+PacketMoments
+✔ [3142/3142] Built SedenionicHopf.PacketMoments
+Build completed successfully.
+05:23:53
+Chapter20Packet
+✔ [3143/3143] Built SedenionicHopf.Chapter20Packet
+Build completed successfully.

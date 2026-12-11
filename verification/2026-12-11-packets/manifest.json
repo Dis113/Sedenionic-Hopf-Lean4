@@ -14,14 +14,18 @@
   "date": "2026-12-11",
   "parent": "fbdd85988027b9c784b161d36823e3d5c14f340b",
   "parent_pr": 23,
-  "scope": "Lean elaboration in a shared environment, joint dependency traversal for all new declarations, chapter source coverage and integer checks. The local modular Lake build was stopped under memory pressure. GitHub Actions handles the independent module builds, root library and individual axiom audits.",
+  "proof_commit": "9b2afb6aeea0b08120dee95111fdf5a779aa86ec",
+  "scope": "Chapter 20 build and Lemma 20.16 audit, exact chapter coverage, joint axiom traversal, and integer checks. Full repository integration runs separately in GitHub Actions.",
   "new_complete_results": [
     "20.16"
   ],
   "complete_chapter_results": 16,
   "theorem": "SedenionicHopf.Chapter20Packet.lemma_20_16",
-  "local_check": {
-    "modules": [
+  "partial_results": {},
+  "chapter_build": {
+    "module_targets": 415,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
       "Packet",
       "PacketPacking",
       "PacketChart",
@@ -49,21 +53,39 @@
       "PacketMoments",
       "Chapter20Packet"
     ],
-    "standalone_inputs": [
-      "Packet",
-      "PacketPacking"
+    "rebuilt_parent_targets": [],
+    "reused_parent_targets": 389,
+    "dependency_logs": [
+      "dependencies.txt"
     ],
-    "declarations": 86,
-    "grouping": "PacketTubeLine, PacketTubeGeometry, PacketTube and PacketTubeOverlap checked together before splitting. PacketShift checked in two parts. Explicit finite-dimensional complex import added to PacketKernelDecay after the dependency review.",
-    "audit_source": "AuditChapter20Packet.lean",
-    "union_log": "joint.txt",
-    "replay": "python3 -B verification/2026-12-11-packets/check_packets.py"
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "packet_replay": {
+    "script": "check_packets.py",
+    "script_sha256": "f8939e55e124881df509a8f8b8146330143427e03ba0375b458936fc42c4ed5c",
+    "log": "replay.txt",
+    "exit": 0
+  },
+  "audits": {
+    "AuditChapter20Packet.lean": {
+      "output": "Packet.txt",
+      "count": 86,
+      "check_axioms_exit": 0
+    }
   },
   "chapter_coverage": {
     "public_declarations": 2121,
     "modules": 415,
     "audits": 30,
     "log": "coverage.txt",
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
     "exit": 0
   },
   "repository_inventory": {
@@ -73,11 +95,15 @@
     "distinct": 2454
   },
   "source_files": 512,
-  "evidence_sha256": {
-    "check_packets.py": "f8939e55e124881df509a8f8b8146330143427e03ba0375b458936fc42c4ed5c",
+  "log_and_hash_file_sha256": {
+    "Packet.txt": "bcb1585300aaa295d50f2bfa640c7849e449b8e3946961b7f086a9b31306bd18",
+    "build.txt": "793cfe4b38b1b770c47a3c3b290519281034c0fd5257ba02bcd2dfcd650e143b",
     "coverage.txt": "2943b64b2f276fa4a37020d342fd89430aa124d0ed7ec5a40f55b38538d1edce",
+    "dependencies.txt": "1517e8425b11c97dfedeee9c8f9b67fa0ef8d3e848cac1748546814148832b6c",
     "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
-    "joint.txt": "6a08c817d7167cfbac90d6d155880fbf6a0595d0895771fe925e03e72f174283",
+    "joint.txt": "d306dbd850f16750e4a2ad5edcc47b71aeee9723d45c53dda9e7dc7782493c79",
+    "local-olean-sha256.txt": "f91f9a664a7f532730cd112f1c938fc199aec17210b5ab0664fd6223935aa331",
+    "replay.txt": "5e40742566866979c97fff9088ab2d02709a240439dfb3f5a7d0278c6ad4e5fa",
     "source-sha256.txt": "2239dca71c0b53850abcff430e1f527cd4335707e23fff579ea15138967c8847"
   }
 }
