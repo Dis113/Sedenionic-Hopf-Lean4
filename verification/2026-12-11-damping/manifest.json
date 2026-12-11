@@ -1,0 +1,101 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "a5155bb9464c6c48c77a8a0c87fabcedde6b346c",
+  "parent_pr": 25,
+  "scope": "Chapter 20 build and audit of Theorem 20.17, exact chapter coverage, joint axiom traversal, and integer checks. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [
+    "20.17"
+  ],
+  "complete_chapter_results": 18,
+  "theorem": "SedenionicHopf.Chapter20Damping.theorem_20_17",
+  "sharp_conclusion": "SedenionicHopf.Chapter20Damping.second34",
+  "sharp_input": "SedenionicHopf.Chapter20SharpRates.Test 1 1 (2 / Real.sqrt 3)",
+  "partial_results": {},
+  "chapter_build": {
+    "module_targets": 482,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "DampCoverNet",
+      "DampCoverProfile",
+      "DampCover",
+      "DampTailPacking",
+      "DampTailCount",
+      "DampTailBound",
+      "DampTail",
+      "DampPlateau",
+      "DampGaussian",
+      "DampWitness",
+      "DampPackets",
+      "DampSum",
+      "DampSumScalar",
+      "DampSumScale",
+      "Chapter20DampTransfer",
+      "DampTubes",
+      "DampSharp",
+      "DampSumCenter",
+      "DampSumLocal",
+      "Chapter20DampAbsolute",
+      "DampNormalized",
+      "DampBand",
+      "DampUniform",
+      "Chapter20Damping"
+    ],
+    "rebuilt_parent_targets": [],
+    "reused_parent_targets": 458,
+    "dependency_logs": [
+      "dependencies.txt"
+    ],
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20Damping.lean": {
+      "output": "Damping.txt",
+      "count": 54,
+      "check_axioms_exit": 0
+    }
+  },
+  "chapter_coverage": {
+    "public_declarations": 2372,
+    "modules": 482,
+    "audits": 33,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 520,
+    "audits": 54,
+    "records": 2758,
+    "distinct": 2705
+  },
+  "source_files": 582,
+  "log_and_hash_file_sha256": {
+    "Damping.txt": "55735101ce8020f7e151a01b2bd4fd845bd5bf6b97e0fcb79c386203a3c8e2d6",
+    "build.txt": "dd36366a8a5f11d1d9987858a5b5918b2957ee0564af5898fb60817da7c7baf2",
+    "coverage.txt": "733d13d90b0fbf66273f3b8302a03e9c1d9686a02fb309a1c8962abe3de6fd70",
+    "dependencies.txt": "15b687356373c2191829fd1c325cf4b20e30339eb6028684aab4d8265752d335",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "e98ece66a546ab6421decc8a46c9f9c57932130f2e851880f3dd742a54f04196",
+    "local-olean-sha256.txt": "7e3c91a625972cf164b6e367de2d30ed32955be735697606e6a3af70d41cff4a",
+    "source-sha256.txt": "628b8789534f6e0ce89b0819d62166ec62a4a9d7c9669db03f9fbe1685668453"
+  }
+}

@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Seventeen results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
+**Eighteen results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -20,9 +20,10 @@
 | Theorem 20.14 | [`Chapter20Planar.theorem_20_14`](../SedenionicHopf/Chapter20Planar.lean) | Planar bound of order $d^{3/4}e^{-B(a)d}$ for every disk of radius $d^3$ and the capacity gap. |
 | Corollary 20.15 | [`Chapter20Slicing.corollary_20_15`](../SedenionicHopf/Chapter20Slicing.lean) | Slicing bound of order $Q^{7/4-n}e^{-B(a)Q}$ on every translated ball of radius $Q^3$ and on the capacity gap. |
 | Lemma 20.16 | [`Chapter20Packet.lemma_20_16`](../SedenionicHopf/Chapter20Packet.lean) | Packet energy, square function and fourth moment on a thin planar annulus, including the averaged estimate. |
+| Theorem 20.17 | [Chapter20Damping.theorem_20_17](../SedenionicHopf/Chapter20Damping.lean) | Planar absolute mean and capacity gap. The second logarithmic term assumes the sharp planar Fourier input. |
 | Lemma 20.18 | [Chapter20Directional.lemma_20_18](../SedenionicHopf/Chapter20Directional.lean) | Two-term directional test on thin planar annuli, uniform for all $1\le p\le2$. |
 
-The other 30 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 29 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -1069,10 +1070,85 @@ $$
 $$
 
 For $\eta=0$ the proof takes $A=1$. The two terms in the directional
-estimate then vanish. Theorem 20.17 still requires constructing the
-cover on each band, verifying the packet and tail bounds for the
-centered test, summing over the bands and transferring the result to
-the capacity gap.
+estimate then vanish.
+
+## Theorem 20.17. Planar mean deficit up to logarithmic factors
+
+Let $a$ be a real planar Schwartz function with $\widehat a\ge0$,
+$\widehat a(0)>0$ and $a(x)\le0$ for $\|x\|\ge1$.
+[Chapter20Damping.theorem_20_17](../SedenionicHopf/Chapter20Damping.lean)
+gives a constant $c_a>0$ such that, for all sufficiently large $d$,
+every open disk $U$ of radius $d^3$ and every holomorphic
+$f:U\to\mathbb{CP}^{d-1}$ satisfy
+
+$$
+\frac{1}{|U|}\int_U |1-e_f| \ge
+c_a\frac{d}{(\log d)^{3/2}}e^{-B(a)d}.
+$$
+
+The [absolute mean](../SedenionicHopf/Chapter20DampAbsolute.lean)
+uses the extended nonnegative integral, which permits infinite error
+near the boundary. The declaration `absolute` gives the real integral
+version for integrable error. Neither statement assumes contractivity.
+
+### From the centered witness to the band estimate
+
+Set $\lambda=1+S^{-2}$, $r_j=\lambda\sqrt{R^2-j}$ and
+$f_j=R^{-2}\exp(\pi\lambda(R^2-j)/2)\Phi$. The proof uses the same
+integrable witness $\Phi$ on every band $0\le j\le R^2/2$.
+
+1. [DampCover.cover](../SedenionicHopf/DampCover.lean) constructs a
+   nonnegative cover from a $1/R$-separated net on the circle.
+   The [rescaled symbols](../SedenionicHopf/DampCoverProfile.lean)
+   have uniform derivative bounds through order 12 after multiplication
+   by $\exp(\pi(r_j^2-\|\xi\|^2)/(2\lambda))$.
+2. The [half-plane count](../SedenionicHopf/DampTailCount.lean) at $\xi$
+   is bounded by $K(1+\sqrt{\max(0,\|\xi\|^2-r_j^2+4(M+2))})$.
+   The Gaussian weight absorbs this factor.
+   [DampTail.outertail34](../SedenionicHopf/DampTail.lean) deduces the
+   summed directional tail bound from the global weighted mass.
+   Each cap lies in its own half-plane, giving the total packet energy bound.
+3. [DampWitness.lift](../SedenionicHopf/DampWitness.lean) gives an
+   $L^2$ representative using the square-integrable spectrum.
+   The [cutoff identity](../SedenionicHopf/DampPlateau.lean) and
+   [Plancherel comparison](../SedenionicHopf/DampPackets.lean) split the
+   packets into the terms of Lemma 20.16 and Gaussian corrections.
+   Each [correction](../SedenionicHopf/DampGaussian.lean) has squared
+   $L^2$ norm at most $S^{-2}$. There are $O(R)$ directions and
+   $R\le S^2$. The [tube estimate](../SedenionicHopf/DampTubes.lean)
+   transfers the square function bound using the mass and supremum of
+   the tube kernels.
+4. [DampUniform.bands](../SedenionicHopf/DampUniform.lean) combines
+   Lemmas 20.16 and 20.18 with these bounds. One threshold and one
+   constant work for every band, including the last. With $L=\log(2R)$
+   and $\epsilon_j=\|f_j\|_1/V$, the result is
+
+$$
+\frac{1}{V}\int_{A_j}|\widehat f_j|^2
+\le K\sqrt L\,\epsilon_j^{1/3}.
+$$
+
+[Summing the bands](../SedenionicHopf/DampSumScalar.lean) uses convergence
+of $\sum_{j\ge0}(j+1)e^{-\pi j/6}$. Cubing the estimate produces the
+factor $L^{3/2}$. The [scale comparison](../SedenionicHopf/DampSumScale.lean)
+then gives the stated power of $\log d$.
+
+### Capacity gap and the sharp planar input
+
+For contractive maps, [averaging over centers](../SedenionicHopf/Chapter20DampTransfer.lean)
+gives the same lower bound for $1-\rho_{1,d}$. The declaration `elementary`
+uses the Gaussian certificate with $B(a)=2$ and has no test hypothesis.
+
+The second conclusion `second34` assumes `Chapter20SharpRates.Test 1 1 (2 / √3)`
+from 20.1. Its existence remains open. This input gives $B(a)=\pi/\sqrt3$.
+Combining the lower bound with the hexagonal upper bound of Proposition 20.7,
+[DampSharp.second34](../SedenionicHopf/DampSharp.lean) takes $C=2$ in the
+following estimate for all sufficiently large $d$.
+
+$$
+\left|-\log(1-\rho_{1,d})-\left(\frac{\pi d}{\sqrt3}-\log d\right)\right|
+\le C\log\log d.
+$$
 
 ## Local metric reduction, Lemma 20.8
 
@@ -2650,7 +2726,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.14 | `thm:restrict33` | R:1290 | **Complete.** Planar restriction, both lift estimates, and the bound of order `d^(3/4) exp(-Bd)` on every disk and on the capacity gap. |
 | 20.15 | `cor:restrict33` | R:1489 | **Complete.** Slicing bound of order `Q^(7/4-n) exp(-BQ)` for every translated ball and the capacity gap. |
 | 20.16 | `lem:square34` | R:1551 | **Complete.** Both square function estimates, the fourth moment and the averaged bound for thin-annulus packets. |
-| 20.17 | `thm:damp34` | R:1667 | **Partial.** The optimized annular test is proved for nonnegative covers. Its application to the centered bands and the second logarithmic term remain open. |
+| 20.17 | `thm:damp34` | R:1667 | **Complete.** Absolute mean on every disk and the capacity gap. The second conclusion uses the stated sharp planar test. |
 | 20.18 | `lem:outer34` | R:1690 | **Complete.** Two-term directional testing on a thin annulus, including the projected correction. |
 | 20.19 | `thm:hopfdamp39` | R:1917 | Higher-dimensional first-moment bound of order `Q^(2-n) exp(-BQ)`. |
 | 20.20 | `cor:moment34` | R:2073 | All error moments and the inverse dimension law. |
@@ -2841,8 +2917,7 @@ supplies the sharp Fourier inputs required by 20.1.
 
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
-The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
-20.17--20.20 still requires the application of the directional estimate and the later interpolation estimates. The planar fourth moment in 20.16 and the directional testing lemma 20.18 are available. The compact-source
+The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The planar argument in 20.17 now uses the fourth moment in 20.16 and the directional estimate in 20.18. The higher-dimensional first moment in 20.19 and the interpolation estimates in 20.20 remain open. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,
 including the polarized kernel, frame freezing, connection restoration,
 and dimension law. The elementary certificate and finite-radius

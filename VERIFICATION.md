@@ -2,7 +2,30 @@
 
 ## Current status
 
-**Seventeen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16 and 20.18. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 30 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+**Eighteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17 and 20.18. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 29 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+
+## Theorem 20.17 checked on 11 December 2026
+
+[Chapter20Damping.theorem_20_17](SedenionicHopf/Chapter20Damping.lean)
+bounds the absolute mean error on every open disk of radius $d^3$,
+including maps with infinite total error. The same module proves a
+real integral version, a capacity gap estimate for each admissible test
+and the unconditional Gaussian specialization. The second conclusion
+`second34` uses the sharp planar Fourier test of 20.1 as an explicit
+hypothesis. Its existence remains open.
+
+| Local check | Scope |
+|---|---|
+| [Chapter build](verification/2026-12-11-damping/build.txt) | All 482 targets after building the [24 new modules](verification/2026-12-11-damping/dependencies.txt) in dependency order. |
+| [Theorem 20.17 audit](verification/2026-12-11-damping/Damping.txt) | 54 declarations checked against [AuditChapter20Damping.lean](AuditChapter20Damping.lean). |
+| [Source coverage](verification/2026-12-11-damping/coverage.txt) | All 2,372 public declarations selected exactly once by 33 chapter audits. |
+| [Joint traversal](verification/2026-12-11-damping/joint.txt) | The only axioms are `propext`, `Quot.sound` and `Classical.choice`. |
+| [Integer check](verification/2026-12-11-damping/gram.txt) | Independent multiplication and Gram check. |
+
+The [manifest](verification/2026-12-11-damping/manifest.json) records
+the parent, toolchain, source and build hashes, and verification logs.
+GitHub Actions runs the full library build and the 54 repository audits
+separately.
 
 ## Lemma 20.18 and the annular test checked on 11 December 2026
 
@@ -10,8 +33,7 @@
 proves the two-term inequality on the full interval $1\le p\le2$.
 [Chapter20DampedTest.annular](SedenionicHopf/Chapter20DampedTest.lean)
 specializes it to nonnegative covers and optimizes the threshold at $p=1$.
-The remaining applications to the actual centered bands in 20.17 are
-listed in the [chapter map](docs/CHAPTER20_FORMALIZATION.md).
+The [chapter map](docs/CHAPTER20_FORMALIZATION.md) explains how 20.17 applies this result to the centered bands.
 
 | Local check | Scope |
 |---|---|
@@ -1138,7 +1160,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 31 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, directional damping in 20.17, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
+- The 29 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the higher-dimensional estimate in 20.19, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

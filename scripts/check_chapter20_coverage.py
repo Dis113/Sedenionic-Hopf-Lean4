@@ -15,6 +15,16 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Damping.lean": [
+        "DampCoverNet", "DampCoverProfile", "DampCover",
+        "DampTailPacking", "DampTailCount", "DampTailBound",
+        "DampTail", "DampPlateau", "DampGaussian",
+        "DampWitness", "DampPackets", "DampSum",
+        "DampSumScalar", "DampSumScale", "Chapter20DampTransfer",
+        "DampTubes", "DampSharp", "DampSumCenter",
+        "DampSumLocal", "Chapter20DampAbsolute", "DampNormalized",
+        "DampBand", "DampUniform", "Chapter20Damping",
+    ],
     "AuditChapter20Directional.lean": [
         "OuterProjectionFourier", "OuterProjectionConj", "OuterProjection",
         "OuterProjectionIntegral", "OuterCapModulation", "OuterProjectionSupport",
