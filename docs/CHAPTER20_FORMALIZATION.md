@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Fifteen results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
+**Sixteen results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -19,8 +19,9 @@
 | Theorem 20.13 | [`Chapter20Mean.theorem_20_13`](../SedenionicHopf/Chapter20Mean.lean) | A first-moment lower bound on every ball of radius $Q^3$ and on the capacity gap, with a common constant for all sufficiently large target dimensions. |
 | Theorem 20.14 | [`Chapter20Planar.theorem_20_14`](../SedenionicHopf/Chapter20Planar.lean) | Planar bound of order $d^{3/4}e^{-B(a)d}$ for every disk of radius $d^3$ and the capacity gap. |
 | Corollary 20.15 | [`Chapter20Slicing.corollary_20_15`](../SedenionicHopf/Chapter20Slicing.lean) | Slicing bound of order $Q^{7/4-n}e^{-B(a)Q}$ on every translated ball of radius $Q^3$ and on the capacity gap. |
+| Lemma 20.16 | [`Chapter20Packet.lemma_20_16`](../SedenionicHopf/Chapter20Packet.lean) | Packet energy, square function and fourth moment on a thin planar annulus, including the averaged estimate. |
 
-The other 32 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 31 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -908,6 +909,75 @@ $$
 Since $R^2=\mu Q+1$, [comparison with the physical bound](../SedenionicHopf/SliceScale.lean)
 gives the power $3/4-(n-1)=7/4-n$. Translation and averaging
 then give both assertions with the same constant.
+
+## Lemma 20.16. Fourth moment of a thin annulus
+
+[Chapter20Packet.lemma_20_16](../SedenionicHopf/Chapter20Packet.lean)
+works in one complex dimension. Fix a positive lower radial ratio $\delta$,
+a chord separation constant $c>0$ and a bound $H>0$. The estimate is
+uniform for $1\le R$, $R^2\le HQ$ and $1+4M\le \delta R\le r\le 2R$. Here $M$ is the half
+width of the fixed frequency square. In particular these size conditions
+hold eventually at the scales in the manuscript, with $H$ and $\delta$ chosen
+from the comparison constants.
+
+Let $G$ be a nonvanishing holomorphic lift on the ball of radius $Q^2$,
+with absolute potential error bounded by $C_0 Q^p e^{-\beta Q}$ for
+$\beta>0$. For all sufficiently large $Q$, write $S=\kappa Q^{3/2}$,
+$V=S^2/2$, $\lambda=1+S^{-2}$ and let $D$ be the deconvolved transform
+of its weighted trace density. A packet is $u_i=\mathcal F^{-1}(m_i D)$.
+[The multiplier condition](../SedenionicHopf/Packet.lean) bounds the
+operator norms of the real Fréchet derivatives of orders zero through
+twelve after the change of variables
+$(u,v)\mapsto (r+u/R)\theta_i+vJ\theta_i$. The cap condition on the two inner products
+is the support condition in these coordinates. For unit vectors the chord
+length equals $2\sin(\alpha/2)$, comparable to angular distance on $[0,\pi]$.
+The Lean statement uses $\lVert \theta_i-\theta_j\rVert\ge c/R$ directly.
+It follows that the centers $r\theta_i$ are separated by at least $\delta c$.
+
+With $v_i=|u_i|^2$, the conclusions include integrability and
+
+$$
+\int\sum_i v_i\le CV,\qquad
+\int\Big(\sum_i v_i\Big)^2\le CV\log(2R),\qquad
+\int\Big|\sum_i u_i\Big|^4\le CV\log(2R).
+$$
+
+The middle estimate also holds for $g_i\ast v_i$ in place of $v_i$ whenever
+$g_i$ is measurable and $0\le g_i\le B P_i$, with
+$P_i(x)=R^{-1}(1+|x\cdot \theta_i|/R+|x\cdot J\theta_i|)^{-12}$. The constant can depend on
+$B$ and the fixed bounds on scales, separation, lift error and multipliers.
+It is independent of the target dimension, the finite family and $Q$. Taking every $g_i$ to be zero recovers the three unaveraged bounds.
+The proof has four parts.
+
+1. The [finite-scale theorem](../SedenionicHopf/Chapter20Packet.lean)
+   assumes the operator estimate on balls of radius $5R$. The uniform
+   theorem obtains it from [Chapter20Patch.uniform](../SedenionicHopf/Chapter20Patch.lean).
+   For $h_i=-(r/\lambda)J\theta_i$, [endpoint34](../SedenionicHopf/PacketEndpoint.lean)
+   sums the trace overlaps of $z$ and $z-h$ over the unit balls around
+   $h_i$. Separation gives bounded multiplicity. The resulting endpoint
+   functions $a_i$ satisfy $\sum_i a_i(z)\le L e^{-\pi\lVert z\rVert^2/S^2}$.
+2. [The inverse kernel estimate](../SedenionicHopf/PacketKernel.lean)
+   combines the Jacobian $R^{-1}$ with integration by parts in the
+   rescaled coordinates. [Reconstruction](../SedenionicHopf/PacketReconstruction.lean)
+   cancels the growing Gaussian factor against the correlation transform.
+   Weighted Cauchy–Schwarz and integration in $h$ yield
+   [shift34](../SedenionicHopf/PacketShift.lean),
+   $v_i(x)\le C(P_i\ast a_i)(x+h_i/2)$. The
+   [same-direction convolution](../SedenionicHopf/PacketKernelShift.lean)
+   gives the [averaged version](../SedenionicHopf/PacketAverage.lean).
+3. Inside a sector of chord diameter one,
+   [intersect34](../SedenionicHopf/PacketTubeOverlap.lean) includes the
+   relative shift $h_i/2-h_j/2$. At transverse width
+   $2^k\le 1+R|\theta_j\cdot J\theta_i|\le 2^{k+1}$ the majorant depends only on $i,k$ and
+   has bounded integral. [Summing the widths](../SedenionicHopf/PacketDyadic.lean)
+   costs $O(\log(2R))$. [Testing against the endpoint functions](../SedenionicHopf/PacketSquare.lean)
+   costs one factor of $V$.
+4. The [geometry of a pair sum](../SedenionicHopf/PacketPairGeometry.lean)
+   puts either summand in one of two disks of bounded radius. Packing and
+   [Plancherel on the square](../SedenionicHopf/PacketFourth.lean) control
+   the fourth moment. A [finite partition of the circle](../SedenionicHopf/PacketSector.lean)
+   combines the sectors, and [PacketMoments](../SedenionicHopf/PacketMoments.lean)
+   keeps one constant for all three moments.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -2484,7 +2554,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.13 | `thm:mean33` | R:1175 | **Complete.** First-moment lower bound of order `Q^(3/2-n) exp(-BQ)` on every translated ball and on the capacity gap. |
 | 20.14 | `thm:restrict33` | R:1290 | **Complete.** Planar restriction, both lift estimates, and the bound of order `d^(3/4) exp(-Bd)` on every disk and on the capacity gap. |
 | 20.15 | `cor:restrict33` | R:1489 | **Complete.** Slicing bound of order `Q^(7/4-n) exp(-BQ)` for every translated ball and the capacity gap. |
-| 20.16 | `lem:square34` | R:1551 | Fourth-moment estimates for frequency packets on a thin annulus. |
+| 20.16 | `lem:square34` | R:1551 | **Complete.** Both square function estimates, the fourth moment and the averaged bound for thin-annulus packets. |
 | 20.17 | `thm:damp34` | R:1667 | Planar first-moment bound up to logarithmic factors and the second logarithmic term. |
 | 20.18 | `lem:outer34` | R:1690 | Directional testing and damping on a thin annulus. |
 | 20.19 | `thm:hopfdamp39` | R:1917 | Higher-dimensional first-moment bound of order `Q^(2-n) exp(-BQ)`. |
@@ -2529,7 +2599,8 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.13 | The common lift uses 20.8, 20.9, 20.10 and the window derivatives from 20.11. The patch bounds use polarization from 20.4. The two weighted estimates give the uniform inverse Fourier bound. Pairing with the localized trace and averaging give both conclusions. |
 | 20.14 | The centered first-moment witness, planar Fourier restriction, the shifted correlation identity and the integrated overlap bound. |
 | 20.15 | Planar grid restriction, affine slicing, Gaussian window estimates and the common first-moment lift. |
-| 20.16--20.20 | Angular packet geometry, fourth moments, directional damping and Lp estimates. Theorem 20.17 uses Lemma 20.18. |
+| 20.16 | The Gaussian correlation identity, the patch estimate, angular packet geometry and Plancherel for products. |
+| 20.17--20.20 | Directional damping and Lp estimates using the packet moments. Theorem 20.17 uses Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
 | 20.23--20.25 | Actual theta systems and their Weyl coefficient expansion; optimization over torus modulus and Gram matrix; compactness, strict minimization, and stability. |
@@ -2676,8 +2747,7 @@ supplies the sharp Fourier inputs required by 20.1.
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
-20.16--20.20 still requires packet and damping estimates
-and their combination with the proved Gaussian correlation lemma. The compact-source
+20.17--20.20 still requires directional damping and the later interpolation estimates. The planar fourth moment in 20.16 is available. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,
 including the polarized kernel, frame freezing, connection restoration,
 and dimension law. The elementary certificate and finite-radius

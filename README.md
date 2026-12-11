@@ -2,11 +2,11 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8, 20.9 and 20.10, Theorems 20.2, 20.5, 20.11, 20.13 and 20.14, Propositions 20.6 and 20.7, and Corollaries 20.9a, 20.12 and 20.15** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8, 20.9, 20.10 and 20.16, Theorems 20.2, 20.5, 20.11, 20.13 and 20.14, Propositions 20.6 and 20.7, and Corollaries 20.9a, 20.12 and 20.15** of version 4.15. They connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
 
 The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Fifteen of the 47 are proved under their stated hypotheses.** The two-sided estimate in 20.2 and the concentration estimate in 20.12 use sharp radial Fourier tests. All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **2,368 distinct declarations in 427 source modules** with **2,421 records in 50 audits**. The Chapter 20 audits select **2,035 public declarations in 389 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-slicing/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **2,454 distinct declarations in 453 source modules** with **2,507 records in 51 audits**. The Chapter 20 audits select **2,121 public declarations in 415 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-packets/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -304,6 +304,25 @@ uses a finite family of complex lines. Averaging over their translates
 costs $R^{2n-2}$ on the planar L¹ term. The exterior term stays uniform
 in $R$. [Summing the bands](SedenionicHopf/SliceSum.lean) then gives the
 claimed power of $Q$.
+
+## Lemma 20.16 and the fourth moment of a thin annulus
+
+[The packet estimates](SedenionicHopf/Chapter20Packet.lean) hold uniformly
+in the plane for smooth multipliers on caps of radial width $O(1/R)$
+and bounded transverse width. Write $u_i=\mathcal F^{-1}(m_iD)$,
+$V=S^2/2$ and $v_i=|u_i|^2$. For directions separated by at least
+$c/R$ in chord length the estimates give
+
+$$
+\int\sum_i v_i\le CV,\qquad
+\int\left(\sum_i v_i\right)^2\le CV\log(2R),\qquad
+\int\left|\sum_i u_i\right|^4\le CV\log(2R).
+$$
+
+The middle estimate also holds after [averaging each energy](SedenionicHopf/PacketAverage.lean)
+against a nonnegative kernel dominated by a constant times its tube.
+The [proof guide](docs/CHAPTER20_FORMALIZATION.md) describes the displaced
+endpoints, angular summation and Fourier support argument.
 
 ## Periodic competitors and sharp rates
 
@@ -760,4 +779,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the fourth-moment estimates of 20.16. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the directional damping argument of 20.17. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
