@@ -15,6 +15,14 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20HopfDirections.lean": [
+        "HopfPacking", "HopfNetBase", "HopfNet",
+        "HopfDirections", "HopfCapChart", "HopfCapBand",
+        "HopfCapProfile", "HopfCap", "HopfTailCount",
+        "HopfTailBound", "HopfTail", "HopfTailWitness",
+        "HopfTailCentered", "HopfOverlap", "HopfPairing",
+        "Chapter20HopfDirections",
+    ],
     "AuditChapter20Damping.lean": [
         "DampCoverNet", "DampCoverProfile", "DampCover",
         "DampTailPacking", "DampTailCount", "DampTailBound",

@@ -75,3 +75,4 @@ import SedenionicHopf.Chapter20Packet
 import SedenionicHopf.Chapter20Directional
 import SedenionicHopf.Chapter20DampedTest
 import SedenionicHopf.Chapter20Damping
+import SedenionicHopf.Chapter20HopfDirections
