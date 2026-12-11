@@ -415,6 +415,63 @@ sequence of lifts for a family of maps indexed by positive target
 dimensions. The band mass tends to one for every sequence of widths
 with $\eta^2/(\delta+Q^{-1})\to\infty$.
 
+## First-moment estimates in Theorem 20.13
+
+Let $T=Q^2$, $S=\kappa Q^{3/2}$, $V=(S^2/2)^n$ and $B<\pi/(32\kappa^2)$.
+The [fixed multiplier](../SedenionicHopf/MeanCutoff.lean) $m$ is smooth,
+radial and nonnegative. It equals one for $0.65\le |x|\le 1.1$ and its
+closed support lies inside $0.6<|x|<1.3$.
+For the Bargmann trace $b$ and the Gaussian $W$ define
+
+$$
+\widehat\Phi(\xi)=R^2m(\xi/R)\bigl(\widehat b(\xi)-\widehat W(\xi)\bigr).
+$$
+
+[Chapter20MeanWindow.smoothL133](../SedenionicHopf/Chapter20MeanWindow.lean)
+produces an integrable $\Phi$ with this pointwise Fourier transform.
+For $R^2=\mu Q+1$ and a controlled lift of a contractive map it gives
+
+$$
+\int |\Phi| \le A \int_{B_T} W(1-e_f) + D Q^{-j}e^{-BQ}.
+$$
+
+The constants $A,D$ are chosen before $j$. Only the threshold depends
+on the order of saving. The theorem `uniform` allows $1\le R^2\le H Q$
+for any fixed $H$ and uses $|1-e_f|$ without contractivity when the
+controlled lift and weighted integrability are available.
+
+The proof keeps an [integrable witness](../SedenionicHopf/MeanNorm.lean)
+for each prescribed Fourier transform. [Convolution and dilation](../SedenionicHopf/MeanKernel.lean)
+give uniform bounds for the inverse kernels of the rescaled symbols.
+The [trace identity](../SedenionicHopf/MeanSymbol.lean) retains the
+complex coefficients of every derivative. The [localized recursion](../SedenionicHopf/MeanFrequency.lean)
+therefore uses a fixed family of smooth multipliers at every step.
+Each step differentiates the window at least once, gaining $Q^{-1}$.
+The [iteration](../SedenionicHopf/MeanIteration.lean) uses the same
+finite descent as the proof of 20.11. The [terminal bound](../SedenionicHopf/MeanRemainder.lean)
+absorbs the volume growth and the polynomial error of the lift.
+One extra power in `linear33` covers the factor $R^2$ on the remainder.
+
+For an admissible Fourier test $a$ let $B=B(a)$ and $\mu=2B/\pi$.
+[MeanShell.dimension](../SedenionicHopf/MeanShell.lean) proves
+
+$$
+\int_{R^2/2\le s\le R^2}(R^2-s)\,|D(\xi)|^2\,d\xi \ge cV,
+\qquad s=|\xi|^2/(1+S^{-2})^2.
+$$
+
+Here $D(\xi)$ is the deconvolved trace. Projecting each nonzero point
+of the unit ball onto its ray's intersection with the unit sphere
+bounds the positive part of the test by a constant times $1-|x|^2$.
+This applies to nonradial tests as well.
+
+[Chapter20FirstMoment.centered](../SedenionicHopf/Chapter20FirstMoment.lean)
+combines the two estimates for the same center and lift of the
+original map on $B_{Q^3}$. The hypothesis is that its mean deficit is
+at most $Q^{3/2-n}e^{-BQ}$. The proof still needs the patch bounds
+`patch33`, the inverse Fourier bound `dual33`, the pairing and transfer
+to the global capacity. Theorem 20.13 remains open.
+
 ## Local metric reduction, Lemma 20.8
 
 Write $T=Q^2$, $U=B_{20\sqrt n T}$ and $E=AQ^p e^{-BQ}$ for $B>0$ and
@@ -1987,7 +2044,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.10 | `lem:shell33` | R:950 | **Complete.** The actual radial shell bound and the application to all three inputs of 20.8. |
 | 20.11 | `thm:slope33` | R:1036 | **Complete.** The local bound holds on every radius-Q³ ball. The global lower limit has the same sharp slope coefficient. |
 | 20.12 | `cor:concentrate33` | R:1131 | **Complete.** Quantitative spectral concentration and the shrinking-band limit, with the Fourier hypotheses of 20.2. |
-| 20.13 | `thm:mean33` | R:1175 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. |
+| 20.13 | `thm:mean33` | R:1175 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. The centered L¹ estimate and the shell moment are proved. The patch and inverse Fourier bounds, pairing and global transfer remain open. |
 | 20.14 | `thm:restrict33` | R:1290 | Intermediate planar bound of order `d^(3/4) exp(-Bd)`. |
 | 20.15 | `cor:restrict33` | R:1489 | Higher-dimensional slicing bound of order `Q^(7/4-n) exp(-BQ)`. |
 | 20.16 | `lem:square34` | R:1551 | Fourth-moment estimates for frequency packets on a thin annulus. |
@@ -2032,7 +2089,8 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
 | 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
 | 20.8--20.11 | Proved, including Gaussian localization, the commutator estimate and global averaging. |
-| 20.13--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
+| 20.13 | The common lift uses 20.8, 20.9, 20.10 and the window derivatives from 20.11. The dual estimate needs local overlap control. |
+| 20.14--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
 | 20.23--20.25 | Actual theta systems and their Weyl coefficient expansion; optimization over torus modulus and Gram matrix; compactness, strict minimization, and stability. |
@@ -2179,7 +2237,7 @@ supplies the sharp Fourier inputs required by 20.1.
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
-20.13--20.20 still requires the first-moment, restriction,
+20.13--20.20 still requires the dual estimate for the first moment, restriction,
 packet, and damping estimates, and their combination with the proved
 Gaussian correlation lemma. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,

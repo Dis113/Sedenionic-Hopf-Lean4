@@ -34,6 +34,7 @@ import SedenionicHopf.Chapter20Slope
 
 #print axioms SedenionicHopf.WindowIteration.cost
 #print axioms SedenionicHopf.WindowIteration.cost_nonneg
+#print axioms SedenionicHopf.WindowIteration.iterateWith
 #print axioms SedenionicHopf.WindowIteration.iterate
 
 #print axioms SedenionicHopf.WindowCommutator.iterate

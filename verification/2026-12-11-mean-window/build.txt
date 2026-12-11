@@ -1,0 +1,6 @@
+✔ [3270/3274] Built SedenionicHopf.MeanFrequency
+✔ [3271/3274] Built SedenionicHopf.MeanStep
+✔ [3272/3274] Built SedenionicHopf.MeanIteration
+✔ [3273/3274] Built SedenionicHopf.Chapter20MeanWindow
+✔ [3274/3274] Built SedenionicHopf.Chapter20FirstMoment
+Build completed successfully.

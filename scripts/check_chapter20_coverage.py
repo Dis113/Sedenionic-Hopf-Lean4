@@ -15,6 +15,12 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20FirstMoment.lean": [
+        "MeanNorm", "MeanAlgebra", "MeanKernel", "MeanCutoff", "MeanSymbol",
+        "MeanPhysical", "MeanCenter", "MeanShell", "MeanMultiplier", "MeanFrequency",
+        "MeanStep", "MeanIteration", "MeanRemainder", "Chapter20MeanWindow",
+        "Chapter20FirstMoment",
+    ],
     "AuditChapter20Quadratic.lean": [
         "QuadraticRemainder", "QuadraticTail", "QuadraticDirectional",
         "QuadraticMatrix", "QuadraticModes", "QuadraticModeCost",

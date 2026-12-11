@@ -4,6 +4,43 @@
 
 **Twelve of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11 and 20.12. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 35 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
 
+## First-moment estimates checked on 11 December 2026
+
+The [local record](verification/2026-12-11-mean-window/manifest.json)
+extends [PR 17](https://github.com/Dis113/Sedenionic-Hopf-Lean4/pull/17)
+at [c4a1a239](https://github.com/Dis113/Sedenionic-Hopf-Lean4/commit/c4a1a23996de7729d8711678fc6a25181a18fa6a).
+GitHub Actions checks the full library separately.
+
+[Chapter20MeanWindow.smoothL133](SedenionicHopf/Chapter20MeanWindow.lean)
+proves the filtered L¹ estimate with arbitrary polynomial savings.
+[Chapter20FirstMoment.centered](SedenionicHopf/Chapter20FirstMoment.lean)
+gives both this estimate and the spectral moment lower bound for the
+same lift. Theorem 20.13 still needs the patch and dual estimates,
+the pairing and the global transfer.
+
+| Local check | Scope |
+|---|---|
+| [Dependency build](verification/2026-12-11-mean-window/prebuild.txt), [kernel build](verification/2026-12-11-mean-window/kernels.txt) and [chapter build](verification/2026-12-11-mean-window/build.txt) | All 289 chapter targets including 15 new modules. |
+| [First moment](verification/2026-12-11-mean-window/FirstMoment.txt) | 57 new public declarations. |
+| [Window derivative audit](verification/2026-12-11-mean-window/WindowDerivative.txt) | 55 declarations including the shared finite descent. |
+| [Source coverage](verification/2026-12-11-mean-window/coverage.txt) | All 1,792 public chapter declarations selected exactly once across 24 audits. |
+| [Joint axiom check](verification/2026-12-11-mean-window/joint.txt) | Only `propext`, `Classical.choice` and `Quot.sound`. |
+| [Integer multiplication and Gram checks](verification/2026-12-11-mean-window/gram.txt) | Passed. |
+
+To repeat the chapter checks with the pinned dependencies, run
+
+```bash
+set -e
+lake build $(python3 -B -c 'import scripts.check_chapter20_coverage as c; print(*(f"SedenionicHopf.{m}" for ms in c.GROUPS.values() for m in ms))')
+python3 scripts/check_chapter20_coverage.py
+python3 verification/2026-12-10-local/check_joint.py
+for name in FirstMoment WindowDerivative; do
+  lake env lean "AuditChapter20$name.lean" > "$name.log"
+  python3 scripts/check_axioms.py --source "AuditChapter20$name.lean" "$name.log"
+done
+python3 scripts/check_multiplication_gram.py
+```
+
 ## Theorem 20.2 checked on 11 December 2026
 
 The [verification record](verification/2026-12-11-quadratic/manifest.json)
@@ -30,20 +67,6 @@ counts 196560 vectors in the same shell used for 20.2 and 20.12.
 | [Source coverage](verification/2026-12-11-quadratic/coverage.txt) | All 1,734 public chapter declarations selected exactly once across 23 audits. |
 | [Joint axiom check](verification/2026-12-11-quadratic/joint.txt) | Only `propext`, `Classical.choice` and `Quot.sound`. |
 | [Integer multiplication and Gram checks](verification/2026-12-11-quadratic/gram.txt) | Passed. |
-
-To repeat the chapter checks with the pinned dependencies, run
-
-```bash
-set -e
-lake build $(python3 -B -c 'import scripts.check_chapter20_coverage as c; print(*(f"SedenionicHopf.{m}" for ms in c.GROUPS.values() for m in ms))')
-python3 scripts/check_chapter20_coverage.py
-python3 verification/2026-12-10-local/check_joint.py
-for name in Quadratic LeechShell Kissing; do
-  lake env lean "AuditChapter20$name.lean" > "$name.log"
-  python3 scripts/check_axioms.py --source "AuditChapter20$name.lean" "$name.log"
-done
-python3 scripts/check_multiplication_gram.py
-```
 
 ## Corollary 20.12 and the lower bound in 20.2 checked on 11 December 2026
 
@@ -837,7 +860,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-The 44 audit sources cover 2,067 distinct selections across the 312-module project. The complete workflow remains the integration gate for each published commit.
+The 45 audit sources cover 2,125 distinct selections across the 327-module project. The complete workflow remains the integration gate for each published commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
@@ -863,7 +886,7 @@ The verification script performs these gates:
 4. Reject `sorryAx` and admitted-proof warnings in the build log.
 5. Run `CoreAudit.lean` and every `Audit*.lean`. For each log, `scripts/check_axioms.py --source` requires exactly the declaration names and repetition counts requested by that audit source. Empty, incomplete, extra, or unexpected-axiom audit results fail the check.
 6. Require every audited axiom dependency to be one of `propext`, `Classical.choice`, or `Quot.sound`.
-7. Check all 23 Chapter 20 audits for exhaustive coverage of the 1,734 public declarations in 274 modules, including the complex structure and window interfaces, with no admission or additional-axiom commands.
+7. Check all 24 Chapter 20 audits for exhaustive coverage of the 1,792 public declarations in 289 modules, including the complex structure and window interfaces, with no admission or additional-axiom commands.
 8. Recheck the source hashes so concurrent source changes invalidate the run.
 
 CI uses this same script with a 180-minute job allowance for the initial full build. It checks that dependency updating leaves the tracked manifest unchanged, and caches only the project build directory `.lake/build` under keys containing the toolchain, manifest, and commit. A cache restore does not skip normal Lake rebuilding or any audit. Diagnostics are uploaded on success or failure. Newer runs on the same ref cancel obsolete in-progress runs.
@@ -890,7 +913,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 35 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, moment and optimization arguments, and compact-source dependencies on Chapter 19.
+- The 35 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the remaining estimates in 20.13, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.
