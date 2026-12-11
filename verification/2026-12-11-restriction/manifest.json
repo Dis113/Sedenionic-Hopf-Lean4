@@ -1,0 +1,117 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "547b890a290b863e43a20928d0ba0c6b1dcd3e00",
+  "parent_pr": 20,
+  "scope": "Chapter 20 build and planar restriction audit, exact chapter coverage, joint axiom traversal, and integer checks. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [],
+  "complete_chapter_results": 13,
+  "theorem": "SedenionicHopf.Chapter20Restriction.restrict33",
+  "partial_results": {
+    "20.14": {
+      "proved": [
+        "restrict33",
+        "capaverage33",
+        "need33"
+      ],
+      "conditional_transfer": "SedenionicHopf.Chapter20RestrictionTransfer.of_cap_and_mass",
+      "remaining": [
+        "LocalCap",
+        "GlobalMass"
+      ]
+    }
+  },
+  "chapter_build": {
+    "module_targets": 352,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "MeanEnvelope",
+      "RestrictProjection",
+      "RestrictSpan",
+      "RestrictShift",
+      "RestrictOrder",
+      "RestrictList",
+      "RestrictArc",
+      "RestrictCover",
+      "RestrictAverage",
+      "RestrictGrid",
+      "RestrictIntegral",
+      "RestrictModulation",
+      "RestrictPlane",
+      "Chapter20Restriction",
+      "RestrictGaussian",
+      "RestrictGaussianAverage",
+      "RestrictPhysical",
+      "RestrictEnergy",
+      "RestrictRetention",
+      "RestrictTail",
+      "RestrictBands",
+      "RestrictInterpolation",
+      "RestrictNormalization",
+      "Chapter20Band",
+      "RestrictPartition",
+      "RestrictMoment",
+      "RestrictWindow",
+      "RestrictSum",
+      "Chapter20Need",
+      "RestrictScale",
+      "Chapter20RestrictionTransfer"
+    ],
+    "rebuilt_parent_targets": [
+      "Chapter20FirstMoment",
+      "Chapter20Mean"
+    ],
+    "reused_parent_targets": 319,
+    "dependency_logs": [],
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20Restriction.lean": {
+      "output": "Restriction.txt",
+      "count": 72,
+      "check_axioms_exit": 0
+    }
+  },
+  "chapter_coverage": {
+    "public_declarations": 1966,
+    "modules": 352,
+    "audits": 27,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 390,
+    "audits": 48,
+    "records": 2352,
+    "distinct": 2299
+  },
+  "source_files": 446,
+  "log_and_hash_file_sha256": {
+    "Restriction.txt": "2fa7ce4fbebd03206ec4225253b269cc585e086329d22a9178b3dd7f299ecec6",
+    "build.txt": "9fa7f87150a65c5f7728e6d8d116c3021fc76a74e9aac627abcdd8f1cf3a98fc",
+    "coverage.txt": "8519121e50a9caa413cdaa3d0595a73acc76e0a40af50023a099725553ad536d",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "d53d20bddde26e3c28410be0602f7655c00f703351c8cd3fc48fc74398b845fa",
+    "local-olean-sha256.txt": "7664d90e39e5b9e0473dcea688ab7e59e6c22470efb561c20ac1d5ee45fb4ff5",
+    "source-sha256.txt": "0c9802793d21a6ff91017879423f72ae423d4e02aee2f99d4376ded5c8aa691b"
+  }
+}
