@@ -1,0 +1,5 @@
+'SedenionicHopf.SphereSumScalar.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SphereSum.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.SphereTransfer.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20HopfDamping.theorem_20_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20HopfDamping.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]

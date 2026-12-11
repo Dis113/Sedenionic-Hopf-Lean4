@@ -78,3 +78,6 @@ import SedenionicHopf.Chapter20Damping
 import SedenionicHopf.Chapter20HopfDirections
 import SedenionicHopf.Chapter20ShiftedTubes
 import SedenionicHopf.Chapter20SphereTree
+import SedenionicHopf.Chapter20SphereDamping
+import SedenionicHopf.Chapter20SphereAnnulus
+import SedenionicHopf.Chapter20HopfDamping

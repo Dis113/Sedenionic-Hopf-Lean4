@@ -2,14 +2,40 @@
 
 ## Current status
 
-**Eighteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17 and 20.18. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 29 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+**Nineteen of the 47 results in the Chapter 20 map have Lean proofs under their stated hypotheses.** The numbering follows version 4.15 and the proof of Theorem 20.19 follows version 4.17. These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17, 20.18 and 20.19. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 28 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+
+## Theorem 20.19, version 4.17, 11 December 2026
+
+[Chapter20HopfDamping.theorem_20_19](SedenionicHopf/Chapter20HopfDamping.lean)
+establishes (20.43) for $n\ge2$. It gives the same positive constant
+for every admissible map on every ball of radius $Q^3$ and for the
+capacity gap. The test assumptions are Fourier nonnegativity, positivity
+of the Fourier transform at zero, reality and the exterior sign.
+The declaration `elementary` instantiates the theorem with the Gaussian
+certificate.
+
+The [local manifest](verification/2026-12-11-hopf-damping/manifest.json)
+records the sources, pinned revisions, object hashes and reports. The
+final theorem has 444 project modules in its import closure. All 30 new
+modules compiled with their original imports under Lean 4.19.0 with
+warnings treated as errors. The three audits below cover 113 new public
+declarations. Their only axioms are `propext`, `Classical.choice` and
+`Quot.sound`. GitHub Actions checks the complete repository separately.
+
+| Local report | Scope |
+|---|---|
+| [Damped pairing](verification/2026-12-11-hopf-damping/Chapter20SphereDamping.txt) | 83 declarations in 16 modules, including spectral localization at $r-26/R$. |
+| [Annular bound](verification/2026-12-11-hopf-damping/Chapter20SphereAnnulus.txt) | 25 declarations in 10 modules, including transverse contraction and the zero-mass case. |
+| [Final transfer](verification/2026-12-11-hopf-damping/Chapter20HopfDamping.txt) | 5 declarations in 4 modules, including the theorem and the Gaussian specialization. |
+| [Chapter coverage](verification/2026-12-11-hopf-damping/coverage.txt) | 2,687 public declarations in 565 modules, selected exactly once by 39 audits. |
+| [Integer calculations](verification/2026-12-11-hopf-damping/gram.txt) | 4,096 left-action entries and 34,816 Gram entries. |
 
 ## Spherical tree in Theorem 20.19, version 4.17, 11 December 2026
 
 [Chapter20SphereTree](SedenionicHopf/Chapter20SphereTree.lean) proves
 both level estimates, the dyadic weight sum and a pointwise damped
-telescope for a sampled family. The pairing integrated in the translation
-parameter and the removal of damping remain open.
+telescope for a sampled family. The integrated pairing and the removal
+of damping were completed in the subsequent proof of Theorem 20.19.
 
 The [focused local check](verification/2026-12-11-sphere-tree/manifest.json)
 used Lean 4.19.0 with warnings treated as errors. Two new modules compiled
@@ -1224,7 +1250,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 29 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the higher-dimensional estimate in 20.19, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
+- The 28 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the interpolation estimate in 20.20, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.
