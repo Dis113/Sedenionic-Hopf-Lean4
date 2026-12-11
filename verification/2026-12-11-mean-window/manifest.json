@@ -1,0 +1,113 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "c4a1a23996de7729d8711678fc6a25181a18fa6a",
+  "parent_pr": 17,
+  "scope": "Chapter 20 dependency and chapter builds, changed audits, exact chapter coverage, joint axiom traversal, and integer checks. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [],
+  "complete_chapter_results": 12,
+  "partial_results": {
+    "20.13": "Equation smoothL133, the shell moment at offset one and their joint realization on a centered lift. The patch, inverse Fourier bound, pairing and capacity conclusion remain open."
+  },
+  "chapter_build": {
+    "module_targets": 289,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "MeanNorm",
+      "MeanAlgebra",
+      "MeanKernel",
+      "MeanCutoff",
+      "MeanSymbol",
+      "MeanPhysical",
+      "MeanCenter",
+      "MeanShell",
+      "MeanMultiplier",
+      "MeanFrequency",
+      "MeanStep",
+      "MeanIteration",
+      "MeanRemainder",
+      "Chapter20MeanWindow",
+      "Chapter20FirstMoment"
+    ],
+    "rebuilt_parent_targets": [
+      "Chapter20Concentration",
+      "Chapter20ConcentrationExamples",
+      "Chapter20LeechLower",
+      "Chapter20LocalSlope",
+      "Chapter20Quadratic",
+      "Chapter20QuadraticLower",
+      "Chapter20Slope",
+      "Chapter20WindowDerivative",
+      "ConcentrationUpper",
+      "LeechCoordinates",
+      "LeechShell",
+      "QuadraticPadding",
+      "QuadraticUpper",
+      "WindowCommutator",
+      "WindowIteration"
+    ],
+    "reused_parent_targets": 259,
+    "dependency_logs": [
+      "prebuild.txt",
+      "kernels.txt"
+    ],
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20FirstMoment.lean": {
+      "output": "FirstMoment.txt",
+      "count": 57,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20WindowDerivative.lean": {
+      "output": "WindowDerivative.txt",
+      "count": 55,
+      "check_axioms_exit": 0
+    }
+  },
+  "chapter_coverage": {
+    "public_declarations": 1792,
+    "modules": 289,
+    "audits": 24,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 327,
+    "audits": 45,
+    "records": 2178,
+    "distinct": 2125
+  },
+  "source_files": 380,
+  "log_and_hash_file_sha256": {
+    "FirstMoment.txt": "e276590dac839dca996d1caabe3c7468102b2caaf0f9746f9b1f84144bcccfa5",
+    "WindowDerivative.txt": "ee635ed4a4547edda76a2eda83255bb1e677343dfa9bbe86484565c80546b4f7",
+    "build.txt": "62a1083c5ae457d69cb9368226b582f48fbff5064c3841d39bc31e1a669e0d09",
+    "coverage.txt": "758a6d1579a8db8a1581c9da0f822990e224740d783bd6fae258861283fd5b28",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "b4537358ebf9053f9717b76c79091c8482d02ab9ffc9a8ad17b97998a4bb46d5",
+    "kernels.txt": "5ac8e6912d3605008f766fc8cde46e4752234fa272332d131b2678b59ac89c30",
+    "local-olean-sha256.txt": "bb445f7728922177f28f069a2326e426627907b2a6d92afcf0cf3c114da80198",
+    "prebuild.txt": "9a04db343680464e8a44f90162b3ebf789bdfcf4f8fa3db8b39b90a65bf16ea6",
+    "source-sha256.txt": "7363f6a2534aab8439207754e5d92990713cbc00eed01ac663ed0a9461fb08f0"
+  }
+}
