@@ -1,0 +1,6 @@
+42 shells. Ranks mod 1000000007: 83,84. Leading minors: 972805026,329773876
+Primitive leading coefficient digits: 96851,99130
+Both kernels verified. Signs: 85 shifted, 84 unshifted.
+61898611961983657065640 < 10^124 delta < 61898611961983657065641
+Reduced numerator / denominator digits: 196322 / 196321
+Verified SedenionicHopf/RationalDigits.lean (400809 bytes).

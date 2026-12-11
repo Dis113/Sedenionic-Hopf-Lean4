@@ -1,0 +1,89 @@
+{
+  "manuscript": "4.17, integral edition, pp. 295–296",
+  "results": "20.21 and 20.21a (partial)",
+  "hypothesis": "Chapter20Rational.Witness is open. The numerator and denominator are explicit, the width for that rational number is unconditional. Only external GMP arithmetic ties the integers to the interpolation data.",
+  "conclusions": [
+    "finite Laguerre synthesis and parity",
+    "planar Fourier transform and Schwartz realization",
+    "test, ratio, capacity interval and error lower bounds from finite polynomial witnesses",
+    "kernel-checked integer interval and both tolerances for the stored fraction"
+  ],
+  "parent": "501f5c53f72477334e058db6b74979bfac3d53ef",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "scope": "Lean compilation with the repository imports and -DwarningAsError=true, using the pinned Mathlib cache and compiled dependencies. The import closure of Chapter20Rational has 509 project modules. One local axiom audit covers all public declarations in the 13 new modules. The repository-wide build and audits are separate checks in GitHub Actions.",
+  "source_sha256": {
+    "AuditChapter20Rational.lean": "459806335cf9724eaf01a4d45444f7e8033756cdb8ada1516aeef4a7c0c11e04",
+    "SedenionicHopf/LaguerreBasis.lean": "15efc9d3f3633ad68dc18c40383cab2217e071ba6521bf87eccfc8c722bfd1d1",
+    "SedenionicHopf/LaguerreParity.lean": "0dca335e0fc8e1b877f2068a57246de08acc1deeefc8a3d72e2023bf897c6746",
+    "SedenionicHopf/LaguerrePhysical.lean": "5fb95f369c4705cdbc733e0bbb330b020e5f926db6364eff609bcea90eb2351a",
+    "SedenionicHopf/LaguerreSlope.lean": "751d14058ccfd3fc41ffcdb410078306a31dba27b313a62331402decc8a7811a",
+    "SedenionicHopf/LaguerreSpectrum.lean": "2a6d2a3083011b1a4295140bcd50f0290f9808b43cd18765f2b7a53fcdb09742",
+    "SedenionicHopf/RationalSign.lean": "928cee0c16d7d2541bf670fd2d2dcadf94f40bb48ffe3e20a92054be5cc3984a",
+    "SedenionicHopf/LaguerreTest.lean": "e26042eb51bbee578de4e32d700aaa5f017d07055c7471d81b1abc10df3e9401",
+    "SedenionicHopf/RationalNodes.lean": "99abcc9da53948b4f8487635d98dbbe231ac34df67f9a04573c05fabb5c788f8",
+    "SedenionicHopf/PiBracket.lean": "a542d1644bb13ea654b0b1947de140f40666aadcfc6f7a806dc5565cd62ec847",
+    "SedenionicHopf/RationalWidth.lean": "352d6ae9cd84107aa3a598f5f0d55262bdc2bc91cf08d5b4214206b651ebe3dd",
+    "SedenionicHopf/RationalDigits.lean": "e8daa42e09e3787a1edf97e934318619af5f7bb252c16fbf93dd6c8ca1c11a9a",
+    "SedenionicHopf/RationalCheck.lean": "da321431a4d55d5921261a866a8d690613510d3df4246fff584858bac5593601",
+    "SedenionicHopf/Chapter20Rational.lean": "394c88d90af677cb0bf9ddc85bee9be1b1d62fedcc658c97c328bd722fc1ad81",
+    "scripts/rational_width/width.cpp": "a27e08fdf0e828b56d20eacdedcbc1d7203990856b5fd0aa3ddce1453c54017f",
+    "scripts/rational_width/generate.py": "5e3e1b44261c2036e5d7740bfff141655af354ac186d6e532c5ec7e382d8f402",
+    "scripts/check_chapter20_coverage.py": "b222b115fcf536ced03024e224da5ab7b9a4324bc96267b3e3901a547642d149",
+    "scripts/verify.sh": "c79a8091aa51debc39e38f952d9e79adb93a446c827985505d335a53fd49749f",
+    "SedenionicHopf.lean": "e0d9c71663563fd7a1a63c59cf83d3e71f1f03923052bb2e6227e7c55f704361",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lake-manifest.json": "620ab3cfe1898012cfe2d678f315b376074768dbe6652eb7a9eb7a75f040af2f"
+  },
+  "local_olean_sha256": {
+    "LaguerreBasis": "e0176b3236e56a064c54915ffe46c15757d0f75494f24486e713a70b4e635c7e",
+    "LaguerreParity": "1ceabf0f51e5ae722e260804ee7f5b0e2bae8904edc2e43421d1afb8586ea2af",
+    "LaguerrePhysical": "c3aa3d309b51a8a758952e4f773d47c49f4fad30bd5dd2d4173382bf8a33c0dc",
+    "LaguerreSlope": "0887146bbadbd9ca05cbb03d4eec69fc1df7b165d6a1ab662cd701008ac4d537",
+    "LaguerreSpectrum": "fef347be1ae233446a9a080d3ed2cfa6d40d0630fd3167cb8ce5466c9f1d9283",
+    "RationalSign": "88fa645db247f915bd538d32be2bddca3971cdfe44540153c197e59c6de8373c",
+    "LaguerreTest": "19930f713553912292a9ab3b7978624148da4fc54dd688a6f49c304ef607180b",
+    "RationalNodes": "e69211700e05348960216b2f7316dce6038860fa6bcaf8030595f1f7f0e69cb4",
+    "PiBracket": "b16e548c9788c4d3f97e275d7ac94c0fd8d9190031180867f492549b7f947f19",
+    "RationalWidth": "7a59e6285d2277f847e1f4c4365ef19c708221e5f82c36487144dda1d829787e",
+    "RationalDigits": "6145caa48e4a41284cf5112686bf7a8820ec84f054383170f21ef8cb4f840ba7",
+    "RationalCheck": "c04dd53d617df1098d8614ff3fb73b5b92eb0eb90ae247dc74fd5fcb0ab929d0",
+    "Chapter20Rational": "ecf93d55fbbb21c3eed9278752ee8b3442913f1059562e8091bd736c05917f68"
+  },
+  "audits": {
+    "AuditChapter20Rational.lean": {
+      "modules": [
+        "LaguerreBasis",
+        "LaguerreParity",
+        "LaguerrePhysical",
+        "LaguerreSlope",
+        "LaguerreSpectrum",
+        "RationalSign",
+        "LaguerreTest",
+        "RationalNodes",
+        "PiBracket",
+        "RationalWidth",
+        "RationalDigits",
+        "RationalCheck",
+        "Chapter20Rational"
+      ],
+      "declarations": 67,
+      "report": "Chapter20Rational.txt"
+    }
+  },
+  "gmp_reproduction": "python3 scripts/rational_width/generate.py SedenionicHopf/RationalDigits.lean",
+  "reports_sha256": {
+    "Chapter20Rational.txt": "6d9d5c0b680ed7974a6639430882a84f53391aad558c200ada7a2a1fad325d55",
+    "arithmetic.txt": "b5bce29f6333b55ef01aedd711fde89c5add1e0c47ed1072697e80b65bf92817",
+    "coverage.txt": "d5f352de1974bcde86c505a1f51d3dceb434355293584230f6ce51ad065f1f9d",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c"
+  },
+  "selection": {
+    "new": 67,
+    "total_chapter": 2853,
+    "chapter_modules": 609,
+    "chapter_audits": 41,
+    "results_proved_under_stated_hypotheses": 20,
+    "results_listed": 47
+  }
+}

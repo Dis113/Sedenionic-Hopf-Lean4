@@ -15,6 +15,11 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Rational.lean": [
+        "LaguerreBasis", "LaguerreParity", "LaguerrePhysical", "LaguerreSlope",
+        "LaguerreSpectrum", "RationalSign", "LaguerreTest", "RationalNodes",
+        "PiBracket", "RationalWidth", "RationalDigits", "RationalCheck", "Chapter20Rational",
+    ],
     "AuditChapter20Moments.lean": [
         "MomentNorm", "MomentTheta", "MomentCost", "MomentAverage",
         "MomentPower", "MomentAlgebra", "MomentKernel", "MomentStep",
@@ -279,6 +284,7 @@ GROUPS = {
 # Some continuations share their mathematical namespace with an earlier
 # module. All other modules retain the filename-based namespace.
 NAMESPACE_OVERRIDES = {
+    "LaguerreBasis": "SedenionicHopf.LaguerreParity",
     "OuterTreeLevels": "SedenionicHopf.OuterTree",
     "OuterTreePlancherel": "SedenionicHopf.OuterTree",
     "OuterTreeSector": "SedenionicHopf.OuterTree",

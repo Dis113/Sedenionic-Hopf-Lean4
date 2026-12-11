@@ -6,7 +6,7 @@ This repository formalizes selected results from *Sedenionic Hopf Geometry*, usi
 
 The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Twenty of the 47 are proved under their stated hypotheses.** The sharp rate and inverse laws in 20.20 use the sharp planar Fourier test of 20.1. The two-sided estimate in 20.2 and the concentration estimate in 20.12 use sharp radial Fourier tests. All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **3,119 distinct declarations in 634 source modules** with **3,172 records in 61 audits**. The Chapter 20 audits select **2,786 public declarations in 596 modules**. See the [verification ledger](VERIFICATION.md), [local evidence for Corollary 20.20](verification/2026-12-11-error-moments/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **3,186 distinct declarations in 647 source modules** with **3,239 records in 62 audits**. The Chapter 20 audits select **2,853 public declarations in 609 modules**. See the [verification ledger](VERIFICATION.md), [local evidence for the rational test](verification/2026-12-11-rational-test/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -441,6 +441,29 @@ and [existence of both minima](SedenionicHopf/MomentMinimum.lean)
 hold independently of the sharp certificate. The [proof map](docs/CHAPTER20_FORMALIZATION.md)
 tracks the normalization and the two different annular inequalities.
 
+## Rational planar test in 20.21 and 20.21a
+
+[The analytic reduction](SedenionicHopf/Chapter20Rational.lean) constructs
+a normalized radial Schwartz test and proves the corresponding capacity
+interval from explicit polynomial conditions. [The arithmetic proof](SedenionicHopf/RationalCheck.lean)
+checks the strict bound for the stored fraction $\tau$ in the Lean kernel,
+
+$$
+61898611961983657065640 < 10^{124}(\tau-\pi/\sqrt3)
+< 61898611961983657065641.
+$$
+
+The [independent GMP calculation](scripts/rational_width/width.cpp)
+rebuilds the interpolation data and reproduces both integers in $\tau$
+exactly. A Lean construction of `Chapter20Rational.Witness` is still
+open. This is why both entries remain partial in the [chapter map](docs/CHAPTER20_FORMALIZATION.md).
+The separate numerical check requires Python 3, a C++17 compiler and
+the GMP development libraries. Run it from the repository root.
+
+```bash
+python3 scripts/rational_width/generate.py SedenionicHopf/RationalDigits.lean
+```
+
 ## Periodic competitors and sharp rates
 
 [Proposition 20.6](SedenionicHopf/Chapter20SpecialLattices.lean) proves
@@ -459,8 +482,8 @@ satisfies the resulting upper bound.
 [Chapter20SharpRates](SedenionicHopf/Chapter20SharpRates.lean) proves
 the lower bounds $\pi/\sqrt3$, $\pi$, and $2\pi$ on the liminf in complex dimensions 1, 4 and 12.
 The three limit equalities remain conditional on the corresponding Fourier
-tests. The existence of those tests and the independent rational planar
-interval remain open in Lean.
+tests. The independent rational estimate still needs polynomial witnesses
+in Lean.
 
 ## Exact lift and matrix mass in Chapter 20
 
@@ -896,4 +919,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the independent rational construction in 20.21 and 20.21a. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the finite polynomial witnesses for 20.21 and 20.21a. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
