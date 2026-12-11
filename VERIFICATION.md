@@ -2,7 +2,49 @@
 
 ## Current status
 
-**Thirteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12 and 20.13. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 34 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+**Fourteen of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13 and 20.14. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 33 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+
+## Theorem 20.14 checked on 11 December 2026
+
+The [verification record](verification/2026-12-11-planar/manifest.json)
+extends [PR 21](https://github.com/Dis113/Sedenionic-Hopf-Lean4/pull/21)
+at [4ca1fe88](https://github.com/Dis113/Sedenionic-Hopf-Lean4/commit/4ca1fe88f448d7a21d61697d26fea4e9cac43abe).
+
+[Chapter20Planar.theorem_20_14](SedenionicHopf/Chapter20Planar.lean)
+proves the lower bound $c_a d^{3/4} e^{-B(a)d}$ on every local mean
+deficit at radius $d^3$ and on the capacity gap. It applies to all
+admissible real planar tests. The sharp exponent $\pi/\sqrt3$ uses
+the test hypothesis from 20.1. The exponent $2$ follows from the
+explicit Gaussian construction without any certificate hypothesis.
+
+[The global patch bound](SedenionicHopf/Chapter20GlobalPatch.lean)
+controls the deconvolved mass in all dimensions. [The real frequency
+shift](SedenionicHopf/CapModulation.lean) gives the weighted estimate
+for the localized trace. The resulting proofs of
+[`GlobalMass`](SedenionicHopf/Chapter20GlobalMass.lean) and
+[`LocalCap`](SedenionicHopf/Chapter20LocalCap.lean) supply both
+inputs of the planar transfer.
+
+| Local check | Scope |
+|---|---|
+| [Chapter build](verification/2026-12-11-planar/build.txt) | All 364 chapter targets, including 12 new modules. |
+| [Planar audit](verification/2026-12-11-planar/Planar.txt) | All 20 new public declarations. |
+| [Source coverage](verification/2026-12-11-planar/coverage.txt) | All 1,986 public chapter declarations selected exactly once across 28 audits. |
+| [Joint axiom check](verification/2026-12-11-planar/joint.txt) | Only `propext`, `Classical.choice` and `Quot.sound`. |
+| [Integer multiplication and Gram checks](verification/2026-12-11-planar/gram.txt) | Passed. |
+
+GitHub Actions checks the entire library separately. The following
+commands reproduce the local build and audit from the repository root.
+
+```bash
+set -e
+lake build $(python3 -B -c 'import scripts.check_chapter20_coverage as c; print(*(f"SedenionicHopf.{m}" for ms in c.GROUPS.values() for m in ms))')
+python3 scripts/check_chapter20_coverage.py
+python3 verification/2026-12-10-local/check_joint.py
+lake env lean AuditChapter20Planar.lean > Planar.log
+python3 scripts/check_axioms.py --source AuditChapter20Planar.lean Planar.log
+python3 scripts/check_multiplication_gram.py
+```
 
 ## Planar restriction checked on 11 December 2026
 
@@ -15,8 +57,8 @@ proves the planar Fourier inequality. The audit also covers
 [the Gaussian center identity](SedenionicHopf/RestrictGaussianAverage.lean)
 and [the weighted annular sum](SedenionicHopf/Chapter20Need.lean).
 [The transfer to capacity](SedenionicHopf/Chapter20RestrictionTransfer.lean)
-takes `LocalCap` and `GlobalMass` as hypotheses. Both still require proofs
-for the actual lift. Theorem 20.14 is therefore counted as partial.
+took `LocalCap` and `GlobalMass` as hypotheses. At this stage, the
+proofs for the actual lift remained open and 20.14 was partial.
 
 | Local check | Scope |
 |---|---|
@@ -959,7 +1001,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-The 48 audit sources cover 2,299 distinct selections across the 390-module project. The complete workflow remains the integration gate for each published commit.
+The 49 audit sources cover 2,319 distinct selections across the 402-module project. The complete workflow remains the integration gate for each published commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
@@ -985,7 +1027,7 @@ The verification script performs these gates:
 4. Reject `sorryAx` and admitted-proof warnings in the build log.
 5. Run `CoreAudit.lean` and every `Audit*.lean`. For each log, `scripts/check_axioms.py --source` requires exactly the declaration names and repetition counts requested by that audit source. Empty, incomplete, extra, or unexpected-axiom audit results fail the check.
 6. Require every audited axiom dependency to be one of `propext`, `Classical.choice`, or `Quot.sound`.
-7. Check all 27 Chapter 20 audits for exhaustive coverage of the 1,966 public declarations in 352 modules, including the complex structure and window interfaces, with no admission or additional-axiom commands.
+7. Check all 28 Chapter 20 audits for exhaustive coverage of the 1,986 public declarations in 364 modules, including the complex structure and window interfaces, with no admission or additional-axiom commands.
 8. Recheck the source hashes so concurrent source changes invalidate the run.
 
 CI uses this same script with a 180-minute job allowance for the initial full build. It checks that dependency updating leaves the tracked manifest unchanged, and caches only the project build directory `.lake/build` under keys containing the toolchain, manifest, and commit. A cache restore does not skip normal Lake rebuilding or any audit. Diagnostics are uploaded on success or failure. Newer runs on the same ref cancel obsolete in-progress runs.
@@ -1012,7 +1054,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 34 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the local cap and global energy estimates in 20.14, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
+- The 33 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, higher-dimensional slicing in 20.15, further moment and optimization arguments, and compact-source dependencies on Chapter 19.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

@@ -15,6 +15,12 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Planar.lean": [
+        "GaussianCapture", "GlobalOverlap", "GlobalSpectrum",
+        "Chapter20GlobalPatch", "Chapter20GlobalMass",
+        "CapModulation", "CapPhysical", "CapCutoff", "CapSpectrum", "CapBand",
+        "Chapter20LocalCap", "Chapter20Planar",
+    ],
     "AuditChapter20Restriction.lean": [
         "MeanEnvelope",
         "RestrictProjection", "RestrictSpan", "RestrictShift", "RestrictOrder",
