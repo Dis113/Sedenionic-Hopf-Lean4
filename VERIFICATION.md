@@ -4,6 +4,35 @@
 
 **Twelve of the 47 results in Chapter 20 of version 4.15 have Lean proofs under their stated hypotheses.** These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11 and 20.12. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 35 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
 
+## Patch estimates checked on 11 December 2026
+
+The [local record](verification/2026-12-11-patch/manifest.json) extends
+[PR 18](https://github.com/Dis113/Sedenionic-Hopf-Lean4/pull/18) at
+[c5fd9425](https://github.com/Dis113/Sedenionic-Hopf-Lean4/commit/c5fd9425af76266ea5fd176be7c1127c229ece19).
+[Chapter20Patch.patch33](SedenionicHopf/Chapter20Patch.lean) proves the
+product integral and operator norm bounds for the same matrix field.
+The proof allows arbitrary centers and all dimensions of the target.
+[Chapter20WeightedCorrelation.weighted](SedenionicHopf/Chapter20WeightedCorrelation.lean)
+also proves the first weighted estimate in the argument for `dual33`.
+The inverse kernel estimate, reconstruction, pairing and global transfer
+remain open. GitHub Actions checks the full project separately.
+
+| Local check | Scope |
+|---|---|
+| [Initial build](verification/2026-12-11-patch/prebuild.txt) and [final chapter build](verification/2026-12-11-patch/build.txt) | All 302 chapter targets including 13 new modules. |
+| [Patch audit](verification/2026-12-11-patch/Patch.txt) | All 49 new public declarations. |
+| [Source coverage](verification/2026-12-11-patch/coverage.txt) | All 1,841 public chapter declarations selected exactly once across 25 audits. |
+| [Joint axiom check](verification/2026-12-11-patch/joint.txt) | Only `propext`, `Classical.choice` and `Quot.sound`. |
+| [Integer multiplication and Gram checks](verification/2026-12-11-patch/gram.txt) | Passed. |
+
+The chapter build, coverage and joint checks below also apply here.
+Run the new audit with
+
+```bash
+lake env lean AuditChapter20Patch.lean > Patch.log
+python3 scripts/check_axioms.py --source AuditChapter20Patch.lean Patch.log
+```
+
 ## First-moment estimates checked on 11 December 2026
 
 The [local record](verification/2026-12-11-mean-window/manifest.json)
@@ -15,8 +44,8 @@ GitHub Actions checks the full library separately.
 proves the filtered L¹ estimate with arbitrary polynomial savings.
 [Chapter20FirstMoment.centered](SedenionicHopf/Chapter20FirstMoment.lean)
 gives both this estimate and the spectral moment lower bound for the
-same lift. Theorem 20.13 still needs the patch and dual estimates,
-the pairing and the global transfer.
+same lift. At this stage the patch and dual estimates, the pairing
+and the global transfer were still open.
 
 | Local check | Scope |
 |---|---|
@@ -860,7 +889,7 @@ where the bivector squared norm is one half of the squared Hilbert–Schmidt nor
 
 ## Current integration status and geometric boundary
 
-The 45 audit sources cover 2,125 distinct selections across the 327-module project. The complete workflow remains the integration gate for each published commit.
+The 46 audit sources cover 2,174 distinct selections across the 340-module project. The complete workflow remains the integration gate for each published commit.
 
 The density-face geometric obligation is now completed. The new proofs construct actual supported density matrices, identify their affine hull, and transfer its dimension through an injective real-linear compression/expansion map. The final dimensions **0, 35, 48** and exposed-face predicates are established for the literal finite measurement sets. [The former plan](docs/DENSITY_FACE_PLAN.md) points to the implemented construction.
 
@@ -886,7 +915,7 @@ The verification script performs these gates:
 4. Reject `sorryAx` and admitted-proof warnings in the build log.
 5. Run `CoreAudit.lean` and every `Audit*.lean`. For each log, `scripts/check_axioms.py --source` requires exactly the declaration names and repetition counts requested by that audit source. Empty, incomplete, extra, or unexpected-axiom audit results fail the check.
 6. Require every audited axiom dependency to be one of `propext`, `Classical.choice`, or `Quot.sound`.
-7. Check all 24 Chapter 20 audits for exhaustive coverage of the 1,792 public declarations in 289 modules, including the complex structure and window interfaces, with no admission or additional-axiom commands.
+7. Check all 25 Chapter 20 audits for exhaustive coverage of the 1,841 public declarations in 302 modules, including the complex structure and window interfaces, with no admission or additional-axiom commands.
 8. Recheck the source hashes so concurrent source changes invalidate the run.
 
 CI uses this same script with a 180-minute job allowance for the initial full build. It checks that dependency updating leaves the tracked manifest unchanged, and caches only the project build directory `.lake/build` under keys containing the toolchain, manifest, and commit. A cache restore does not skip normal Lake rebuilding or any audit. Diagnostics are uploaded on success or failure. Newer runs on the same ref cancel obsolete in-progress runs.

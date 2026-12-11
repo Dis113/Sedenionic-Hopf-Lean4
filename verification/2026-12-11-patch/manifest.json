@@ -1,0 +1,88 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "c5fd9425af76266ea5fd176be7c1127c229ece19",
+  "parent_pr": 18,
+  "scope": "Chapter 20 build and patch audit, exact chapter coverage, joint axiom traversal, and integer checks. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [],
+  "complete_chapter_results": 12,
+  "partial_results": {
+    "20.13": "Both estimates in patch33, uniform through positive radii with R² ≤ H Q. The weighted correlation estimate in the proof of dual33 also holds for every integer M > 2n. The weighted inverse kernel estimate, reconstruction, pairing and transfer to capacity remain open."
+  },
+  "chapter_build": {
+    "module_targets": 302,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "PatchPolarization",
+      "PatchVectors",
+      "PatchMatrix",
+      "PatchScale",
+      "PatchDecay",
+      "PatchSchur",
+      "PatchCover",
+      "PatchRows",
+      "PatchIntegral",
+      "Chapter20Patch",
+      "PatchWeight",
+      "PatchAverage",
+      "Chapter20WeightedCorrelation"
+    ],
+    "rebuilt_parent_targets": [],
+    "reused_parent_targets": 289,
+    "dependency_logs": [
+      "prebuild.txt"
+    ],
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0,
+    "note": "The second chapter build follows removal of a trailing blank line in PatchSchur. The hashes and both axiom checks are for the final sources."
+  },
+  "audits": {
+    "AuditChapter20Patch.lean": {
+      "output": "Patch.txt",
+      "count": 49,
+      "check_axioms_exit": 0
+    }
+  },
+  "chapter_coverage": {
+    "public_declarations": 1841,
+    "modules": 302,
+    "audits": 25,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 340,
+    "audits": 46,
+    "records": 2227,
+    "distinct": 2174
+  },
+  "source_files": 394,
+  "log_and_hash_file_sha256": {
+    "Patch.txt": "e5b5b546af9397139abaf8723bb19e8825ed6f50580197e9c60227b0e35e295a",
+    "build.txt": "c3282e1a603b7bb25cd5eaee6f5215bb92be60fd5ba8acb107e199510c509ad3",
+    "coverage.txt": "40c5d9612084533eb39a5e1a230594895673fe5a1cb2e93370e60632ccefb39f",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "cb6bfa7b1e9459976c072d5a59f2f7210ae98ac96ed8d6168f676486f343f660",
+    "local-olean-sha256.txt": "57056e8b1517ac9de3b2a9a9dbbb00008a2ffb3ab2e6eec6ba89c2c5541587c9",
+    "prebuild.txt": "5ce72ffa3a4b36cce09b002251a001cbe06af2542397015117c9e976faa2c38a",
+    "source-sha256.txt": "497ce46f31eb7b9439491328ec587e3f2eb8e87aa7bd50619531b2de3fd6efeb"
+  }
+}

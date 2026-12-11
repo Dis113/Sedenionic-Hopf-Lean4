@@ -1,0 +1,6 @@
+✔ [3283/3287] Built SedenionicHopf.PatchSchur
+✔ [3284/3287] Built SedenionicHopf.PatchRows
+✔ [3285/3287] Built SedenionicHopf.PatchIntegral
+✔ [3286/3287] Built SedenionicHopf.Chapter20Patch
+✔ [3287/3287] Built SedenionicHopf.Chapter20WeightedCorrelation
+Build completed successfully.

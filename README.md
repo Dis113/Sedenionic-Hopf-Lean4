@@ -6,7 +6,7 @@ This repository formalizes selected results from *Sedenionic Hopf Geometry*, usi
 
 The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Twelve of the 47 are proved under their stated hypotheses.** The two-sided estimate in 20.2 and the concentration estimate in 20.12 use sharp radial Fourier tests. All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **2,125 distinct declarations in 327 source modules** with **2,178 records in 45 audits**. The Chapter 20 audits select **1,792 public declarations in 289 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-mean-window/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **2,174 distinct declarations in 340 source modules** with **2,227 records in 46 audits**. The Chapter 20 audits select **1,841 public declarations in 302 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-patch/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -209,8 +209,19 @@ every $j$ once the threshold is adjusted.
 [The centered estimate](SedenionicHopf/Chapter20FirstMoment.lean)
 also gives a lower bound for the first spectral moment on the shell.
 Both inequalities use the same lift, and the Fourier test may be
-nonradial. The patch and inverse Fourier estimates, the pairing and
-the final capacity bound remain open.
+nonradial.
+
+[Equation `patch33`](SedenionicHopf/Chapter20Patch.lean) bounds the
+integrated matrix in operator norm by a constant and the integral of
+the trace overlap over two balls by $K R^{2n}$. Both estimates are
+uniform in the centers and target dimension for fixed $C_0,H>0$,
+ball radius $C_0R$ and $0<R^2\le HQ$. The proof uses local Gaussian
+decay from Lemma 20.4 and a Schur estimate.
+
+[The weighted correlation estimate](SedenionicHopf/Chapter20WeightedCorrelation.lean)
+gives the first of the two integrals needed for `dual33` for every
+integer $M>2n$. The complementary inverse kernel estimate, Fourier
+reconstruction, pairing and final capacity bound remain open.
 
 ## Periodic competitors and sharp rates
 
@@ -667,4 +678,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the remaining patch and inverse Fourier estimates in 20.13. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the inverse Fourier estimate and pairing in 20.13. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

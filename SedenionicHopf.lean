@@ -65,3 +65,5 @@ import SedenionicHopf.Chapter20Slope
 import SedenionicHopf.Chapter20ConcentrationExamples
 import SedenionicHopf.Chapter20Quadratic
 import SedenionicHopf.Chapter20FirstMoment
+import SedenionicHopf.Chapter20Patch
+import SedenionicHopf.Chapter20WeightedCorrelation

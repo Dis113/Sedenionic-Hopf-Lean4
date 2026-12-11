@@ -468,9 +468,86 @@ This applies to nonradial tests as well.
 [Chapter20FirstMoment.centered](../SedenionicHopf/Chapter20FirstMoment.lean)
 combines the two estimates for the same center and lift of the
 original map on $B_{Q^3}$. The hypothesis is that its mean deficit is
-at most $Q^{3/2-n}e^{-BQ}$. The proof still needs the patch bounds
-`patch33`, the inverse Fourier bound `dual33`, the pairing and transfer
-to the global capacity. Theorem 20.13 remains open.
+at most $Q^{3/2-n}e^{-BQ}$.
+
+### Overlap on patches
+
+[Chapter20Patch.patch33](../SedenionicHopf/Chapter20Patch.lean) gives both
+bounds for $E_i=B(z_i,C_0R)$ at $R^2=\mu Q+1$. Write $F$ for the Bargmann
+extension, $\lambda=1+S^{-2}$, $u(x)=e^{-\pi\lambda |x|^2/2}F(x)$ and
+$p(x)=u(x)u(x)^*$. Then
+
+$$
+\int_{E_1\times E_2}\mathrm{Tr}(p(x)p(y))\,dx\,dy\le K R^{2n},
+\qquad
+\left\|\int_{E_1}p(x)\,dx\right\|_{\mathrm{op}}\le K.
+$$
+
+For fixed $B,\kappa,H>0$ and fixed $C,p,C_0$, the theorem `uniform`
+works for every $R>0$ with $R^2\le HQ$ and every lift satisfying
+`Good` with error $CQ^p e^{-BQ}$. The constant and threshold are
+independent of the centers, $R$ and the target dimension. This step
+requires no smallness condition on $\kappa$ relative to $B$.
+The theorem `dimension` specializes the bounds to the exact lift error
+and Fourier scales in `Chapter20FirstMoment.centered`.
+
+The proof uses Lemma 20.4 directly. For
+
+$$
+\alpha=\min\{\sqrt{B/(4\pi)},1/4,1/(4\kappa)\},
+$$
+
+[PatchDecay.gram](../SedenionicHopf/PatchDecay.lean) gives
+$|\langle u(x),u(y)\rangle|\le L e^{-\pi |x-y|^2/2}$
+whenever $|x-y|\le\alpha\sqrt Q$. Inside $B(0,T/4)$,
+[polarization](../SedenionicHopf/PatchPolarization.lean) and the
+[Bargmann approximation](../SedenionicHopf/PatchVectors.lean) control
+the two contributions. If either point is outside, its
+[window factor](../SedenionicHopf/PatchScale.lean) supplies the full
+Gaussian decay. The same estimate for the phased correlation follows
+from the overlap identity in Lemma 20.9.
+
+On balls of radius $\alpha R/(2\sqrt H)$, each absolute row integral
+is at most $2^n L$. The [Schur estimate](../SedenionicHopf/PatchSchur.lean)
+and a [finite covering](../SedenionicHopf/PatchCover.lean) yield the
+[Bessel bound](../SedenionicHopf/PatchRows.lean)
+$\int_{E_i}|\langle u(x),v\rangle|^2\,dx\le A\lVert v\rVert^2$.
+The [operator identity](../SedenionicHopf/PatchMatrix.lean) identifies
+the frame with the integral of the Euclidean action of $p$.
+Taking $v=u(y)$ and [integrating again](../SedenionicHopf/PatchIntegral.lean)
+gives the product estimate with the volume of one ball.
+
+### The first weighted integral in the proof of `dual33`
+
+For every integer $M>2n$,
+[Chapter20WeightedCorrelation.weighted](../SedenionicHopf/Chapter20WeightedCorrelation.lean)
+gives the estimate
+
+$$
+\int_h\int_x |K(x,h)|^2
+  \left(1+\frac{\lVert z-x\rVert+\lVert h\rVert}{R}\right)^{-2M}
+  \,dx\,dh \le C_M R^{2n}
+$$
+
+uniformly in $z$, with $K$ the phased correlation of the same lift.
+The change of variables $(x,h)\mapsto (x+h/2,x-h/2)$ has Jacobian
+of absolute value one. In the product space with the maximum norm,
+a ball is a product of balls. Its overlap mass is bounded by `patch33`
+with $C_0=1$. Both endpoints have distance at most
+$\lVert z-x\rVert+\lVert h\rVert$ from $z$.
+
+The [averaging lemma](../SedenionicHopf/PatchAverage.lean) applies to any
+nonnegative integrable density on a finite-dimensional real normed space
+with Haar measure. A bound $A$ on its mass in every radius-$R$ ball gives
+a bound $C A$ on its mass against $(1+\lVert x-z\rVert/R)^{-m}$.
+The [weight](../SedenionicHopf/PatchWeight.lean) varies by at most $2^m$
+within distance $R$, and its integral is a fixed multiple of the volume
+of a ball when $m$ exceeds the real dimension. Here $m=2M$ and the
+dimension is $4n$.
+
+The inverse kernel still needs the complementary weighted estimate of
+order $R^{2n-2}$. Reconstruction and weighted Cauchy–Schwarz then enter
+`dual33`. The pairing and transfer to global capacity also remain open.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -2044,7 +2121,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.10 | `lem:shell33` | R:950 | **Complete.** The actual radial shell bound and the application to all three inputs of 20.8. |
 | 20.11 | `thm:slope33` | R:1036 | **Complete.** The local bound holds on every radius-Q³ ball. The global lower limit has the same sharp slope coefficient. |
 | 20.12 | `cor:concentrate33` | R:1131 | **Complete.** Quantitative spectral concentration and the shrinking-band limit, with the Fourier hypotheses of 20.2. |
-| 20.13 | `thm:mean33` | R:1175 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. The centered L¹ estimate and the shell moment are proved. The patch and inverse Fourier bounds, pairing and global transfer remain open. |
+| 20.13 | `thm:mean33` | R:1175 | First-moment lower bound of order `Q^(3/2-n) exp(-BQ)`. The centered L¹ estimate, shell moment, patch bounds and weighted correlation estimate are proved. The inverse kernel bound, reconstruction, pairing and global transfer remain open. |
 | 20.14 | `thm:restrict33` | R:1290 | Intermediate planar bound of order `d^(3/4) exp(-Bd)`. |
 | 20.15 | `cor:restrict33` | R:1489 | Higher-dimensional slicing bound of order `Q^(7/4-n) exp(-BQ)`. |
 | 20.16 | `lem:square34` | R:1551 | Fourth-moment estimates for frequency packets on a thin annulus. |
@@ -2089,7 +2166,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
 | 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
 | 20.8--20.11 | Proved, including Gaussian localization, the commutator estimate and global averaging. |
-| 20.13 | The common lift uses 20.8, 20.9, 20.10 and the window derivatives from 20.11. The dual estimate needs local overlap control. |
+| 20.13 | The common lift uses 20.8, 20.9, 20.10 and the window derivatives from 20.11. The patch bounds use polarization from 20.4. The weighted correlation estimate uses both endpoint coordinates. The inverse kernel bound is open. |
 | 20.14--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
