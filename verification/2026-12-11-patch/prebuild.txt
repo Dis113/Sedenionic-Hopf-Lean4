@@ -1,0 +1,14 @@
+✔ [3087/3099] Built SedenionicHopf.PatchPolarization
+✔ [3091/3100] Built SedenionicHopf.PatchSchur
+✔ [3093/3100] Built SedenionicHopf.PatchVectors
+✔ [3094/3100] Built SedenionicHopf.PatchCover
+✔ [3095/3100] Built SedenionicHopf.PatchScale
+✔ [3096/3109] Built SedenionicHopf.PatchMatrix
+✔ [3097/3109] Built SedenionicHopf.PatchRows
+✔ [3098/3112] Built SedenionicHopf.PatchDecay
+✔ [3101/3122] Built SedenionicHopf.PatchIntegral
+✔ [3116/3123] Built SedenionicHopf.PatchWeight
+✔ [3118/3149] Built SedenionicHopf.Chapter20Patch
+✔ [3286/3287] Built SedenionicHopf.PatchAverage
+✔ [3287/3287] Built SedenionicHopf.Chapter20WeightedCorrelation
+Build completed successfully.
