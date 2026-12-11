@@ -2,7 +2,28 @@
 
 ## Current status
 
-**Twenty of the 47 results in the Chapter 20 map have Lean proofs under their stated hypotheses.** The numbering follows version 4.15 and the proofs of Theorem 20.19 and Corollary 20.20 follow version 4.17. These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17, 20.18, 20.19 and 20.20. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 27 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval is still open in Lean.
+**Twenty of the 47 results in the Chapter 20 map have Lean proofs under their stated hypotheses.** The numbering follows version 4.15 and the proofs of Theorem 20.19 and Corollary 20.20 follow version 4.17. These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17, 20.18, 20.19 and 20.20. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 27 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval still requires the finite polynomial witness in Lean.
+
+## Lemma 20.21 and Corollary 20.21a, partial, 11 December 2026
+
+The [analytic reduction](SedenionicHopf/Chapter20Rational.lean) assumes
+`Chapter20Rational.Witness`. Lean checks the finite Laguerre identities,
+the Gaussian Fourier formula, the existence of a Schwartz representative
+and the sign argument from finite polynomial data. The [width proof](SedenionicHopf/RationalCheck.lean)
+for the stored fraction has no witness hypothesis. Both results remain
+partial until Lean connects the polynomial data to that fraction.
+
+The [manifest](verification/2026-12-11-rational-test/manifest.json)
+includes the pinned revisions, sources and verification outputs. The
+final import closure has 509 project modules. All 13 additions compiled
+under Lean 4.19.0 with warnings treated as errors.
+
+| Local report | Scope |
+|---|---|
+| [Axioms](verification/2026-12-11-rational-test/Chapter20Rational.txt) | 67 public declarations with only the standard Lean axioms. |
+| [External arithmetic](verification/2026-12-11-rational-test/arithmetic.txt) | 42 shells, ranks 83 and 84, both parity checks, 169 signs, strict width and exact regeneration of the 400,809-byte Lean source. |
+| [Chapter coverage](verification/2026-12-11-rational-test/coverage.txt) | 2,853 public declarations in 609 modules across 41 audits. |
+| [Integer calculations](verification/2026-12-11-rational-test/gram.txt) | 4,096 left-action entries and 34,816 Gram entries. |
 
 ## Corollary 20.20, version 4.17, 11 December 2026
 

@@ -187,7 +187,10 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   MomentBandFourth MomentBandPair MomentBand MomentUniform
   MomentSumScalar MomentSumScale MomentTransfer MomentLocal
   MomentInverseBase MomentInverse MomentLaw MomentMinimum
-  MomentLower Chapter20Moments)
+  MomentLower Chapter20Moments
+  LaguerreBasis LaguerreParity LaguerrePhysical LaguerreSlope
+  LaguerreSpectrum RationalSign LaguerreTest RationalNodes
+  PiBracket RationalWidth RationalDigits RationalCheck Chapter20Rational)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log
