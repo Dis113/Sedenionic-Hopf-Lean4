@@ -1,0 +1,7 @@
+ℹ [3179/3270] Replayed SedenionicHopf.RestrictMoment
+info: ././././SedenionicHopf/RestrictMoment.lean:83:54: Try this: ring_nf
+✔ [3372/3375] Built SedenionicHopf.Chapter20SliceRestriction
+✔ [3373/3375] Built SedenionicHopf.SliceBand
+✔ [3374/3375] Built SedenionicHopf.SliceSum
+✔ [3375/3375] Built SedenionicHopf.Chapter20Slicing
+Build completed successfully.

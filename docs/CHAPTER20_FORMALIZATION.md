@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Fourteen results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
+**Fifteen results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -18,8 +18,9 @@
 | Corollary 20.12 | [`Chapter20Concentration.corollary_20_12`](../SedenionicHopf/Chapter20Concentration.lean) and `shrinking_bands` | Quantitative mass and moment bounds, with one sequence of lifts for all admissible shrinking bands |
 | Theorem 20.13 | [`Chapter20Mean.theorem_20_13`](../SedenionicHopf/Chapter20Mean.lean) | A first-moment lower bound on every ball of radius $Q^3$ and on the capacity gap, with a common constant for all sufficiently large target dimensions. |
 | Theorem 20.14 | [`Chapter20Planar.theorem_20_14`](../SedenionicHopf/Chapter20Planar.lean) | Planar bound of order $d^{3/4}e^{-B(a)d}$ for every disk of radius $d^3$ and the capacity gap. |
+| Corollary 20.15 | [`Chapter20Slicing.corollary_20_15`](../SedenionicHopf/Chapter20Slicing.lean) | Slicing bound of order $Q^{7/4-n}e^{-B(a)Q}$ on every translated ball of radius $Q^3$ and on the capacity gap. |
 
-The other 33 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 32 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -822,6 +823,91 @@ and averaging give a common lower bound $c_a d^{3/4} e^{-B(a)d}$ on
 the mean deficit in every disk of radius $d^3$ and on $1-\rho_{1,d}$.
 The two estimates above apply to exactly the same witness from
 `MeanEnvelope.centered`, so the only inputs are the Fourier test conditions.
+
+## Corollary 20.15. Slicing in higher dimensions
+
+For fixed $n\ge1$ write $Q=d^{1/n}$. Under the same Fourier test hypotheses
+as 20.13, [Chapter20Slicing.corollary_20_15](../SedenionicHopf/Chapter20Slicing.lean)
+proves that some $c_{a,n}>0$ works for all sufficiently large $d$, all
+centers $z$ and every map with contractive metric on $B(z,Q^3)$,
+
+$$
+c_{a,n} Q^{7/4-n} e^{-B(a)Q}\le
+\min\{1-\rho_{n,d},\,\operatorname{meanDeficitAt}(f,z,Q^3)\}.
+$$
+
+The proof allows nonradial tests. The declaration `elementary` uses the
+Gaussian test to obtain $B=(n+1)^{1+1/n}/2$ without an external certificate.
+When $n=1$ the power of $Q$ is $3/4$, as in 20.14.
+
+### Restriction on affine planes
+
+Keeping the notation $A_j^+$ and $E_L$ of 20.14, the declaration
+[Chapter20SliceRestriction.restriction](../SedenionicHopf/Chapter20SliceRestriction.lean)
+gives a constant $F_n$ such that
+
+$$
+\int_{A_j^+}|\widehat w|^2\le
+F_n R^{2n-3}\sqrt{1+j+L}\,\lVert w\rVert_1^2
++32F_n\int_{E_L}|\widehat w|^2 .
+$$
+
+Here $w\in L^1$, $\widehat w\in L^2$, $R\ge20$, $1\le\lambda\le2$,
+$0\le j\le R^2/2$ and $20\le L\le R^2/8$. The proof chooses $L$ once
+and then takes $R$ large, so this last range suffices.
+
+1. [Choose finitely many complex lines](../SedenionicHopf/SliceFrames.lean)
+   by compactness of the unit sphere. For each $\xi$ there is a frame
+   $T$ with $\lVert\xi-Tp\rVert\le\lVert\xi\rVert/100$ for some planar point $p$.
+   The two real axes of each frame are $x$ and $Jx$.
+2. On an affine plane $\theta+Tz$ with $\lVert\theta\rVert<R/4$, recenter
+   the coordinates at the closest point to zero. Let $t$ be its squared
+   distance divided by $\lambda^2$. Then $0\le t\le R^2/16$. To include
+   the last shell, [adjust the planar parameters](../SedenionicHopf/SliceRadius.lean)
+   by $u=\max(0,2j-R^2+t)$. Taking $r^2=R^2-t-u$, $i=j-u$ and $b=L+u$
+   preserves both sets of integration and $i+b=j+L$. Now $i\le r^2/2$,
+   $b\le r^2/4$ and $r\ge R/2$.
+3. [Restrict the modulation representation](../SedenionicHopf/SlicePlane.lean)
+   to this plane. The affine shift acts unitarily on one vector, so
+   the two squared norms still equal $\lVert w\rVert_1$. Apply the
+   planar estimate with $r,i,b$.
+4. [Average over the offsets](../SedenionicHopf/SliceFubini.lean) in the
+   ambient ball $B(0,R/4)$. Fubini gives a weight at each frequency
+   equal to the area of $\{z:\lVert\xi-Tz\rVert<R/4\}$. The
+   [area bounds](../SedenionicHopf/SliceVolume.lean) are $O(R^2)$ for
+   every frequency and at least $cR^2$ on a suitable plane for each
+   frequency of the enlarged band. After [summing over the frames](../SedenionicHopf/SliceCover.lean),
+   division by $R^2$ cancels the area in the exterior term. The first
+   term costs $R^{2n}$ for the offset volume and $R^{-1}$ from planar
+   restriction, giving $R^{2n-3}$ after division.
+
+### From the shell sum to the capacity gap
+
+Set $V=(S^2/2)^n$ and keep $R^2=\mu Q+1$ as in 20.13. The
+[normalized pure-window moment](../SedenionicHopf/SliceWindow.lean)
+is at most $2^n n/(\pi S^2)$, uniformly in $R$. The
+[lower bound for the annular sum](../SedenionicHopf/SliceNeed.lean)
+therefore holds with the common centered lift in every dimension.
+
+[The local and global estimates](../SedenionicHopf/Chapter20SliceCaps.lean)
+bound the localized energy on $A_j^+$ by $K R^{2n+4}/e_j$ and the
+weighted input mass by $H V R^4$. Each [retained Gaussian](../SedenionicHopf/SliceRetention.lean)
+has mass at least $e^{-2\pi}|B(0,1)| R^{2n}$, by integration over a
+ball of radius $1/R$. The [exterior mass](../SedenionicHopf/SliceEnergy.lean)
+is at most $e^{8\pi} H V R^{2n+4}e^{-\pi\lambda(R^2+L)}$.
+
+[Interpolation and normalization](../SedenionicHopf/SliceBand.lean)
+put the factor $R^{2n}/R^2$ on the normalized first moment. The
+[planar summation argument](../SedenionicHopf/SliceSum.lean) now gives
+
+$$
+b R^{3/2}e^{-\pi\lambda R^2/2}
+\le \frac{R^{2n}}{R^2}\frac{\lVert\Phi\rVert_1}{V}.
+$$
+
+Since $R^2=\mu Q+1$, [comparison with the physical bound](../SedenionicHopf/SliceScale.lean)
+gives the power $3/4-(n-1)=7/4-n$. Translation and averaging
+then give both assertions with the same constant.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -2397,7 +2483,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.12 | `cor:concentrate33` | R:1131 | **Complete.** Quantitative spectral concentration and the shrinking-band limit, with the Fourier hypotheses of 20.2. |
 | 20.13 | `thm:mean33` | R:1175 | **Complete.** First-moment lower bound of order `Q^(3/2-n) exp(-BQ)` on every translated ball and on the capacity gap. |
 | 20.14 | `thm:restrict33` | R:1290 | **Complete.** Planar restriction, both lift estimates, and the bound of order `d^(3/4) exp(-Bd)` on every disk and on the capacity gap. |
-| 20.15 | `cor:restrict33` | R:1489 | Higher-dimensional slicing bound of order `Q^(7/4-n) exp(-BQ)`. |
+| 20.15 | `cor:restrict33` | R:1489 | **Complete.** Slicing bound of order `Q^(7/4-n) exp(-BQ)` for every translated ball and the capacity gap. |
 | 20.16 | `lem:square34` | R:1551 | Fourth-moment estimates for frequency packets on a thin annulus. |
 | 20.17 | `thm:damp34` | R:1667 | Planar first-moment bound up to logarithmic factors and the second logarithmic term. |
 | 20.18 | `lem:outer34` | R:1690 | Directional testing and damping on a thin annulus. |
@@ -2442,7 +2528,8 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.8--20.11 | Proved, including Gaussian localization, the commutator estimate and global averaging. |
 | 20.13 | The common lift uses 20.8, 20.9, 20.10 and the window derivatives from 20.11. The patch bounds use polarization from 20.4. The two weighted estimates give the uniform inverse Fourier bound. Pairing with the localized trace and averaging give both conclusions. |
 | 20.14 | The centered first-moment witness, planar Fourier restriction, the shifted correlation identity and the integrated overlap bound. |
-| 20.15--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
+| 20.15 | Planar grid restriction, affine slicing, Gaussian window estimates and the common first-moment lift. |
+| 20.16--20.20 | Angular packet geometry, fourth moments, directional damping and Lp estimates. Theorem 20.17 uses Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
 | 20.23--20.25 | Actual theta systems and their Weyl coefficient expansion; optimization over torus modulus and Gram matrix; compactness, strict minimization, and stability. |
@@ -2589,7 +2676,7 @@ supplies the sharp Fourier inputs required by 20.1.
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
-20.15--20.20 still requires higher-dimensional slicing, packet and damping estimates
+20.16--20.20 still requires packet and damping estimates
 and their combination with the proved Gaussian correlation lemma. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,
 including the polarized kernel, frame freezing, connection restoration,

@@ -119,7 +119,12 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   GaussianCapture GlobalOverlap GlobalSpectrum
   Chapter20GlobalPatch Chapter20GlobalMass
   CapModulation CapPhysical CapCutoff CapSpectrum CapBand
-  Chapter20LocalCap Chapter20Planar)
+  Chapter20LocalCap Chapter20Planar
+  SliceFrames SliceRadius SliceVolume SliceCover SlicePlane SliceFubini SliceOffset
+  Chapter20SliceRestriction
+  SliceBands SliceRetention SliceTail SliceEnergy SlicePartition SliceMoment SliceWindow
+  SliceCutoff SliceCapBand SliceGlobalSpectrum Chapter20SliceCaps
+  SliceNeed SliceNormalization SliceScale SliceBand SliceSum Chapter20Slicing)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log
