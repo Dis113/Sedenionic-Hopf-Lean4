@@ -15,6 +15,16 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Moments.lean": [
+        "MomentNorm", "MomentTheta", "MomentCost", "MomentAverage",
+        "MomentPower", "MomentAlgebra", "MomentKernel", "MomentStep",
+        "MomentPhysical", "MomentIteration", "MomentRemainder", "MomentWindow", "MomentCenter",
+        "MomentSmall", "MomentMiddle", "MomentBandNorm", "MomentBandOverlap",
+        "MomentBandFourth", "MomentBandPair", "MomentBand", "MomentUniform",
+        "MomentSumScalar", "MomentSumScale", "MomentTransfer", "MomentLocal",
+        "MomentInverseBase", "MomentInverse", "MomentLaw", "MomentMinimum",
+        "MomentLower", "Chapter20Moments",
+    ],
     "AuditChapter20HopfDamping.lean": [
         "SphereSumScalar", "SphereSum", "SphereTransfer", "Chapter20HopfDamping",
     ],

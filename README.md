@@ -2,11 +2,11 @@
 
 [![Lean 4 verification](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml/badge.svg)](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml)
 
-This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8, 20.9, 20.10, 20.16 and 20.18, Theorems 20.2, 20.5, 20.11, 20.13, 20.14 and 20.17, Propositions 20.6 and 20.7, and Corollaries 20.9a, 20.12 and 20.15** of version 4.15. The proof of **Theorem 20.19** follows version 4.17, pp. 290–293. These results connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
+This repository formalizes selected results from *Sedenionic Hopf Geometry*, using explicit real coordinates, actual Mathlib matrices, and Lean proofs. The original algebraic baseline follows version 1.8. The extensions for **version 4.13** cover Theorem 3.1, the critical-source-locus assertion of Corollary 3.2, Theorem 6.2, and the compatible-state part of Corollary 6.3. The Chapter 20 proofs cover **Lemmas 20.3, 20.4, 20.8, 20.9, 20.10, 20.16 and 20.18, Theorems 20.2, 20.5, 20.11, 20.13, 20.14 and 20.17, Propositions 20.6 and 20.7, and Corollaries 20.9a, 20.12 and 20.15** of version 4.15. The proofs of **Theorem 20.19 and Corollary 20.20** follow version 4.17, pp. 290–294. These results connect a local metric deficit to a global capacity bound and construct periodic competitors in the opposite direction. The project uses **Lean 4.19.0** and the dependencies pinned in `lake-manifest.json`.
 
-The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Nineteen of the 47 are proved under their stated hypotheses.** The two-sided estimate in 20.2 and the concentration estimate in 20.12 use sharp radial Fourier tests. All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
+The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Twenty of the 47 are proved under their stated hypotheses.** The sharp rate and inverse laws in 20.20 use the sharp planar Fourier test of 20.1. The two-sided estimate in 20.2 and the concentration estimate in 20.12 use sharp radial Fourier tests. All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **3,020 distinct declarations in 603 source modules** with **3,073 records in 60 audits**. The Chapter 20 audits select **2,687 public declarations in 565 modules**. See the [verification ledger](VERIFICATION.md), [local evidence for Theorem 20.19](verification/2026-12-11-hopf-damping/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **3,119 distinct declarations in 634 source modules** with **3,172 records in 61 audits**. The Chapter 20 audits select **2,786 public declarations in 596 modules**. See the [verification ledger](VERIFICATION.md), [local evidence for Corollary 20.20](verification/2026-12-11-error-moments/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -414,6 +414,32 @@ $C(R^{2n-2}\epsilon_j)^{1/3}$ after division by $V$. Summing over the
 bands and applying the [scalar transfer](SedenionicHopf/SphereTransfer.lean)
 gives the polynomial factor $Q^{2-n}$. The [chapter map](docs/CHAPTER20_FORMALIZATION.md)
 records all hypotheses and the exact role of the two packet estimates.
+
+## Corollary 20.20 and the least planar dimension
+
+[Chapter20Moments.corollary_20_20](SedenionicHopf/Chapter20Moments.lean)
+proves (20.45) and both inverse dimension laws. Under the sharp planar
+Fourier test of 20.1, let $B=\pi/\sqrt{3}$. For each $1\le p\le\infty$
+and all sufficiently large $d$,
+
+$$
+c_p\frac{d e^{-Bd}}{(\log d)^{\gamma_p}}
+\le E_p(d)\le C d e^{-Bd}.
+$$
+
+The loss exponent is $1/p+1/2$ below $4/3$, $1/p-1/2$ from $4/3$
+through $2$, and zero above $2$. These are bounds on the possible
+loss. The proof uses an ordinary supremum at infinity and a common
+upper constant. For $U=\log(1/\varepsilon)$ the least positive
+dimension achieving tolerance $\varepsilon$ is
+$(U+\log U)/B+O(\log\log U)$ for both the moment error and the
+capacity gap. For $E_p$ with $p\ge 2$ the remainder is $O(1)$.
+
+The [theta upper bound](SedenionicHopf/MomentTheta.lean), the
+[Gaussian lower bound with exponent 2](SedenionicHopf/MomentLower.lean)
+and [existence of both minima](SedenionicHopf/MomentMinimum.lean)
+hold independently of the sharp certificate. The [proof map](docs/CHAPTER20_FORMALIZATION.md)
+tracks the normalization and the two different annular inequalities.
 
 ## Periodic competitors and sharp rates
 
@@ -870,4 +896,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the interpolation estimates in 20.20. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the independent rational construction in 20.21 and 20.21a. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

@@ -81,3 +81,4 @@ import SedenionicHopf.Chapter20SphereTree
 import SedenionicHopf.Chapter20SphereDamping
 import SedenionicHopf.Chapter20SphereAnnulus
 import SedenionicHopf.Chapter20HopfDamping
+import SedenionicHopf.Chapter20Moments
