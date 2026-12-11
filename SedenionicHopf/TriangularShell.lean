@@ -14,6 +14,7 @@ namespace SedenionicHopf.TriangularShell
 
 open EuclideanWirtinger PolarizedCoordinates PolarizedMultiplier MeasureTheory
   HexagonalShell
+open scoped InnerProductSpace
 
 noncomputable section
 
@@ -48,6 +49,20 @@ private theorem coe_basis : ⇑basis = vec := Basis.coe_mk _ _
 
 theorem volume_basis : volume.real (ZSpan.fundamentalDomain basis) = 1 := by
   rw [cell_volume (n := 1), coe_basis, det_vec, abs_one]
+
+/-- The imaginary Gram matrix for the oriented triangular basis. -/
+def B (i j : Fin 2) : ℤ := (i.val : ℤ) - j.val
+
+theorem integral (i j : Fin 2) : (⟪basis j, basis i⟫_ℂ).im = B i j := by
+  have h := det_vec
+  have hre (j : Fin 2) : (reference 1).toBasis.toMatrix vec 0 j = (vec j 0).re :=
+    coordinates_re (n := 1) vec 0 j
+  have him (j : Fin 2) : (reference 1).toBasis.toMatrix vec 1 j = (vec j 0).im :=
+    coordinates_im (n := 1) vec 0 j
+  rw [Basis.det_apply, Matrix.det_fin_two, hre, hre, him, him] at h
+  rw [coe_basis, PiLp.inner_apply, Fin.sum_univ_one, RCLike.inner_apply, Complex.mul_im,
+    Complex.conj_re, Complex.conj_im]
+  fin_cases i <;> fin_cases j <;> norm_num [B] <;> linarith
 
 theorem norm_sq (r : Fin 2 → ℤ) :
     ‖point basis r‖ ^ 2 = 2 / Real.sqrt 3 * normSq (finTwoArrowEquiv ℤ r) := by

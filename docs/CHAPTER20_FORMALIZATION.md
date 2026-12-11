@@ -1,9 +1,10 @@
 # Chapter 20: formalization scope and dependencies
 
-**Eleven results in version 4.15 have full proofs in Lean.** The table below covers 43 integer-numbered results and four lettered additions.
+**Twelve results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
+| Theorem 20.2 | [`Chapter20Quadratic.theorem_20_2`](../SedenionicHopf/Chapter20Quadratic.lean) and `planar_asymptotic` | All three sharp coefficients with the external radial Fourier inputs. The upper bounds and shell counts are unconditional. |
 | Lemma 20.3 | [`Chapter20ExactLift.lemma_20_3_exact`](../SedenionicHopf/Chapter20ExactLift.lean) and `lemma_20_3` | Exact exponential rate with polynomial factor, uniformity and both bounds for a single lift |
 | Lemma 20.4 | [`Chapter20Polarization.lemma_20_4`](../SedenionicHopf/Chapter20Polarization.lean) and `polarization_bound` | Uniform separation-dependent estimate for the actual projector overlap |
 | Theorem 20.5 | [`Chapter20FourierTransfer.theorem_20_5`](../SedenionicHopf/Chapter20FourierTransfer.lean) | Transfer from a Fourier test to a local mean-deficit bound for every center and to a global capacity bound |
@@ -16,7 +17,7 @@
 | Theorem 20.11 | [`Chapter20Slope.theorem_20_11`](../SedenionicHopf/Chapter20Slope.lean) | Sharp slope coefficient in the local estimate on every open ball and the global lower limit for the quadratic cost |
 | Corollary 20.12 | [`Chapter20Concentration.corollary_20_12`](../SedenionicHopf/Chapter20Concentration.lean) and `shrinking_bands` | Quantitative mass and moment bounds, with one sequence of lifts for all admissible shrinking bands |
 
-The other 36 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 35 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -285,7 +286,7 @@ $\liminf_{d\to\infty}\mathcal E_{n,d}/(Qe^{-BQ})\ge L_*$.
 The [verification record](../verification/2026-12-10-slope/manifest.json)
 covers both conclusions.
 
-## Shortest vectors and the lower bound in Theorem 20.2
+## Theorem 20.2 and the shortest shell
 
 Let $b$ be a basis of a lattice of covolume one in real dimension $2n$,
 with squared minimum $\mu>0$ and $K$ vectors of squared length $\mu$.
@@ -317,13 +318,69 @@ The theorem `perfect_powers` specializes the global estimate to $d=q^n$.
 |---|---|---|---|
 | 1 | $2/\sqrt3$ | [6 vectors](../SedenionicHopf/TriangularShell.lean) | Unit-radius sharp planar test |
 | 4 | $2$ | [240 vectors](../SedenionicHopf/E8Shell.lean) | Sharp test at radius $\sqrt2$ |
-| 12 | $4$ | [Finite, nonempty shell](../SedenionicHopf/Chapter20LeechLower.lean) | Sharp test at radius $2$ |
+| 12 | $4$ | [196560 vectors](../SedenionicHopf/LeechShell.lean) | Sharp test at radius $2$ |
 
 The two natural-radius tests have equal values at the origin in the
 physical and Fourier domains. The theorem `rescale` converts them to
-unit radius. The numerical count $196560$ for the Leech lattice and the
-matching theta upper bound remain open. Existence of the three sharp
-tests remains a separate obligation for the unconditional limits in 20.1.
+unit radius. The proposition [`RadialTest`](../SedenionicHopf/Chapter20Quadratic.lean)
+includes the radial profile used to extract the slope. Its implication
+`toTest` supplies the hypotheses of `Chapter20SharpRates`. The existence
+of the three sharp tests remains an external input.
+
+### Counting the shortest Leech vectors
+
+[Integer coordinates](../SedenionicHopf/LeechCoordinates.lean) give a
+bijection between the shortest shell of the chosen basis and integer
+vectors of squared length 32 satisfying the parity, code and sum
+conditions. The coordinates have units $1/\sqrt8$. The systematic
+[Golay code](../SedenionicHopf/LeechWords.lean) has 4096 words.
+Its minimum weight, divisibility by four, complement symmetry and
+second moment give [759 words of weight eight](../SedenionicHopf/LeechOctads.lean).
+
+| Absolute values of the integer coordinates | Count | Reason |
+|---|---:|---|
+| Two fours and 22 zeros | 1104 | Choose a pair and two independent signs |
+| Eight twos and 16 zeros | 97152 | Each octad allows 128 choices of signs |
+| One three and 23 ones | 98304 | Choose the exceptional index and one codeword |
+
+The [even](../SedenionicHopf/LeechEven.lean) and
+[odd](../SedenionicHopf/LeechOdd.lean) cases are disjoint.
+[`LeechShell.card_shell`](../SedenionicHopf/LeechShell.lean) proves
+that their sum is 196560. The same module substitutes this value in
+both `lower` for 20.2 and `concentration` for 20.12.
+
+### Upper estimate and matching coefficient
+
+Set $B=\pi\mu/2$. The theta system at $z/\sqrt q$ gives an entire map
+with $q^n$ homogeneous coordinates. The [gap to the next shell](../SedenionicHopf/QuadraticRemainder.lean)
+and Gaussian moment estimates control the [logarithmic Hessian](../SedenionicHopf/QuadraticTail.lean).
+After rescaling, the [directional error](../SedenionicHopf/QuadraticDirectional.lean)
+is a sum of cosines with a remainder bounded by $C e^{-Bq}$ on all unit
+directions. [Polarization](../SedenionicHopf/QuadraticMatrix.lean) gives
+a bound $4nC e^{-Bq}$ in Hilbert–Schmidt norm. Each shortest vector
+contributes a rank-one coefficient of norm $\pi\mu q e^{-Bq}$.
+
+The global cost takes an infimum over ball centers before taking
+the lower limit over radii. For each radius and each cross term, a
+translation through half a period negates its integral. Pairing two
+translates preserves the other half-period relations.
+[Finite induction](../SedenionicHopf/QuadraticModes.lean) therefore gives
+a center where the total cross term is nonpositive. This yields the
+square root of the sum of the $K$ squared coefficient norms as an upper
+bound. [Young's inequality](../SedenionicHopf/QuadraticModeCost.lean)
+keeps the additive error of order $e^{-Bq}$.
+
+The unconditional [upper estimate](../SedenionicHopf/QuadraticUpper.lean)
+and the lower bound with the sharp radial test give equation `const33`
+
+$$
+\left|\frac{\mathcal E_{n,q^n}}{q e^{-Bq}}-\pi\mu\sqrt K\right|\le C'/q .
+$$
+
+[Isometric inclusion](../SedenionicHopf/QuadraticPadding.lean) preserves
+the discrepancy and transfers the upper bound to arbitrary large $d$
+with $q=\lfloor Q\rfloor$, where $Q=d^{1/n}$. In the plane $q=d$,
+$B=\pi/\sqrt3$ and $\pi\mu\sqrt K=2\sqrt2\,\pi$.
 
 ## Corollary 20.12 and shrinking bands
 
@@ -1918,7 +1975,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | Result | Source label | Location | Full mathematical target |
 |---|---|---|---|
 | 20.1 | `thm:exactpack32` | R:89 | **Partial.** All three lower bounds are proved. Sharp Fourier witnesses remain for the exact energy-gap exponents `pi/sqrt(3)`, `pi`, and `2 pi` in complex dimensions 1, 4, and 12. |
-| 20.2 | `thm:rms33` | R:125 | Lower bound with coefficient `pi mu sqrt(K)` proved under the sharp Fourier inputs. The matching upper bound and numerical Leech count remain open. |
+| 20.2 | `thm:rms33` | R:125 | **Complete.** Both estimates through arbitrary target sizes and the normalized asymptotic on perfect powers with the sharp radial Fourier inputs. |
 | 20.3 | `lem:lift32` | R:178 | **Complete.** The exact rate with polynomial factor `Q^(6n+4)` is uniform over `0 < b ≤ B` and all positive target dimensions. The same lift satisfies the strict-rate conclusion for sufficiently large dimensions. |
 | 20.4 | `lem:strip32` | R:331 | **Complete.** Projector overlap up to a growing separation with an explicit prefactor and only an upper bound on A/Q. |
 | 20.5 | `thm:transfer32` | R:415 | **Complete.** An explicit correction coefficient for all sufficiently large dimensions, every map and every center. The global bound extends to all positive target dimensions after enlarging the coefficient. |
@@ -1970,7 +2027,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | Results | Essential dependencies |
 |---|---|
 | 20.1 | 20.3–20.7 give all three lower rates and the conditional limits. Sharp Fourier witnesses in real dimensions 2, 8 and 24 remain open. |
-| 20.2 | The slope identity, lower bound and first two shell counts are proved. The theta upper bound and numerical Leech count remain. |
+| 20.2 | The lower bound uses 20.11, the slope identity and sharp radial tests. The upper bound uses theta maps, the Gaussian remainder and averaging over translates. All three shell counts are proved. |
 | 20.12 | Proved from 20.10, the window estimates of 20.11, the slope identity and a quantitative multiplier bound. |
 | 20.3--20.5 | Complete from the original projective and Fourier hypotheses. |
 | 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
@@ -2120,12 +2177,6 @@ supplies the sharp Fourier inputs required by 20.1.
 ## Remaining analytic and geometric targets
 
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
-
-The next quadratic targets in 20.2 are to count the shortest vectors of the
-Leech lattice and prove the upper bound. This requires the leading
-theta modes, a bound on the Hessian of the remainder in the logarithm,
-orthogonality on a period cell, and transfer to balls and intermediate
-target dimensions.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
 20.13--20.20 still requires the first-moment, restriction,

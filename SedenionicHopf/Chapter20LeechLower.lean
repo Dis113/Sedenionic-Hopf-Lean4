@@ -5,7 +5,7 @@ import SedenionicHopf.Chapter20SpecialLattices
 # The lower bound of Theorem 20.2 for the Leech lattice
 
 The coefficient uses the cardinality of the actual shortest shell in
-integer coordinates. Its numerical evaluation is a separate problem.
+integer coordinates. LeechShell.card_shell evaluates this cardinality.
 -/
 
 namespace SedenionicHopf.Chapter20LeechLower

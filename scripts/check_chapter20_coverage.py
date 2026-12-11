@@ -15,6 +15,15 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Quadratic.lean": [
+        "QuadraticRemainder", "QuadraticTail", "QuadraticDirectional",
+        "QuadraticMatrix", "QuadraticModes", "QuadraticModeCost",
+        "QuadraticPadding", "QuadraticUpper", "Chapter20Quadratic",
+    ],
+    "AuditChapter20LeechShell.lean": [
+        "LeechWords", "LeechCoordinates", "LeechOctads", "LeechEven", "LeechOdd",
+        "LeechShell",
+    ],
     "AuditChapter20Concentration.lean": [
         "ConcentrationAlgebra", "ConcentrationMultiplier", "ConcentrationDensity",
         "ConcentrationIntegral", "ConcentrationLower", "ConcentrationUpper",

@@ -1,0 +1,106 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "a4c069117bd0dd4e4e3602b61573c3833fb3cf0c",
+  "parent_pr": 16,
+  "scope": "Chapter 20 dependency and chapter builds, changed audits, exact chapter coverage, joint axiom traversal, and integer checks. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [
+    "20.2"
+  ],
+  "complete_chapter_results": 12,
+  "hypotheses": {
+    "20.2": "The upper estimates and the three shell cardinalities are unconditional. The lower estimates and two-sided asymptotics use the sharp radial Schwartz inputs of version 4.15. Their existence is not proved here."
+  },
+  "chapter_build": {
+    "module_targets": 274,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "LeechWords",
+      "LeechCoordinates",
+      "LeechOctads",
+      "LeechEven",
+      "LeechOdd",
+      "LeechShell",
+      "QuadraticRemainder",
+      "QuadraticTail",
+      "QuadraticDirectional",
+      "QuadraticMatrix",
+      "QuadraticModes",
+      "QuadraticModeCost",
+      "QuadraticPadding",
+      "QuadraticUpper",
+      "Chapter20Quadratic"
+    ],
+    "rebuilt_parent_targets": [
+      "Chapter20ConcentrationExamples",
+      "Chapter20LeechLower",
+      "Chapter20QuadraticLower",
+      "TriangularShell"
+    ],
+    "reused_parent_targets": 255,
+    "dependency_log": "prebuild.txt",
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20Quadratic.lean": {
+      "output": "Quadratic.txt",
+      "count": 43,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20LeechShell.lean": {
+      "output": "LeechShell.txt",
+      "count": 41,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20Kissing.lean": {
+      "output": "Kissing.txt",
+      "count": 38,
+      "check_axioms_exit": 0
+    }
+  },
+  "chapter_coverage": {
+    "public_declarations": 1734,
+    "modules": 274,
+    "audits": 23,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 312,
+    "audits": 44,
+    "records": 2120,
+    "distinct": 2067
+  },
+  "source_files": 364,
+  "log_and_hash_file_sha256": {
+    "Kissing.txt": "b7389ef3367077d11ab1ad77476d601feb54d0a485de2c3df454eec0cc51f52d",
+    "LeechShell.txt": "522f6e65dde9f2acd709c58ba75b5d57b13cbd0f7bf3adfa6ea0c5099a47d809",
+    "Quadratic.txt": "d14f94a09ed922e0b5e345c541e4568af6f91fbf96dec0131f23756d5dceb842",
+    "build.txt": "b2868080bc7c46d78e17d9d703229da19f2f643e6d33c76ce798bd99cd7d56ac",
+    "coverage.txt": "fe881af61cc2484ad3ce01d2a5175dc5509cc42ee21a1ad032b100435e408320",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "0affe8782538b6bc78d39214e4a01c55c652bde5f3625534c863360c44f99df7",
+    "local-olean-sha256.txt": "b5b49c8151060a692409dbbe1fd817cdcf4c55289f8463d473391ad86d76a8d9",
+    "prebuild.txt": "d0b2eafe71255e38f90a62f0df1dc367a19f1065f7cd8ca082dd5732bcdccbef",
+    "source-sha256.txt": "0fb9c20a191dedb5e30a5f94217285697fc87cb8615a4abbcc8839c4d33d77fa"
+  }
+}
