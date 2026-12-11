@@ -99,7 +99,7 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   QuadraticPadding QuadraticUpper Chapter20Quadratic
   MeanNorm MeanAlgebra MeanKernel MeanCutoff MeanSymbol
   MeanPhysical MeanCenter MeanShell MeanMultiplier MeanFrequency
-  MeanStep MeanIteration MeanRemainder Chapter20MeanWindow Chapter20FirstMoment
+  MeanStep MeanIteration MeanRemainder Chapter20MeanWindow MeanEnvelope Chapter20FirstMoment
   PatchPolarization PatchVectors PatchMatrix PatchScale PatchDecay
   PatchSchur PatchCover PatchRows PatchIntegral Chapter20Patch
   PatchWeight PatchAverage Chapter20WeightedCorrelation
@@ -107,7 +107,15 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   DualPlancherel Chapter20DualKernel DualCorrelation DualPair
   DualReconstruction Chapter20Dual MeanGaussianTerm MeanGaussianError
   MeanPairTerm MeanPairPoint MeanPairLower MeanPairUpper
-  MeanScalarTransfer Chapter20Mean)
+  MeanScalarTransfer Chapter20Mean
+  RestrictProjection RestrictSpan RestrictShift RestrictOrder
+  RestrictList RestrictArc RestrictCover RestrictAverage RestrictGrid
+  RestrictIntegral RestrictModulation RestrictPlane Chapter20Restriction
+  RestrictGaussian RestrictGaussianAverage RestrictPhysical RestrictEnergy
+  RestrictRetention RestrictTail RestrictBands RestrictInterpolation
+  RestrictNormalization Chapter20Band RestrictPartition RestrictMoment
+  RestrictWindow RestrictSum Chapter20Need RestrictScale
+  Chapter20RestrictionTransfer)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log

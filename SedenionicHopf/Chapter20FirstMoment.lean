@@ -1,6 +1,4 @@
-import SedenionicHopf.Chapter20MeanWindow
-import SedenionicHopf.MeanShell
-import SedenionicHopf.MeanCenter
+import SedenionicHopf.MeanEnvelope
 
 /-!
 # The two estimates on a common lift in Theorem 20.13
@@ -47,31 +45,13 @@ theorem centered (ha : HasNonnegativeFourier a) (h0 : 0 < (𝓕 a 0).re)
           c * V ≤ MeanShell.mass T S R G ∧
           ∃ Φ : Source n → ℂ, Integrable Φ ∧ 𝓕 Φ = spectrum T S R G ∧
             (∫ y, ‖Φ y‖) ≤ A * V * meanDeficit f (Q ^ 3) + D * ((Q⁻¹) ^ j * E) := by
-  have hB := exponent_pos ha h0
-  have hμ := length_pos ha h0
-  let p := 2 + 2 * n + 6 * n + 4
-  obtain ⟨C,hC,hcenter⟩ := MeanCenter.centered n hB
-  obtain ⟨A,D,hA,hD,hwin⟩ := Chapter20MeanWindow.smoothL133 n hB hκ hr hμ C hC.le p
-  obtain ⟨c,hc,hsh⟩ := MeanShell.dimension ha h0 har hsign hκ hr
+  obtain ⟨C,A,D,c,hC,hA,hD,hc,h⟩ := MeanEnvelope.centered ha h0 har hsign hκ hr
   have ht := tendsto_dimensionScale n (Nat.pos_of_ne_zero (NeZero.ne n))
-  refine ⟨C,A * (2 * 2 ^ n),D,c,hC,by positivity,hD,hc,fun j => ?_⟩
-  filter_upwards [ht.eventually hcenter, ht.eventually (hwin j), hsh C hC.le p,
-    ht.eventually (eventually_ge_atTop (1 : ℝ)), ht.eventually (width_large hκ)]
-    with d hce hw hs hQ hS
+  refine ⟨C,A,D,c,hC,hA,hD,hc,fun j => ?_⟩
+  filter_upwards [h j, ht.eventually (eventually_ge_atTop (1 : ℝ))] with d hd hQ
   intro f Q S T E V R hf hm
-  have hp : 0 < Q := zero_lt_one.trans_le hQ
-  have hsp : 0 < S := zero_lt_one.trans_le hS
-  have hR : 0 < R := by unfold R; positivity
-  have hR' : R ^ 2 = squaredLength a * Q + 1 := Real.sq_sqrt (by positivity)
-  have hm' := hm.trans (mul_le_mul_of_nonneg_right (MeanCenter.scale_le n hQ)
-    (show 0 ≤ E from (Real.exp_pos _).le))
-  obtain ⟨z,G,hg,hrep,hf',hi,havg⟩ := hce f hsp hf hm'
-  obtain ⟨Φ,hΦ,hhat,hbound⟩ := hw G (fun y => f (z+y)) R hg hrep hf' hi hR hR'
-  refine ⟨z,G,hg,hrep,hs G R hg hR hR',Φ,hΦ,hhat,hbound.trans (add_le_add ?_ le_rfl)⟩
-  refine (mul_le_mul_of_nonneg_left havg hA).trans_eq ?_
-  have hv : 2 ^ n * V = (S ^ 2) ^ n := by unfold V; rw [← mul_pow]; congr 1; ring
-  rw [← hv]
-  ring
+  exact hd f hf (hm.trans (mul_le_mul_of_nonneg_right (MeanCenter.scale_le n hQ)
+    (show 0 ≤ E from (Real.exp_pos _).le)))
 
 end
 end SedenionicHopf.Chapter20FirstMoment

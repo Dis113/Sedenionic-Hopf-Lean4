@@ -6,7 +6,7 @@ This repository formalizes selected results from *Sedenionic Hopf Geometry*, usi
 
 The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Thirteen of the 47 are proved under their stated hypotheses.** The two-sided estimate in 20.2 and the concentration estimate in 20.12 use sharp radial Fourier tests. All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **2,227 distinct declarations in 359 source modules** with **2,280 records in 47 audits**. The Chapter 20 audits select **1,894 public declarations in 321 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-mean/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **2,299 distinct declarations in 390 source modules** with **2,352 records in 48 audits**. The Chapter 20 audits select **1,966 public declarations in 352 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-restriction/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -242,6 +242,31 @@ The [lower](SedenionicHopf/MeanPairLower.lean) and
 [upper](SedenionicHopf/MeanPairUpper.lean) estimates on the same pairing
 give the local result. [Averaging](SedenionicHopf/MeanScalarTransfer.lean)
 then transfers it to capacity.
+
+## Planar Fourier restriction in Theorem 20.14
+
+[Equation `restrict33`](SedenionicHopf/Chapter20Restriction.lean) holds in every
+real two-dimensional inner product space with its Euclidean volume.
+For $s=\lVert\xi\rVert^2/\lambda^2$, write $A_j^+=\{j-10\le R^2-s\le j+11\}$
+and $E_L=\{s>R^2+L\}$. For $R\ge10$, $1\le\lambda\le2$,
+$0\le j\le R^2/2$ and $20\le L\le R^2/4$, Lean proves
+
+$$
+\int_{A_j^+} |\widehat w|^2
+\le 640000\,\frac{\sqrt{1+j+L}}{R}\lVert w\rVert_1^2
++32\int_{E_L}|\widehat w|^2.
+$$
+
+The result includes all Schwartz functions and extends to integrable
+functions with square-integrable Fourier transform. The constants are
+explicit and no sharpness claim is made.
+
+[Gaussian averaging](SedenionicHopf/RestrictGaussianAverage.lean) and
+[the annular sum](SedenionicHopf/Chapter20Need.lean) lead to
+[a conditional transfer](SedenionicHopf/Chapter20RestrictionTransfer.lean).
+It gives the rate $d^{3/4}e^{-B(a)d}$ both on disks and for the capacity gap
+provided the lift satisfies `LocalCap` and `GlobalMass`. These two estimates
+remain open, so the completed-result count stays at 13.
 
 ## Periodic competitors and sharp rates
 
@@ -698,4 +723,4 @@ The historically CI-verified 117-declaration set consists of the [76-declaration
 
 The complete 193-declaration baseline was subsequently verified together in [run 47273385077](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/runs/47273385077), including the complete root-library build, all 17 audits, and all 50 source-hash checks. The new 61-declaration extension and the unchanged-baseline comparison are recorded in [verification/2026-12-09](verification/2026-12-09/).
 
-Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the planar Fourier restriction estimate in 20.14. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.
+Further manuscript obligations include the general orientation and spectral reductions, remaining sharp finite-distance and fixed-`A` spectral bounds, global observation-image quotient topology, bundle and Chern-class constructions, sharp Gram-noise constants, and the qutrit quotient and related preparation claims. In Chapter 20 the next steps include sharp test certificates for 20.1 and the local cap and global energy estimates for 20.14. In particular this extension does not formalize Theorems 10.1, 13.4, or 15.1 of v4.13. See the [detailed ledger](VERIFICATION.md) for the distinction between these obligations and established results. Historical revision notes in `README_R2.md` are not the current verification ledger.

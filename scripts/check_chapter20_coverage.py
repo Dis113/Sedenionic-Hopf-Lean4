@@ -15,6 +15,17 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Restriction.lean": [
+        "MeanEnvelope",
+        "RestrictProjection", "RestrictSpan", "RestrictShift", "RestrictOrder",
+        "RestrictList", "RestrictArc", "RestrictCover", "RestrictAverage", "RestrictGrid",
+        "RestrictIntegral", "RestrictModulation", "RestrictPlane", "Chapter20Restriction",
+        "RestrictGaussian", "RestrictGaussianAverage", "RestrictPhysical", "RestrictEnergy",
+        "RestrictRetention", "RestrictTail", "RestrictBands", "RestrictInterpolation",
+        "RestrictNormalization", "Chapter20Band", "RestrictPartition", "RestrictMoment",
+        "RestrictWindow", "RestrictSum", "Chapter20Need", "RestrictScale",
+        "Chapter20RestrictionTransfer",
+    ],
     "AuditChapter20Mean.lean": [
         "DualCutoff", "DualGaussian", "DualRadial", "DualEnvelope", "DualSymbol",
         "DualPlancherel", "Chapter20DualKernel", "DualCorrelation", "DualPair",
@@ -172,6 +183,7 @@ GROUPS = {
 # Some continuations share their mathematical namespace with an earlier
 # module. All other modules retain the filename-based namespace.
 NAMESPACE_OVERRIDES = {
+    "RestrictGaussianAverage": "SedenionicHopf.RestrictGaussian",
     "AnalyticMetricDeficitBasic": "SedenionicHopf.AnalyticMetricDeficit",
     "AnalyticMetricDeficitChart": "SedenionicHopf.AnalyticMetricDeficit",
     "AnalyticMetricDeficitPolarization": "SedenionicHopf.AnalyticMetricDeficit",

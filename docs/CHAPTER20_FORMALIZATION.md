@@ -646,6 +646,125 @@ use $R^2=\mu Q+1$ to convert $R^{3-2n}$ to the order $Q^{3/2-n}$.
 The previously proved averaging theorem for projective capacity
 transfers the common lower bound on balls to $1-\rho_{n,d}$.
 
+## Theorem 20.14. Planar restriction and conditional transfer
+
+The planar Fourier estimate, Gaussian averaging, the lower bound on the
+annular sum, and the transfer from two uniform estimates to the claimed
+rate are proved. **Theorem 20.14 remains open.** The two estimates on
+the Bargmann lift appear explicitly below.
+
+### Restriction with an exterior error
+
+Put $s=\lVert\xi\rVert^2/\lambda^2$, $A_j=\{j\le R^2-s<j+1\}$,
+$A_j^+=\{j-10\le R^2-s\le j+11\}$ and $E_L=\{s>R^2+L\}$. For
+$R\ge10$, $1\le\lambda\le2$, $0\le j\le R^2/2$ and $20\le L\le R^2/4$,
+[Chapter20Restriction.restrict33](../SedenionicHopf/Chapter20Restriction.lean)
+gives the following estimate on any real two-dimensional inner product space.
+
+$$
+\int_{A_j^+}|\widehat w|^2\le
+640000\,\frac{\sqrt{1+j+L}}{R}\lVert w\rVert_1^2
++32\int_{E_L}|\widehat w|^2.
+$$
+
+The declaration `integrable_bound` only requires $w\in L^1$ and
+$\widehat w\in L^2$. Both indices may be real. The proof works directly
+on the plane and uses a second Hilbert space for the exterior correction.
+
+1. [Factor the signal](../SedenionicHopf/RestrictModulation.lean) into
+   $g\overline h$ with $\lVert g\rVert_2^2=\lVert h\rVert_2^2=\lVert w\rVert_1$.
+   Each Fourier sample is a matrix coefficient of unitary modulation.
+2. Use [four signed coordinate charts](../SedenionicHopf/RestrictCover.lean)
+   with vertical coordinate at least $R/3$. A translated grid has horizontal
+   spacing $100\sqrt{1+j+L}$ and vertical spacing $200/R$.
+   The [chord estimate](../SedenionicHopf/RestrictArc.lean) gives the
+   exterior inclusion up to the endpoints of the semicircle. Every
+   column contains at most one selected point.
+3. In [the regular representation](../SedenionicHopf/RestrictShift.lean)
+   of the grid, a balanced pair consisting of a point mass and a scaled
+   sequence realizes the negative exterior coefficients. In the orthogonal
+   sum the new coefficient vanishes outside the outer circle and agrees
+   with the original on the selected arc. The exterior sequence is square
+   summable for almost every grid translation.
+4. [Nested closed spans](../SedenionicHopf/RestrictSpan.lean) and
+   [orthogonal projections](../SedenionicHopf/RestrictProjection.lean)
+   give the factor $4$ for finite lists. [Adding the correction](../SedenionicHopf/RestrictList.lean)
+   bounds the sum of squared samples by $8\lVert w\rVert_1^2$ plus eight
+   times the exterior sum. [Averaging over translations](../SedenionicHopf/RestrictAverage.lean)
+   multiplies only the first term by the cell area. Summing the four arcs
+   gives the constants above.
+
+### The shell moment and Gaussian averaging
+
+The [common lift](../SedenionicHopf/MeanEnvelope.lean) works whenever the
+mean deficit is at most $Q^2 e^{-BQ}$. The existing public statement for
+20.13 follows by specializing this threshold. In the plane $Q=d$,
+$S=\kappa Q^{3/2}$, $V=S^2/2$, $\lambda=1+S^{-2}$ and $R^2=\mu Q+1$.
+The offset one agrees with the existing lift in 20.13. For its witness
+$\Phi$, put $e_j=\exp(\pi\lambda(R^2-j))$.
+
+[The pure window moment](../SedenionicHopf/RestrictWindow.lean) is at most
+$1/\pi$ when $S,\lambda\ge1$. The [cutoff comparison](../SedenionicHopf/RestrictMoment.lean)
+and the [half-open bands](../SedenionicHopf/RestrictPartition.lean) imply
+[Chapter20Need.need33](../SedenionicHopf/Chapter20Need.lean). If the initial
+shell mass is at least $cV$ for fixed $c>0$, then for sufficiently large $Q$
+
+$$
+\frac c4\le
+\sum_{j=0}^{\lfloor R^2/2\rfloor}(j+1)\frac{e_j}{VR^4}
+\int_{A_j}|\widehat\Phi|^2 .
+$$
+
+Set $w_y(x)=\exp(-\pi\lVert x-y\rVert^2/R^2)\Phi(x)$. For integrable
+$\Phi$ the [center identity](../SedenionicHopf/RestrictGaussianAverage.lean)
+and [physical integral](../SedenionicHopf/RestrictPhysical.lean) give, in
+real dimension $2n$,
+
+$$
+\int|\widehat w_y(\xi)|^2\,dy =
+R^{4n}\int e^{-2\pi R^2\lVert\xi-\eta\rVert^2}|\widehat\Phi(\eta)|^2\,d\eta,
+\qquad
+\int\lVert w_y\rVert_1\,dy = R^{2n}\lVert\Phi\rVert_1 .
+$$
+
+[Joint integrability](../SedenionicHopf/RestrictEnergy.lean) follows when
+$\widehat\Phi\in L^2$. In the plane [the Gaussian second moment](../SedenionicHopf/RestrictRetention.lean)
+retains at least $(1/2-1/(4\pi))R^2$ of the shifted spectral window mass
+in $A_j^+$ for every $\eta\in A_j$. On the actual cutoff support
+$\lVert\eta\rVert\le2R$, [the exterior estimate](../SedenionicHopf/RestrictBands.lean)
+bounds the integrated tail by
+$e^{8\pi}R^2e^{-\pi\lambda(R^2+L)}M$, where
+$M=\int e^{\pi\lVert\eta\rVert^2/\lambda}|\widehat\Phi(\eta)|^2\,d\eta$.
+
+### Remaining hypotheses on the lift
+
+[Chapter20RestrictionTransfer.of_cap_and_mass](../SedenionicHopf/Chapter20RestrictionTransfer.lean)
+requires the following bounds uniformly for large $Q$ and the controlled
+lifts in `MeanEnvelope.centered`.
+
+| Lean hypothesis | Required inequality |
+|---|---|
+| `LocalCap` | $\displaystyle\int_{A_j^+}\lvert\widehat w_y\rvert^2\le K R^6/e_j$ for every center $y$ and every integer $0\le j\le R^2/2$ |
+| `GlobalMass` | $M\le H V R^4$ |
+
+With those inputs, [interpolation](../SedenionicHopf/RestrictInterpolation.lean)
+and [normalization](../SedenionicHopf/Chapter20Band.lean) give the single
+band bound, with $c_0=1/2-1/(4\pi)$,
+
+$$
+\frac{e_j}{VR^4}\int_{A_j}|\widehat\Phi|^2\le
+\frac{800\sqrt K}{c_0}\,(1+j+L)^{1/4}\frac{\sqrt{e_j}}{R^{3/2}}\frac{\lVert\Phi\rVert_1}{V}
++\frac{32 e^{8\pi}H}{c_0}e^{-\pi\lambda(j+L)}.
+$$
+
+[Summation](../SedenionicHopf/RestrictSum.lean) fixes $L$ before choosing
+the dimension threshold. [Comparison with the physical estimate](../SedenionicHopf/RestrictScale.lean)
+and averaging give a common lower bound $c_a d^{3/4} e^{-B(a)d}$ on
+the mean deficit in every disk of radius $d^3$ and on $1-\rho_{1,d}$.
+This conclusion is conditional on both hypotheses. The local Gaussian
+correlation estimate and the global patch estimate are the remaining
+analytic steps in the manuscript's approach.
+
 ## Local metric reduction, Lemma 20.8
 
 Write $T=Q^2$, $U=B_{20\sqrt n T}$ and $E=AQ^p e^{-BQ}$ for $B>0$ and
@@ -2219,7 +2338,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.11 | `thm:slope33` | R:1036 | **Complete.** The local bound holds on every radius-Q³ ball. The global lower limit has the same sharp slope coefficient. |
 | 20.12 | `cor:concentrate33` | R:1131 | **Complete.** Quantitative spectral concentration and the shrinking-band limit, with the Fourier hypotheses of 20.2. |
 | 20.13 | `thm:mean33` | R:1175 | **Complete.** First-moment lower bound of order `Q^(3/2-n) exp(-BQ)` on every translated ball and on the capacity gap. |
-| 20.14 | `thm:restrict33` | R:1290 | Intermediate planar bound of order `d^(3/4) exp(-Bd)`. |
+| 20.14 | `thm:restrict33` | R:1290 | **Partial.** Planar restriction and Gaussian averaging proved. The bound of order `d^(3/4) exp(-Bd)` still needs `LocalCap` and `GlobalMass`. |
 | 20.15 | `cor:restrict33` | R:1489 | Higher-dimensional slicing bound of order `Q^(7/4-n) exp(-BQ)`. |
 | 20.16 | `lem:square34` | R:1551 | Fourth-moment estimates for frequency packets on a thin annulus. |
 | 20.17 | `thm:damp34` | R:1667 | Planar first-moment bound up to logarithmic factors and the second logarithmic term. |
@@ -2264,7 +2383,8 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.6--20.7 | Complete, including the reproducing kernel, exact count `q^n`, normalized metric, periodic averaging, special lattices and parity constants. |
 | 20.8--20.11 | Proved, including Gaussian localization, the commutator estimate and global averaging. |
 | 20.13 | The common lift uses 20.8, 20.9, 20.10 and the window derivatives from 20.11. The patch bounds use polarization from 20.4. The two weighted estimates give the uniform inverse Fourier bound. Pairing with the localized trace and averaging give both conclusions. |
-| 20.14--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
+| 20.14 | The centered first-moment witness, planar Fourier restriction, and two open bounds on the windowed and global spectra. |
+| 20.15--20.20 | 20.8--20.11 plus Fourier restriction, angular packet geometry, fourth moments, directional damping, and Lp estimates; 20.17 uses the subsequent Lemma 20.18. |
 | 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
 | 20.23--20.25 | Actual theta systems and their Weyl coefficient expansion; optimization over torus modulus and Gram matrix; compactness, strict minimization, and stability. |
@@ -2411,7 +2531,7 @@ supplies the sharp Fourier inputs required by 20.1.
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
-20.14--20.20 still requires restriction, packet and damping estimates
+20.14--20.20 still requires the two lift bounds in 20.14, higher-dimensional slicing, packet and damping estimates
 and their combination with the proved Gaussian correlation lemma. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,
 including the polarized kernel, frame freezing, connection restoration,
