@@ -18,7 +18,7 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [Nontrivial E]
 variable {ι : Type} {s : Finset ι} {R r t : ℝ}
 
-private theorem ambient (ht : 0 ≤ t) (x : E) (y : ι → E)
+theorem ambient (ht : 0 ≤ t) (x : E) (y : ι → E)
     (hsep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → 1/2 ≤ ‖y i - y j‖)
     (hx : ∀ i ∈ s, ‖x - y i‖ ≤ 2*t+1) :
     (s.card : ℝ) ≤ 12 ^ finrank ℝ E * (1+t) ^ finrank ℝ E := by
@@ -46,7 +46,7 @@ private theorem ambient (ht : 0 ≤ t) (x : E) (y : ι → E)
   ring
 
 omit [FiniteDimensional ℝ E] [Nontrivial E] in
-private theorem radial {u v : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
+theorem radial {u v : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
     (hr : 0 ≤ r) {k l : ℕ} (hkl : k < l) :
     1/2 ≤ ‖(r+(k:ℝ)) • u - (r+(l:ℝ)) • v‖ := by
   have h := norm_sub_norm_le ((r+(l:ℝ)) • v) ((r+(k:ℝ)) • u)

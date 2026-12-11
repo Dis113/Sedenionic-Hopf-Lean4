@@ -1,0 +1,67 @@
+{
+  "manuscript": "4.17, integral edition, p. 292",
+  "theorem": "20.19, partial",
+  "parent": "574e259518229f642036d118c250317bb6e3ac1a",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "scope": "Focused local compilation with -DwarningAsError=true. SphereGrid and SphereProjection use the repository imports. Seven modules use focused imports with unchanged theorem bodies. The complete import graph is checked separately by scripts/verify.sh in CI.",
+  "support": {
+    "Small": "Source, dimension, ball volumes, complex Euclidean measure instances, HopfPacking, OuterTree",
+    "Cover": "ComplexStructure, thin band, cap coordinates, endpoint and Covered, importing the compiled OuterProjection",
+    "Sample": "HopfDirections.Sample"
+  },
+  "source_sha256": {
+    "SedenionicHopf/SphereGrid.lean": "1c55913085e7de8d507f686c23dcea976f7eb40d318baf8a85f3f068830e94c3",
+    "SedenionicHopf/SphereProjection.lean": "d569a236e838899d0ffa6eb4f520ffd8fad2487423a2966422223a74f6ba750e",
+    "SedenionicHopf/SpherePacking.lean": "01afc489c65151c55655bb2f1904975379dc4c01d6f8b3d32a8130d567090360",
+    "SedenionicHopf/SphereCrossing.lean": "0782f56cde65d804a64e5b513a3d6a7b17e1413171189bc5a3604c523fb12a04",
+    "SedenionicHopf/SphereGroups.lean": "06441be73bd4e47f168f148f2f0c6cbe3df27c0860c14c20261f3ebd619b4171",
+    "SedenionicHopf/SphereDamping.lean": "347081c7ca5776e78f74b7e2113cad89c16363290a051a6fa5086218117bf75f",
+    "SedenionicHopf/SphereLevel.lean": "2dc586d0e20c05764a4dcc84c68d80136bd138c622d4a90f46a2a58d8e69994a",
+    "SedenionicHopf/SphereTree.lean": "3fccedfcfacccdfc6bc2ce2269a7b6513b3d06f989e4177583b0dcc80281b40a",
+    "SedenionicHopf/Chapter20SphereTree.lean": "97e5d3451bcecd6f103bab76604a22bd2b8ebabb6449d9618198c8068422c3cb",
+    "SedenionicHopf/HopfPacking.lean": "c737ad8cff11aabe202eba4127eecbb162b7bd29c22a5194b1297488288b9783",
+    "AuditChapter20HopfDirections.lean": "060ce3430a8a0e4033563e9f0c4806cda5fd9681f1919b3006f2be235c291f86",
+    "AuditChapter20SphereTree.lean": "e1d0e38b10d625e4ae99d123fe6163c43928e70ea5116a90f0a9dbbe31669e6e",
+    "scripts/check_chapter20_coverage.py": "eb793c73073947e35d5dfb638493fb7d56ccd2981ecc19d98b7361c4dbcf5dcd",
+    "scripts/verify.sh": "cfe0efe97df24cd919f287682ee9aef4cefa7260111c91398789ae42748fb3d8",
+    "SedenionicHopf.lean": "371b942e0ddf42a393918620d6d9c4e6f70e2512bba4bbcbb9d9800c9ce8536b"
+  },
+  "checked_sha256": {
+    "SphereGrid": "1c55913085e7de8d507f686c23dcea976f7eb40d318baf8a85f3f068830e94c3",
+    "SphereProjection": "d569a236e838899d0ffa6eb4f520ffd8fad2487423a2966422223a74f6ba750e",
+    "SpherePacking": "6bed0ca94d18b0fbdbe9cfb99fdbda7f77ec5f2a1d73acb0d5f0539dd42b8ef8",
+    "SphereCrossing": "5d5df38ece99e4623b37f81bb62635870235eb70596abdc6da4619f2c776aa92",
+    "SphereGroups": "69610c2373e2869722c4720be383fd49624d3c3ea7565e94882c4e2554bcac57",
+    "SphereDamping": "e74f79146351ebf90984160e39070c3e7c488a9e8d0434d9ea3cf57fd18f9836",
+    "SphereLevel": "9e8f5da9f61b9c4581951556328ff3f18651169f1a4809c5e4c88104d96a2133",
+    "SphereTree": "4c170a8b33e2b87d221769252f029ee0dab8c9d39938f33d28f6618625f6fce8",
+    "Chapter20SphereTree": "8d0f42536b64fa51e5bcd579f372538b76550a74bb047bd98f4a6c46d8c4b254",
+    "Small": "7a2befd788bf071fd4d8753875a7160320177c753e9c3611db52b705e5e55d9c",
+    "Cover": "c4153cae00809065487a25bd2394745b36f34e58b2de4c97c1a3a921bd31930c",
+    "Sample": "4a5336e7cebe7c8950e476a2a4bc9ac2ab110043774e82efe70a99491cab68a3"
+  },
+  "proof_body_matches": [
+    "SphereGrid",
+    "SphereProjection",
+    "SpherePacking",
+    "SphereCrossing",
+    "SphereGroups",
+    "SphereDamping",
+    "SphereLevel",
+    "SphereTree",
+    "Chapter20SphereTree"
+  ],
+  "reports_sha256": {
+    "SphereTree.txt": "c4a5a93dcca594d1851e3419efc8c6527a03e58fe8322e7fa5a4bd3b3ec67a7d",
+    "coverage.txt": "d5327a583b505f3a93b526be0ebaae574650b0f8f0926f71bfb712b53b120521",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c"
+  },
+  "audit": {
+    "new": 54,
+    "newly_public": 2,
+    "total_chapter": 2574,
+    "chapter_modules": 535,
+    "chapter_audits": 36
+  }
+}

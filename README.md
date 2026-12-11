@@ -6,7 +6,7 @@ This repository formalizes selected results from *Sedenionic Hopf Geometry*, usi
 
 The [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md) lists the 43 original results and four lettered additions in version 4.15. **Eighteen of the 47 are proved under their stated hypotheses.** The two-sided estimate in 20.2 and the concentration estimate in 20.12 use sharp radial Fourier tests. All three lower bounds on the liminf in 20.1 are established. The matching upper bounds still need sharp Fourier tests.
 
-The current selection comprises **2,851 distinct declarations in 564 source modules** with **2,904 records in 56 audits**. The Chapter 20 audits select **2,518 public declarations in 526 modules**. See the [verification ledger](VERIFICATION.md), [local evidence](verification/2026-12-11-shifted-tubes/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
+The current selection comprises **2,907 distinct declarations in 573 source modules** with **2,960 records in 57 audits**. The Chapter 20 audits select **2,574 public declarations in 535 modules**. See the [verification ledger](VERIFICATION.md), [local evidence for the spherical tree](verification/2026-12-11-sphere-tree/manifest.json) and [GitHub Actions](https://github.com/Dis113/Sedenionic-Hopf-Lean4/actions/workflows/lean.yml) for the separate checks.
 
 ## Verified scope
 
@@ -378,8 +378,20 @@ $$
 \int\Big(\sum_\nu P_\nu*|a_\nu|^2\Big)^2\le C' R^{2n-2} V.
 $$
 
-The [chapter map](docs/CHAPTER20_FORMALIZATION.md) describes the
-remaining spherical damping, correction and transfer steps.
+The [spherical tree](SedenionicHopf/Chapter20SphereTree.lean) advances
+the argument on p. 292 of version 4.17. For parent side length $h$ and
+$m=2n$, the same occupied children satisfy
+
+$$
+\|F_h\|_2^2\le C V,\qquad
+\|S_{h,y}\|_2^2\le C_m (1/h)^{m-2}\|H_y\|_2^2.
+$$
+
+For each fixed real input $H_y$, the pointwise estimate telescopes from
+one root to the sampled directions. The sum of the scale weights is
+$O_n(R^{n-1})$. The [chapter map](docs/CHAPTER20_FORMALIZATION.md)
+distinguishes this result from the integrated pairing, corrections and
+transfer still required for 20.19.
 
 ## Periodic competitors and sharp rates
 

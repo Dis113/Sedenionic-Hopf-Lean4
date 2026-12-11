@@ -15,6 +15,10 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20SphereTree.lean": [
+        "SphereGrid", "SpherePacking", "SphereCrossing", "SphereProjection",
+        "SphereGroups", "SphereDamping", "SphereLevel", "SphereTree", "Chapter20SphereTree",
+    ],
     "AuditChapter20ShiftedTubes.lean": [
         "TubePlateau", "TubeGaussian", "Tube",
         "TubeScale", "TubeKernelRescale", "TubeKernelDecay",

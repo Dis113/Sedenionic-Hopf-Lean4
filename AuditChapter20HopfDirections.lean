@@ -1,5 +1,7 @@
 import SedenionicHopf.Chapter20HopfDirections
 
+#print axioms SedenionicHopf.HopfPacking.ambient
+#print axioms SedenionicHopf.HopfPacking.radial
 #print axioms SedenionicHopf.HopfPacking.sphere_count
 #print axioms SedenionicHopf.HopfPacking.local_count
 
