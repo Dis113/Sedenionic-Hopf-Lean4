@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Sixteen results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
+**Seventeen results in version 4.15 have Lean proofs under their stated hypotheses.** The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -20,8 +20,9 @@
 | Theorem 20.14 | [`Chapter20Planar.theorem_20_14`](../SedenionicHopf/Chapter20Planar.lean) | Planar bound of order $d^{3/4}e^{-B(a)d}$ for every disk of radius $d^3$ and the capacity gap. |
 | Corollary 20.15 | [`Chapter20Slicing.corollary_20_15`](../SedenionicHopf/Chapter20Slicing.lean) | Slicing bound of order $Q^{7/4-n}e^{-B(a)Q}$ on every translated ball of radius $Q^3$ and on the capacity gap. |
 | Lemma 20.16 | [`Chapter20Packet.lemma_20_16`](../SedenionicHopf/Chapter20Packet.lean) | Packet energy, square function and fourth moment on a thin planar annulus, including the averaged estimate. |
+| Lemma 20.18 | [Chapter20Directional.lemma_20_18](../SedenionicHopf/Chapter20Directional.lean) | Two-term directional test on thin planar annuli, uniform for all $1\le p\le2$. |
 
-The other 31 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
+The other 30 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
 ## Gaussian localization before Lemma 20.10
 
@@ -978,6 +979,100 @@ The proof has four parts.
    the fourth moment. A [finite partition of the circle](../SedenionicHopf/PacketSector.lean)
    combines the sectors, and [PacketMoments](../SedenionicHopf/PacketMoments.lean)
    keeps one constant for all three moments.
+
+## Lemma 20.18. Directional testing on a thin annulus
+
+[Chapter20Directional.lemma_20_18](../SedenionicHopf/Chapter20Directional.lean)
+proves (outertest34) in the plane. Write $L=\log(2R)$ and
+$\eta=V^{-1/p}(\int |f|^p)^{1/p}$. For $A>0$ the estimate is
+
+$$
+\frac1V\left|\int f\,\overline{\sum_i a_i}\right|
+\le K\left(LA(\eta/A)^{p/2}+\left[L(\eta/A)^p\right]^{1/4}\right).
+$$
+
+The constant depends only on the fixed separation $c>0$, lower radial
+ratio $\delta>0$, cap width $M\ge0$ and energy constant $D>0$. It is
+uniform for $1\le p\le2$, $R\ge1$, $\delta R\le r\le 2R$ and $V>0$.
+
+The finite family has unit directions separated by at least $c/R$ in
+chord length, as in Lemma 20.16. Each $a_i$ belongs to complex $L^2$,
+with essential Fourier support in the [cap](../SedenionicHopf/Packet.lean)
+of radial half-width $M/R$ and transverse half-width $M$. The test
+$f$ belongs to $L^2$ with integrable $|f|^p$. The assumptions on the
+three energies are
+
+$$
+\sum_i\|a_i\|_2^2\le DV,\qquad
+\left\|\sum_i P_i*|a_i|^2\right\|_2^2\le DVL,\qquad
+\sum_i\int_{\xi\cdot\theta_i\ge r-(M+2)/R}|\widehat f(\xi)|^2\,d\xi\le DV.
+$$
+
+Here $P_i$ is the positive tube kernel of Lemma 20.16. The statement
+includes integrability of the squared sum of tube averages. Squaring
+the bound on its norm and taking a common upper bound gives the single
+constant $D$ used above.
+
+### How the two terms arise
+
+1. The [unitary Fourier transform](../SedenionicHopf/OuterProjectionFourier.lean)
+   extends the transform on Schwartz functions to complex $L^2$.
+   The [half-plane projection](../SedenionicHopf/OuterProjection.lean)
+   of the real height $H_y$ has real part $H_y/2$ almost everywhere.
+   [Gaussian regularization](../SedenionicHopf/OuterProjectionGaussian.lean)
+   preserves nonnegative real part. The exponential series and the
+   Lipschitz estimate on the right half-plane give [positive frequency
+   support of the correction](../SedenionicHopf/OuterProjectionExp.lean)
+   after passing to the limit.
+2. A [real Schwartz window](../SedenionicHopf/OuterCapWindow.lean)
+   has squared integral one and Fourier support in the unit disk.
+   For $b=1+|x-y|/R$ the height is $\log\max(1,|f(x)|/(A b^{40}))$.
+   [OuterLog.hy34](../SedenionicHopf/OuterLog.lean) bounds the integral
+   of $b^k H_y^q$ against $dx\,dy/R^2$ by
+   $q!\int(1+|z|)^{-4}\,dz\ V(\eta/A)^p$ for all integers
+   $q\ge1$ and $0\le k\le36$.
+3. Within each sector the half-plane indicators change value at most
+   once. The [dyadic identity](../SedenionicHopf/OuterTree.lean) and
+   [Plancherel at each level](../SedenionicHopf/OuterTreePlancherel.lean)
+   control the sum with the damped factors. The [first term](../SedenionicHopf/OuterClipped.lean)
+   follows by clipping the root and applying Cauchy–Schwarz to the jumps.
+   [Padding by zero packets](../SedenionicHopf/OuterTreeTransfer.lean)
+   leaves the pairing unchanged and costs no extra tail energy.
+4. Transverse modulations commute with the projection, giving
+   [contraction along almost every line](../SedenionicHopf/OuterCapProjection.lean).
+   [Cap localization](../SedenionicHopf/OuterCapPacket.lean) costs a factor
+   $b^{12}$. Cauchy–Schwarz splits it into squared weights $b^{-4}$ and
+   $b^{28}$ for the tube sum and the squared height. This gives
+   [the correction estimate](../SedenionicHopf/OuterCorrection.lean).
+5. [Both window factors](../SedenionicHopf/OuterProduct.lean) lower
+   the Fourier threshold by at most $2/R$ in total. The [restricted
+   pairing](../SedenionicHopf/OuterPair.lean) and the tail budget give
+   the fourth root in the second term. The proof [averages the original
+   pairing](../SedenionicHopf/OuterAverage.lean) against scalar bounds,
+   so the projected functions can be chosen separately at each center.
+   The [sector estimate](../SedenionicHopf/OuterSector.lean) and
+   [finite partition](../SedenionicHopf/OuterTreeGlobal.lean) yield the
+   stated bound.
+
+### Application to Theorem 20.17
+
+[Chapter20DampedTest.annular](../SedenionicHopf/Chapter20DampedTest.lean)
+applies the result with $p=1$. Suppose a measurable band $S$ is covered
+by nonnegative multipliers with $\sum_i m_i\ge1$ on $S$ and
+$\widehat a_i=m_i\widehat f$ almost everywhere. Under the geometric,
+packet and tail hypotheses above, Plancherel and the choice
+$A=L^{-1}\eta^{-1/3}$ for $\eta>0$ give
+
+$$
+\frac{1}{V}\int_S |\widehat f|^2
+\le C \sqrt{L}\left(\frac{\int |f|}{V}\right)^{1/3}.
+$$
+
+For $\eta=0$ the proof takes $A=1$. The two terms in the directional
+estimate then vanish. Theorem 20.17 still requires constructing the
+cover on each band, verifying the packet and tail bounds for the
+centered test, summing over the bands and transferring the result to
+the capacity gap.
 
 ## Local metric reduction, Lemma 20.8
 
@@ -2555,8 +2650,8 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.14 | `thm:restrict33` | R:1290 | **Complete.** Planar restriction, both lift estimates, and the bound of order `d^(3/4) exp(-Bd)` on every disk and on the capacity gap. |
 | 20.15 | `cor:restrict33` | R:1489 | **Complete.** Slicing bound of order `Q^(7/4-n) exp(-BQ)` for every translated ball and the capacity gap. |
 | 20.16 | `lem:square34` | R:1551 | **Complete.** Both square function estimates, the fourth moment and the averaged bound for thin-annulus packets. |
-| 20.17 | `thm:damp34` | R:1667 | Planar first-moment bound up to logarithmic factors and the second logarithmic term. |
-| 20.18 | `lem:outer34` | R:1690 | Directional testing and damping on a thin annulus. |
+| 20.17 | `thm:damp34` | R:1667 | **Partial.** The optimized annular test is proved for nonnegative covers. Its application to the centered bands and the second logarithmic term remain open. |
+| 20.18 | `lem:outer34` | R:1690 | **Complete.** Two-term directional testing on a thin annulus, including the projected correction. |
 | 20.19 | `thm:hopfdamp39` | R:1917 | Higher-dimensional first-moment bound of order `Q^(2-n) exp(-BQ)`. |
 | 20.20 | `cor:moment34` | R:2073 | All error moments and the inverse dimension law. |
 | 20.21 | `lem:lp32` | R:2159 | A radial planar Fourier certificate whose exponent differs from `pi/sqrt(3)` by less than `10^-100`. |
@@ -2747,7 +2842,7 @@ supplies the sharp Fourier inputs required by 20.1.
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
 The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The advanced moment chain
-20.17--20.20 still requires directional damping and the later interpolation estimates. The planar fourth moment in 20.16 is available. The compact-source
+20.17--20.20 still requires the application of the directional estimate and the later interpolation estimates. The planar fourth moment in 20.16 and the directional testing lemma 20.18 are available. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,
 including the polarized kernel, frame freezing, connection restoration,
 and dimension law. The elementary certificate and finite-radius

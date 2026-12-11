@@ -1,0 +1,126 @@
+{
+  "version": "4.15",
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "manuscript_sha256": {
+    "Fourier_results.tex": "607c247dfd5351b1b73931e98bf8bd704f8feb91e11d1a499930c230497fe9d1",
+    "Fourier_transfer.tex": "2c47a3ed8f0ce644a1c9de59f8b2b41c6390369ff58e3629efffc05d5c500bb9"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "date": "2026-12-11",
+  "parent": "7c429e884222d14911836a966a6bd342c19728f8",
+  "parent_pr": 24,
+  "scope": "Chapter 20 build and audits of Lemma 20.18 and the annular test for 20.17, exact chapter coverage, joint axiom traversal, and integer checks. Full repository integration runs separately in GitHub Actions.",
+  "new_complete_results": [
+    "20.18"
+  ],
+  "complete_chapter_results": 17,
+  "theorem": "SedenionicHopf.Chapter20Directional.lemma_20_18",
+  "partial_results": {
+    "20.17": "Chapter20DampedTest.annular proves the optimized estimate on a covered band assuming the packet and tail bounds."
+  },
+  "chapter_build": {
+    "module_targets": 458,
+    "targets_source": "All modules in scripts/check_chapter20_coverage.py GROUPS",
+    "fresh_modules": [
+      "OuterProjectionFourier",
+      "OuterProjectionConj",
+      "OuterProjection",
+      "OuterProjectionIntegral",
+      "OuterCapModulation",
+      "OuterProjectionSupport",
+      "OuterProjectionLimit",
+      "OuterProjectionGaussian",
+      "OuterWindow",
+      "OuterHeight",
+      "OuterProjectionExp",
+      "OuterCapWindow",
+      "OuterCapKernel",
+      "OuterCap",
+      "OuterCapLine",
+      "OuterCapIntegral",
+      "OuterCapTransverse",
+      "OuterCapProjection",
+      "OuterCauchy",
+      "OuterLog",
+      "OuterBudget",
+      "OuterTree",
+      "OuterTreeLevels",
+      "OuterTreePlancherel",
+      "OuterTests",
+      "OuterTail",
+      "OuterCapPacket",
+      "OuterTreeSector",
+      "OuterTreeEnumeration",
+      "OuterTreeCombine",
+      "OuterTreeOverlap",
+      "OuterTreeTransfer",
+      "OuterTreeGlobal",
+      "OuterClip",
+      "OuterClipped",
+      "OuterProduct",
+      "OuterPair",
+      "OuterCorrection",
+      "OuterAverage",
+      "OuterTreeScalar",
+      "OuterSector",
+      "Chapter20Directional",
+      "Chapter20DampedTest"
+    ],
+    "rebuilt_parent_targets": [],
+    "reused_parent_targets": 415,
+    "dependency_logs": [
+      "dependencies.txt"
+    ],
+    "log": "build.txt",
+    "exit": 0,
+    "warnings": 0
+  },
+  "audits": {
+    "AuditChapter20Directional.lean": {
+      "output": "Directional.txt",
+      "count": 194,
+      "check_axioms_exit": 0
+    },
+    "AuditChapter20DampedTest.lean": {
+      "output": "DampedTest.txt",
+      "count": 3,
+      "check_axioms_exit": 0
+    }
+  },
+  "chapter_coverage": {
+    "public_declarations": 2318,
+    "modules": 458,
+    "audits": 32,
+    "log": "coverage.txt",
+    "exit": 0
+  },
+  "joint_check": {
+    "log": "joint.txt",
+    "command": "python3 verification/2026-12-10-local/check_joint.py",
+    "checker_sha256": "58d012b18cbd2280f7c71bb42e1d364bae9c810195ff1a2b9195a76ac278e4f0",
+    "exit": 0
+  },
+  "repository_inventory": {
+    "modules": 496,
+    "audits": 53,
+    "records": 2704,
+    "distinct": 2651
+  },
+  "source_files": 557,
+  "log_and_hash_file_sha256": {
+    "DampedTest.txt": "b016c51d2478b1d291e24e0ec77506aa510693479db2a8bcc33af0ddd8cdb563",
+    "Directional.txt": "36e3d4e8cb2456ceee96ab6fb06074692e9477833bbdc2b62f738aeca0294f4d",
+    "build.txt": "3d69895d98829a051162f1b53329ff53c1a0a4acbe1479f11264535597b2c556",
+    "coverage.txt": "db237115f909eb2dac9109b30360a88f7224433eb21b60da4a038a319531f0c7",
+    "dependencies.txt": "72a0e8fa5065df61c8ebe2793ad45d9141505618bd867820a31ce7cf5874cc8a",
+    "gram.txt": "c4d0d4a1b34a7bf10ffbf099b9f68abffb6eb47160504de45c1ba46d0ccc7e0c",
+    "joint.txt": "b47ed5ae043775ea4c233047583889bcf8afdf4d686aac6bea9ba7f7535118d9",
+    "local-olean-sha256.txt": "9ee5c4b71b3a6535bcdc38cf1c7c5edf17c826758be367f4d42497dddc1775b9",
+    "source-sha256.txt": "db2757ca60a36db766b844cb1f0ef3439b0c62ff25c89a8e9e15c88d98c55be4"
+  }
+}

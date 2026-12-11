@@ -15,6 +15,23 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Directional.lean": [
+        "OuterProjectionFourier", "OuterProjectionConj", "OuterProjection",
+        "OuterProjectionIntegral", "OuterCapModulation", "OuterProjectionSupport",
+        "OuterProjectionLimit", "OuterProjectionGaussian", "OuterWindow",
+        "OuterHeight", "OuterProjectionExp", "OuterCapWindow",
+        "OuterCapKernel", "OuterCap", "OuterCapLine",
+        "OuterCapIntegral", "OuterCapTransverse", "OuterCapProjection",
+        "OuterCauchy", "OuterLog", "OuterBudget",
+        "OuterTree", "OuterTreeLevels", "OuterTreePlancherel",
+        "OuterTests", "OuterTail", "OuterCapPacket",
+        "OuterTreeSector", "OuterTreeEnumeration", "OuterTreeCombine",
+        "OuterTreeOverlap", "OuterTreeTransfer", "OuterTreeGlobal",
+        "OuterClip", "OuterClipped", "OuterProduct",
+        "OuterPair", "OuterCorrection", "OuterAverage",
+        "OuterTreeScalar", "OuterSector", "Chapter20Directional",
+    ],
+    "AuditChapter20DampedTest.lean": ["Chapter20DampedTest"],
     "AuditChapter20Packet.lean": [
         "Packet", "PacketPacking", "PacketChart", "PacketRescale",
         "PacketKernelDecay", "PacketKernelTilt", "PacketKernel",
@@ -205,6 +222,15 @@ GROUPS = {
 # Some continuations share their mathematical namespace with an earlier
 # module. All other modules retain the filename-based namespace.
 NAMESPACE_OVERRIDES = {
+    "OuterTreeLevels": "SedenionicHopf.OuterTree",
+    "OuterTreePlancherel": "SedenionicHopf.OuterTree",
+    "OuterTreeSector": "SedenionicHopf.OuterTree",
+    "OuterTreeEnumeration": "SedenionicHopf.OuterTree",
+    "OuterTreeCombine": "SedenionicHopf.OuterTree",
+    "OuterTreeOverlap": "SedenionicHopf.OuterTree",
+    "OuterTreeTransfer": "SedenionicHopf.OuterTree",
+    "OuterTreeGlobal": "SedenionicHopf.OuterTree",
+    "OuterTreeScalar": "SedenionicHopf.OuterTree",
     "RestrictGaussianAverage": "SedenionicHopf.RestrictGaussian",
     "AnalyticMetricDeficitBasic": "SedenionicHopf.AnalyticMetricDeficit",
     "AnalyticMetricDeficitChart": "SedenionicHopf.AnalyticMetricDeficit",
