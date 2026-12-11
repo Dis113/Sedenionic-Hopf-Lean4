@@ -15,6 +15,13 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Mean.lean": [
+        "DualCutoff", "DualGaussian", "DualRadial", "DualEnvelope", "DualSymbol",
+        "DualPlancherel", "Chapter20DualKernel", "DualCorrelation", "DualPair",
+        "DualReconstruction", "Chapter20Dual", "MeanGaussianTerm", "MeanGaussianError",
+        "MeanPairTerm", "MeanPairPoint", "MeanPairLower", "MeanPairUpper",
+        "MeanScalarTransfer", "Chapter20Mean",
+    ],
     "AuditChapter20Patch.lean": [
         "PatchPolarization", "PatchVectors", "PatchMatrix", "PatchScale", "PatchDecay",
         "PatchSchur", "PatchCover", "PatchRows", "PatchIntegral", "Chapter20Patch",
