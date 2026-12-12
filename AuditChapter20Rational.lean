@@ -42,6 +42,7 @@ import SedenionicHopf.Chapter20Rational
 #print axioms SedenionicHopf.RationalSign.polynomial_pos
 #print axioms SedenionicHopf.RationalSign.coefficient_signs
 #print axioms SedenionicHopf.RationalSign.signs
+#print axioms SedenionicHopf.RationalSign.admissible_of_pair
 #print axioms SedenionicHopf.RationalSign.admissible
 
 #print axioms SedenionicHopf.LaguerreTest.pair
@@ -55,6 +56,7 @@ import SedenionicHopf.Chapter20Rational
 #print axioms SedenionicHopf.RationalNodes.nodes
 #print axioms SedenionicHopf.RationalNodes.D_pos
 #print axioms SedenionicHopf.RationalNodes.Conditions
+#print axioms SedenionicHopf.RationalNodes.certificate_pair
 #print axioms SedenionicHopf.RationalNodes.certificate
 
 #print axioms SedenionicHopf.PiBracket.N
@@ -75,6 +77,7 @@ import SedenionicHopf.Chapter20Rational
 #print axioms SedenionicHopf.RationalCheck.tolerance
 
 #print axioms SedenionicHopf.Chapter20Rational.Witness
+#print axioms SedenionicHopf.Chapter20Rational.ratio
 #print axioms SedenionicHopf.Chapter20Rational.test
 #print axioms SedenionicHopf.Chapter20Rational.width_of_witness
 #print axioms SedenionicHopf.Chapter20Rational.planar_interval

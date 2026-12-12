@@ -1,0 +1,85 @@
+'SedenionicHopf.CertSnapshot.literalList' does not depend on any axioms
+'SedenionicHopf.CertS.values' does not depend on any axioms
+'SedenionicHopf.CertT.values' does not depend on any axioms
+'SedenionicHopf.CertScaling.values' does not depend on any axioms
+'SedenionicHopf.CertPoly.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertPoly.coeff_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertPoly.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertPoly.eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertPoly.poly_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertPoly.add' does not depend on any axioms
+'SedenionicHopf.CertPoly.poly_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertPoly.length_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertPoly.lin' does not depend on any axioms
+'SedenionicHopf.CertPoly.poly_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertPoly.length_lin' depends on axioms: [propext]
+'SedenionicHopf.CertFactors.a' does not depend on any axioms
+'SedenionicHopf.CertFactors.b' does not depend on any axioms
+'SedenionicHopf.CertFactors.nodes' does not depend on any axioms
+'SedenionicHopf.CertFactors.twice' does not depend on any axioms
+'SedenionicHopf.CertFactors.applyNodes' does not depend on any axioms
+'SedenionicHopf.CertFactors.product' does not depend on any axioms
+'SedenionicHopf.CertNodes.cast_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertNodes.cast_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertNodes.nodes_nodup' does not depend on any axioms
+'SedenionicHopf.CertNodes.nodes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertNodes.poly_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertNodes.poly_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertNodes.length_product' depends on axioms: [propext, Quot.sound]
+'SedenionicHopf.CertOrigin.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertOrigin.cross_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertOrigin.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertDegree.degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertParity.check' does not depend on any axioms
+'SedenionicHopf.CertParity.join' depends on axioms: [propext, Quot.sound]
+'SedenionicHopf.CertParity.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertParity.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertProductS.expanded' does not depend on any axioms
+'SedenionicHopf.CertProductS.exact_product' does not depend on any axioms
+'SedenionicHopf.CertProductT.expanded' does not depend on any axioms
+'SedenionicHopf.CertProductT.exact_product' does not depend on any axioms
+'SedenionicHopf.CertParityS.checked' depends on axioms: [propext, Quot.sound]
+'SedenionicHopf.CertParityT.checked' depends on axioms: [propext, Quot.sound]
+'SedenionicHopf.CertShiftCore.shift' depends on axioms: [propext]
+'SedenionicHopf.CertShiftCore.length_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertShiftCore.allPositive' does not depend on any axioms
+'SedenionicHopf.CertShiftCore.quotient' does not depend on any axioms
+'SedenionicHopf.CertShiftCore.length_quotient' depends on axioms: [propext]
+'SedenionicHopf.CertShiftCore.resume' depends on axioms: [propext]
+'SedenionicHopf.CertShiftCore.block' depends on axioms: [propext]
+'SedenionicHopf.CertShiftBlock.start' depends on axioms: [propext]
+'SedenionicHopf.CertShiftBlock.step' depends on axioms: [propext]
+'SedenionicHopf.CertShiftBlock.finish' depends on axioms: [propext]
+'SedenionicHopf.CertShift.poly_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertShift.coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertShift.shifted_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertShift.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertMix.u' does not depend on any axioms
+'SedenionicHopf.CertMix.v' does not depend on any axioms
+'SedenionicHopf.CertMix.mix' does not depend on any axioms
+'SedenionicHopf.CertMix.poly_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertMix.length_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertMix.g' does not depend on any axioms
+'SedenionicHopf.CertMix.diff' does not depend on any axioms
+'SedenionicHopf.CertMix.g_eq' does not depend on any axioms
+'SedenionicHopf.CertMix.diff_eq' does not depend on any axioms
+'SedenionicHopf.CertMix.length_s' does not depend on any axioms
+'SedenionicHopf.CertMix.length_t' does not depend on any axioms
+'SedenionicHopf.CertMix.length_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertMix.length_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertMix.origin' does not depend on any axioms
+'SedenionicHopf.CertDivide.h' does not depend on any axioms
+'SedenionicHopf.CertDivide.division' does not depend on any axioms
+'SedenionicHopf.CertDivide.positive' does not depend on any axioms
+'SedenionicHopf.CertDivide.cross' does not depend on any axioms
+'SedenionicHopf.CertPositive.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertAssemble.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.CertWitness.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Certificate.polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Certificate.common_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Certificate.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Certificate.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Certificate.corollary_20_21a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Certificate.lemma_20_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Certificate.planar_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SedenionicHopf.Chapter20Certificate.moments' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,7 @@
 // Sedenionic Hopf Geometry v4.17 pp. 295-296. Standalone GMP check.
 // g++ -std=c++17 -O3 width.cpp -lgmpxx -lgmp -o width && ./width
-// The working directory receives num.txt and den.txt, one decimal integer per file.
+// num.txt and den.txt store the fraction. vectors.txt stores two scales,
+// then 84 coefficients of S and 85 of T, one signed integer per line.
 #include <gmpxx.h>
 #include <array>
 #include <cstdint>
@@ -215,6 +216,12 @@ Q certificate() {
     Z g=gcd(u,v);
     u/=g; v/=g;
     if(s[0]*u+t[0]*v<0) {u=-u; v=-v;}
+    std::ofstream o("vectors.txt",std::ios::binary);
+    o<<u<<'\n'<<v<<'\n';
+    for (const auto& z:s) o<<z<<'\n';
+    for (const auto& z:t) o<<z<<'\n';
+    o.close();
+    check(o.good(),"writing vectors");
     s.push_back(0);
     Poly G(85),diff(85),H(84);
     for(int j=0;j<=84;j++) { G[j]=u*s[j]+v*t[j]; diff[j]=u*s[j]-v*t[j]; }

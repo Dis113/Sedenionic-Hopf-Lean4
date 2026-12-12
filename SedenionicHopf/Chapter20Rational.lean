@@ -6,8 +6,8 @@ import SedenionicHopf.Chapter20Moments
 # Analytic and arithmetic reductions of 20.21 and 20.21a, version 4.17
 
 The exact rational width is proved unconditionally for the stored integers.
-The test and its consequences retain an explicit finite polynomial obligation.
-The external GMP calculation is not a Lean proof of that obligation.
+This file states the analytic consequences for any finite polynomial witness.
+CertWitness.witness supplies the data and Chapter20Certificate applies the results.
 -/
 
 namespace SedenionicHopf.Chapter20Rational
@@ -23,12 +23,24 @@ attribute [local instance] Chapter20MeanDeficit.complexEuclideanMeasurableSpace
 
 local notation "E" => Source 1
 
-/-- Remaining finite data. The cross product ties the polynomial values to
+/-- Finite polynomial data. The cross product ties the polynomial values to
 the concrete integers whose width is checked by the Lean kernel. -/
 def Witness : Prop :=
   ∃ S T H : ℝ[X], RationalNodes.Conditions S T H ∧
     (S+T).eval 0 * RationalDigits.den =
       (4 * RationalNodes.B * H.eval 0) * RationalDigits.num
+
+/-- Recover the exact ratio from the witness, with a positive denominator. -/
+theorem ratio {S T H : ℝ[X]} (hc : RationalNodes.Conditions S T H)
+    (he : (S+T).eval 0 * RationalDigits.den =
+      (4 * RationalNodes.B * H.eval 0) * RationalDigits.num) :
+    (S+T).eval 0 / (4 * RationalNodes.B * H.eval 0) = tau := by
+  obtain ⟨_,_,_,_,_,_,hh,_,_,hpos⟩ := hc
+  have hH := RationalSign.polynomial_pos hh hpos (le_refl (0:ℝ))
+  have hb : 0 < RationalNodes.B := by norm_num [RationalNodes.B]
+  have hd : 0 < RationalDigits.den := by decide +kernel
+  rw [tau,div_eq_div_iff (by positivity) (Nat.cast_ne_zero.mpr hd.ne'),mul_comm (RationalDigits.num:ℝ)]
+  exact he
 
 /-- The constructed test is radial and normalized. -/
 theorem test (h : Witness) :
@@ -37,13 +49,7 @@ theorem test (h : Witness) :
       (∃ r : ℝ → ℝ, ∀ x, (f x).re = r ‖x‖) ∧ (f 0).re = 1 ∧ exponent f = tau := by
   obtain ⟨S,T,H,hc,he⟩ := h
   obtain ⟨f,hf,h0,hr,hs,hrad,h1,hq⟩ := RationalNodes.certificate hc
-  obtain ⟨_,_,_,_,_,_,hh,_,_,hpos⟩ := hc
-  have hH := RationalSign.polynomial_pos hh hpos (le_refl (0:ℝ))
-  have hb : 0 < RationalNodes.B := by norm_num [RationalNodes.B]
-  have hd : 0 < RationalDigits.den := by decide +kernel
-  refine ⟨f,hf,h0,hr,hs,hrad,h1,hq.trans ?_⟩
-  rw [tau,div_eq_div_iff (by positivity) (Nat.cast_ne_zero.mpr hd.ne'),mul_comm (RationalDigits.num:ℝ)]
-  exact he
+  exact ⟨f,hf,h0,hr,hs,hrad,h1,hq.trans (ratio hc he)⟩
 
 /-- The integer interval and both tolerances for the same test. -/
 theorem width_of_witness (h : Witness) :

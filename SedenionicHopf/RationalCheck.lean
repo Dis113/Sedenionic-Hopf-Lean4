@@ -5,8 +5,8 @@ import SedenionicHopf.RationalDigits
 # Corollary 20.21a for the explicit rational number
 
 The kernel checks the two integer comparisons for the supplied digits.
-The identification with the Laguerre construction is checked separately
-by the exact integer computation in width.cpp.
+CertDivide.cross and CertAssemble.witness identify the fraction with
+the Laguerre construction. The GMP calculation reproduces the inputs.
 -/
 
 namespace SedenionicHopf.RationalCheck

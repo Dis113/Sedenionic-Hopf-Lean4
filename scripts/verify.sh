@@ -8,7 +8,8 @@ git rev-parse HEAD | tee source-commit.log
 git status --short | tee source-status.log
 git -C .lake/packages/mathlib rev-parse HEAD | tee mathlib-revision.log
 sha256sum SedenionicHopf/*.lean SedenionicHopf.lean CoreAudit.lean Audit*.lean \
-  lakefile.toml lean-toolchain lake-manifest.json scripts/*.py scripts/*.sh > source-hashes.log
+  lakefile.toml lean-toolchain lake-manifest.json scripts/*.py scripts/*.sh \
+  scripts/rational_width/generate.py scripts/rational_width/width.cpp > source-hashes.log
 python3 scripts/check_multiplication_gram.py | tee independent-gram.log
 # Stage the project modules so memory-heavy Mathlib imports do not compete.
 # The final default-target build is still mandatory and covers new root imports.
@@ -190,7 +191,12 @@ modules=(Octonion Core Completion Witness MatrixWitness MatrixBridge QuantumSupp
   MomentLower Chapter20Moments
   LaguerreBasis LaguerreParity LaguerrePhysical LaguerreSlope
   LaguerreSpectrum RationalSign LaguerreTest RationalNodes
-  PiBracket RationalWidth RationalDigits RationalCheck Chapter20Rational)
+  PiBracket RationalWidth RationalDigits RationalCheck Chapter20Rational
+  CertInput CertSnapshot CertS CertT CertScaling
+  CertPoly CertFactors CertNodes CertOrigin CertDegree
+  CertParity CertProductS CertProductT CertParityS CertParityT
+  CertShiftCore CertShiftBlock CertShift CertMix
+  CertDivide CertPositive CertAssemble CertWitness Chapter20Certificate)
 : > build.log
 for module in "${modules[@]}"; do
   lake build "SedenionicHopf.$module" 2>&1 | tee -a build.log
