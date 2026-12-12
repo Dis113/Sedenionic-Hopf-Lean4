@@ -15,6 +15,13 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
+    "AuditChapter20Certificate.lean": [
+        "CertInput", "CertSnapshot", "CertS", "CertT", "CertScaling",
+        "CertPoly", "CertFactors", "CertNodes", "CertOrigin", "CertDegree",
+        "CertParity", "CertProductS", "CertProductT", "CertParityS", "CertParityT",
+        "CertShiftCore", "CertShiftBlock", "CertShift", "CertMix",
+        "CertDivide", "CertPositive", "CertAssemble", "CertWitness", "Chapter20Certificate",
+    ],
     "AuditChapter20Rational.lean": [
         "LaguerreBasis", "LaguerreParity", "LaguerrePhysical", "LaguerreSlope",
         "LaguerreSpectrum", "RationalSign", "LaguerreTest", "RationalNodes",

@@ -92,21 +92,21 @@ theorem signs (hA : 0 < A) (hB : 0 < B) (hD : ∀ t, 0 ≤ D t) (hD0 : 0 < D 0)
 
 /-- Admissibility, radiality, normalization and the exact exponent
 follow from the two scaled formulas in the manuscript. -/
-theorem admissible (hA : 0 < A) (hB : 0 < B) (hD : ∀ t, 0 ≤ D t) (hD0 : 0 < D 0)
+theorem admissible_of_pair (hA : 0 < A) (hB : 0 < B) (hD : ∀ t, 0 ≤ D t) (hD0 : 0 < D 0)
     (hG0 : 0 < G 0) (hG : ∀ t, 0 ≤ t → 0 < G (A/B+t)) (hH : ∀ t, 0 ≤ t → 0 < H t)
     {f : SchwartzMap E ℂ} (hf : ∀ x, f x = primal (A/B) (P A B D G) x)
     (hF : ∀ ξ, 𝓕 f ξ = dual (A/B) (P A B D G) (Q A B D H) ξ) :
-    ∃ a : SchwartzMap E ℂ, HasNonnegativeFourier a ∧ 0 < (𝓕 a 0).re ∧
-      (∀ x, (a x).im = 0) ∧ (∀ x, 1 ≤ ‖x‖ → (a x).re ≤ 0) ∧
-      (∃ r : ℝ → ℝ, ∀ x, (a x).re = r ‖x‖) ∧ (a 0).re = 1 ∧
-      exponent a = G 0 / (4 * B * H 0) := by
+    HasNonnegativeFourier f ∧ 0 < (𝓕 f 0).re ∧
+      (∀ x, (f x).im = 0) ∧ (∀ x, 1 ≤ ‖x‖ → (f x).re ≤ 0) ∧
+      (∃ r : ℝ → ℝ, ∀ x, (f x).re = r ‖x‖) ∧ (f 0).re = 1 ∧
+      exponent f = G 0 / (4 * B * H 0) := by
   obtain ⟨hp,hq,hp',hq'⟩ := signs hA hB hD hD0 hG0 hG hH
   have ha := div_pos hA hB
   have h₀ : (f 0).re = 1 := by simp [hf,primal,hp.ne']
   have h₁ : (𝓕 f 0).re = 2 * π / (A/B * P A B D G 0) * Q A B D H 0 := by
     rw [hF,dual,Complex.ofReal_re]
     simp
-  refine ⟨f,?_,?_,?_,?_,?_,h₀,?_⟩
+  refine ⟨?_,?_,?_,?_,?_,h₀,?_⟩
   · intro ξ
     rw [hF,dual,Complex.ofReal_im,Complex.ofReal_re]
     exact ⟨rfl,mul_nonneg (by positivity) (hq' _ (by positivity))⟩
@@ -128,6 +128,16 @@ theorem admissible (hA : 0 < A) (hB : 0 < B) (hD : ∀ t, 0 ≤ D t) (hD0 : 0 < 
     have hπ := Real.pi_pos
     field_simp
     ring
+
+theorem admissible (hA : 0 < A) (hB : 0 < B) (hD : ∀ t, 0 ≤ D t) (hD0 : 0 < D 0)
+    (hG0 : 0 < G 0) (hG : ∀ t, 0 ≤ t → 0 < G (A/B+t)) (hH : ∀ t, 0 ≤ t → 0 < H t)
+    {f : SchwartzMap E ℂ} (hf : ∀ x, f x = primal (A/B) (P A B D G) x)
+    (hF : ∀ ξ, 𝓕 f ξ = dual (A/B) (P A B D G) (Q A B D H) ξ) :
+    ∃ a : SchwartzMap E ℂ, HasNonnegativeFourier a ∧ 0 < (𝓕 a 0).re ∧
+      (∀ x, (a x).im = 0) ∧ (∀ x, 1 ≤ ‖x‖ → (a x).re ≤ 0) ∧
+      (∃ r : ℝ → ℝ, ∀ x, (a x).re = r ‖x‖) ∧ (a 0).re = 1 ∧
+      exponent a = G 0 / (4 * B * H 0) :=
+  ⟨f, admissible_of_pair hA hB hD hD0 hG0 hG hH hf hF⟩
 
 end
 end SedenionicHopf.RationalSign

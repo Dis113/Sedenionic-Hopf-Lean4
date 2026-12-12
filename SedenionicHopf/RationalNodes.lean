@@ -63,8 +63,12 @@ private theorem expansion {s t : ℝ[X]} (hs : s.natDegree < 168) (ht : t.natDeg
   simp only [LaguerreParity.eval, Pi.add_apply,Pi.sub_apply,add_mul,sub_mul,
     Finset.sum_add_distrib,Finset.sum_sub_distrib,and_self]
 
-theorem certificate {S T H : ℝ[X]} (hc : Conditions S T H) :
-    ∃ f : SchwartzMap E ℂ, HasNonnegativeFourier f ∧ 0 < (𝓕 f 0).re ∧
+/-- Keep both scaled formulas and admissibility for the very same Schwartz function. -/
+theorem certificate_pair {S T H : ℝ[X]} (hc : Conditions S T H) :
+    ∃ f : SchwartzMap E ℂ,
+      (∀ x, f x = primal (A/B) (P A B D.eval (S+T).eval) x) ∧
+      (∀ ξ, 𝓕 f ξ = dual (A/B) (P A B D.eval (S+T).eval) (Q A B D.eval H.eval) ξ) ∧
+      HasNonnegativeFourier f ∧ 0 < (𝓕 f 0).re ∧
       (∀ x, (f x).im = 0) ∧ (∀ x, 1 ≤ ‖x‖ → (f x).re ≤ 0) ∧
       (∃ r : ℝ → ℝ, ∀ x, (f x).re = r ‖x‖) ∧ (f 0).re = 1 ∧
       exponent f = (S+T).eval 0 / (4 * B * H.eval 0) := by
@@ -84,7 +88,15 @@ theorem certificate {S T H : ℝ[X]} (hc : Conditions S T H) :
       Polynomial.eval_C,Polynomial.eval_X]
     ring
   obtain ⟨f,hf,hF⟩ := LaguerreTest.pair (div_pos ha hb) hu hv hp hq
-  exact RationalSign.admissible ha hb D_pos.1 D_pos.2 hg0 hG hH hf hF
+  exact ⟨f,hf,hF,RationalSign.admissible_of_pair ha hb D_pos.1 D_pos.2 hg0 hG hH hf hF⟩
+
+theorem certificate {S T H : ℝ[X]} (hc : Conditions S T H) :
+    ∃ f : SchwartzMap E ℂ, HasNonnegativeFourier f ∧ 0 < (𝓕 f 0).re ∧
+      (∀ x, (f x).im = 0) ∧ (∀ x, 1 ≤ ‖x‖ → (f x).re ≤ 0) ∧
+      (∃ r : ℝ → ℝ, ∀ x, (f x).re = r ‖x‖) ∧ (f 0).re = 1 ∧
+      exponent f = (S+T).eval 0 / (4 * B * H.eval 0) := by
+  obtain ⟨f,_,_,h⟩ := certificate_pair hc
+  exact ⟨f,h⟩
 
 end
 end SedenionicHopf.RationalNodes

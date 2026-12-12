@@ -1,0 +1,12 @@
+Audited 2941 distinct declarations. Union of dependencies on axioms: [propext, Quot.sound, Classical.choice]
+Verified dependency of corollary_20_21a on SedenionicHopf.CertDivide.cross
+Verified dependency of corollary_20_21a on SedenionicHopf.CertDivide.division
+Verified dependency of corollary_20_21a on SedenionicHopf.CertDivide.positive
+Verified dependency of corollary_20_21a on SedenionicHopf.CertPositive.checked
+Verified dependency of corollary_20_21a on SedenionicHopf.CertMix.origin
+Verified dependency of corollary_20_21a on SedenionicHopf.CertParityS.checked
+Verified dependency of corollary_20_21a on SedenionicHopf.CertParityT.checked
+Verified dependency of corollary_20_21a on SedenionicHopf.CertDegree.degrees
+Verified dependency of corollary_20_21a on SedenionicHopf.CertWitness.witness
+Verified dependency of corollary_20_21a on SedenionicHopf.RationalCheck.width
+Verified dependency of corollary_20_21a on SedenionicHopf.RationalNodes.certificate_pair

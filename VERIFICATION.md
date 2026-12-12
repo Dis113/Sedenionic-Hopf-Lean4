@@ -2,16 +2,46 @@
 
 ## Current status
 
-**Twenty of the 47 results in the Chapter 20 map have Lean proofs under their stated hypotheses.** The numbering follows version 4.15 and the proofs of Theorem 20.19 and Corollary 20.20 follow version 4.17. These are 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.9a, 20.10, 20.11, 20.12, 20.13, 20.14, 20.15, 20.16, 20.17, 20.18, 20.19 and 20.20. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 27 and the progress on each. The three lower bounds in 20.1 are now unconditional. The corresponding limit equalities require sharp Fourier tests. The independent rational planar interval still requires the finite polynomial witness in Lean.
+**Twenty-two of the 47 results in the Chapter 20 map have Lean proofs under their stated hypotheses.** The numbering follows version 4.15. The proofs from Theorem 20.19 through Corollary 20.21a use version 4.17. The completed entries are 20.2 through 20.21, plus 20.9a and 20.21a. The [result map](docs/CHAPTER20_FORMALIZATION.md) lists the other 25 and the progress on each. All three lower bounds in 20.1 and the rational planar interval are unconditional. The sharp limit equalities in 20.1 require additional Fourier tests.
 
-## Lemma 20.21 and Corollary 20.21a, partial, 11 December 2026
+## Lemma 20.21 and Corollary 20.21a, version 4.17, 12 December 2026
+
+[CertWitness.witness](SedenionicHopf/CertWitness.lean) discharges
+`Chapter20Rational.Witness`. The [joint theorem](SedenionicHopf/Chapter20Certificate.lean)
+`realization` exhibits a single radial Schwartz function and the two
+polynomials of degree 167. It identifies the Fourier pair, the ratio at
+zero and the strict integer enclosure. The declarations `lemma_20_21`
+and `corollary_20_21a` have no witness or sharpness hypotheses.
+
+The [manifest](verification/2026-12-12-polynomial-witness/manifest.json)
+records the base revision, sources and local evidence. The certificate
+and its transitive imports span 533 project modules.
+Lean 4.19.0 compiled all 24 new modules and the 13 modules of the
+rational reduction with warnings treated as errors. The two local audits
+cover 88 new declarations and all 67 previously audited declarations
+in the reduction. The [combined audit](verification/2026-12-12-polynomial-witness/check_chapter.py)
+checks the union of the axioms across all 42 chapter audits and confirms
+that the proof of 20.21a depends on the polynomial checks, the cross
+product and the Fourier pair. The earlier checkpoint below records the
+initial conditional proof.
+
+| Local report | Scope |
+|---|---|
+| [Certificate audit](verification/2026-12-12-polynomial-witness/Chapter20Certificate.txt) | 85 public declarations from 24 new modules, using only standard Lean axioms. |
+| [Reduction audit](verification/2026-12-12-polynomial-witness/Chapter20Rational.txt) | 70 declarations, including the two Fourier-pair refinements and the exact origin ratio. |
+| [Chapter coverage](verification/2026-12-12-polynomial-witness/coverage.txt) | 2,941 public declarations in 633 modules across 42 audits. |
+| [Proof dependencies](verification/2026-12-12-polynomial-witness/combined.txt) | All 2,941 selected declarations together use only the three standard axioms. The proof of 20.21a reaches all 11 selected dependencies. |
+| [Independent reconstruction](verification/2026-12-12-polynomial-witness/arithmetic.txt) | Both parity systems, 169 positive coefficients, the strict width and byte-for-byte comparison of the four numerical input files. |
+| [Integer calculations](verification/2026-12-12-polynomial-witness/gram.txt) | 4,096 left-action entries and 34,816 Gram entries. |
+
+## Initial reduction of 20.21 and 20.21a, 11 December 2026
 
 The [analytic reduction](SedenionicHopf/Chapter20Rational.lean) assumes
 `Chapter20Rational.Witness`. Lean checks the finite Laguerre identities,
 the Gaussian Fourier formula, the existence of a Schwartz representative
 and the sign argument from finite polynomial data. The [width proof](SedenionicHopf/RationalCheck.lean)
-for the stored fraction has no witness hypothesis. Both results remain
-partial until Lean connects the polynomial data to that fraction.
+for the stored fraction has no witness hypothesis. At this checkpoint the link
+between the polynomial data and the fraction was still open.
 
 The [manifest](verification/2026-12-11-rational-test/manifest.json)
 includes the pinned revisions, sources and verification outputs. The
@@ -1294,7 +1324,7 @@ The following manuscript work remains after the checks recorded above:
 - The vector bundles, connections, characteristic classes, Chern numbers, triviality and nonextension results, and related K-theoretic statements.
 - Sharp multiplication-Gram perturbation constants, the refined qutrit quotient, its fibers and metric identity, and the positivity versus complete positivity analysis.
 - The global homotopy decomposition of Section 10, the exact suspension and attaching-class result of Section 13, and the Kahler rigidity result of Section 15.
-- The 27 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the rational certificate and its width in 20.21 and 20.21a, optimization arguments, and compact-source dependencies on Chapter 19.
+- The 25 remaining results in the version 4.15 [Chapter 20 map](docs/CHAPTER20_FORMALIZATION.md). These include the sharp Fourier tests for 20.1, the Brody mean-dimension formula in 20.22, optimization arguments, and compact-source dependencies on Chapter 19.
 - The remaining preparation, no-go, and many-body claims of the manuscript.
 
 These limitations do not remove the verified derivative, rank, support, or aligned spectral results listed above. They identify separate statements for which no completed Lean formalization is claimed here.

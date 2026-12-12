@@ -1,6 +1,6 @@
 # Chapter 20: formalization scope and dependencies
 
-**Twenty results have Lean proofs under their stated hypotheses.** The numbering follows version 4.15. The proofs of Theorem 20.19 and Corollary 20.20 follow the integrated edition of version 4.17. The table below covers 43 integer-numbered results and four lettered additions.
+**Twenty-two results have Lean proofs under their stated hypotheses.** The numbering follows version 4.15. The proofs from Theorem 20.19 through Corollary 20.21a follow the integrated edition of version 4.17. The table below covers 43 integer-numbered results and four lettered additions.
 
 | Result | Declaration on the original domain | Scope |
 |---|---|---|
@@ -24,6 +24,8 @@
 | Lemma 20.18 | [Chapter20Directional.lemma_20_18](../SedenionicHopf/Chapter20Directional.lean) | Two-term directional test on thin planar annuli, uniform for all $1\le p\le2$. |
 | Theorem 20.19 | [Chapter20HopfDamping.theorem_20_19](../SedenionicHopf/Chapter20HopfDamping.lean) | First moment on every ball of radius $Q^3$ and the capacity gap with a common lower bound $c Q^{2-n} e^{-B(a)Q}$ for $n\ge2$. |
 | Corollary 20.20 | [Chapter20Moments.corollary_20_20](../SedenionicHopf/Chapter20Moments.lean) | All normalized moments and both inverse dimension laws under the sharp planar Fourier test. |
+| Lemma 20.21 | [Chapter20Certificate.lemma_20_21](../SedenionicHopf/Chapter20Certificate.lean) | A normalized radial Schwartz test with a strictly positive excess below $10^{-100}$. |
+| Corollary 20.21a | [Chapter20Certificate.corollary_20_21a](../SedenionicHopf/Chapter20Certificate.lean) | Exact integer enclosure for that degree-167 construction and the improved tolerance $6.19\cdot10^{-102}$. |
 
 The other 27 entries have open obligations. In 20.1 the three lower bounds on the liminf are proved. Each limit equality now needs only the corresponding Fourier test.
 
@@ -1687,8 +1689,8 @@ Fourier witnesses. The theorem `theorem_20_1_of_tests` takes real Schwartz
 functions with nonnegative Fourier transform, positive transform at zero,
 a prescribed origin ratio and a nonpositive tail. The pairs
 (radius, origin ratio) are $(1,2/\sqrt3)$, $(\sqrt2,1)$ and $(2,1)$.
-Rescaling the latter two tests is part of the proof. Their existence
-and the separate rational planar interval are still open.
+Rescaling the latter two tests is part of the proof. Their existence remains open. The separate rational planar interval follows
+from `Chapter20Certificate.planar_interval`.
 
 ## Growing separation and transfer
 
@@ -3119,8 +3121,8 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.18 | `lem:outer34` | R:1690 | **Complete.** Two-term directional testing on a thin annulus, including the projected correction. |
 | 20.19 | `thm:hopfdamp39` | R:1917 | **Complete.** Both estimates in (20.43) for every admissible test and every complex dimension at least two. The same constant works on every ball and for the capacity gap. |
 | 20.20 | `cor:moment34` | R:2073 | **Complete under the stated sharp planar test.** Equation (20.45), both least-dimension laws and bounded remainder for the error at and above the quadratic endpoint. |
-| 20.21 | `lem:lp32` | R:2159 | **Partial.** The real two-dimensional Fourier formula, Schwartz regularity, signs and ratio follow from finite polynomial conditions. Their Lean witness is open. |
-| 20.21a | `ext:width415` | R:2255 | **Partial.** Lean checks the integer width and both tolerances for the explicit fraction. Its identification with the degree-167 construction is checked externally. |
+| 20.21 | `lem:lp32` | R:2159 | **Complete.** The degree-167 polynomials give an admissible radial Schwartz test with $f(0)=1$ and a positive excess below $10^{-100}$. |
+| 20.21a | `ext:width415` | R:2255 | **Complete.** The same test has the stated strict integer enclosure and excess below $6.19\cdot10^{-102}$. |
 | 20.22 | `cor:meanbrody32` | R:2311 | The approach to full mean dimension for spaces of Brody curves. |
 | 20.23 | `thm:thetaopt33` | R:2373 | Optimal periodic prefactor, localization of near minimizers, and the cost of one missing coordinate. |
 | 20.24 | `thm:hexexact33` | R:2645 | Eventual uniqueness of the complete hexagonal optimizer. |
@@ -3161,7 +3163,7 @@ The following 47 entries use the v4.15 source positions. Entries without a compl
 | 20.15 | Planar grid restriction, affine slicing, Gaussian window estimates and the common first-moment lift. |
 | 20.16 | The Gaussian correlation identity, the patch estimate, angular packet geometry and Plancherel for products. |
 | 20.17--20.20 | Directional damping and Lp estimates using the packet moments. Theorem 20.17 uses Lemma 20.18. |
-| 20.21 | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
+| 20.21 and 20.21a | Explicit rational polynomial certificates, Gaussian--Laguerre Fourier transformation, Schwartz regularity, scaling, and rigorous bounds for pi. |
 | 20.22 | 20.17 and 20.7; Tsukamoto's external mean-dimension formula and the translated-disk averaging convention. |
 | 20.23--20.25 | Actual theta systems and their Weyl coefficient expansion; optimization over torus modulus and Gram matrix; compactness, strict minimization, and stability. |
 | 20.26--20.30 | 20.23--20.25; rank constraints, parity, finite matrix spectral estimates, and constructions attaining the claimed bounds. |
@@ -3182,10 +3184,11 @@ readout space and excess functional are defined at the start of Section
 
 ## Rational interpolation in 20.21 and 20.21a
 
-The integrated edition, pp. 295–296, separates the construction of a test
-from the very small excess of its exponent. Both entries remain partial.
-The only assumption of [Chapter20Rational.test](../SedenionicHopf/Chapter20Rational.lean)
-is the finite assertion `Chapter20Rational.Witness`.
+[Chapter20Certificate.realization](../SedenionicHopf/Chapter20Certificate.lean)
+proves the two results on pp. 295–296 of the integrated edition 4.17 for a
+single function. Its statement includes the two exact degrees, the primal
+and Fourier formulas, admissibility, normalization and both tolerances.
+It requires no sharp Fourier hypothesis.
 
 ### What Lean proves
 
@@ -3227,33 +3230,45 @@ The strict upper tolerances $6.19\cdot10^{-102}$ and $10^{-100}$ follow.
 The comparisons use `decide +kernel`. No external arithmetic result is
 an axiom of this proof.
 
-### Remaining finite witness
+### How the kernel checks the witness
 
-The open declaration asks for $S,T,H$ satisfying the exact division
-$S-T=(A-Bt)H$, degree bounds, the vanishing odd and even coefficients
-of $RS$ and $RT$, $G(0)>0$, all 85 shifted and 84 unshifted positive
-coefficients, and one cross multiplication identifying $G(0)/(4BH(0))$
-with the stored fraction. Here $G=S+T$ and $R$ uses the listed simple
-node and 41 double nodes. Providing such polynomials suffices without
-a uniqueness assumption.
+1. [CertPoly](../SedenionicHopf/CertPoly.lean) interprets integer lists
+   as real polynomials in ascending order. [CertNodes](../SedenionicHopf/CertNodes.lean)
+   proves that the list product is multiplication by $R$, with one simple
+   and 41 double factors. The unscaled lists have lengths 84 and 85.
+2. [CertParity](../SedenionicHopf/CertParity.lean) proves that the integer
+   dot products compute the required Laguerre coefficients up to sign.
+   The checks cover all 84 odd indices of $RS$ and all 84 even indices
+   of $RT$ below 168, including the automatic zero at index 167 for $RS$.
+3. [CertMix](../SedenionicHopf/CertMix.lean) forms the scaled sum $G=S+T$
+   and difference $S-T$. [CertDivide](../SedenionicHopf/CertDivide.lean)
+   checks $S-T=(A-BX)H$ by multiplying back. It proves positivity of all
+   84 coefficients of $H$ and the cross product
+   $G(0)\,\mathrm{den}=4BH(0)\,\mathrm{num}$.
+4. [CertShift](../SedenionicHopf/CertShift.lean) proves that the integer
+   Horner shift represents $B^{84}G(A/B+X)$. [CertPositive](../SedenionicHopf/CertPositive.lean)
+   verifies all 85 signs. Intermediate lists proposed by `eval%` have
+   independent equality proofs by `decide +kernel`.
+5. [CertWitness.witness](../SedenionicHopf/CertWitness.lean) supplies the
+   finite data to [Chapter20Rational](../SedenionicHopf/Chapter20Rational.lean).
+   [CertDegree.degrees](../SedenionicHopf/CertDegree.lean) proves the
+   degree of each product. The division identity and shifted positivity
+   give $S(A/B)=T(A/B)>0$. The test uses these polynomials and its
+   origin ratio equals the stored fraction.
 
-The [C++ verifier](../scripts/rational_width/width.cpp) independently
-constructs the two integer vectors by modular elimination and the
-Chinese remainder theorem. It rechecks the products over the integers,
-checks both ranks modulo $10^9+7$, verifies all signs, reduces the
-fraction and checks the width. The [reproduction script](../scripts/rational_width/generate.py)
-compares the resulting Lean source byte for byte with the checked file.
-The [recorded run](../verification/2026-12-11-rational-test/arithmetic.txt)
-uses a 196,322-digit numerator and a 196,321-digit denominator. The
-external calculation supplies evidence for the witness. A term of
-type `Chapter20Rational.Witness` still needs to be constructed in Lean.
+The [independent computation](../scripts/rational_width/width.cpp)
+enumerates the shells, checks the ranks modulo $10^9+7$ and reconstructs
+the vectors. The Lean proof verifies the candidate data directly and
+requires no uniqueness or rank hypothesis. The [reproduction script](../scripts/rational_width/generate.py)
+with `--vectors` compares both vectors, both scale factors and the fraction
+byte for byte against the four Lean files. The [recorded run](../verification/2026-12-12-polynomial-witness/arithmetic.txt)
+reports a 196,322-digit numerator and a 196,321-digit denominator.
 
-Under that witness, `width_of_witness` gives the interval for the
-actual test, `planar_interval` bounds the liminf and limsup of the
-capacity rate, and `moments` applies 20.20 with $B(f)=\tau$. The
-positive excess would contribute a term linear in $d$ in the
-logarithm. This certificate therefore leaves the sharp hypothesis of
-20.1 in place.
+`Chapter20Certificate.planar_interval` bounds the liminf and limsup of
+the capacity rate. `Chapter20Certificate.moments` gives a lower estimate
+for every normalized moment with exponent $\tau$. The positive excess
+contributes $\delta d$ to the exponent, so the sharp test in 20.1
+remains an independent requirement.
 
 ### Earlier independent calculation
 
@@ -3370,7 +3385,7 @@ supplies the sharp Fourier inputs required by 20.1.
 
 The qualitative exact-flat obstruction and the full chain from 20.3 to 20.5 are proved. The remaining inputs for the limits in 20.1 are matching Fourier tests. The compactness argument for attainment of the optimal centered average also remains open.
 
-The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The planar argument in 20.17 now uses the fourth moment in 20.16 and the directional estimate in 20.18. The higher-dimensional first moment in 20.19 is proved. The moment bounds and inverse laws in 20.20 are proved under the sharp planar Fourier test. The finite polynomial witness linking 20.21 and 20.21a remains open. The compact-source
+The optimizer results in 20.23--20.40 still require the general Weyl expansions and the stated rank or modulus optimizations. The elliptic theta sections and their scalar diagonal expansion from 20.7 are available. The planar argument in 20.17 now uses the fourth moment in 20.16 and the directional estimate in 20.18. The higher-dimensional first moment in 20.19 is proved. The moment bounds and inverse laws in 20.20 are proved under the sharp planar Fourier test. The rational test in 20.21 and 20.21a gives an unconditional interval for the planar exponent. The compact-source
 results 20.41--20.43 retain the Chapter 19 dependencies listed above,
 including the polarized kernel, frame freezing, connection restoration,
 and dimension law. The elementary certificate and finite-radius

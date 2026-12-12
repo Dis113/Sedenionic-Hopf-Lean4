@@ -83,3 +83,4 @@ import SedenionicHopf.Chapter20SphereAnnulus
 import SedenionicHopf.Chapter20HopfDamping
 import SedenionicHopf.Chapter20Moments
 import SedenionicHopf.Chapter20Rational
+import SedenionicHopf.Chapter20Certificate
